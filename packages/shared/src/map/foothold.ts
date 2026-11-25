@@ -68,6 +68,19 @@ export function surfaceAt(f: Foothold, x: number): number | null {
   return f.z1 + ((f.z2 - f.z1) * (x - f.x1)) / span;
 }
 
+/**
+ * The lane's ground at x: the highest foothold surface there, and 0 where the lane has none.
+ * A side view hangs its camera, its crowd and its drawing off this.
+ */
+export function laneZ(level: PlatformerMap, x: number): number {
+  let z = 0;
+  for (const f of level.footholds) {
+    const surface = surfaceAt(f, x);
+    if (surface !== null && surface > z) z = surface;
+  }
+  return z;
+}
+
 /** A surface under a body, with the foothold it belongs to. */
 export interface Ground {
   z: number;

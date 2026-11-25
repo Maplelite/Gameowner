@@ -270,7 +270,10 @@ export class Stage implements Renderer {
    * front of, seen by the low-offset camera. `undefined` takes it away and puts the camera
    * back to its map tilt.
    */
-  setSideView(level: PlatformerMap | undefined, art: SideMapArt | null = null): void {
+  setSideView(
+    level: PlatformerMap | undefined,
+    art: SideMapArt | null = null,
+  ): SideMapView | undefined {
     if (this.sideView) {
       this.scene.remove(this.sideView.group);
       this.sideView.dispose();
@@ -278,12 +281,18 @@ export class Stage implements Renderer {
     }
     if (!level) {
       this.view.setPitch(DEFAULT_CAMERA.pitch);
-      return;
+      return undefined;
     }
     this.sideView = new SideMapView(level, art);
     this.scene.add(this.sideView.group);
     this.view.setPitch(PLATFORMER_CAMERA.pitch);
     this.view.bounds = { width: level.width, height: level.height };
+    return this.sideView;
+  }
+
+  /** The level on screen's side view, while one is up. */
+  get sideViewMap(): SideMapView | undefined {
+    return this.sideView;
   }
 
   private sendStats(now: number): void {

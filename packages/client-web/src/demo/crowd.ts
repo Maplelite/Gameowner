@@ -1,18 +1,10 @@
 import { type CharacterLayer, type Direction, type Look } from '@mmorpg/render-core';
-import { crossesCliff, surfaceZ, type MapGrid } from '@mmorpg/shared';
+import { laneZ, surfaceAt, type PlatformerMap } from '@mmorpg/shared';
 
-/**
- * Points around a walker's feet (pixels) that must be free ground: a little to each side,
- * and further behind (north), where the top of its sprite leans.
- */
-const ROOM = [
-  [0, 0],
-  [-14, 0],
-  [14, 0],
-  [0, -36],
-  [-14, -36],
-  [14, -36],
-] as const;
+/** The depth a demo walker stands at: the middle of the 64 px lane. */
+const LANE_MID = 32;
+/** The highest step a walker takes in its stride: a crowd never climbs a wall. */
+const STEP_UP = 48;
 
 /** Deterministic random numbers, so the demo and its tests look the same every run. */
 function rng(seed: number) {
@@ -31,7 +23,7 @@ export interface DemoLooks {
 interface Walker {
   id: number;
   look: number;
-  target: { x: number; y: number };
+  targetX: number;
   wait: number;
   swingIn: number;
 }
@@ -40,100 +32,81 @@ interface Walker {
 const SWING_EVERY = { min: 4000, more: 6000 };
 const FIGHT_EVERY = { min: 600, more: 1000 };
 
-/** 100 characters wandering the demo field: the M2 acceptance scene. */
+/**
+ * 100 characters walking the demo lane: the M2 acceptance scene. They walk along x on the
+ * level's footholds, so they stand on the same ground a player does.
+ */
 export class DemoCrowd {
   private readonly walkers: Walker[] = [];
   private readonly random = rng(42);
   private outfit = 0;
   /** Everyone attacks every second or so (`?fight`, B2.19): weapons nearly always out. */
   private fighting = false;
-  /** Reused for every step and every target tried, so walking allocates nothing. */
-  private readonly candidate = { x: 0, y: 0 };
+  /** Reused for every step, so walking allocates nothing. */
   private readonly step: {
     x: number;
     y: number;
     z: number;
     direction: Direction;
     animation: string;
-  } = { x: 0, y: 0, z: 0, direction: 'down', animation: 'walk' };
+  } = { x: 0, y: LANE_MID, z: 0, direction: 'right', animation: 'walk' };
 
   constructor(
     private readonly layer: CharacterLayer,
-    private readonly map: MapGrid,
+    private readonly level: PlatformerMap,
     private readonly looks: DemoLooks,
     count = 100,
   ) {
     for (let i = 0; i < count; i++) {
-      const at = this.randomPoint({ x: 0, y: 0 });
+      const x = this.randomX();
       const look = i % 24;
       const id = layer.add({
         look: looks.look(look),
-        ...at,
-        z: surfaceZ(map, at.x, at.y),
-        direction: 'down',
+        x,
+        y: LANE_MID,
+        z: laneZ(level, x),
+        direction: 'right',
         animation: 'walk',
       });
       this.walkers.push({
         id,
         look,
-        target: this.nextTarget(at, { x: 0, y: 0 }),
+        targetX: this.nextTarget(x),
         wait: this.random() * 2000,
         swingIn: 2000 + this.random() * 6000,
       });
     }
   }
 
-  /**
-   * Free ground with room around it: a walker never stands pressed against a wall, hedge
-   * or fountain, where its sprite (leaning back with the camera) would sink into it.
-   */
-  private walkable(x: number, y: number): boolean {
-    const ts = this.map.size.tileSize;
-    if (!this.map.inBounds(Math.floor(x / ts), Math.floor(y / ts))) return false;
-    for (let i = 0; i < ROOM.length; i++)
-      if (this.map.solidAt(x + ROOM[i]![0], y + ROOM[i]![1])) return false;
-    return true;
+  /** A random x along the lane, clear of its ends. */
+  private randomX(): number {
+    return 64 + this.random() * Math.max(1, this.level.width - 128);
   }
 
-  /** A random walkable point, written into `out` (walkers pick targets all the time). */
-  private randomPoint(out: { x: number; y: number }): { x: number; y: number } {
-    for (;;) {
-      out.x = 64 + this.random() * (this.map.pixelWidth - 128);
-      out.y = 96 + this.random() * (this.map.pixelHeight - 160);
-      if (this.walkable(out.x, out.y)) return out;
-    }
+  /** Ground under x, so a walker stands on a foothold rather than in the air. */
+  private grounded(x: number): boolean {
+    for (const f of this.level.footholds) if (surfaceAt(f, x) !== null) return true;
+    return false;
   }
 
-  /**
-   * A random point reachable in a straight line, or where it stands when none is found,
-   * written into `out`.
-   */
-  private nextTarget(
-    from: { x: number; y: number },
-    out: { x: number; y: number },
-  ): { x: number; y: number } {
-    const p = this.candidate;
+  /** A target along the lane it can walk to in one go, or where it stands if none is found. */
+  private nextTarget(fromX: number): number {
     for (let i = 0; i < 8; i++) {
-      this.randomPoint(p);
-      if (this.clearPath(from, p)) {
-        out.x = p.x;
-        out.y = p.y;
-        return out;
-      }
+      const x = this.randomX();
+      if (this.walkable(fromX, x)) return x;
     }
-    out.x = from.x;
-    out.y = from.y;
-    return out;
+    return fromX;
   }
 
-  /** A straight walk with no wall and no cliff: the stairs lead onto the plateau. */
-  private clearPath(a: { x: number; y: number }, b: { x: number; y: number }): boolean {
-    if (crossesCliff(this.map, a, b)) return false;
-    const dx = b.x - a.x;
-    const dy = b.y - a.y;
-    const steps = Math.ceil(Math.sqrt(dx * dx + dy * dy) / 8);
+  /** Ground the whole way, with no step up or down a walker would have to jump. */
+  private walkable(fromX: number, x: number): boolean {
+    if (!this.grounded(x)) return false;
+    const steps = Math.max(Math.ceil(Math.abs(x - fromX) / 16), 1);
+    let last = laneZ(this.level, fromX);
     for (let i = 1; i <= steps; i++) {
-      if (!this.walkable(a.x + (dx * i) / steps, a.y + (dy * i) / steps)) return false;
+      const z = laneZ(this.level, fromX + ((x - fromX) * i) / steps);
+      if (Math.abs(z - last) > STEP_UP) return false;
+      last = z;
     }
     return true;
   }
@@ -179,21 +152,18 @@ export class DemoCrowd {
         else if (c.animation === gait) this.layer.set(w.id, { animation: 'idle' });
         continue;
       }
-      const dx = w.target.x - c.x;
-      const dy = w.target.y - c.y;
-      const dist = Math.sqrt(dx * dx + dy * dy);
-      if (dist < speed) {
+      const dx = w.targetX - c.x;
+      if (Math.abs(dx) < speed) {
         // The next target, chosen with a clear path once rather than checked every frame.
-        this.nextTarget(c, w.target);
+        w.targetX = this.nextTarget(c.x);
         w.wait = this.random() * 1500;
         continue;
       }
       const step = this.step;
-      step.direction =
-        Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : dy > 0 ? 'down' : 'up';
-      step.x = c.x + (dx / dist) * speed;
-      step.y = c.y + (dy / dist) * speed;
-      step.z = surfaceZ(this.map, step.x, step.y);
+      step.direction = dx > 0 ? 'right' : 'left';
+      step.x = c.x + Math.sign(dx) * speed;
+      // Gravity holds a walker on the lane: its height comes from the foothold under it.
+      step.z = laneZ(this.level, step.x);
       step.animation = gait;
       this.layer.set(w.id, step);
     }

@@ -14,7 +14,6 @@ import {
   atmosphereFromData,
   CharacterLayer,
   composeFrame,
-  MapView,
   ObjectLayer,
   objectAtlasFromData,
   NodeLayer,
@@ -29,12 +28,13 @@ import {
   type SheetDef,
   type SpritePreset,
   type SpriteTint,
+  type SideMapView,
   type Tileset,
 } from '@mmorpg/render-core';
 import {
   decodeChunks,
+  laneZ as groundAt,
   starterPlatformerMap,
-  surfaceAt,
   surfaceZ,
   type LayerName,
   type MapGrid,
@@ -358,7 +358,6 @@ export function pingMs(): number | undefined {
 
 export class LiveWorld implements WorldRunner {
   private link: Link | undefined;
-  private map: MapView | undefined;
   /** The map on screen: its id, its hash and its grid. */
   private current: { mapId: number; hash: string; grid: MapGrid } | undefined;
   /**
@@ -793,9 +792,9 @@ export class LiveWorld implements WorldRunner {
     return this.characters?.baker.bakes ?? 0;
   }
 
-  /** For tests and debugging: the map on screen. */
-  get mapView(): MapView | undefined {
-    return this.map;
+  /** For tests and debugging: the level on screen's side view. */
+  get mapView(): SideMapView | undefined {
+    return this.deps.stage.sideViewMap;
   }
 
   /** For tests and debugging: the movement client of the session in progress. */
@@ -1639,12 +1638,7 @@ export class LiveWorld implements WorldRunner {
 
   /** The lane's ground at x: the highest foothold there (0 when there is none). */
   private laneZ(x: number): number {
-    let z = 0;
-    for (const f of this.sideLevel.footholds) {
-      const surface = surfaceAt(f, x);
-      if (surface !== null && surface > z) z = surface;
-    }
-    return z;
+    return groundAt(this.sideLevel, x);
   }
 
   /** Puts the camera on a body at once (a map change, a teleport). */
@@ -1661,10 +1655,7 @@ export class LiveWorld implements WorldRunner {
     this.clearMap();
     const { stage } = this.deps;
     this.textures.push(...scene.textures);
-    this.map = new MapView(scene.grid, scene.tileset, scene.tiles);
-    stage.scene.add(this.map.group);
-    // The side view of the lane, drawn in front of the map's tiles: what a body walks in
-    // front of, seen by the low-offset platformer camera.
+    // The level's side view: the only view the client draws, its footholds the ground.
     stage.setSideView(this.sideLevel);
     this.placeObjects(scene);
     this.portals = withPortals ? (scene.payload.portals ?? []) : [];
@@ -1673,13 +1664,11 @@ export class LiveWorld implements WorldRunner {
     );
     stage.scene.add(this.portalLayer.group);
     this.current = { mapId: scene.mapId, hash: scene.hash, grid: scene.grid };
-    // The camera stops at the map's edges (no grey past them).
-    stage.view.bounds = { width: scene.grid.pixelWidth, height: scene.grid.pixelHeight };
     this.drawNodes();
     // The map's own look: its atmosphere and tilt-shift, the same on every device.
     const { map } = scene.payload;
     this.mapAtmosphere = map.atmosphere;
-    stage.setAtmosphere(atmosphereFromData(map.atmosphere), this.map);
+    stage.setAtmosphere(atmosphereFromData(map.atmosphere));
     setWeather((map.atmosphere as { weather?: Partial<WeatherData> } | undefined)?.weather);
     stage.setTiltShift(map.tilt_shift ? {} : null);
   }
@@ -1719,10 +1708,10 @@ export class LiveWorld implements WorldRunner {
    */
   private setFog(fog: { color: string; density: number; ground: number } | null): void {
     const { stage } = this.deps;
-    if (!this.map) return;
+    if (!this.current) return;
     const base = this.mapAtmosphere ?? {};
     const next = fog ? { ...base, fog: { ...base.fog, ...fog } } : base;
-    stage.setAtmosphere(atmosphereFromData(next), this.map);
+    stage.setAtmosphere(atmosphereFromData(next));
   }
 
   private clearMap(): void {
@@ -1742,11 +1731,7 @@ export class LiveWorld implements WorldRunner {
     for (const tex of this.textures) tex.dispose();
     this.textures = [];
     this.objectCount = 0;
-    if (this.map) {
-      stage.scene.remove(this.map.group);
-      this.map.dispose();
-      this.map = undefined;
-    }
+    stage.setSideView(undefined);
     if (this.portalLayer) {
       stage.scene.remove(this.portalLayer.group);
       this.portalLayer.dispose();
@@ -2207,10 +2192,6 @@ export class LiveWorld implements WorldRunner {
       if (own) {
         // The camera looks up from the feet, so the lane sits low in the frame.
         this.deps.stage.view.follow(at, this.laneZ(at.x) + PLATFORMER_CAMERA.lookUp);
-        // A building between the camera and the player is cut away (B2.18); a flat
-        // overhead roof over the player fades (design 3.2).
-        this.map?.updateCutaway(at, at.z, this.deps.stage.view.settings.pitch, dtMs / 1000);
-        this.map?.updateOverheadFade(at, dtMs / 1000);
         this.link?.audio.setListener(at.x, at.y);
         this.setNearPortal(this.switching || !live ? null : this.portalAt(at.x, at.y));
         if (this.switching || !live) clearCoords();

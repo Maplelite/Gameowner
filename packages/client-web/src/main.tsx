@@ -6,36 +6,17 @@ import {
   CharacterLayer,
   createLpcLibrary,
   DEFAULT_PRESET,
-  MapView,
-  ObjectLayer,
+  PLATFORMER_CAMERA,
   starterTileset,
   type AtmosphereData,
   type PaperdollLibrary,
+  type SideMapView,
   type SpritePreset,
 } from '@mmorpg/render-core';
-import { createStarterMap, surfaceZ, type LpcManifest, type ObjectAtlas } from '@mmorpg/shared';
+import { laneZ, starterPlatformerMap, type LpcManifest, type PlatformerMap } from '@mmorpg/shared';
 import type { AudioCategory } from '@mmorpg/client-core';
 import { DemoCrowd, type DemoLooks } from './demo/crowd.js';
-import {
-  createGardenMap,
-  GARDEN_ATMOSPHERE,
-  GARDEN_FOCUS,
-  gardenTileset,
-  particleArt,
-  placeGarden,
-} from './demo/garden.js';
 import { lpcDemoLooks } from './demo/lpc-looks.js';
-import { placeScenery } from './demo/scenery.js';
-import { createInteriorMap, INTERIOR_FOCUS } from './demo/room.js';
-import {
-  createTownMap,
-  placeInterior,
-  placeTown,
-  TOWN_ATMOSPHERE,
-  TOWN_EVERY_EFFECT,
-  TOWN_FOCUS,
-  TOWN_OBJECTS,
-} from './demo/town.js';
 import { boot, contentChanged, setWorldRunner, worldEnded } from './game/actions.js';
 import { chooseLanguage, loadStrings, t } from './game/api.js';
 import { DeviceContent } from './game/content.js';
@@ -141,27 +122,13 @@ async function loadTiles(): Promise<THREE.Texture> {
   }
 }
 
-/** The LPC trees and props `pnpm lpc:objects` builds (B2.13). */
-async function loadObjects(): Promise<{ atlas: ObjectAtlas; texture: THREE.Texture }> {
-  const base = `${ART}lpc-objects/demo-objects`;
-  try {
-    const res = await fetch(`${base}.json`);
-    if (!res.ok) throw new Error(String(res.status));
-    const atlas = (await res.json()) as ObjectAtlas;
-    return { atlas, texture: await new THREE.TextureLoader().loadAsync(`${base}.png`) };
-  } catch {
-    throw new MissingArt('The LPC objects are missing. Run pnpm lpc:objects.');
-  }
-}
-
 /**
- * The M2 demo (`?demo`): a crowd of 100 paper-doll characters on the starter field. The
- * garden (`?demo=garden`, B2.17) and the town square (`?demo=town`, B2.18) have a smaller
- * crowd and a player. `?fight` makes the crowd attack back to back (B2.19).
+ * The M2 demo (`?demo`): a crowd of 100 paper-doll characters walking the lane. `?fight` makes
+ * the crowd attack back to back (B2.19).
  */
 function runDemo(
   stage: Stage,
-  map: MapView,
+  level: PlatformerMap,
   art: Art,
   input: KeyboardInput,
   count: number,
@@ -171,20 +138,20 @@ function runDemo(
     pitch: stage.view.settings.pitch,
   });
   stage.scene.add(characters.group);
-  const crowd = new DemoCrowd(characters, map.grid, art.looks, count);
+  const crowd = new DemoCrowd(characters, level, art.looks, count);
   if (player) {
     characters.add({
       look: art.looks.look(5),
       ...player,
-      z: surfaceZ(map.grid, player.x, player.y),
-      direction: 'up',
+      z: laneZ(level, player.x),
+      direction: 'right',
       animation: 'idle',
     });
   }
   if (params.has('fight')) crowd.fight(true);
   useUi.getState().setActions({ swapEquipment: () => crowd.swapEquipment() });
-  // Until there is a player, the movement keys pan the camera.
-  const goal = { x: 0, y: 0 };
+  // Until there is a player, the movement keys pan the camera along the lane.
+  const goal = { x: stage.view.goal.x, y: stage.view.goal.y };
   stage.each((dt) => {
     crowd.update(dt);
     characters.update(dt);
@@ -193,7 +160,7 @@ function runDemo(
     if (move.x === 0 && move.y === 0) return;
     goal.x = stage.view.goal.x + move.x * 0.3 * dt;
     goal.y = stage.view.goal.y + move.y * 0.3 * dt;
-    stage.view.follow(goal);
+    stage.view.follow(goal, laneZ(level, goal.x) + PLATFORMER_CAMERA.lookUp);
   });
   return { characters, crowd };
 }
@@ -201,8 +168,7 @@ function runDemo(
 /** The game (B3.12): log in, choose or create a character, and play on the server's maps. */
 function runGame(
   stage: Stage,
-  backdrop: MapView,
-  objects: ObjectLayer,
+  backdrop: SideMapView,
   art: Art,
   tiles: THREE.Texture,
   keyboard: KeyboardInput,
@@ -213,7 +179,7 @@ function runGame(
   const input = new Inputs([keyboard, touchInput, padInput]);
   new Pinch(stage).bind();
   const backdropGroup = new THREE.Group();
-  backdropGroup.add(backdrop.group, objects.group);
+  backdropGroup.add(backdrop.group);
   stage.scene.add(backdropGroup);
   // What maps need, kept on the device (B3.10b).
   const content = new DeviceContent(deviceStore());
@@ -289,7 +255,7 @@ function runGame(
     const area =
       world.titleArea ??
       (backdropGroup.visible
-        ? { width: backdrop.grid.pixelWidth, height: backdrop.grid.pixelHeight }
+        ? { width: backdrop.level.width, height: backdrop.level.height }
         : undefined);
     if (area) {
       stage.view.bounds = area;
@@ -351,79 +317,35 @@ if (!hasWebGL2(canvas)) {
   const input = new KeyboardInput(keyBindings);
   input.onPress('overlay', () => useUi.getState().setOverlay(!useUi.getState().overlay));
   let tiles: THREE.Texture;
-  let loaded: Awaited<ReturnType<typeof loadObjects>>;
   let art: Art;
   try {
-    // The first loading screen's progress: the tiles, the objects and the character art.
+    // The first loading screen's progress: the tiles and the character art.
     let done = 0;
     const counted = <T,>(p: Promise<T>) =>
-      p.then((v) => (useUi.getState().setProgress(++done / 3), v));
-    [tiles, loaded, art] = await Promise.all([
-      counted(loadTiles()),
-      counted(loadObjects()),
-      counted(loadArt()),
-    ]);
+      p.then((v) => (useUi.getState().setProgress(++done / 2), v));
+    [tiles, art] = await Promise.all([counted(loadTiles()), counted(loadArt())]);
   } catch (err) {
     ui.noArt(err instanceof MissingArt ? err.message : `The art did not load: ${String(err)}`);
     throw err;
   }
-  const garden = params.get('demo') === 'garden';
-  const town = params.get('demo') === 'town';
-  const room = params.get('demo') === 'interior';
-  const map = garden
-    ? new MapView(createGardenMap(), gardenTileset, tiles)
-    : new MapView(
-        town ? createTownMap() : room ? createInteriorMap() : createStarterMap(),
-        starterTileset,
-        tiles,
-      );
-  // Trees, rocks and props from the LPC object atlas, with their credits.
-  const objects = new ObjectLayer(loaded.atlas, loaded.texture, stage.view.settings.pitch);
-  // The town's objects as placed, out of all it asks for (for its test).
-  let placed = { placed: 0, of: 0 };
-  if (garden) placeGarden(objects, map.grid);
-  else if (town) placed = { placed: placeTown(objects, map.grid), of: TOWN_OBJECTS.length };
-  else if (room) placeInterior(objects, map.grid);
-  else placeScenery(objects, map.grid);
-  // The demo's own player and the shot it is in.
-  // ?effects=all turns every effect on in the town square (the frame-rate check's scene).
-  const scene = garden
-    ? { focus: GARDEN_FOCUS, atmosphere: GARDEN_ATMOSPHERE }
-    : town
-      ? {
-          focus: TOWN_FOCUS,
-          atmosphere: params.get('effects') === 'all' ? TOWN_EVERY_EFFECT : TOWN_ATMOSPHERE,
-        }
-      : room
-        ? { focus: INTERIOR_FOCUS, atmosphere: {} }
-        : null;
-  // Falling leaves and petals are LPC art from the same atlas.
-  stage.atmosphere.setParticleArt(particleArt(loaded.atlas, loaded.texture));
-  let elapsed = 0;
-  stage.each((dt) => {
-    elapsed += dt;
-    map.setTime(elapsed);
-  });
+  // The lane the client draws: the starter level's footholds, seen from the side. Maps carry
+  // their own footholds once the map editor paints them.
+  const level = starterPlatformerMap();
+  const lane = stage.setSideView(level)!;
   // ?focus=x,y places the camera (map pixels), for debugging and visual tests.
   const focus = params.get('focus')?.split(',').map(Number);
-  stage.view.snap(
+  const at =
     focus?.length === 2 && focus.every(Number.isFinite)
       ? { x: focus[0]!, y: focus[1]! }
-      : (scene?.focus ?? { x: map.grid.pixelWidth / 2, y: map.grid.pixelHeight / 2 }),
-  );
+      : { x: level.width / 2, y: 32 };
+  stage.view.snap(at, laneZ(level, at.x) + PLATFORMER_CAMERA.lookUp);
   let debug: Record<string, unknown>;
   if (ui.mode === 'demo') {
-    stage.scene.add(map.group, objects.group);
     // ?crowd=n sets the crowd's size.
-    const crowd = Number(params.get('crowd') ?? (garden ? 12 : town ? 8 : room ? 0 : 100));
-    debug = {
-      ...runDemo(stage, map, art, input, Number.isInteger(crowd) ? crowd : 100, scene?.focus),
-    };
-    // The shot's atmosphere (?atmosphere=off draws the scene without it).
-    if (scene && params.get('atmosphere') !== 'off')
-      stage.setAtmosphere(atmosphereFromData(scene.atmosphere), map);
+    const crowd = Number(params.get('crowd') ?? 100);
+    debug = { ...runDemo(stage, level, art, input, Number.isInteger(crowd) ? crowd : 100, at) };
   } else {
-    debug = { ...runGame(stage, map, objects, art, tiles, input, audio) };
+    debug = { ...runGame(stage, lane, art, tiles, input, audio) };
   }
   if (import.meta.env.DEV) {
     // Inspection handle for tests and debugging; not part of production builds.
@@ -431,8 +353,8 @@ if (!hasWebGL2(canvas)) {
       stage,
       input,
       audio,
-      map,
-      objects,
+      lane,
+      level,
       /** The HUD's store (status, the frame numbers, the display settings). */
       ui: useUi,
       /** The player menu's entries and the badges' looks, for modules' probes in tests (B7.6b). */
@@ -445,10 +367,7 @@ if (!hasWebGL2(canvas)) {
       ...debug,
       /** Sets the atmosphere from map-row data (null: every effect off). */
       atmosphere: (data: AtmosphereData | null) =>
-        stage.setAtmosphere(data ? atmosphereFromData(data) : null, map),
-      garden: GARDEN_ATMOSPHERE,
-      town: TOWN_ATMOSPHERE,
-      placed,
+        stage.setAtmosphere(data ? atmosphereFromData(data) : null),
     };
   }
   // ?tiltshift=1 turns on tilt-shift without a map that sets it.
