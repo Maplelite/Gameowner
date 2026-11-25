@@ -215,22 +215,17 @@ export default defineModule<ShopsApi>({
   api: (ctx) => runtimeOf(ctx).service,
 
   /**
-   * A new game's first shop: the sample trader's stock, so a new character can buy a potion
-   * and its next blade with what the starter monsters drop.
+   * A new game's first shop: the sample trader's stock, so a new character can buy potions
+   * and its next weapon with what the starter monsters drop.
    */
   async seed(ctx) {
+    if ((await ctx.content.drafts(shops)).length > 0) return;
     const author = { author: 'seed' };
-    const haveShops = (await ctx.content.drafts(shops)).length > 0;
-    const haveEntries = (await ctx.content.drafts(entries)).length > 0;
-    if (!haveShops) {
-      for (const shop of SAMPLE_SHOPS) {
-        await ctx.content.saveDraft(shops, shops.schema.parse(shop), author);
-      }
+    for (const shop of SAMPLE_SHOPS) {
+      await ctx.content.saveDraft(shops, shops.schema.parse(shop), author);
     }
-    if (!haveEntries) {
-      for (const entry of SAMPLE_ENTRIES) {
-        await ctx.content.saveDraft(entries, entries.schema.parse(entry), author);
-      }
+    for (const entry of SAMPLE_ENTRIES) {
+      await ctx.content.saveDraft(entries, entries.schema.parse(entry), author);
     }
   },
 

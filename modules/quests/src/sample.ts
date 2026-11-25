@@ -4,7 +4,7 @@
  * and points at the skeletons' ground, so a new character has something to do from the start.
  * A game writes its own quests; this one shows the log, the marker, the arrow and a hand-in.
  */
-export const SAMPLE_QUEST_STRINGS: Record<string, string> = {
+export const SAMPLE_STRINGS: Record<string, string> = {
   'quests.quest.1.name': 'Bones on the Lane',
   'quests.quest.1.summary':
     'Skeletons have crept down from the old wall onto the west ground. Warden Holt wants three of them put down.',

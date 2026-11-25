@@ -50,7 +50,6 @@ export const SAMPLE_NPCS = [
     say: ['npcs.npc.1.say.1', 'npcs.npc.1.say.2', 'npcs.npc.1.say.3'],
     say_every_ms: 9000,
     say_ms: 4500,
-    roles: [],
     marker: 'talk',
   },
   {
@@ -61,12 +60,11 @@ export const SAMPLE_NPCS = [
     say: ['npcs.npc.2.say.1', 'npcs.npc.2.say.2'],
     say_every_ms: 11000,
     say_ms: 4500,
-    roles: [],
     marker: 'talk',
   },
   {
-    // The shop: the first shop row a new game has is number 2, so a game's own shop 1 is
-    // free (the editor's forms and the tests use 1).
+    // The trader and the warden take ids 3 and 4, so the two townspeople keep ids 1 and 2
+    // and their speech marker.
     id: 3,
     name: 'npcs.npc.3.name',
     sprite: TRADER,

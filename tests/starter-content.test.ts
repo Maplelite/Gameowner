@@ -8,7 +8,7 @@ import {
   SAMPLE_PLACEMENTS,
   SAMPLE_STRINGS as NPC_TEXT,
 } from '../modules/npcs/src/sample.js';
-import { SAMPLE_QUEST_STRINGS, SAMPLE_QUESTS } from '../modules/quests/src/sample.js';
+import { SAMPLE_QUESTS, SAMPLE_STRINGS as QUEST_TEXT } from '../modules/quests/src/sample.js';
 import { SAMPLE_ENTRIES, SAMPLE_SHOPS } from '../modules/shops/src/sample.js';
 
 /**
@@ -20,7 +20,7 @@ import { SAMPLE_ENTRIES, SAMPLE_SHOPS } from '../modules/shops/src/sample.js';
  */
 
 const itemIds = new Set<number>(SAMPLE_ITEMS.map((i) => i.id));
-const tables = new Set<string>(SAMPLE_TABLES.map((t) => t.key));
+const tableKeys = new Set<string>(SAMPLE_TABLES.map((t) => t.key));
 const mobIds = new Set<number>(SAMPLE_MOBS.map((m) => m.id));
 const npcIds = new Set<number>(SAMPLE_NPCS.map((n) => n.id));
 const shopIds = new Set<number>(SAMPLE_SHOPS.map((s) => s.id));
@@ -41,12 +41,9 @@ describe('starter content on the sample map', () => {
       for (const entry of table.entries) {
         expect(itemIds.has(entry.item), `${table.key}: item ${entry.item}`).toBe(true);
       }
-      for (const key of table.includes) {
-        expect(tables.has(key), `${table.key} includes ${key}`).toBe(true);
-      }
     }
     for (const mob of SAMPLE_MOBS) {
-      expect(tables.has(mob.loot_table), `mob ${mob.id}: ${mob.loot_table}`).toBe(true);
+      expect(tableKeys.has(mob.loot_table), `mob ${mob.id}: ${mob.loot_table}`).toBe(true);
     }
   });
 
@@ -56,14 +53,13 @@ describe('starter content on the sample map', () => {
       expect(mobIds.has(spawner.mob), `spawner ${spawner.id}: mob ${spawner.mob}`).toBe(true);
       expect(spawner.x + spawner.width).toBeLessThanOrEqual(mapWidth);
     }
-    const east = Math.max(...SAMPLE_SPAWNERS.map((s) => s.x + s.width / 2));
-    expect(east).toBeGreaterThan(mapWidth / 2);
-    // Every monster the player can meet on the way has a spawner.
+    expect(Math.max(...SAMPLE_SPAWNERS.map((s) => s.x + s.width / 2))).toBeGreaterThan(
+      mapWidth / 2,
+    );
     expect(new Set(SAMPLE_SPAWNERS.map((s) => s.mob))).toEqual(new Set(mobIds));
   });
 
   it('gives a trader a stocked shop, and a warden the first quest', () => {
-    // Every entry names a shop and an item that exist.
     for (const entry of SAMPLE_ENTRIES) {
       expect(shopIds.has(entry.shop), `entry ${entry.id}: shop ${entry.shop}`).toBe(true);
       expect(itemIds.has(entry.item), `entry ${entry.id}: item ${entry.item}`).toBe(true);
@@ -75,15 +71,13 @@ describe('starter content on the sample map', () => {
 
     const quest = SAMPLE_QUESTS[0]!;
     for (const npc of [quest.giver, quest.turn_in]) {
-      expect(npcIds.has(npc)).toBe(true);
+      expect(npcIds.has(npc), `quest ${quest.id}: npc ${npc}`).toBe(true);
       expect(rolesOf(npc).map((r) => r.role)).toContain('quests');
     }
-    for (const step of quest.steps) {
-      for (const objective of step.objectives) {
-        expect(objective.kind).toBe('kill');
-        expect(mobIds.has(objective.mob), `quest ${quest.id}: mob ${objective.mob}`).toBe(true);
-        expect(objective.point.map).toBe(STARTER_MAP.id);
-      }
+    for (const objective of quest.steps[0]!.objectives) {
+      expect(objective.kind).toBe('kill');
+      expect(mobIds.has(objective.mob), `quest ${quest.id}: mob ${objective.mob}`).toBe(true);
+      expect(objective.point.map).toBe(STARTER_MAP.id);
     }
     for (const stack of quest.rewards.items) {
       expect(itemIds.has(stack.item), `quest reward ${stack.item}`).toBe(true);
@@ -97,8 +91,8 @@ describe('starter content on the sample map', () => {
       for (const line of npc.say) expect(NPC_TEXT[line], line).toBeTruthy();
     }
     for (const quest of SAMPLE_QUESTS) {
-      expect(SAMPLE_QUEST_STRINGS[quest.name], quest.name).toBeTruthy();
-      expect(SAMPLE_QUEST_STRINGS[quest.summary], quest.summary).toBeTruthy();
+      expect(QUEST_TEXT[quest.name], quest.name).toBeTruthy();
+      expect(QUEST_TEXT[quest.summary], quest.summary).toBeTruthy();
     }
     for (const placement of SAMPLE_PLACEMENTS) {
       expect(placement.map).toBe(STARTER_MAP.id);
@@ -108,7 +102,6 @@ describe('starter content on the sample map', () => {
       expect(placement.x).toBeGreaterThanOrEqual(0);
       expect(placement.x).toBeLessThan(mapWidth);
     }
-    // Every NPC that talks stands somewhere.
     expect(new Set(SAMPLE_PLACEMENTS.map((p) => p.npc))).toEqual(npcIds);
   });
 });

@@ -28,7 +28,7 @@ import {
   turnInMessage,
 } from './messages.js';
 import { migrations, TABLES } from './migrations.js';
-import { SAMPLE_QUEST_STRINGS, SAMPLE_QUESTS } from './sample.js';
+import { SAMPLE_QUESTS, SAMPLE_STRINGS } from './sample.js';
 import { CONDITION_STATES, QuestsService } from './service.js';
 import { settingsSchema, type QuestsSettings } from './settings.js';
 import { QUESTS_STRINGS } from './strings.js';
@@ -122,7 +122,7 @@ export default defineModule<QuestsApi>({
     ctx.db.registerMigrations(migrations);
     ctx.settings.register(settingsSchema);
     ctx.content.register(questDefs);
-    ctx.strings.register({ ...QUESTS_STRINGS, ...SAMPLE_QUEST_STRINGS });
+    ctx.strings.register({ ...QUESTS_STRINGS, ...SAMPLE_STRINGS });
     ctx.content.addValidator('quests.references', (v) =>
       checkQuests(v, ctx.conditions, ctx.effects, {
         items: ctx.modules.has('items'),
