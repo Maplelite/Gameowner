@@ -6,6 +6,8 @@ export * from './update-note.js';
 export * from './map/rle.js';
 export * from './map/map.js';
 export * from './map/p2d.js';
+export * from './map/foothold.js';
+export * from './map/platformer.js';
 export * from './map/roof.js';
 export * from './map/collide.js';
 export * from './map/starter.js';
