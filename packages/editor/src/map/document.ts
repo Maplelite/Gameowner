@@ -17,6 +17,7 @@ import {
   type Terrain,
   type TileLayerName,
 } from '@mmorpg/shared';
+import { LevelDocument } from './level.js';
 
 /** Layers painted per tile; collision is painted per 16-pixel cell. */
 export type TileLayer = Exclude<LayerName, 'collision'>;
@@ -86,6 +87,8 @@ const same = (a: Uint8Array, b: Uint8Array | undefined) =>
  */
 export class MapDocument {
   readonly grid: MapGrid;
+  /** The map's lane: its footholds and ropes, the physics of the side view. */
+  readonly level: LevelDocument;
   private readonly saved = new Map<string, Uint8Array>();
   private readonly undoStack: Change[][] = [];
   private readonly redoStack: Change[][] = [];
@@ -103,6 +106,9 @@ export class MapDocument {
   ) {
     this.grid = decodeChunks(size, chunks);
     for (const c of chunks) this.saved.set(chunkKey(mapId, c), c.data);
+    this.level = new LevelDocument(this.grid.pixelWidth, this.grid.pixelHeight);
+    // A lane edit leaves the map unsaved, like a tile painted.
+    this.level.onChange(() => void this.edits++);
   }
 
   /** Called with the tile of every change (collision cells report their tile). */

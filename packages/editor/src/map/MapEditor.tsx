@@ -2,7 +2,6 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   mergeTilesets,
   starterTileset,
-  objectAtlasFromData,
   tileCell,
   tilesetFromData,
   type AtmosphereData,
@@ -47,7 +46,7 @@ import { NpcPicker, ObjectPicker } from './PlacePicker.js';
 import { isTouch, useTouch } from '../touch.js';
 import { SplitHandle, trackWidth, useSplitState } from '../ui/Split.js';
 import { MAP_3D_SIZE, MAP_SIDE_SIZE, MAP_TOOLS_SIZE } from '../ui/sizes.js';
-import { Preview3D, type PreviewObjects } from './Preview3D.js';
+import { Preview3D } from './Preview3D.js';
 import {
   Ban,
   ChevronDown,
@@ -1073,24 +1072,6 @@ export function MapEditor({
     [placed, sets, setImages],
   );
 
-  const previewObjects = useMemo<PreviewObjects[]>(
-    () =>
-      sets.flatMap((set) => {
-        const image = setImages.get(set.key);
-        const mine = placed.filter((p) => p.row.set === set.key);
-        return image && mine.length
-          ? [
-              {
-                atlas: objectAtlasFromData(set),
-                image,
-                placed: mine.map((p) => ({ id: p.row.object, x: p.row.x, y: p.row.y })),
-              },
-            ]
-          : [];
-      }),
-    [placed, sets, setImages],
-  );
-
   /** Events and NPCs as the canvas draws them: a square or ring, its number and its name. */
   const markers = useMemo<Marker[]>(() => {
     const object = (look: string | undefined) => {
@@ -2063,18 +2044,18 @@ export function MapEditor({
     <div className={`preview-3d-wrap ${view3d}`}>
       <Preview3D
         doc={doc}
-        tileset={tileset}
-        tiles={tiles}
-        objects={previewObjects}
         atmosphere={map.atmosphere as AtmosphereData | undefined}
         resetSignal={resetCamera}
         paused={view3d === 'beside' && view3dSize.saved.folded}
         focus={
           followPointer && hover && doc.grid.inBounds(hover.tx, hover.ty)
-            ? { x: (hover.tx + 0.5) * map.tile_size, y: (hover.ty + 0.5) * map.tile_size }
+            ? {
+                x: (hover.tx + 0.5) * map.tile_size,
+                z: doc.level.height - (hover.ty + 0.5) * map.tile_size,
+              }
             : {
                 x: view.x + areaSize.width / 2 / view.zoom,
-                y: view.y + areaSize.height / 2 / view.zoom,
+                z: doc.level.height - (view.y + areaSize.height / 2 / view.zoom),
               }
         }
       />
