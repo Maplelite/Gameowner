@@ -1,168 +1,133 @@
 import { describe, expect, it } from 'vitest';
-import { createLpcLibrary, DEFAULT_PRESET, PAPERDOLL_LAYERS } from '@mmorpg/render-core';
+import { createPixelHeroesLibrary, PAPERDOLL_LAYERS } from '@mmorpg/render-core';
 import { MONSTER_LAYERS } from '@mmorpg/shared';
-import { readLpcManifest } from '../../../tests/support/lpc.js';
+import { readHeroes } from '../../../tests/support/heroes.js';
+import { heroBodies, heroKeyOf, heroPartIds } from '../src/sprites/hero-art.js';
 import {
-  bodyTypesOf,
   dress,
   layerRows,
   onBody,
-  palettesOf,
   TEST_CHARACTERS,
+  type TestCharacter,
 } from '../src/sprites/test-looks.js';
 
-/** The LPC art the game ships, as committed; listing parts reads only the manifest. */
-const lpc = readLpcManifest(['male', 'female', 'muscular']);
-const library = createLpcLibrary(lpc, DEFAULT_PRESET, { baseUrl: '/assets/lpc/' });
+/** The character rig the game ships, as committed; listing parts reads only the index. */
+const heroes = readHeroes();
+const library = createPixelHeroesLibrary(heroes, undefined, { baseUrl: '/assets/pixelheroes/' });
 const character = (key: string) => TEST_CHARACTERS.find((c) => c.key === key)!;
-const partsOn = (body: string, layer: string) =>
-  layerRows(library, body).find((r) => r.layer === layer)!.parts;
+const partsOn = (layer: string) =>
+  layerRows(library, 'Human').find((r) => r.layer === layer)!.parts;
 
-describe('sprite previewer (B2.20 monster parts)', () => {
-  it('lists every layer, the monster layers marked, with the LPC monster parts on them', () => {
-    const rows = layerRows(library, 'male');
+describe('sprite previewer on the character rig', () => {
+  it('lists every layer, with the rig’s parts on the layers it draws', () => {
+    const rows = layerRows(library, 'Human');
     expect(rows.map((r) => r.layer)).toEqual([...PAPERDOLL_LAYERS]);
-    expect(rows.filter((r) => r.monster).map((r) => r.layer)).toEqual([...MONSTER_LAYERS]);
-    for (const r of rows.filter((x) => x.monster))
-      expect(r.parts.length, r.layer).toBeGreaterThan(0);
+    // The rig has no art for the monster layers, so they list nothing.
+    for (const layer of MONSTER_LAYERS) expect(partsOn(layer), layer).toEqual([]);
 
-    expect(partsOn('male', 'head')).toEqual(
-      expect.arrayContaining([
-        'lpc.male.heads_human_male',
-        'lpc.male.heads_orc_male',
-        'lpc.male.heads_minotaur',
-        'lpc.male.heads_skeleton',
-        'lpc.male.heads_wolf_male',
-        'lpc.male.heads_lizard_female',
-        'lpc.male.heads_jack.jack',
-        'lpc.male.heads_zombie',
-        'lpc.male.heads_rat',
-      ]),
+    expect(partsOn('body')).toHaveLength(19);
+    expect(partsOn('body')).toEqual(
+      expect.arrayContaining(['heroes.body.Human', 'heroes.body.Elf']),
     );
-    expect(partsOn('female', 'body')).toEqual([
-      'lpc.female.body',
-      'lpc.female.body_skeleton',
-      'lpc.female.body_zombie.zombie',
-    ]);
-    expect(partsOn('male', 'tail')).toEqual(
-      expect.arrayContaining(['lpc.male.tail_lizard', 'lpc.male.tail_wolf.fur_grey']),
-    );
-    expect(partsOn('male', 'wings')).toEqual(
-      expect.arrayContaining(['lpc.male.wings_bat.black', 'lpc.male.wings_feathered.white']),
-    );
-    expect(partsOn('male', 'horns')).toEqual([
-      'lpc.male.head_horns_backwards',
-      'lpc.male.head_horns_curled',
-    ]);
-    expect(partsOn('male', 'fins')).toEqual([
-      'lpc.male.head_fins_fin',
-      'lpc.male.head_fins_fin_short',
-    ]);
-    expect(partsOn('male', 'ears')).toContain('lpc.male.head_ears_wolf');
-    expect(partsOn('male', 'ears_skin')).toContain('lpc.male.head_ears_wolf_skin');
-    // Human layers list no monster parts.
-    expect(partsOn('male', 'hair_front').some((p) => p.includes('ears'))).toBe(false);
+    expect(partsOn('head')).toEqual(heroPartIds(heroes, 'head'));
+    expect(library.part('heroes.hat.ArcherHood')).toBeDefined();
+    expect(partsOn('hair_front')).toHaveLength(17);
+    expect(partsOn('torso').length).toBeGreaterThan(50);
+    expect(partsOn('weapon_main').length).toBeGreaterThan(100);
+    // Parts are ids the library resolves, and a menu shows the pack's own name for each.
+    for (const id of partsOn('hat')) {
+      expect(partsOn('hat'), id).toContain(id);
+      expect(heroKeyOf(id)).not.toContain('.');
+    }
+    expect(heroKeyOf('heroes.hat.ArcherHood')).toBe('ArcherHood');
+    expect(heroKeyOf('lpc.male.hat_hood')).toBe('lpc.male.hat_hood');
   });
 
-  it('offers the muscular body with only the parts LPC draws for it', () => {
-    // Every body type the generator draws, from the index (children for NPC looks).
-    expect(bodyTypesOf(lpc)).toEqual(['child', 'female', 'male', 'muscular', 'pregnant', 'teen']);
-    expect(partsOn('muscular', 'body')).toEqual(['lpc.muscular.body']);
-    expect(partsOn('muscular', 'head')).toContain('lpc.muscular.heads_minotaur');
-    expect(partsOn('muscular', 'torso')).toEqual([]);
-    expect(partsOn('muscular', 'weapon_main')).toContain(
-      'lpc.muscular.weapon_polearm_spear.medium',
-    );
-    // The muscular body has no shoot art, so it is offered no bow; the male body is.
-    expect(partsOn('muscular', 'weapon_main').some((p) => p.includes('_bow_'))).toBe(false);
-    expect(partsOn('male', 'weapon_main')).toContain('lpc.male.weapon_ranged_bow_normal.light');
+  it('offers every body the rig draws, the game’s races among them', () => {
+    const bodies = heroBodies(heroes);
+    expect(bodies).toHaveLength(19);
+    expect(bodies).toEqual([...bodies].sort());
+    expect(bodies).toEqual(expect.arrayContaining(['Human', 'Elf', 'Skeleton', 'Orc']));
+    // Every body has a head of its own, so a character dresses on any of them.
+    for (const body of bodies) expect(partsOn('head'), body).toContain(`heroes.head.${body}`);
   });
 
-  it('dresses a skeleton, an orc and a minotaur holding weapons, in parts LPC has', () => {
+  it('dresses the test characters in parts the rig has, on the body they name', () => {
     expect(TEST_CHARACTERS.map((c) => c.key)).toEqual([
-      'human',
+      'hero',
+      'knight',
+      'ranger',
+      'wizard',
       'skeleton',
-      'orc',
-      'minotaur',
-      'wolf',
     ]);
     for (const c of TEST_CHARACTERS) {
-      const body = c.body ?? 'male';
-      const look = dress(c, body, lpc);
-      // Every part the character wears exists for its body type, in a palette it takes.
+      const body = c.body ?? 'Human';
+      const look = dress(c, body, heroes);
+      // Every layer the character names has a part, and it is a part of that body's rig.
       expect(Object.keys(look).sort(), c.key).toEqual(Object.keys(c.wear).sort());
       for (const [layer, worn] of Object.entries(look)) {
-        expect(lpc.parts[worn.part]?.bodyType, `${c.key} ${layer}`).toBe(body);
-        expect(lpc.parts[worn.part]?.slot, `${c.key} ${layer}`).toBe(layer);
-        if (worn.palette)
-          expect(palettesOf(lpc, worn.part), `${c.key} ${layer}`).toContain(worn.palette);
-        else expect(palettesOf(lpc, worn.part), `${c.key} ${layer}`).toEqual([]);
+        expect(worn.part.startsWith(`heroes.${layer}.`), `${c.key} ${layer}`).toBe(true);
+        expect(partsOn(layer), `${c.key} ${layer}`).toContain(worn.part);
       }
+      expect(look.body?.part).toBe(`heroes.body.${body}`);
+      expect(look.head?.part).toBe(`heroes.head.${body}`);
     }
-    expect(dress(character('skeleton'), 'male', lpc)).toMatchObject({
-      body: { part: 'lpc.male.body_skeleton', palette: 'cloth.white' },
-      head: { part: 'lpc.male.heads_skeleton' },
-      weapon_main: { part: 'lpc.male.weapon_sword_longsword.longsword' },
+    expect(dress(character('hero'), 'Human', heroes)).toEqual({
+      body: { part: 'heroes.body.Human' },
+      head: { part: 'heroes.head.Human' },
+      hair_front: { part: 'heroes.hair_front.Hair1' },
+      torso: { part: 'heroes.torso.ArcherTunic' },
+      hands: { part: 'heroes.hands.ArcherTunic' },
+      hat: { part: 'heroes.hat.BanditBandana' },
+      weapon_main: { part: 'heroes.weapon_main.BastardSword' },
     });
-    expect(dress(character('orc'), 'male', lpc)).toMatchObject({
-      body: { palette: 'body.green' },
-      head: { part: 'lpc.male.heads_orc_male', palette: 'body.green' },
-      torso: { part: 'lpc.male.torso_armour_plate' },
-      weapon_main: { part: 'lpc.male.weapon_blunt_waraxe.waraxe' },
+    expect(dress(character('knight'), 'Human', heroes)).toMatchObject({
+      torso: { part: 'heroes.torso.BlueKnight' },
+      hat: { part: 'heroes.hat.BlueKnightHelmet' },
+      shield: { part: 'heroes.shield.IronBuckler' },
+      cape_back: { part: 'heroes.cape_back.Cape' },
     });
-    expect(dress(character('minotaur'), 'muscular', lpc)).toMatchObject({
-      body: { part: 'lpc.muscular.body', palette: 'body.fur_tan' },
-      head: { part: 'lpc.muscular.heads_minotaur' },
-      weapon_main: { part: 'lpc.muscular.weapon_polearm_spear.medium' },
+    const ranger = dress(character('ranger'), 'Elf', heroes);
+    expect(ranger).toMatchObject({
+      body: { part: 'heroes.body.Elf' },
+      hair_front: { part: 'heroes.hair_front.Hair7' },
+      weapon_main: { part: 'heroes.weapon_main.BattleBow' },
     });
-    // The winged wolf wears a part on every monster layer but fins and ear skin.
-    expect(Object.keys(dress(character('wolf'), 'male', lpc)).sort()).toEqual([
-      'body',
-      'ears',
-      'head',
-      'horns',
-      'tail',
-      'wings',
-    ]);
-  });
-
-  it('dresses the human on a muscular body with the male head, and no shirt LPC lacks', () => {
-    const look = dress(character('human'), 'muscular', lpc);
-    expect(look.head).toEqual({ part: 'lpc.muscular.heads_human_male', palette: 'body.light' });
-    expect(look.torso).toBeUndefined();
-    // Before the manifest loads, the first choice is taken: the starting look is as before.
-    expect(dress(character('human'), 'male')).toEqual({
-      body: { part: 'lpc.male.body', palette: 'body.light' },
-      head: { part: 'lpc.male.heads_human_male', palette: 'body.light' },
-      hair_front: { part: 'lpc.male.hair_plain', palette: 'hair.chestnut' },
-      legs: { part: 'lpc.male.legs_pants', palette: 'cloth.brown' },
-      feet: { part: 'lpc.male.feet_shoes_basic', palette: 'cloth.leather' },
-      torso: { part: 'lpc.male.torso_clothes_longsleeve', palette: 'cloth.blue' },
-      weapon_main: { part: 'lpc.male.weapon_sword_dagger.dagger' },
-      shield: { part: 'lpc.male.shield_round.brown' },
+    expect(dress(character('skeleton'), 'Skeleton', heroes)).toEqual({
+      body: { part: 'heroes.body.Skeleton' },
+      head: { part: 'heroes.head.Skeleton' },
+      weapon_main: { part: 'heroes.weapon_main.BastardSword' },
     });
   });
 
-  it('moves a look to another body type, keeping a body and a head', () => {
-    // The orc on a muscular body keeps its head, skin and axe; LPC has no muscular armour.
-    const orc = onBody(dress(character('orc'), 'male', lpc), 'male', 'muscular', lpc);
-    expect(orc).toEqual({
-      body: { part: 'lpc.muscular.body', palette: 'body.green' },
-      head: { part: 'lpc.muscular.heads_orc_male', palette: 'body.green' },
-      legs: { part: 'lpc.muscular.legs_pants', palette: 'cloth.brown' },
-      weapon_main: { part: 'lpc.muscular.weapon_blunt_waraxe.waraxe' },
+  it('leaves out a part the rig does not draw, rather than dressing a hole', () => {
+    const picky: TestCharacter = {
+      key: 'picky',
+      label: 'Picky',
+      body: null,
+      wear: { torso: { keys: ['NoSuchTunic', 'Angel'] }, hat: { keys: ['NoSuchHat'] } },
+    };
+    expect(dress(picky, 'Human', heroes)).toEqual({
+      body: { part: 'heroes.body.Human' },
+      head: { part: 'heroes.head.Human' },
+      torso: { part: 'heroes.torso.Angel' },
     });
-    // LPC has no muscular skeleton: it gets the muscular body and head, in a skin palette
-    // (the bones' cloth palette does not fit skin).
-    const skeleton = onBody(dress(character('skeleton'), 'male', lpc), 'male', 'muscular', lpc);
-    expect(skeleton.body).toEqual({ part: 'lpc.muscular.body', palette: 'body.light' });
-    expect(skeleton.head).toEqual({ part: 'lpc.muscular.heads_skeleton', palette: 'cloth.white' });
-    // A female human head on a muscular body, and back.
-    const human = dress(character('human'), 'female', lpc);
-    const there = onBody(human, 'female', 'muscular', lpc);
-    expect(there.head?.part).toBe('lpc.muscular.heads_human_female');
-    expect(onBody(there, 'muscular', 'female', lpc).head?.part).toBe(
-      'lpc.female.heads_human_female',
-    );
+    // A body the rig does not draw leaves the body and head out.
+    expect(dress(picky, 'Nobody', heroes)).toEqual({ torso: { part: 'heroes.torso.Angel' } });
+  });
+
+  it('moves a look to another body, keeping every other part', () => {
+    const there = onBody(dress(character('ranger'), 'Elf', heroes), 'Elf', 'Human', heroes);
+    expect(there).toMatchObject({
+      body: { part: 'heroes.body.Human' },
+      head: { part: 'heroes.head.Human' },
+      hair_front: { part: 'heroes.hair_front.Hair7' },
+      torso: { part: 'heroes.torso.ArcherTunic' },
+      hat: { part: 'heroes.hat.ArcherHood' },
+      weapon_main: { part: 'heroes.weapon_main.BattleBow' },
+    });
+    // A body the rig does not draw leaves the body it had.
+    const elfish = dress(character('ranger'), 'Elf', heroes);
+    expect(onBody(elfish, 'Elf', 'Nobody', heroes)).toEqual(elfish);
   });
 });

@@ -1,165 +1,158 @@
 import {
+  heroPartId,
   PAPERDOLL_LAYERS,
   type Look,
   type PaperdollCatalog,
   type PaperdollLayer,
+  type PixelHeroesManifest,
 } from '@mmorpg/render-core';
-import { MONSTER_LAYERS, type LpcManifest } from '@mmorpg/shared';
+import { MONSTER_LAYERS } from '@mmorpg/shared';
+import { heroKeys } from './hero-art.js';
 
-/** A part to wear: the first id LPC has wins; `{body}` is the body type. */
+/**
+ * The test characters the sprite previewer dresses on the character rig. A character names
+ * the parts it wears by their key in the pack (`ArcherTunic`), the first one the rig has for
+ * that layer winning, so a character still dresses when a pack update drops a part.
+ */
+
+/** The keys a layer tries, in order. */
 interface Wear {
-  parts: string[];
-  palette?: string;
+  keys: string[];
 }
 
-/** A character the previewer can dress, in LPC parts. */
+/** A character the previewer can dress. */
 export interface TestCharacter {
   key: string;
   label: string;
-  /** The body type it is built on; null keeps the one picked. */
+  /** The body (race) it is built on; null keeps the one picked. */
   body: string | null;
   wear: Partial<Record<PaperdollLayer, Wear>>;
 }
 
-const wear = (part: string | string[], palette?: string): Wear => ({
-  parts: Array.isArray(part) ? part : [part],
-  ...(palette ? { palette } : {}),
-});
+const wear = (...keys: string[]): Wear => ({ keys });
 
-/** Dressed, with a dagger and a shield. A muscular body has no human head of its own. */
-const HUMAN: TestCharacter = {
-  key: 'human',
-  label: 'Human',
+/** A plain adventurer: a human body, a tunic, a sword and a cap. */
+const HERO: TestCharacter = {
+  key: 'hero',
+  label: 'Adventurer',
   body: null,
   wear: {
-    body: wear('lpc.{body}.body', 'body.light'),
-    head: wear(['lpc.{body}.heads_human_{body}', 'lpc.{body}.heads_human_male'], 'body.light'),
-    hair_front: wear('lpc.{body}.hair_plain', 'hair.chestnut'),
-    legs: wear('lpc.{body}.legs_pants', 'cloth.brown'),
-    feet: wear('lpc.{body}.feet_shoes_basic', 'cloth.leather'),
-    torso: wear('lpc.{body}.torso_clothes_longsleeve', 'cloth.blue'),
-    weapon_main: wear('lpc.{body}.weapon_sword_dagger.dagger'),
-    shield: wear('lpc.{body}.shield_round.brown'),
+    body: wear('Human'),
+    head: wear('Human'),
+    hair_front: wear('Hair1', 'Hair2'),
+    torso: wear('ArcherTunic', 'BanditTunic', 'Apache'),
+    hands: wear('ArcherTunic', 'BanditTunic', 'Apache'),
+    hat: wear('BanditBandana', 'ArcherHood'),
+    weapon_main: wear('BastardSword', 'AssaultSword'),
   },
 };
 
 /**
- * The test characters: a human, and monsters built from the LPC monster parts (B2.20) as
- * NPCs and mobs wear them. The skeleton's bones are cloth-coloured, so cloth palettes tint
- * them; the orc and the minotaur take skin palettes.
+ * The test characters: an adventurer, a knight in plate with a shield and a cape, a ranger
+ * with a bow, a wizard with a staff, and a bare skeleton, which shows the rig's plain body.
  */
 export const TEST_CHARACTERS: readonly TestCharacter[] = [
-  HUMAN,
+  HERO,
+  {
+    key: 'knight',
+    label: 'Knight',
+    body: 'Human',
+    wear: {
+      body: wear('Human'),
+      head: wear('Human'),
+      torso: wear('BlueKnight', 'CaptainArmor', 'Angel'),
+      hands: wear('BlueKnight', 'CaptainArmor', 'Angel'),
+      hat: wear('BlueKnightHelmet', 'BulletHeadArmor'),
+      shield: wear('IronBuckler', 'BlueShield'),
+      cape_back: wear('Cape'),
+      weapon_main: wear('BattleAxe', 'BastardSword'),
+    },
+  },
+  {
+    key: 'ranger',
+    label: 'Ranger',
+    body: 'Elf',
+    wear: {
+      body: wear('Elf'),
+      head: wear('Elf'),
+      hair_front: wear('Hair7', 'Hair3'),
+      torso: wear('ArcherTunic', 'BanditTunic'),
+      hands: wear('ArcherTunic', 'BanditTunic'),
+      hat: wear('ArcherHood', 'Apache'),
+      weapon_main: wear('BattleBow', 'AssaultSword'),
+    },
+  },
+  {
+    key: 'wizard',
+    label: 'Wizard',
+    body: 'Human',
+    wear: {
+      body: wear('Human'),
+      head: wear('Human'),
+      hair_front: wear('Hair10', 'Hair5'),
+      torso: wear('BlueWizardTunic', 'Angel'),
+      hands: wear('BlueWizardTunic', 'Angel'),
+      hat: wear('BlueWizzardHat', 'Angel'),
+      weapon_main: wear('ArchStaff', 'AmurWand'),
+    },
+  },
   {
     key: 'skeleton',
     label: 'Skeleton',
-    body: 'male',
+    body: 'Skeleton',
     wear: {
-      body: wear('lpc.{body}.body_skeleton', 'cloth.white'),
-      head: wear('lpc.{body}.heads_skeleton', 'cloth.white'),
-      weapon_main: wear('lpc.{body}.weapon_sword_longsword.longsword'),
-    },
-  },
-  {
-    key: 'orc',
-    label: 'Orc',
-    body: 'male',
-    wear: {
-      body: wear('lpc.{body}.body', 'body.green'),
-      head: wear('lpc.{body}.heads_orc_male', 'body.green'),
-      legs: wear('lpc.{body}.legs_pants', 'cloth.brown'),
-      torso: wear('lpc.{body}.torso_armour_plate', 'metal.iron'),
-      weapon_main: wear('lpc.{body}.weapon_blunt_waraxe.waraxe'),
-    },
-  },
-  {
-    key: 'minotaur',
-    label: 'Minotaur',
-    body: 'muscular',
-    wear: {
-      body: wear('lpc.{body}.body', 'body.fur_tan'),
-      head: wear('lpc.{body}.heads_minotaur', 'body.fur_tan'),
-      legs: wear('lpc.{body}.legs_pants', 'cloth.leather'),
-      weapon_main: wear('lpc.{body}.weapon_polearm_spear.medium'),
-    },
-  },
-  {
-    key: 'wolf',
-    label: 'Winged wolf',
-    body: 'male',
-    wear: {
-      body: wear('lpc.{body}.body', 'body.fur_brown'),
-      head: wear('lpc.{body}.heads_wolf_male', 'body.fur_brown'),
-      ears: wear('lpc.{body}.head_ears_wolf', 'hair.chestnut'),
-      horns: wear('lpc.{body}.head_horns_curled', 'body.fur_white'),
-      tail: wear('lpc.{body}.tail_wolf.fur_brown'),
-      wings: wear('lpc.{body}.wings_bat.black'),
+      body: wear('Skeleton'),
+      head: wear('Skeleton'),
+      weapon_main: wear('BastardSword', 'AssaultSword'),
     },
   },
 ];
 
+/** Whether the rig draws a key on a layer. */
+const hasKey = (heroes: PixelHeroesManifest, layer: PaperdollLayer, key: string): boolean =>
+  heroKeys(heroes, layer).includes(key);
+
 /**
- * A test character on a body type: each layer's first part LPC has for it. Without the
- * manifest (still loading), the first part is taken.
+ * A character dressed on a body (race): each layer's first key the rig has for it. The body
+ * and head are the body picked, so a character dresses on any body the rig draws.
  */
-export function dress(character: TestCharacter, body: string, lpc?: LpcManifest): Look {
+export function dress(character: TestCharacter, body: string, heroes: PixelHeroesManifest): Look {
   const out: Look = {};
+  // Every character stands on the body picked, with the head the rig draws for it.
+  for (const layer of ['body', 'head'] as const) {
+    if (hasKey(heroes, layer, body)) out[layer] = { part: heroPartId(layer, body) };
+  }
   for (const [layer, w] of Object.entries(character.wear) as [PaperdollLayer, Wear][]) {
-    const part = w.parts.map((p) => p.replaceAll('{body}', body)).find((p) => !lpc || lpc.parts[p]);
-    if (part) out[layer] = { part, ...(w.palette ? { palette: w.palette } : {}) };
+    if (layer === 'body' || layer === 'head') continue;
+    const key = w.keys.find((k) => hasKey(heroes, layer, k));
+    if (key !== undefined) out[layer] = { part: heroPartId(layer, key) };
   }
   return out;
-}
-
-/** The palettes a part can take: its material's, or none for a pre-coloured part. */
-export function palettesOf(lpc: LpcManifest, partId: string): string[] {
-  const material = lpc.parts[partId]?.material;
-  return material ? (lpc.materials[material]?.palettes ?? []) : [];
 }
 
 /**
- * The same look on another body type: each part's version for it, where LPC has one. A
- * body or head LPC lacks for it (a skeleton on a muscular body) becomes the human one,
- * keeping the palette when it fits.
+ * The same look on another body: the body and the head the rig draws for it. Every other
+ * part (clothes, hair, what is held) is drawn the same on every body.
  */
-export function onBody(look: Look, from: string, to: string, lpc: LpcManifest): Look {
-  const human = dress(HUMAN, to, lpc);
-  const out: Look = {};
-  for (const [layer, worn] of Object.entries(look) as [PaperdollLayer, Look[PaperdollLayer]][]) {
-    if (!worn) continue;
-    const part = worn.part.replace(`lpc.${from}.`, `lpc.${to}.`);
-    if (lpc.parts[part]) {
-      out[layer] = { ...worn, part };
-    } else if ((layer === 'body' || layer === 'head') && human[layer]) {
-      const fallback = human[layer];
-      const palette =
-        worn.palette && palettesOf(lpc, fallback.part).includes(worn.palette)
-          ? worn.palette
-          : fallback.palette;
-      out[layer] = { part: fallback.part, ...(palette ? { palette } : {}) };
-    }
-  }
+export function onBody(look: Look, _from: string, to: string, heroes: PixelHeroesManifest): Look {
+  const out: Look = { ...look };
+  if (hasKey(heroes, 'body', to)) out.body = { part: heroPartId('body', to) };
+  if (hasKey(heroes, 'head', to)) out.head = { part: heroPartId('head', to) };
   return out;
 }
-
-/** The body types the LPC art has, sorted (from the index, before any parts are loaded). */
-export const bodyTypesOf = (lpc: LpcManifest): string[] =>
-  lpc.bodyTypes
-    ? Object.keys(lpc.bodyTypes).sort()
-    : [...new Set(Object.values(lpc.parts).map((p) => p.bodyType))].sort();
 
 /** A row of the previewer's layer table. */
 export interface LayerRow {
   layer: PaperdollLayer;
-  /** The parts LPC has for this layer and body type. */
+  /** The parts the rig draws for this layer. */
   parts: string[];
-  /** Tails, wings, horns, fins and ears: only monster and other non-human looks wear them. */
+  /** Tails, wings, horns, fins and ears: layers only monster and other non-human looks wear. */
   monster: boolean;
 }
 
 const MONSTER = new Set<string>(MONSTER_LAYERS);
 
-/** Every layer, in the paper-doll's order, with the parts a body type can wear on it. */
+/** Every layer, in the paper-doll's order, with the parts the rig draws on it. */
 export function layerRows(library: PaperdollCatalog, bodyType: string): LayerRow[] {
   return PAPERDOLL_LAYERS.map((layer) => ({
     layer,
