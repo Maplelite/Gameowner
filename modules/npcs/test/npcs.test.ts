@@ -560,3 +560,55 @@ describe('publish checks (design 2.12.7)', () => {
     expect(result.ok).toBe(false);
   });
 });
+
+describe('the chat balloon over an NPC (owner, reference MapleStory v83)', () => {
+  /** The test game with the keeper saying two lines, a short interval and a short balloon. */
+  function withLines(): ReturnType<typeof content> {
+    const rows = content();
+    const keeper = rows.find(([def, row]) => def === npcDefs && row.id === KEEPER)!;
+    Object.assign(keeper[1], {
+      say: ['npcs.say.one', 'npcs.say.two'],
+      say_every_ms: 1000,
+      say_ms: 1200,
+    });
+    return rows;
+  }
+
+  it('says its lines in turn over its head, to the players who see it', async () => {
+    ts = await start(withLines());
+    await publish();
+    clock.freeze();
+    const player = await playerWithNpcs();
+    const keeper = npcEntity(KEEPER);
+    // Its first line comes at its own moment within the interval, then the next one after it.
+    await ticksUntil(ts, () => player.heard.says.length >= 1, 'its first line');
+    expect(player.heard.says[0]).toMatchObject({ entity: keeper, text: 'npcs.say.one', ms: 1200 });
+    await ticksUntil(ts, () => player.heard.says.length >= 2, 'its second line');
+    expect(player.heard.says[1]).toMatchObject({ entity: keeper, text: 'npcs.say.two' });
+    // Only the NPC with lines says anything: the others stay quiet, and it goes round again.
+    await ticksUntil(ts, () => player.heard.says.length >= 5, 'its lines round again');
+    expect(player.heard.says.every((s) => s.entity === keeper)).toBe(true);
+    expect(new Set(player.heard.says.map((s) => s.text))).toEqual(
+      new Set(['npcs.say.one', 'npcs.say.two']),
+    );
+  });
+
+  it('says nothing on a map nobody is on, and nothing for an NPC with no lines', async () => {
+    ts = await start(withLines());
+    await publish();
+    clock.freeze();
+    // No player yet: no tick of the map, no lines, and the map holds no NPC at all.
+    for (let i = 0; i < 200; i++) {
+      clock.now += 50;
+      ts.server.runTick();
+    }
+    expect(reach.npcs.said).toEqual([]);
+    // A player arrives: the keeper speaks, the wanderer (no lines) never does.
+    const player = await playerWithNpcs();
+    const keeper = npcEntity(KEEPER);
+    const wanderer = npcEntity(WANDERER);
+    await ticksUntil(ts, () => player.heard.says.length >= 3, 'the keeper lines');
+    expect(player.heard.says.some((s) => s.entity === keeper)).toBe(true);
+    expect(player.heard.says.some((s) => s.entity === wanderer)).toBe(false);
+  });
+});

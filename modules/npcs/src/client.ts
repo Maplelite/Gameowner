@@ -5,6 +5,7 @@ import {
   closeMessage,
   dialogueMessage,
   npcInfo,
+  npcSay,
   refusedMessage,
   roleMessage,
   talkMessage,
@@ -67,6 +68,7 @@ export class NpcClient {
   private readonly dialogues = new Set<(d: DialogueView) => void>();
   private readonly closings = new Set<(entity: number) => void>();
   private readonly refusals = new Set<(entity: number, messageKey: string) => void>();
+  private readonly says = new Set<(entity: number, text: string, ms: number) => void>();
   private readonly stops: (() => void)[] = [];
   /** The NPC the player speaks to, as the server last said; 0 for none. */
   talking = 0;
@@ -104,6 +106,9 @@ export class NpcClient {
       }),
       net.on(refusedMessage, (m) => {
         for (const fn of this.refusals) fn(m.entity, m.messageKey);
+      }),
+      net.on(npcSay, (m) => {
+        for (const fn of this.says) fn(m.entity, m.text, m.ms);
       }),
     );
   }
@@ -221,6 +226,12 @@ export class NpcClient {
     return () => this.refusals.delete(fn);
   }
 
+  /** An NPC said a line over its head (its `say` lines): a string key, and how long it stays. */
+  onSay(fn: (entity: number, text: string, ms: number) => void): () => void {
+    this.says.add(fn);
+    return () => this.says.delete(fn);
+  }
+
   /**
    * Forgets what stayed out of the snapshot for `MISSED_SWEEPS` sweeps in a row (the
    * server tells which NPC an entity is once per sight).
@@ -244,5 +255,6 @@ export class NpcClient {
     this.dialogues.clear();
     this.closings.clear();
     this.refusals.clear();
+    this.says.clear();
   }
 }

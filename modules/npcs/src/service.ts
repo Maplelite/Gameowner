@@ -70,6 +70,10 @@ export interface Npc {
   fighter: FighterRun | null;
   /** Set while a player escorts it (B7.1b); null for any other NPC. */
   escort: EscortRun | null;
+  /** When it next says a line over its head (server ms); 0 until its turn is first set. */
+  sayAt: number;
+  /** Which of its `say` lines comes next. */
+  sayIndex: number;
 }
 
 /** A conversation: who speaks to which NPC, from where. */
@@ -387,6 +391,8 @@ export class NpcsService {
       pathDir: 1,
       fighter: null,
       escort: null,
+      sayAt: 0,
+      sayIndex: 0,
     });
     movement.makeMover(entity, { speed: def.speed, radius: def.radius });
     // Guards and escorts are combatants; with combat off they stay peaceful.
@@ -471,8 +477,35 @@ export class NpcsService {
     const now = this.now();
     for (const entity of space.world.query(this.npcs)) {
       const n = space.world.get(entity, this.npcs);
-      if (n) this.act(inst, entity, n, now, tick.dt);
+      if (!n) continue;
+      this.act(inst, entity, n, now, tick.dt);
+      this.say(entity, n, now);
     }
+  }
+
+  /**
+   * Lines said over NPCs' heads this tick, as string keys, with how long each balloon stays:
+   * `NpcSight` sends them to the players who see the NPC (MapleStory's chat balloon).
+   */
+  readonly said: { entity: EntityId; text: string; ms: number }[] = [];
+
+  /**
+   * An NPC says one of its `say` lines when its turn comes (design 2.12, as v83 does): in
+   * order, one every `say_every_ms`, never on a map nobody is on (the caller runs only there).
+   */
+  private say(entity: EntityId, n: Npc, now: number): void {
+    const lines = n.def.say;
+    if (lines.length === 0 || n.def.say_every_ms <= 0) return;
+    if (n.sayAt === 0) {
+      // Its first line comes at its own moment, so a row of NPCs does not speak at once.
+      n.sayAt = now + this.random() * n.def.say_every_ms;
+      return;
+    }
+    if (now < n.sayAt) return;
+    const text = lines[n.sayIndex % lines.length]!;
+    n.sayIndex = (n.sayIndex + 1) % lines.length;
+    n.sayAt = now + n.def.say_every_ms;
+    this.said.push({ entity, text, ms: n.def.say_ms });
   }
 
   private act(inst: MapInstance, entity: EntityId, n: Npc, now: number, dt: number): void {

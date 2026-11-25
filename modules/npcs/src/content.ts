@@ -125,7 +125,7 @@ export const npcDefs = defineContentType({
   id: 'npcs.npc',
   table: 'npcs_defs',
   key: 'id',
-  schemaVersion: 4,
+  schemaVersion: 5,
   migrations: {
     // Version 1 NPCs neither fight nor escort (B7.1b).
     1: (row) => ({ ...row, fight: row.fight ?? null, escort: row.escort ?? null }),
@@ -144,6 +144,8 @@ export const npcDefs = defineContentType({
     },
     // Version 3 NPCs all talk (E15: `talk` is new).
     3: (row) => ({ ...row, talk: row.talk ?? true }),
+    // Version 4 NPCs say nothing over their heads (the chat balloon is new).
+    4: (row) => ({ ...row, say: row.say ?? [], say_every_ms: row.say_every_ms ?? 12_000 }),
   },
   schema: z.object({
     id: z.number().int().positive(),
@@ -161,6 +163,28 @@ export const npcDefs = defineContentType({
      * A blank line starts a new page (the player reads on with Next).
      */
     greeting: textKey().default(''),
+    /**
+     * What it says over its head as it stands (owner, MapleStory's chat balloon): string keys,
+     * one after another, shown in a balloon above it for `say_ms` to every player who sees it.
+     * Empty: it says nothing unless something makes it speak.
+     */
+    say: z.array(textKey()).max(32).default([]),
+    /** How often it says one of its lines, in milliseconds; 0 for none on its own. */
+    say_every_ms: z
+      .number()
+      .int()
+      .min(0)
+      .max(600_000)
+      .describe('How often it says a line over its head, in milliseconds. 0: never on its own.')
+      .default(12_000),
+    /** How long a balloon stays over its head, in milliseconds. */
+    say_ms: z
+      .number()
+      .int()
+      .min(1000)
+      .max(60_000)
+      .describe('How long its chat balloon stays over its head, in milliseconds.')
+      .default(5000),
     /**
      * The services it offers, each a role a module registers, with that role's parameters
      * (`{ role: 'shop', params: { shop: '12' } }`). Each shows as a button under the

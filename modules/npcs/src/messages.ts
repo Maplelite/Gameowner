@@ -56,6 +56,19 @@ export const dialogueMessage = defineMessage(
 
 export type DialogueView = CodecType<typeof dialogueMessage.codec>;
 
+/**
+ * The NPC says a line over its head (its `say` lines, one after another, or a line something
+ * made it say): every player who sees it draws the balloon for `ms`, as MapleStory does
+ * (owner, reference v83). `text` is a string key, translated by the client.
+ */
+export const npcSay = defineMessage(
+  'npcs.say',
+  c.object({ entity: c.u32, text: c.string, ms: c.u32 }),
+  { direction: 'server' },
+);
+
+export type NpcSayView = CodecType<typeof npcSay.codec>;
+
 /** The server ended the conversation: the player walked away, changed maps or the NPC went. */
 export const closedMessage = defineMessage('npcs.closed', c.object({ entity: c.u32 }), {
   direction: 'server',

@@ -1,5 +1,5 @@
 import type { EntityId, ModuleContext } from '@mmorpg/sdk';
-import { npcInfo } from './messages.js';
+import { npcInfo, npcSay } from './messages.js';
 import type { NpcsService } from './service.js';
 
 /**
@@ -26,6 +26,7 @@ export class NpcSight {
   }
 
   replicate(): void {
+    const said = this.service.said;
     for (const conn of this.ctx.connections.list()) {
       const view = conn.view;
       const characterId = conn.session.characterId;
@@ -34,6 +35,10 @@ export class NpcSight {
       if (!sent) this.sent.set(conn.id, (sent = new Map()));
       const again = this.all || this.characters.has(characterId);
       const visible = new Set(this.ctx.interest.visibleTo(conn.id));
+      // A line an NPC said: the balloon above its head goes to whoever sees it.
+      for (const s of said) {
+        if (visible.has(s.entity)) conn.send(npcSay, { entity: s.entity, text: s.text, ms: s.ms });
+      }
       for (const entity of visible) {
         const was = sent.get(entity);
         if (was !== undefined && !again) continue;
@@ -49,6 +54,8 @@ export class NpcSight {
     }
     this.all = false;
     this.characters.clear();
+    // Said once, for everyone: the next tick's lines are its own.
+    said.length = 0;
   }
 
   forget(connectionId: string): void {

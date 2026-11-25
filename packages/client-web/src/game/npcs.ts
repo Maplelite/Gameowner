@@ -7,6 +7,7 @@ import { currentLocale, stringsVersion, t } from './api.js';
 import { dialogue, pagesOf, type DialoguePage } from './dialogue.js';
 import { bodyOfLook, heightOfLook, type MonsterBody } from './monsters.js';
 import { Overheads } from './overhead.js';
+import { SpeechBalloons } from './balloon.js';
 
 /** The NPCs' name tags' colour (design 8.2: neutral targets such as NPCs are yellow). */
 export const NPC_TAG_COLOR = '#ffe45c';
@@ -53,6 +54,8 @@ export interface NpcsDeps {
  */
 export class Npcs {
   readonly tags: Overheads;
+  /** The chat balloons the NPCs say their lines in (a MapleStory v83 balloon over the head). */
+  readonly balloons: SpeechBalloons;
   private client: NpcClient | undefined;
   private readonly stops: (() => void)[] = [];
   /**
@@ -71,10 +74,11 @@ export class Npcs {
   private width = 0;
   private height = 0;
   /** What was talked to and shown (tests, debugging). */
-  readonly counts = { talks: 0, dialogues: 0, refused: 0 };
+  readonly counts = { talks: 0, dialogues: 0, refused: 0, said: 0 };
 
   constructor(private readonly deps: NpcsDeps) {
     this.tags = new Overheads(deps.view, document.body, 'npc-tags');
+    this.balloons = new SpeechBalloons(deps.view, document.body, 'npc-balloons');
     useNpcs.setState({ talk: () => this.talkNear() });
   }
 
@@ -95,6 +99,10 @@ export class Npcs {
       client.onRefused((_entity, key) => {
         this.counts.refused++;
         this.deps.notice(t(key));
+      }),
+      client.onSay((entity, text, ms) => {
+        this.counts.said++;
+        this.balloons.say(entity, t(text), ms);
       }),
     );
   }
@@ -230,6 +238,8 @@ export class Npcs {
       client.forEach(this.tagOne);
       this.tags.end();
     }
+    // The balloons stand over the heads, and go when their time is up.
+    this.balloons.update(width, height, this.deps.where, this.headOf);
     // Every frame, with no new objects: only a change of the NPC offered, or of the names'
     // text, touches the HUD.
     const near = self && client ? client.nearest(self.x, self.y, this.deps.where) : 0;
@@ -280,6 +290,12 @@ export class Npcs {
     this.tags.show(entity, s, this.width, this.height);
   };
 
+  /** How high an NPC's body reaches, in pixels: a balloon's tail hangs over its head. */
+  private readonly headOf = (entity: number): number => {
+    const look = this.client?.get(entity)?.look;
+    return look === undefined ? 0 : heightOfLook(this.lookOf(look), this.deps.sheets());
+  };
+
   /**
    * Whether another string table loaded since the names were worked out (a publish or
    * another language): their text is forgotten, to be worked out again.
@@ -308,6 +324,7 @@ export class Npcs {
   clear(): void {
     dialogue.close('game');
     this.tags.clear();
+    this.balloons.clear();
     this.names.clear();
     useNpcs.setState({ near: null });
   }

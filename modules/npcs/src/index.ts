@@ -13,6 +13,7 @@ import {
   closeMessage,
   dialogueMessage,
   npcInfo,
+  npcSay,
   refusedMessage,
   roleMessage,
   talkMessage,
@@ -22,6 +23,7 @@ import { NpcsService, type NpcsState } from './service.js';
 import { settingsSchema, type NpcsSettings } from './settings.js';
 import { NpcSight } from './sight.js';
 import { NPCS_STRINGS } from './strings.js';
+import { SAMPLE_NPCS, SAMPLE_PLACEMENTS, SAMPLE_STRINGS } from './sample.js';
 import { checkReferences } from './validate.js';
 
 export {
@@ -134,12 +136,12 @@ export default defineModule<NpcsApi, NpcsState>({
     ctx.settings.register(settingsSchema);
     ctx.content.register(npcDefs);
     ctx.content.register(placements);
-    ctx.strings.register(NPCS_STRINGS);
+    ctx.strings.register({ ...NPCS_STRINGS, ...SAMPLE_STRINGS });
     ctx.content.addValidator('npcs.references', (v) =>
       checkReferences(v, service.roles, ctx.conditions, ctx.modules.has('events')),
     );
 
-    for (const m of [npcInfo, dialogueMessage, closedMessage, refusedMessage]) {
+    for (const m of [npcInfo, npcSay, dialogueMessage, closedMessage, refusedMessage]) {
       ctx.protocol.register(m as MessageDef<unknown>);
     }
     for (const m of [talkMessage, roleMessage, closeMessage]) {
@@ -219,6 +221,22 @@ export default defineModule<NpcsApi, NpcsState>({
 
   serialize: (ctx) => runtimeOf(ctx).service.serialize(),
   restore: (ctx, state) => runtimeOf(ctx).service.takeOver(state),
+
+  /**
+   * A new game starts with two townspeople on its starter map, saying a line over their heads
+   * now and then (drawn on the character rig, so they need no other art).
+   */
+  async seed(ctx) {
+    if ((await ctx.content.drafts(npcDefs)).length > 0) return;
+    const author = { author: 'seed' };
+    for (const npc of SAMPLE_NPCS) {
+      await ctx.content.saveDraft(npcDefs, npcDefs.schema.parse(npc), author);
+    }
+    if ((await ctx.content.drafts(placements)).length > 0) return;
+    for (const p of SAMPLE_PLACEMENTS) {
+      await ctx.content.saveDraft(placements, placements.schema.parse(p), author);
+    }
+  },
 
   async start(ctx) {
     const runtime = runtimeOf(ctx);

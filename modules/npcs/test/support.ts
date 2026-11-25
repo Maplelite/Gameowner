@@ -21,11 +21,13 @@ import {
   closeMessage,
   dialogueMessage,
   npcInfo,
+  npcSay,
   refusedMessage,
   roleMessage,
   talkMessage,
   type DialogueView,
   type NpcInfo,
+  type NpcSayView,
 } from '../src/client.js';
 import { resetDatabase } from '../../../tests/support/db.js';
 import { testServer, type TestServer } from '../../../tests/support/server.js';
@@ -274,6 +276,8 @@ export interface Heard {
   dialogues: DialogueView[];
   closed: number[];
   refused: { entity: number; messageKey: string }[];
+  /** The lines NPCs said over their heads (their chat balloons). */
+  says: NpcSayView[];
 }
 
 export interface Player {
@@ -306,13 +310,14 @@ export async function join(ts: TestServer, email: string, clients: GameClient[])
   if (mocked) vi.spyOn(Date, 'now').mockImplementation(() => clock.now);
   const client = new GameClient();
   clients.push(client);
-  const heard: Heard = { info: [], dialogues: [], closed: [], refused: [] };
+  const heard: Heard = { info: [], dialogues: [], closed: [], refused: [], says: [] };
   let entity: number | undefined;
   client.on(enteredWorld, (m) => (entity = m.entity));
   client.on(npcInfo, (m) => void heard.info.push(m));
   client.on(dialogueMessage, (m) => void heard.dialogues.push(m));
   client.on(closedMessage, (m) => void heard.closed.push(m.entity));
   client.on(refusedMessage, (m) => void heard.refused.push(m));
+  client.on(npcSay, (m) => void heard.says.push(m));
   client.register(enterWorld, talkMessage, roleMessage, closeMessage);
   await client.connect({ url: ts.server.wsUrl(), clientBuild: 1, token });
   client.send(enterWorld, { characterId: character.id });

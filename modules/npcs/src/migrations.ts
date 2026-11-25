@@ -57,4 +57,15 @@ ALTER TABLE npcs_defs ADD COLUMN fight jsonb, ADD COLUMN escort jsonb;
 ALTER TABLE npcs_defs ADD COLUMN talk boolean NOT NULL DEFAULT true;
 `,
   },
+  {
+    id: '0006_npc_say',
+    sql: `
+-- The lines it says over its head (MapleStory's chat balloon): text keys, in turn, with how
+-- often it says one and how long the balloon stays. Older rows say nothing.
+ALTER TABLE npcs_defs
+  ADD COLUMN say jsonb NOT NULL DEFAULT '[]',
+  ADD COLUMN say_every_ms integer NOT NULL DEFAULT 12000,
+  ADD COLUMN say_ms integer NOT NULL DEFAULT 5000;
+`,
+  },
 ];

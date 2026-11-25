@@ -9,6 +9,7 @@ import {
   MARKERS,
   NpcClient,
   npcInfo,
+  npcSay,
   refusedMessage,
   roleMessage,
   type NpcInfo,
@@ -430,6 +431,41 @@ describe('NPCs on screen (B6.6)', () => {
     } finally {
       // The table every other test reads: the client's own English.
       await table({}, 0, 'en');
+    }
+  });
+
+  it('says a line over an NPC in a balloon over its head, which goes when its time is up', () => {
+    const { net, hear } = fakeNet();
+    npcs.use(new NpcClient(net));
+    hear(npcInfo, info(10));
+    drawn.set(10, { x: 100, y: 100, z: 0 });
+    const now = vi.spyOn(Date, 'now').mockReturnValue(1_000);
+    try {
+      hear(npcSay, { entity: 10, text: 'npcs.ui.stranger', ms: 2_000 });
+      npcs.update(960, 600, undefined);
+      expect(npcs.counts.said).toBe(1);
+      expect(npcs.balloons.count).toBe(1);
+      expect(npcs.balloons.textOf(10)).toBe('Stranger');
+      const first = npcs.balloons.placeOf(10)!;
+      expect(Number.isFinite(first.x)).toBe(true);
+      expect(Number.isFinite(first.y)).toBe(true);
+      // It hangs over the head: as the NPC is drawn lower, the balloon goes down with it.
+      drawn.set(10, { x: 100, y: 300, z: 0 });
+      npcs.update(960, 600, undefined);
+      expect(npcs.balloons.placeOf(10)!.y).toBeGreaterThan(first.y);
+      // Its time up, it goes.
+      now.mockReturnValue(4_000);
+      npcs.update(960, 600, undefined);
+      expect(npcs.balloons.count).toBe(0);
+      expect(npcs.balloons.textOf(10)).toBeUndefined();
+      // Another line, and a map change takes them all.
+      hear(npcSay, { entity: 10, text: 'npcs.ui.stranger', ms: 2_000 });
+      npcs.update(960, 600, undefined);
+      expect(npcs.balloons.count).toBe(1);
+      npcs.clear();
+      expect(npcs.balloons.count).toBe(0);
+    } finally {
+      now.mockRestore();
     }
   });
 });

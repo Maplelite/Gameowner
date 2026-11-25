@@ -34,6 +34,10 @@ type Npc = Record<string, unknown> & {
   sprite: string;
   roles: { role: string; params: Record<string, string> }[];
   marker: string;
+  /** The lines it says over its head, and how often and how long (in milliseconds). */
+  say?: string[];
+  say_every_ms?: number;
+  say_ms?: number;
 };
 type Shop = Record<string, unknown> & { id: number; name: string; buys: boolean };
 interface Entry {
@@ -236,10 +240,15 @@ function NpcEditor({
   const [rev, setRev] = useState(revision);
   const [typedName, setName] = useState<string | null>(null);
   const [typedGreeting, setGreeting] = useState<string | null>(null);
+  const [typedSay, setSay] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<{ kind: 'ok' | 'error'; text: string } | null>(null);
   const name = typedName ?? (row.name ? (strings.textOf(row.name) ?? '') : '');
   const greeting = typedGreeting ?? (row.greeting ? (strings.textOf(row.greeting) ?? '') : '');
+  // The lines it says over its head: one a line in the box, saved as its own text key.
+  const sayText = typedSay ?? (row.say ?? []).map((key) => strings.textOf(key) ?? '').join('\n');
+  const sayEvery = Math.round((row.say_every_ms ?? 12_000) / 1000);
+  const sayFor = Math.round((row.say_ms ?? 5000) / 1000);
   const set = (patch: Partial<Npc>) => setRow((r) => ({ ...r, ...patch }));
   const ro = !canEdit;
   const save = async () => {
@@ -250,6 +259,16 @@ function NpcEditor({
         ...row,
         name: await putText(strings, row.name, `npcs.npc.${row.id}.name`, name),
         greeting: await putText(strings, row.greeting, `npcs.npc.${row.id}.greeting`, greeting),
+        say: await Promise.all(
+          sayText
+            .split('\n')
+            .map((line) => line.trim())
+            .filter((line) => line !== '')
+            .slice(0, 32)
+            .map((line, i) =>
+              putText(strings, row.say?.[i] ?? '', `npcs.npc.${row.id}.say.${i + 1}`, line),
+            ),
+        ),
       };
       const saved = await editorApi.put<{ row: Npc; revision: number }>(
         `/content/npcs.npc/${row.id}`,
@@ -314,6 +333,51 @@ function NpcEditor({
             value={greeting}
             disabled={ro}
             onChange={(e) => setGreeting(e.target.value)}
+          />
+        </label>
+      </fieldset>
+      <fieldset className="item-section">
+        <legend>What it says over its head</legend>
+        <p className="hint">
+          One line a line: a balloon above its head says them in turn, to every player who sees it
+          (as MapleStory's townspeople do). Empty and it says nothing unless a script does.
+        </p>
+        <label>
+          Lines it says (one a line)
+          <textarea
+            aria-label="NPC lines over its head"
+            rows={4}
+            value={sayText}
+            disabled={ro}
+            onChange={(e) => setSay(e.target.value)}
+          />
+        </label>
+        <label>
+          Says a line every (seconds; 0 for never on its own)
+          <input
+            aria-label="NPC say every seconds"
+            type="number"
+            min={0}
+            step={1}
+            value={sayEvery}
+            disabled={ro}
+            onChange={(e) =>
+              set({ say_every_ms: Math.max(0, Math.round(Number(e.target.value) || 0)) * 1000 })
+            }
+          />
+        </label>
+        <label>
+          The balloon stays for (seconds)
+          <input
+            aria-label="NPC balloon seconds"
+            type="number"
+            min={1}
+            step={1}
+            value={sayFor}
+            disabled={ro}
+            onChange={(e) =>
+              set({ say_ms: Math.max(1, Math.round(Number(e.target.value) || 1)) * 1000 })
+            }
           />
         </label>
       </fieldset>
