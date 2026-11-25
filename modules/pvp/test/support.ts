@@ -20,7 +20,6 @@ import combat, { weaponTypes, type CombatApi } from '@mmorpg/module-combat';
 import world, { chunkRows, mapChunks, maps, type WorldApi } from '@mmorpg/module-core-world';
 import movement from '@mmorpg/module-movement';
 import npcs, { type NpcsApi } from '@mmorpg/module-npcs';
-import parties, { type PartiesApi } from '@mmorpg/module-parties';
 import players, { type PlayersApi } from '@mmorpg/module-players';
 import pvp, { pvpZones, type PvpApi } from '../src/index.js';
 import { resetDatabase } from '../../../tests/support/db.js';
@@ -33,7 +32,6 @@ export interface Reach {
   chars: CharactersApi;
   world: WorldApi;
   combat: CombatApi;
-  parties: PartiesApi;
   npcs: NpcsApi;
   pvp: PvpApi;
   players: PlayersApi;
@@ -50,7 +48,6 @@ export function probe(onStart: (r: Reach) => void): ModuleDefinition {
         characters: '^0.1.0',
         'core-world': '^0.1.0',
         combat: '^0.1.0',
-        parties: '^0.1.0',
       },
       optional: { npcs: '^0.1.0', pvp: '^0.1.0', players: '^0.1.0' },
     },
@@ -60,7 +57,6 @@ export function probe(onStart: (r: Reach) => void): ModuleDefinition {
         chars: c.modules.api<CharactersApi>('characters')!,
         world: c.modules.api<WorldApi>('core-world')!,
         combat: c.modules.api<CombatApi>('combat')!,
-        parties: c.modules.api<PartiesApi>('parties')!,
         npcs: c.modules.api<NpcsApi>('npcs')!,
         pvp: c.modules.api<PvpApi>('pvp')!,
         players: c.modules.api<PlayersApi>('players')!,
@@ -77,7 +73,6 @@ export const MODULES: ModuleDefinition[] = [
   movement,
   combat,
   npcs,
-  parties,
   players,
   pvp,
 ];

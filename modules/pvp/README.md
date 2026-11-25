@@ -16,6 +16,10 @@ each tick) and targeting asks for a selection. Summons are decided for their own
 | `safe` | `friendly`: nobody fights (a village, a town, the tutorial)                |
 | `pvp`  | `enemy` for any two different players; `friendly` for a player with itself |
 
+Party and guild members are never enemies on a PvP map (owner, 25 November): pvp asks
+characters' `groups` registry, which parties and guilds fill (`party`, `guild`), before it
+answers `enemy`, so a party or a guild stays together and everyone else is fair game.
+
 Name colours (src/colours.ts): on a PvP map an attack turns the attacker's name pink for ten
 minutes, and killing a player who was not fighting turns it red for an hour of time online (a
 pink victim is mutual combat: the killer stays pink). Safe maps change no colour. Pink rose, red

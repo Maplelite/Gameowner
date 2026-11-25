@@ -689,6 +689,12 @@ export default defineModule<PvpApi, PvpState>({
         const za = zoneOf(a.id);
         const zb = zoneOf(b.id);
         if (!za || !zb) return undefined;
+        // A party or guild sticks together (owner, 25 November): its members never fight each
+        // other, even on a PvP map. parties and guilds register these groups on characters, so
+        // pvp reads them without depending on either module.
+        if (chars.groups.same(a.id, b.id, 'party') || chars.groups.same(a.id, b.id, 'guild')) {
+          return 'friendly';
+        }
         return strictest(relationIn(za, a.id, b.id), relationIn(zb, a.id, b.id));
       }),
     );

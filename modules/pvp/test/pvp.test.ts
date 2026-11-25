@@ -227,6 +227,34 @@ describe('name colours in play (the owner’s rules of 16 November)', () => {
   });
 });
 
+describe('a party or a guild sticks together (owner, 25 November)', () => {
+  it('its members cannot hit each other on a PvP map; everyone else is still an enemy', async () => {
+    // The registries parties and guilds fill in a real game; stubbed here so the test needs no
+    // social module.
+    const undoParty = r.chars.groups.register('party', {
+      of: (id) => (id === A.id || id === B.id ? { id: 'p1', members: [A.id, B.id] } : undefined),
+    });
+    const undoGuild = r.chars.groups.register('guild', {
+      of: (id) => (id === B.id || id === C.id ? { id: 'g1', members: [B.id, C.id] } : undefined),
+    });
+    try {
+      await place(MAP.pvp);
+      // A and B share a party, B and C share a guild; A and C share nothing.
+      expect(circle(A)).toContain(C.entity);
+      expect(circle(A)).not.toContain(B.entity);
+      expect(circle(B)).toEqual([]);
+      const rel = (x: Player, y: Player) =>
+        r.chars.relations.get({ kind: 'player', id: x.id }, { kind: 'player', id: y.id });
+      expect(rel(A, B)).toBe('friendly');
+      expect(rel(B, C)).toBe('friendly');
+      expect(rel(A, C)).toBe('enemy');
+    } finally {
+      undoParty();
+      undoGuild();
+    }
+  });
+});
+
 describe('only between two players', () => {
   it('leaves a player and a monster, and two monsters, to the Characters defaults on a PvP map', async () => {
     await place(MAP.pvp);
