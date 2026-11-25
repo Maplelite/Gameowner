@@ -3,8 +3,9 @@
 Owner's decision (24 November, notes and v83 reference): the game becomes a side-scroller with
 gravity and weight, an offset camera much lower than today, a walkable lane about 2 x 32 px, and
 MapleStory's rules underneath: four stats, its damage formulas, its mob stats and skills, the
-same class branches, plus our races and PvP. PvP is open-world plus dedicated PvP maps (owner, 24
-November), not contested territories. Factions are dropped (owner, 24 November: "we dont need
+same class branches, plus our races and PvP. PvP is a per-map flag (owner, 24 November): a map is a
+PvP map or it is not, so a dedicated PvP map is one marked for it, and red names keep their name
+effects while village guards hunt them. Factions are dropped (owner, 24 November: "we dont need
 factions"); the module stays in the tree but no game content or map plan uses it. The editor stops
 publishing straight to live: a creator submits, an admin sees the diff and applies or denies it. The Android app must be
 a real app, not a shell. Art comes from the owner's packs (Hippo games, Hero Pixel editor
@@ -59,10 +60,14 @@ The pivot is not from zero. Already in the tree, from the last weeks of work:
   reset, hotbar/touch bar; 143 tests, all green.
 - **Trade:** `modules/trade` (the player-to-player window) exists. The Free Market is content: five
   rooms where players meet and trade, with no player shops (owner, 24 November).
-- **PvP:** `modules/pvp` (zones, honour) exists and is enabled. `modules/factions` also exists and
-  is enabled today, but is dropped from the game's design (24 November); it is woven into about ten
-  modules (characters, core-world, dungeons, guilds, mail, npcs, pvp), so it is left dormant rather
-  than cut out in this pass.
+- **PvP:** `modules/pvp` exists and is enabled: a per-map zone row (`safe`, `home`, `normal`,
+  `contested`, `lawless`), pink and red name colours (`src/colours.ts`), honour. The NPC module
+  already lets a guard attack outlaws (`fighting.outlaws`); what is missing is the player-killing
+  side registering a red name, and the zone rules still speak in factions.
+- **Guards:** NPCs can be combatants and attack outlaws on sight (`modules/npcs` `Fights` section).
+  Villages keep their guards; that is content, not code.
+- **Factions:** `modules/factions` is dropped from the design (24 November) but still enabled. It is
+  woven into about ten modules, so it is left dormant rather than cut out in this pass.
 - **Android:** a real APK with the client's files inside it and the server for sign-in/API/ws
   (`android/game`, `android/editor`), not a URL-only shell, but still a WebView.
 
@@ -145,15 +150,17 @@ is a meeting map of five rooms where players trade with each other: no player sh
 house (owner, 24 November). No faction variants: one world for everyone. Done when a new character
 walks village to dungeon, trades in the Free Market, takes and finishes the first quests.
 
-### Phase 9 — PvP: open world and PvP maps (M)
+### Phase 9 — PvP: maps marked for it, names, guards (M)
 
-Two ways to fight, and nothing contested (owner, 24 November): **open-world PvP** anywhere players
-meet, and **dedicated PvP maps** built for it. Factions are out, so sides are players, parties and
-guilds. Keep `modules/pvp`'s zones and honour, and decide the open-world rules (who can be
-attacked, level bands, penalties, safe maps such as towns and shops). Apply the four-stat and v83
-formulas so fights are not one-shot. Done when two players can fight in the open world and in a
-PvP map, the rules read plainly in the client, and no UI anywhere asks for a faction or a contested
-zone.
+The rule is a map flag (owner, 24 November): **a map is a PvP map or it is not.** A PvP map is the
+open world's fight; a dedicated PvP map is simply one marked for it (arenas can be marked too). No
+factions and no contested zones. Keep the name effects: attacking turns a name pink, killing a
+player who was not fighting turns it red, and the colour wears off over time. Keep guards in the
+villages: villages are not PvP maps, and a guard attacks a red name on sight. Simplify
+`modules/pvp`'s five zone rules to two (safe and PvP), drop the faction side, wire the red name into
+`fighting.outlaws`, and apply the four-stat and v83 formulas so fights are not one-shot. Done when a
+player can be attacked on a marked map and not in a village, a killer turns red, a village guard
+attacks the red name, and no UI asks for a faction or a contested zone.
 
 ### Phase 10 — Editor simplification and the review gate (M)
 
@@ -184,7 +191,7 @@ one vertical slice through server, client and editor, playable before the next s
 | P3   | A character builds    | Race chosen, Warrior to level 10, skills learned and cast, weapon and potion bought and equipped |
 | P4   | A world               | One village, three fields, a dungeon and the five-room Free Market, NPCs, the first quests       |
 | P5   | A class works         | All five 1st jobs playable to 30 with their skills, from imported data                           |
-| P6   | Players fight players | Open-world PvP and one PvP map with the rules shown                                              |
+| P6   | Players fight players | A map flagged PvP, pink/red names, a village guard attacking a red name                          |
 | P7   | The pipeline is safe  | Submit-for-review editor, Android build, the owner's art in the game                             |
 | P8   | Breadth               | 2nd, 3rd and 4th jobs, all towns, mobs, items and quests from the data bible                     |
 
@@ -198,22 +205,22 @@ stays dormant, like factions, until the pivot branch decides otherwise.
 
 ### Cut now (not MapleStory v83 and not in your notes)
 
-| Rows                                    | What                                                                       | Why                                                                                                   |
-| --------------------------------------- | -------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| B8.1, B8.2b, B8.2c, B8.3, B8.3b         | Factions, player-killing karma, wanted board, sieges, faction battlefields | No factions; PvP is open world plus PvP maps                                                          |
-| B7.8, B7.8b                             | Guild halls, guild alliances and wars                                      | v83 has guilds, not halls or wars                                                                     |
-| B7.10                                   | Auction house                                                              | v83 has the Free Market instead: five rooms where players trade; no player shops (owner, 24 November) |
-| B7.14, B7.15                            | Housing, marriage                                                          | Not in v62/v83                                                                                        |
-| B7.13                                   | Achievements, titles, rankings                                             | Later MapleStory; not a launch system                                                                 |
-| B6.10d, B6.10e                          | Resources from maps, profession skill trees                                | Professions are not v83; the crafting module stays dormant                                            |
-| B8.4b                                   | Dungeon tiers and raids                                                    | v83 has party quests, not raids                                                                       |
-| B8.6, B8.7, B8.20, B8.20b, B8.21        | Calendar and weather, live events, Discord/site, push notifications        | Not the game; the community can come later                                                            |
-| B10.1, H3, B9.3, B9.3b                  | PC build (Tauri), editor desktop app, PWA install/switching                | Android is the app; the web client stays for PC play                                                  |
-| B4.11, B4.11b, B4.12, B8.5, B5.9f       | Layout editor, custom windows, particle editor, FX module, blood           | Fixed MapleStory-style UI; effects come from the art packs                                            |
-| B6.5b, B6.15                            | Bonus stat lines, equipment sets and elemental gear                        | Post-v83 gear systems                                                                                 |
-| B2.9, B2.18, B2.17, B2.16b, B2.10-B2.16 | Tilt-shift, sloped-roof buildings, atmosphere, LPC generator and imports   | Replaced by the side view and the Hippo/Hero Pixel art pipeline                                       |
-| All H rows, all W rows                  | Creator hub, hosting, website                                              | One game run by the owner; keep only the account pages the game itself uses                           |
-| B9.1, B9.1b-g, O, K, G, J rows          | Sample game plan and content                                               | Already excluded from the engine count; the real game replaces it                                     |
+| Rows                                    | What                                                                     | Why                                                                                                   |
+| --------------------------------------- | ------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------- |
+| B8.1, B8.2c, B8.3, B8.3b                | Factions, wanted board, sieges, faction battlefields                     | No factions; PvP is a map flag. Red names and their name effects stay (B8.2b)                         |
+| B7.8, B7.8b                             | Guild halls, guild alliances and wars                                    | v83 has guilds, not halls or wars                                                                     |
+| B7.10                                   | Auction house                                                            | v83 has the Free Market instead: five rooms where players trade; no player shops (owner, 24 November) |
+| B7.14, B7.15                            | Housing, marriage                                                        | Not in v62/v83                                                                                        |
+| B7.13                                   | Achievements, titles, rankings                                           | Later MapleStory; not a launch system                                                                 |
+| B6.10d, B6.10e                          | Resources from maps, profession skill trees                              | Professions are not v83; the crafting module stays dormant                                            |
+| B8.4b                                   | Dungeon tiers and raids                                                  | v83 has party quests, not raids                                                                       |
+| B8.6, B8.7, B8.20, B8.20b, B8.21        | Calendar and weather, live events, Discord/site, push notifications      | Not the game; the community can come later                                                            |
+| B10.1, H3, B9.3, B9.3b                  | PC build (Tauri), editor desktop app, PWA install/switching              | Android is the app; the web client stays for PC play                                                  |
+| B4.11, B4.11b, B4.12, B8.5, B5.9f       | Layout editor, custom windows, particle editor, FX module, blood         | Fixed MapleStory-style UI; effects come from the art packs                                            |
+| B6.5b, B6.15                            | Bonus stat lines, equipment sets and elemental gear                      | Post-v83 gear systems                                                                                 |
+| B2.9, B2.18, B2.17, B2.16b, B2.10-B2.16 | Tilt-shift, sloped-roof buildings, atmosphere, LPC generator and imports | Replaced by the side view and the Hippo/Hero Pixel art pipeline                                       |
+| All H rows, all W rows                  | Creator hub, hosting, website                                            | One game run by the owner; keep only the account pages the game itself uses                           |
+| B9.1, B9.1b-g, O, K, G, J rows          | Sample game plan and content                                             | Already excluded from the engine count; the real game replaces it                                     |
 
 ### Defer (keeps the plan, after the clone works)
 
@@ -230,21 +237,22 @@ stays dormant, like factions, until the pivot branch decides otherwise.
 
 ### Rework (already built, wrong shape)
 
-| Rows                                        | What changes                                                                                                     |
-| ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| B3.6, B3.8, B2.2, B2.3, B2.4                | Height/cliff projection, movement, map format, camera, chunk meshes: rebuilt around the 64 px lane and side view |
-| B4.4, B4.1, E12                             | Map editor paints lanes and autotiles; publish becomes submit-for-review                                         |
-| B3.3, B3.4, B3.5, B5.1, B5.1b, B5.1e        | Stats to STR/DEX/INT/LUK with AP; v83 EXP table; class and job data; v83 damage formulas                         |
-| B5.4, B5.4b-d, B5.11-B5.13, B5.12           | Skill engine kept; numbers and data imported, kinds retuned                                                      |
-| B5.9, B5.9b-d, B5.9g-l, B6.12, B7.6b, B7.12 | HUD, touch bar, windows, player menu: MapleStory-shaped, four stats visible                                      |
-| B8.2                                        | PvP: open-world rules plus dedicated PvP maps, no contested zones                                                |
-| B11.1                                       | Android: from extra to core; hardened WebView or native renderer                                                 |
-| B2.16c                                      | Art import pipeline becomes the Hippo/Hero Pixel pack pipeline                                                   |
+| Rows                                        | What changes                                                                                                                            |
+| ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| B3.6, B3.8, B2.2, B2.3, B2.4                | Height/cliff projection, movement, map format, camera, chunk meshes: rebuilt around the 64 px lane and side view                        |
+| B4.4, B4.1, E12                             | Map editor paints lanes and autotiles; publish becomes submit-for-review                                                                |
+| B3.3, B3.4, B3.5, B5.1, B5.1b, B5.1e        | Stats to STR/DEX/INT/LUK with AP; v83 EXP table; class and job data; v83 damage formulas                                                |
+| B5.4, B5.4b-d, B5.11-B5.13, B5.12           | Skill engine kept; numbers and data imported, kinds retuned                                                                             |
+| B5.9, B5.9b-d, B5.9g-l, B6.12, B7.6b, B7.12 | HUD, touch bar, windows, player menu: MapleStory-shaped, four stats visible                                                             |
+| B8.2, B8.2b                                 | PvP: two zone rules (safe and PvP), no faction side; red names with the pink/red name effects, registered so village guards attack them |
+| B11.1                                       | Android: from extra to core; hardened WebView or native renderer                                                                        |
+| B2.16c                                      | Art import pipeline becomes the Hippo/Hero Pixel pack pipeline                                                                          |
 
 ## 6. What stays
 
 Accounts, the module/content system, the content editor's forms and validation, skills' cast
-pipeline, quests, NPC shops, mail, trade (including the Free Market), party, guilds, PvP, the server app and the hub rules. The
+pipeline, quests, NPC shops, mail, trade (including the Free Market), party, guilds, PvP (map flag,
+pink/red name effects, honour), village guards, the server app and the hub rules. The
 pivot changes the game's shape, not the engine's structure. Factions are the one thing dropped
 from the design (24 November).
 
@@ -252,7 +260,7 @@ from the design (24 November).
 
 1. Target version: v62 or v83 (one), and the server files for the numbers.
 2. Race list and their stat deltas, and whether races change classes or only starting stats.
-3. Open-world PvP rules: who can be attacked, level bands, penalties, and which maps are safe.
+3. PvP rules: what turns a name pink or red, how long it lasts, and whether PvP maps need level bands.
 4. Android: hardened WebView first, or a native renderer now.
 5. Editor review: who approves (owner only, or admins), and whether a patch can be partial.
 6. Which existing top-down content is migrated and which is retired.
