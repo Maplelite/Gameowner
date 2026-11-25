@@ -1,0 +1,34 @@
+{
+  "title": "[LPC] Jungle",
+  "url": "https://opengameart.org/content/lpc-jungle",
+  "authors": [
+    "bluecarrot16",
+    "Lanea Zimmerman (Sharm)",
+    "Sevarihk",
+    "Hyptosis",
+    "Emcee Flesher",
+    "ansimuz",
+    "KnoblePersona",
+    "Surt",
+    "Talosaurus",
+    "Open Pixel Project contributors (OpenPixelProject.com)"
+  ],
+  "licenses": [
+    "CC-BY 4.0"
+  ],
+  "attribution": "\"[LPC] Jungle\" by bluecarrot16, Lanea Zimmerman (Sharm), Sevarihk, Hyptosis, Emcee Flesher, ansimuz, KnoblePersona, surt, Talosaurus, and the Open Pixel Project contributors (OpenPixelProject.com). Both versions are CC-BY 4.0 since the upstream licences changed (the page); v1's credit file still names CC-BY-SA 3.0.",
+  "creditFiles": [
+    "v1/CREDITS-jungle.txt",
+    "v2/CREDITS-jungle.txt"
+  ],
+  "files": [
+    "v1/CREDITS-jungle.txt",
+    "v1/jungle.png",
+    "v2/CREDITS-jungle.txt",
+    "v2/giant-fungi.png",
+    "v2/giant-plants.png",
+    "v2/giant-trees.png",
+    "v2/viney-trees.png"
+  ],
+  "source": "lpc-jungle.zip (v1/) and lpc-jungle-v2.zip (v2/), uploaded by the owner on 2026-10-30"
+}

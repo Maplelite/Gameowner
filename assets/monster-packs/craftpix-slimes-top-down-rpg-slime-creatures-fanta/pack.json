@@ -1,0 +1,14 @@
+{
+  "name": "CraftPix slimes (Top-Down RPG Slime Creatures; Fantasy Slime Pixel Monster; Slime Monster Pixel Art for Top-Down RPG)",
+  "url": "https://opengameart.org/content/top-down-rpg-slime-creatures-pixel-art",
+  "artist": "CraftPix.net 2D Game Assets",
+  "licence": "OGA-BY 3.0 for all three OpenGameArt uploads (the itch.io and craftpix.net 'Free Slime Mobs' copy is under the CraftPix freebie licence, see the vampire entry)",
+  "creatures": [
+    "Aqua Slime",
+    "Undead Slime",
+    "Magma Slime (names from the craftpix.net 'Free Slime Mobs' page; which slime is in which OGA zip is unknown)"
+  ],
+  "frame_size": "unknown (no page states it)",
+  "directions": "unknown on the OGA pages; the itch.io page is tagged 4-direction and top-down",
+  "animations": "three attack types, walk, run, idle, hurt, death (per craftpix.net)"
+}

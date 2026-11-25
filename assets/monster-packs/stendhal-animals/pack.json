@@ -1,0 +1,17 @@
+{
+  "name": "Stendhal Animals",
+  "url": "https://opengameart.org/content/stendhal-animals",
+  "artist": "Kimmo Rundelin (kiheru)",
+  "licence": "CC-BY-SA 3.0 (or later)",
+  "creatures": [
+    "monkey",
+    "ram",
+    "bull",
+    "cow",
+    "lion",
+    "tiger"
+  ],
+  "frame_size": "48x64 (monkey, ram), 64x64 (bull, cow, lion, tiger)",
+  "directions": "4 (N/E/S/W)",
+  "animations": "idle (center frames), walking 12 frames (3 per direction)"
+}

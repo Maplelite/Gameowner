@@ -1,0 +1,12 @@
+{
+  "name": "Animated Statue (Calciumtrice)",
+  "url": "https://opengameart.org/content/animated-statue",
+  "artist": "Calciumtrice (commission for Hook Echo Software)",
+  "licence": "CC-BY 3.0",
+  "creatures": [
+    "hammer-wielding statue (golem-like), tan and grey, with or without moss"
+  ],
+  "frame_size": "unknown",
+  "directions": "unknown",
+  "animations": "turning from stationary to ready, walking, attacking, crumbling (dying)"
+}

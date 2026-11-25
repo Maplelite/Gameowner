@@ -1,0 +1,29 @@
+{
+  "title": "LPC Grave Markers (remix)",
+  "url": "https://opengameart.org/node/81422",
+  "authors": [
+    "Barbara Rivera",
+    "Casper Nilsson",
+    "Carlo Enrico Victoria (Nemisys)",
+    "Tuomo Untinen (Reemax)",
+    "ak-blanc",
+    "Johann Charlot",
+    "Jordan Irwin (AntumDeluge)"
+  ],
+  "licenses": ["CC-BY-SA 3.0", "GPL 3.0"],
+  "attribution": "Sources in sources.md.",
+  "files": [
+    "CHANGES.txt",
+    "LICENSE-CC-BY-SA-3.0.txt",
+    "LICENSE-GPL-3.0.txt",
+    "PNG/32x32/grave_markers-shadow.png",
+    "PNG/32x32/grave_markers.png",
+    "PNG/32x32/large_headstone.png",
+    "README.txt",
+    "attribution.png",
+    "preview.png",
+    "sources.md"
+  ],
+  "source": "Uploaded by the owner on 2026-10-29",
+  "creditFiles": ["README.txt", "sources.md"]
+}

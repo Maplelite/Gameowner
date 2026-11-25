@@ -1,0 +1,13 @@
+{
+  "name": "Monster Pack Rabbits (Admurin)",
+  "url": "https://opengameart.org/content/monster-pack-rabbits",
+  "artist": "Admurin",
+  "licence": "CC-BY 4.0",
+  "creatures": [
+    "rabbit",
+    "horned rabbit"
+  ],
+  "frame_size": "128x128",
+  "directions": "3 (top-down)",
+  "animations": "idle (4 x 3), run (6 x 3), attack (6 x 3, horned rabbit)"
+}

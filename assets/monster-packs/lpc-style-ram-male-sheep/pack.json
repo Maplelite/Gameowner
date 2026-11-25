@@ -1,0 +1,12 @@
+{
+  "name": "LPC style ram (male sheep)",
+  "url": "https://opengameart.org/content/lpc-style-ram-male-sheep",
+  "artist": "Evert; sheep by Daniel Eddeland; horns by Nila122",
+  "licence": "CC-BY-SA 3.0, GPL 3.0",
+  "creatures": [
+    "ram"
+  ],
+  "frame_size": "unknown (not stated on page)",
+  "directions": "unknown (not stated on page)",
+  "animations": "walk, eat"
+}

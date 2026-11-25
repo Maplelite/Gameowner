@@ -1,0 +1,13 @@
+{
+  "name": "[LPC] The Backrooms",
+  "url": "https://opengameart.org/content/lpc-the-backrooms",
+  "artist": "FiveBrosStopMosYT, Stephen Challener (Redshrike), Johannes Sj\u00f6lund (wulax); carpet by bluecarrot16",
+  "licence": "CC-BY-SA 4.0, CC-BY-SA 3.0",
+  "creatures": [
+    "Skinstealer (humanoid horror)",
+    "Smiler (static)"
+  ],
+  "frame_size": "unknown (tileset tagged 32x32)",
+  "directions": "Skinstealer 4; Smiler does not move",
+  "animations": "Skinstealer walk and attack"
+}

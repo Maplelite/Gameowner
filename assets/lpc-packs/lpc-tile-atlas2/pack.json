@@ -1,0 +1,26 @@
+{
+  "title": "LPC Tile Atlas2",
+  "url": "https://opengameart.org/content/lpc-tile-atlas2",
+  "authors": [
+    "adrix89 (atlas)",
+    "Lanea Zimmerman (Sharm)",
+    "Barbara Rivera",
+    "Casper Nilsson",
+    "Chris Phillips",
+    "Daniel Eddeland",
+    "Anamaris and Krusmira",
+    "Jonas Klinger",
+    "Joshua Taylor",
+    "Leo Villeveygoux",
+    "Mark Weyer",
+    "Matthew Nash",
+    "Skyler Robert Colladay",
+    "Stephen Challener (Redshrike)",
+    "Charles Sanchez (CharlesGabriel)",
+    "Manuel Riecke (MrBeast)"
+  ],
+  "licenses": ["CC-BY-SA 3.0", "GPL 3.0"],
+  "attribution": "Per-file credits in Attribution2.txt.",
+  "files": ["Attribution2.txt", "build_atlas.png", "obj_misk_atlas.png"],
+  "source": "Uploaded by the owner on 2026-10-29"
+}

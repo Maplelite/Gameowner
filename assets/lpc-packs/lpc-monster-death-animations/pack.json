@@ -1,0 +1,30 @@
+{
+  "title": "[LPC] Monster Death Animations",
+  "url": "https://opengameart.org/content/lpc-monster-death-animations",
+  "authors": [
+    "Pierre Vigier (pvigier)",
+    "Charles Sanchez (CharlesGabriel)"
+  ],
+  "licenses": [
+    "CC-BY-SA 3.0",
+    "GPL 3.0"
+  ],
+  "attribution": "\"[LPC] Monster Death Animations\" by Pierre Vigier and Charles Sanchez (AKA CharlesGabriel)",
+  "creditFiles": [
+    "CREDITS.txt"
+  ],
+  "files": [
+    "CREDITS.txt",
+    "bat.png",
+    "bee.png",
+    "big_worm.png",
+    "eyeball.png",
+    "ghost.png",
+    "man_eater_flower.png",
+    "pumpking.png",
+    "slime.png",
+    "small_worm.png",
+    "snake.png"
+  ],
+  "source": "lpc_monster_death_animations.zip, uploaded by the owner on 2026-10-30"
+}

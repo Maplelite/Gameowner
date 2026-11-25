@@ -1,0 +1,13 @@
+{
+  "name": "Orcs (Stendhal)",
+  "url": "https://opengameart.org/content/orcs",
+  "artist": "Tuomo Untinen (Reemax) original Muscleman/Ogre/Minotaur; skull by Angry Amish; reworked by Jordan Irwin (AntumDeluge)",
+  "licence": "CC-BY 3.0",
+  "creatures": [
+    "orc",
+    "orc shaman"
+  ],
+  "frame_size": "48x64",
+  "directions": "4 (N/E/S/W for Stendhal; S/W/E/N version for RPG Maker)",
+  "animations": "idle (center frames), walking 12 frames (3 per direction)"
+}

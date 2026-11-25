@@ -1,0 +1,13 @@
+{
+  "name": "Flying Dragon Rework",
+  "url": "https://opengameart.org/content/flying-dragon-rework",
+  "artist": "ZaPaper (Buko Studios, commissioned by PlayCraft) and Jordan Irwin (AntumDeluge)",
+  "licence": "CC-BY 3.0",
+  "creatures": [
+    "red flying dragon",
+    "twin-headed dragon"
+  ],
+  "frame_size": "144x128 and 191x161",
+  "directions": "4 (N/E/S/W)",
+  "animations": "flying 12 frames (3 per direction)"
+}

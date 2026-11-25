@@ -1,0 +1,29 @@
+{
+  "title": "[LPC] Jungle Ruins",
+  "url": "https://opengameart.org/content/lpc-jungle-ruins",
+  "authors": [
+    "bluecarrot16"
+  ],
+  "licenses": [
+    "CC-BY 4.0",
+    "CC-BY 3.0",
+    "GPL 3.0",
+    "GPL 2.0",
+    "OGA-BY 3.0"
+  ],
+  "attribution": "\"[LPC] Jungle Ruins\" by bluecarrot16. Commissioned by Pierre Vigier (pvigier). The preview image also uses [LPC] Terrains (preview/CREDITS-terrain.txt).",
+  "creditFiles": [
+    "CREDITS-jungle-ruins.txt",
+    "preview/CREDITS-terrain.txt"
+  ],
+  "files": [
+    "CREDITS-jungle-ruins.txt",
+    "glyphs-jungle.png",
+    "jungle-ruins-preview.png",
+    "jungle-ruins.png",
+    "jungle-ruins.tmx",
+    "preview/CREDITS-terrain.txt",
+    "preview/terrain-map-v7.tsx"
+  ],
+  "source": "lpc-jungle-ruins.zip, uploaded by the owner on 2026-10-30. preview/terrain-map-v7.png is the same file as lpc-terrains/terrain-map-v7.png and was left out."
+}

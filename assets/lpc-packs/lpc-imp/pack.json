@@ -1,0 +1,29 @@
+{
+  "title": "[LPC] Imp",
+  "url": "https://opengameart.org/content/lpc-imp",
+  "authors": [
+    "Stephen Challener (Redshrike)",
+    "William.Thompsonj"
+  ],
+  "licenses": [
+    "CC-BY 4.0",
+    "CC-BY 3.0",
+    "GPL 3.0",
+    "GPL 2.0",
+    "OGA-BY 3.0"
+  ],
+  "attribution": "Credit Redshrike as graphic artist and William.Thompsonj as contributor.",
+  "files": [
+    "LPC imp/attack - pitchfork shield.png",
+    "LPC imp/attack - pitchfork.png",
+    "LPC imp/attack - sword shield.png",
+    "LPC imp/attack - sword.png",
+    "LPC imp/attack - vanilla.png",
+    "LPC imp/walk - pitchfork shield.png",
+    "LPC imp/walk - pitchfork.png",
+    "LPC imp/walk - sword shield.png",
+    "LPC imp/walk - sword.png",
+    "LPC imp/walk - vanilla.png"
+  ],
+  "source": "Uploaded by the owner on 2026-10-29"
+}

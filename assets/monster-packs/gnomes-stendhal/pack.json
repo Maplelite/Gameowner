@@ -1,0 +1,15 @@
+{
+  "name": "Gnomes (Stendhal)",
+  "url": "https://opengameart.org/content/gnomes",
+  "artist": "isaiah658 (original), Jordan Irwin (AntumDeluge)",
+  "licence": "CC0",
+  "creatures": [
+    "gnome",
+    "mage gnome",
+    "cavalryman gnome",
+    "infantry gnome"
+  ],
+  "frame_size": "24x32 and 48x64",
+  "directions": "4 (N/E/S/W and S/W/E/N)",
+  "animations": "idle (center frames), walking 12 frames (3 per direction)"
+}

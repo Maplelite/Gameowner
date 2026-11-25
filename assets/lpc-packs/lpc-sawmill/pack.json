@@ -1,0 +1,28 @@
+{
+  "title": "[LPC] Sawmill",
+  "url": "https://opengameart.org/content/lpc-sawmill",
+  "authors": [
+    "bluecarrot16",
+    "Lanea Zimmerman (Sharm)",
+    "Ivan Voirol"
+  ],
+  "licenses": [
+    "CC-BY 4.0"
+  ],
+  "creditFiles": [
+    "CREDITS-sawmill.txt",
+    "README-sawmill.txt"
+  ],
+  "files": [
+    "CREDITS-sawmill.txt",
+    "README-sawmill.txt",
+    "carriage-wheels.png",
+    "carriage.png",
+    "gears-32.png",
+    "gears-64.png",
+    "sawmill-blade.png",
+    "sawmill.png",
+    "water-wheel.png"
+  ],
+  "source": "Uploaded by the owner on 2026-10-29"
+}

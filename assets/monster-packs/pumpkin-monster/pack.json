@@ -1,0 +1,12 @@
+{
+  "name": "Pumpkin monster",
+  "url": "https://opengameart.org/content/pumpkin-monster",
+  "artist": "Tuomo Untinen (Reemax)",
+  "licence": "CC-BY 4.0, CC-BY 3.0, CC-BY-SA 4.0, CC-BY-SA 3.0",
+  "creatures": [
+    "pumpkin monster"
+  ],
+  "frame_size": "32x64",
+  "directions": "4",
+  "animations": "standing, two walking frames"
+}

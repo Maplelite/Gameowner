@@ -1,0 +1,13 @@
+{
+  "name": "Zombie and Skeleton 32x48 (Reemax)",
+  "url": "https://opengameart.org/content/zombie-and-skeleton-32x48",
+  "artist": "artisticdude (original), Tuomo Untinen (Reemax) scaling and walk animation",
+  "licence": "CC0",
+  "creatures": [
+    "zombie",
+    "skeleton"
+  ],
+  "frame_size": "32x48",
+  "directions": "unknown",
+  "animations": "walking"
+}

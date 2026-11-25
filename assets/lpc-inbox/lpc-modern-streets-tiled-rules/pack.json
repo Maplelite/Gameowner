@@ -1,0 +1,21 @@
+{
+  "title": "LPC Modern Streets: Tiled automapping rules",
+  "url": "https://opengameart.org/content/lpc-modern-streets",
+  "authors": ["Faufilage"],
+  "licenses": ["CC0"],
+  "files": [
+    "curve_crossing_rule.tmx",
+    "dark2light_rule.tmx",
+    "road_markings_curve_rule.tmx",
+    "road_markings_orange.gpl",
+    "road_markings_rule.tmx",
+    "road_markings_white.gpl",
+    "road_markings_yellow.gpl",
+    "road_markings_yellow.tsx",
+    "rules.txt",
+    "street_dark.tsx",
+    "street_light.tsx"
+  ],
+  "source": "Uploaded by the owner on 2026-10-29 (tiled.zip)",
+  "review": "Tiled map editor rules only; the street images (lpc_modern_streets.zip) were not uploaded. Fetch the pack with pnpm lpc:fetch and move these rules into it."
+}

@@ -1,0 +1,15 @@
+{
+  "name": "[LPC] modular bodies and heads",
+  "url": "https://opengameart.org/content/lpc-modular-bodies-and-heads",
+  "artist": "Ba\u015dto, based on work by redshrike, nila122, wulax, dalonedrau, madmarcel, William Thompson, Jaidyn Reiman, ElizaWy",
+  "licence": "CC-BY-SA 3.0, GPL 3.0",
+  "creatures": [
+    "ogre (m/f)",
+    "lizard (m/f)",
+    "wolf (m/f)",
+    "skeleton (m)"
+  ],
+  "frame_size": "unknown (not stated on page)",
+  "directions": "unknown (not stated on page)",
+  "animations": "walkcycle and slash (others per build scripts)"
+}

@@ -1,0 +1,12 @@
+{
+  "name": "Earth Elemental (Remix)",
+  "url": "https://opengameart.org/content/earth-elemental-remix",
+  "artist": "Charles Sanchez (CharlesGabriel, Antifarea), Jordan Irwin (AntumDeluge); commissioned by OpenGameArt.org",
+  "licence": "CC-BY 3.0",
+  "creatures": [
+    "earth elemental"
+  ],
+  "frame_size": "48x64",
+  "directions": "4 (N/E/S/W and S/W/E/N)",
+  "animations": "idle (center frames), walking 12 frames (3 per direction)"
+}

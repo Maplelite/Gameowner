@@ -1,0 +1,13 @@
+{
+  "name": "[LPC] Female Orc/Ogre/Goblin/Troll (base walkcycle)",
+  "url": "https://opengameart.org/content/lpc-female-orcogregoblintroll-base-walkcycle",
+  "artist": "madmarcel (based on Redshrike's female walkcycle and Sinbad)",
+  "licence": "OGA-BY 3.0",
+  "creatures": [
+    "female orc / ogre / troll / goblin base",
+    "orc piratess"
+  ],
+  "frame_size": "unknown (not stated on page)",
+  "directions": "unknown (not stated on page)",
+  "animations": "walk only"
+}

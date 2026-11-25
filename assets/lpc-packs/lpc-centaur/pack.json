@@ -1,0 +1,34 @@
+{
+  "title": "LPC Centaur",
+  "url": "https://opengameart.org/node/79289",
+  "authors": [
+    "bluecarrot16",
+    "Svetlana Kushnariova (Cabbit)",
+    "Jordan Irwin (AntumDeluge)"
+  ],
+  "licenses": [
+    "OGA-BY 3.0",
+    "CC-BY 3.0"
+  ],
+  "creditFiles": [
+    "README.txt",
+    "sources.md"
+  ],
+  "files": [
+    "CHANGES.txt",
+    "LICENSE-CC-BY-3.0.txt",
+    "LICENSE-OGA-BY-3.0.txt",
+    "PNG/64x85/centaur-f-brown-hornless.png",
+    "PNG/64x85/centaur-f-brown.png",
+    "PNG/64x85/centaur-m-brown-hornless.png",
+    "PNG/64x85/centaur-m-brown.png",
+    "README.txt",
+    "TODO.txt",
+    "palette/palette-hornless.png",
+    "palette/palette.png",
+    "preview.gif",
+    "preview.png",
+    "sources.md"
+  ],
+  "source": "Uploaded by the owner on 2026-10-29"
+}

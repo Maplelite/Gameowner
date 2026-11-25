@@ -1,0 +1,12 @@
+{
+  "name": "LPC Chicken Rework",
+  "url": "https://opengameart.org/content/lpc-chicken-rework",
+  "artist": "Daniel Eddeland (daneeklu); rework by AntumDeluge",
+  "licence": "CC-BY 3.0, GPL 2.0",
+  "creatures": [
+    "chicken"
+  ],
+  "frame_size": "32x32",
+  "directions": "4 (N/E/S/W)",
+  "animations": "idle (centre frames), walking 12 frames (3 per direction)"
+}

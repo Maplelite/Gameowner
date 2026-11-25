@@ -1,0 +1,13 @@
+{
+  "name": "Pigs Rework (Stendhal)",
+  "url": "https://opengameart.org/content/pigs-rework",
+  "artist": "Daniel Eddeland (daneeklu), Jordan Irwin (AntumDeluge)",
+  "licence": "CC-BY 3.0",
+  "creatures": [
+    "piglet",
+    "boar"
+  ],
+  "frame_size": "64x64 and 48x64 (piglet)",
+  "directions": "4 (N/E/S/W)",
+  "animations": "idle (center frames), walking 12 frames (3 per direction)"
+}

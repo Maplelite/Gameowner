@@ -1,0 +1,13 @@
+{
+  "name": "LPC Frogman",
+  "url": "https://opengameart.org/content/lpc-frogman",
+  "artist": "Stephen Challener (Redshrike) and Evert; revised side hop legs by Puffolotti",
+  "licence": "CC-BY 3.0, OGA-BY 3.0",
+  "creatures": [
+    "frog man (trident)",
+    "frog king (crown variant)"
+  ],
+  "frame_size": "unknown (not stated on page)",
+  "directions": "4 (sideways frames by Redshrike; north and south frames by Evert)",
+  "animations": "hop/walk, attack (trident), death"
+}

@@ -1,0 +1,12 @@
+{
+  "name": "[LPC] Centaur walk cycle",
+  "url": "https://opengameart.org/content/lpc-centaur-walk-cycle",
+  "artist": "Evert (assembly); horse by BenCreating and bluecarrot16; human part by Stephen Challener (Redshrike)",
+  "licence": "CC-BY 3.0, CC-BY-SA 3.0, GPL 2.0, OGA-BY 3.0",
+  "creatures": [
+    "centaur (male)"
+  ],
+  "frame_size": "unknown (not stated on page)",
+  "directions": "unknown (not stated; built from LPC horse and LPC base walk)",
+  "animations": "walk only (gallop, attack and death are TODO)"
+}

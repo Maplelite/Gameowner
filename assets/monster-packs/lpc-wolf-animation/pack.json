@@ -1,0 +1,12 @@
+{
+  "name": "[LPC] Wolf Animation",
+  "url": "https://opengameart.org/content/lpc-wolf-animation",
+  "artist": "Stephen \"Redshrike\" Challener (commissioned); William.Thompsonj (submitter)",
+  "licence": "CC-BY 4.0, CC-BY 3.0, GPL 3.0, GPL 2.0, OGA-BY 3.0",
+  "creatures": [
+    "wolf (6 colours)"
+  ],
+  "frame_size": "unknown on page; a 2025 OGA forum thread (https://opengameart.org/comment/107994) says the frames are 64x64 with 5-frame animations",
+  "directions": "unknown on page; a comment says there is only one upward-facing howl frame",
+  "animations": "walking, running, biting, howling, dying"
+}

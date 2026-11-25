@@ -1,0 +1,12 @@
+{
+  "name": "Minotaur with axe",
+  "url": "https://opengameart.org/content/minotaur-with-axe",
+  "artist": "Stephen Challener (Redshrike); sheeted by Bonsaiheldin (credit optional)",
+  "licence": "CC-BY 3.0, OGA-BY 3.0",
+  "creatures": [
+    "minotaur (brown original + earth, frost, lava, thunder recolours)"
+  ],
+  "frame_size": "96x96",
+  "directions": "side only: no up or down frames",
+  "animations": "idle, walk, attack; no death"
+}

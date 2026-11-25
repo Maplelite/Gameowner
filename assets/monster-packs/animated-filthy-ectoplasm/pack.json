@@ -1,0 +1,12 @@
+{
+  "name": "Animated Filthy Ectoplasm",
+  "url": "https://opengameart.org/content/animated-filthy-ectoplasm",
+  "artist": "Winternaut (original), Tuomo Untinen (Reemax) (animation)",
+  "licence": "CC0",
+  "creatures": [
+    "ghost / ectoplasm"
+  ],
+  "frame_size": "made to fit a 32x64 character (page wording)",
+  "directions": "unknown (not stated on page)",
+  "animations": "animated (details not stated)"
+}

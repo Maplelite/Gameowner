@@ -1,0 +1,12 @@
+{
+  "name": "Mimic (Stendhal)",
+  "url": "https://opengameart.org/content/mimic-0",
+  "artist": "Diligent Dodo (soniccuz)",
+  "licence": "CC-BY-SA 4.0, CC-BY-SA 3.0",
+  "creatures": [
+    "mimic (chest)"
+  ],
+  "frame_size": "32x32",
+  "directions": "4 (N/S/E/W)",
+  "animations": "moving and idle"
+}

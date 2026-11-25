@@ -1,0 +1,31 @@
+{
+  "title": "[LPC] Character Skintone Rework",
+  "url": "https://opengameart.org/content/lpc-character-skintone-rework",
+  "authors": [
+    "Death's Darling",
+    "Eliza Wyatt (ElizaWy)"
+  ],
+  "licenses": [
+    "CC-BY-SA 3.0"
+  ],
+  "attribution": "Death's Darling's recolour of the LPC character bases; the archive is named after ElizaWy's LPC Revised skintones.",
+  "files": [
+    "Babies.png",
+    "child_black.png",
+    "child_brown.png",
+    "child_olive.png",
+    "child_peach.png",
+    "child_white.png",
+    "man_black.png",
+    "man_brown.png",
+    "man_olive.png",
+    "man_peach.png",
+    "man_white.png",
+    "woman_black.png",
+    "woman_brown.png",
+    "woman_olive.png",
+    "woman_peach.png",
+    "woman_white.png"
+  ],
+  "source": "Uploaded by the owner on 2026-10-29"
+}

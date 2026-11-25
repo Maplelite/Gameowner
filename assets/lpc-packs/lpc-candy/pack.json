@@ -1,0 +1,30 @@
+{
+  "title": "LPC Candy",
+  "url": "https://opengameart.org/content/lpc-candy",
+  "authors": [
+    "Mark Weyer (caeles)"
+  ],
+  "licenses": [
+    "CC0",
+    "CC-BY 3.0",
+    "CC-BY-SA 3.0",
+    "GPL 3.0",
+    "GPL 2.0",
+    "OGA-BY 3.0"
+  ],
+  "attribution": "The preview includes art by Stephen Challener. The other files make no attribution requirement. If you want to credit me out of courtesy, my name is Mark Weyer. (The preview is not in this pack.)",
+  "files": [
+    "bear.png",
+    "cancycane.png",
+    "chocolate-dark-milk-other.png",
+    "chocolate-dark-milk.png",
+    "chocolate-dark-white-other.png",
+    "chocolate-dark-white.png",
+    "chocolate-milk-white-other.png",
+    "chocolate-milk-white.png",
+    "darkchocolate.png",
+    "milkchocolate.png",
+    "whitechocolate.png"
+  ],
+  "source": "candy.tar, uploaded by the owner on 2026-10-30"
+}

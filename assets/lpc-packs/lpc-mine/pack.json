@@ -1,0 +1,27 @@
+{
+  "title": "[LPC] Mine",
+  "url": "https://opengameart.org/content/lpc-mine",
+  "authors": [
+    "bluecarrot16",
+    "Lanea Zimmerman (Sharm)",
+    "Ivan Voirol"
+  ],
+  "licenses": [
+    "CC-BY 4.0"
+  ],
+  "creditFiles": [
+    "CREDITS-mine.txt",
+    "README-mine.txt"
+  ],
+  "files": [
+    "CREDITS-mine.txt",
+    "README-mine.txt",
+    "crane-body.png",
+    "crane-top-shadow.png",
+    "crane-top.png",
+    "mine.png",
+    "rope-tile.png",
+    "treadwheel.png"
+  ],
+  "source": "Uploaded by the owner on 2026-10-29"
+}

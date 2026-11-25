@@ -1,0 +1,12 @@
+{
+  "name": "Wartotaur (4 directions)",
+  "url": "https://opengameart.org/content/wartotaur-4-directions",
+  "artist": "Stephen Challener (Redshrike) concept and original frames; Evert (animation, no credit required)",
+  "licence": "CC-BY 3.0, OGA-BY 3.0",
+  "creatures": [
+    "wartotaur (axe-wielding boss beast)"
+  ],
+  "frame_size": "128 px high; most frames 128 wide, side-facing attack frames 160 wide",
+  "directions": "4 (left frames removed from the image; mirror the right ones)",
+  "animations": "walk (4-frame), attack (all four directions per comment), death"
+}

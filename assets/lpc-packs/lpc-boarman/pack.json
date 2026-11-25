@@ -1,0 +1,37 @@
+{
+  "title": "LPC Boarman",
+  "url": "https://opengameart.org/content/lpc-boarman",
+  "authors": [
+    "Benjamin K. Smith (BenCreating)",
+    "dalonedrau",
+    "Daniel Eddeland (daneeklu)",
+    "ElizaWy",
+    "Johannes Sj\u00f6lund (wulax)",
+    "Stephen Challener (Redshrike)",
+    "William.Thompsonj"
+  ],
+  "licenses": [
+    "CC-BY-SA 3.0",
+    "GPL 3.0"
+  ],
+  "creditFiles": [
+    "Attribution.txt"
+  ],
+  "attribution": "Commissioned by castelonia.",
+  "files": [
+    "Attribution.txt",
+    "Boarman/Cast.png",
+    "Boarman/Hurt.png",
+    "Boarman/Slash.png",
+    "Boarman/Thrust.png",
+    "Boarman/Universal.png",
+    "Boarman/Walk.png",
+    "Head Overlays/Cast.png",
+    "Head Overlays/Hurt.png",
+    "Head Overlays/Slash.png",
+    "Head Overlays/Thrust.png",
+    "Head Overlays/Universal.png",
+    "Head Overlays/Walk.png"
+  ],
+  "source": "Uploaded by the owner on 2026-10-29"
+}

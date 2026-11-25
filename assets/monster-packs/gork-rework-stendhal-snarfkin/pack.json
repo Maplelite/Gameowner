@@ -1,0 +1,12 @@
+{
+  "name": "Gork Rework (Stendhal snarfkin)",
+  "url": "https://opengameart.org/content/gork-rework",
+  "artist": "Kemono, Jordan Irwin (AntumDeluge)",
+  "licence": "CC-BY-SA 3.0",
+  "creatures": [
+    "gork / snarfkin"
+  ],
+  "frame_size": "16x16, 16x24, 32x32, 32x48",
+  "directions": "4 (N/E/S/W and S/W/E/N)",
+  "animations": "idle (center frames), walking 12 frames (3 per direction)"
+}

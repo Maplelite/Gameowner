@@ -1,0 +1,12 @@
+{
+  "name": "Djinn (Stendhal)",
+  "url": "https://opengameart.org/content/djinn",
+  "artist": "Svetlana Kushnariova (Cabbit), Jordan Irwin (AntumDeluge)",
+  "licence": "CC-BY 4.0, CC-BY 3.0, OGA-BY 3.0",
+  "creatures": [
+    "djinn"
+  ],
+  "frame_size": "24x32 and 48x64 (scaled)",
+  "directions": "4 (N/E/S/W and S/W/E/N)",
+  "animations": "idle (center frames), walking/floating 12 frames (3 per direction)"
+}

@@ -1,0 +1,13 @@
+{
+  "title": "LPC cliffs/mountains with grass top and more!",
+  "url": "https://opengameart.org/content/lpc-cliffsmountains-with-grass-top-and-more",
+  "authors": ["Evert", "Lanea Zimmerman (Sharm)"],
+  "licenses": ["CC-BY-SA 3.0", "GPL 3.0"],
+  "files": [
+    "LPC_cliffs_grass.png",
+    "LPC_cliffs_ddirt_0.png",
+    "LPC_cliffs_snow_0.png",
+    "LPC_cliffs_sand.png"
+  ],
+  "attribution": "Based on the LPC base mountain and grass tiles by Lanea Zimmerman."
+}

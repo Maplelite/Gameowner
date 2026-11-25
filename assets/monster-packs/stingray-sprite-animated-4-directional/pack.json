@@ -1,0 +1,12 @@
+{
+  "name": "Stingray Sprite - animated 4-directional",
+  "url": "https://opengameart.org/content/stingray-sprite-animated-4-directional",
+  "artist": "Sevarihk (Aurora-Sprites)",
+  "licence": "CC-BY 4.0",
+  "creatures": [
+    "stingray"
+  ],
+  "frame_size": "unknown (not stated on page)",
+  "directions": "4",
+  "animations": "swim (4 frames per direction)"
+}

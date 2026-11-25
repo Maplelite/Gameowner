@@ -1,0 +1,14 @@
+{
+  "name": "Stendhal Death",
+  "url": "https://opengameart.org/content/stendhal-death",
+  "artist": "Kimmo Rundelin (kiheru)",
+  "licence": "CC-BY-SA 3.0 (or later)",
+  "creatures": [
+    "death / grim reaper",
+    "black death",
+    "golden death"
+  ],
+  "frame_size": "48x64 (death), 96x128 (black and golden)",
+  "directions": "4 (N/S/E/W)",
+  "animations": "3 frames per direction"
+}

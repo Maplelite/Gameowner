@@ -1,0 +1,12 @@
+{
+  "name": "[LPC] Goat",
+  "url": "https://opengameart.org/content/lpc-goat",
+  "artist": "bluecarrot16 (based on daneeklu's farm animals)",
+  "licence": "CC-BY 3.0, GPL 3.0, GPL 2.0",
+  "creatures": [
+    "goat"
+  ],
+  "frame_size": "unknown (not stated on page)",
+  "directions": "unknown (not stated on page)",
+  "animations": "unknown (not stated; companion to daneeklu's walk/eat set)"
+}

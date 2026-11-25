@@ -1,0 +1,12 @@
+{
+  "name": "Elder Skeleton (Stendhal)",
+  "url": "https://opengameart.org/content/elder-skeleton",
+  "artist": "Stephen Challener (Redshrike), artisticdude, Jordan Irwin (AntumDeluge)",
+  "licence": "CC-BY 3.0, OGA-BY 3.0",
+  "creatures": [
+    "elder skeleton"
+  ],
+  "frame_size": "48x64 (scaled)",
+  "directions": "4 (N/E/S/W and S/W/E/N)",
+  "animations": "idle (center frames), walking 12 frames (3 per direction)"
+}

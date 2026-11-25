@@ -1,0 +1,14 @@
+{
+  "name": "[LPC] Rat, Cat and Dog",
+  "url": "https://opengameart.org/content/lpc-rat-cat-and-dog",
+  "artist": "Tuomo Untinen (Reemax)",
+  "licence": "CC-BY 3.0, CC-BY-SA 3.0, GPL 3.0, GPL 2.0",
+  "creatures": [
+    "rat",
+    "cat (2)",
+    "dog"
+  ],
+  "frame_size": "unknown (tagged 32x32); 48x48 face picture included",
+  "directions": "4",
+  "animations": "movement (walk) in all four directions"
+}

@@ -1,0 +1,12 @@
+{
+  "name": "[LPC] Goblin",
+  "url": "https://opengameart.org/content/lpc-goblin",
+  "artist": "Stephen \"Redshrike\" Challener (graphic artist); William.Thompsonj (contributor)",
+  "licence": "CC-BY 4.0, CC-BY 3.0, GPL 3.0, GPL 2.0, OGA-BY 3.0",
+  "creatures": [
+    "goblin (with and without sword)"
+  ],
+  "frame_size": "unknown on description; a page comment cuts it on a 64x64 grid",
+  "directions": "unknown on description; a commenter's re-aligned sheet uses rear-left-front-right order",
+  "animations": "unknown on description (files goblin.png, goblinsword.png, sword.png, PSD); a comment mentions an attack animation"
+}

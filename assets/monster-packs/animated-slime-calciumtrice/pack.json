@@ -1,0 +1,12 @@
+{
+  "name": "Animated Slime (Calciumtrice)",
+  "url": "https://opengameart.org/content/animated-slime",
+  "artist": "Calciumtrice",
+  "licence": "CC-BY 3.0",
+  "creatures": [
+    "slime (4 colours)"
+  ],
+  "frame_size": "32x32, 10 frames per animation",
+  "directions": "not stated on page",
+  "animations": "idle, gesture, walk, attack, death"
+}

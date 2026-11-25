@@ -1,0 +1,12 @@
+{
+  "name": "Tiny Skelly (RPG Enemies Rework)",
+  "url": "https://opengameart.org/content/tiny-skelly-rpg-enemies-rework",
+  "artist": "Stephen Challener (Redshrike); resized by AntumDeluge (credit not required)",
+  "licence": "CC-BY 3.0, OGA-BY 3.0",
+  "creatures": [
+    "tiny skelly (small skeleton)"
+  ],
+  "frame_size": "16x18, 16x32, 24x32, 32x32, 48x64 (scaled)",
+  "directions": "4 (N/E/S/W and S/W/E/N)",
+  "animations": "idle (center frames), walking 12 frames (3 per direction)"
+}

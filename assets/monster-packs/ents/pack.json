@@ -1,0 +1,13 @@
+{
+  "name": "ents",
+  "url": "https://opengameart.org/content/ents",
+  "artist": "Matthew Ashworth (commissioned by macmanmatty)",
+  "licence": "CC-BY 4.0",
+  "creatures": [
+    "tree ent",
+    "plant / vine ent"
+  ],
+  "frame_size": "unknown (not stated on page)",
+  "directions": "4",
+  "animations": "walking, throwing; dying frames for the plant ent"
+}

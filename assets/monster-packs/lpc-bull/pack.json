@@ -1,0 +1,12 @@
+{
+  "name": "LPC bull",
+  "url": "https://opengameart.org/content/lpc-bull",
+  "artist": "Evert; cow by Daniel Eddeland; horns by Nila122",
+  "licence": "CC-BY-SA 3.0, GPL 3.0",
+  "creatures": [
+    "bull / ox"
+  ],
+  "frame_size": "unknown (not stated on page)",
+  "directions": "unknown (not stated on page)",
+  "animations": "walk, eat (with modified horn)"
+}

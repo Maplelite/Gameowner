@@ -1,0 +1,38 @@
+{
+  "title": "[LPC Revised] Fully Configured 4-Seasons Tilesets for Tiled Map Editor",
+  "url": "https://opengameart.org/content/lpc-revised-fully-configured-4-seasons-tilesets-for-tiled-map-editor",
+  "authors": [
+    "JaidynReiman",
+    "Eliza Wyatt (DeathsDarling)",
+    "Lanea Zimmerman (Sharm)",
+    "Stephen Challener (Redshrike)",
+    "Johannes Sjölund (Wulax)",
+    "bluecarrot16",
+    "BenCreating",
+    "Durrani",
+    "YuriNikolai",
+    "Craftpix.net 2D Game Assets"
+  ],
+  "licenses": [
+    "CC-BY 3.0",
+    "OGA-BY 3.0"
+  ],
+  "attribution": "JaidynReiman for compiling the assets from LPC Revised and configuring the Tiled Map Editor tilesets for it. Also created a winter version of the bushes with a simple palette recolor to make the collision easier to convert between seasons. Original LPC Revised (https://github.com/ElizaWy/LPC) asset contributors include Eliza Wyatt (DeathsDarling), Lanea Zimmerman (Sharm), Stephen Challener (Redshrike), Johannes Sjölund (Wulax), BlueCarrot16, BenCreating, Durrani, YuriNikolai and Craftpix.net 2D Game Assets. https://github.com/ElizaWy/LPC/blob/main/Credits.txt",
+  "creditFiles": [
+    "Credits-LPC-Revised.txt"
+  ],
+  "files": [
+    "Credits-LPC-Revised.txt",
+    "lpc-tileset-buildings.png",
+    "lpc-tileset-buildings.tsx",
+    "lpc-tileset-terrain-autumn-old.tsx",
+    "lpc-tileset-terrain-autumn.png",
+    "lpc-tileset-terrain-spring.png",
+    "lpc-tileset-terrain-spring.tsx",
+    "lpc-tileset-terrain-summer.png",
+    "lpc-tileset-terrain-summer.tsx",
+    "lpc-tileset-terrain-winter.png",
+    "lpc-tileset-terrain-winter.tsx"
+  ],
+  "source": "lpc-revised-exterior-tilesets.zip, uploaded by the owner on 2026-10-30 (with five of its images pasted in chat). The zip has no credit file; LPC Revised's own Credits.txt is added as Credits-LPC-Revised.txt."
+}

@@ -1,0 +1,41 @@
+{
+  "title": "Pixel Predator Plant Mob Character",
+  "url": "https://opengameart.org/content/pixel-predator-plant-mob-character",
+  "authors": [
+    "CraftPix.net 2D Game Assets"
+  ],
+  "licenses": [
+    "OGA-BY 3.0"
+  ],
+  "files": [
+    "Attack/Plant3_Attack_body.png",
+    "Attack/Plant3_Attack_full.png",
+    "Attack/Plant3_Attack_head.png",
+    "Attack/Plant3_Attack_shadow.png",
+    "Attack/Plant3_Attack_swing.png",
+    "Death/Plant3_Death_body.png",
+    "Death/Plant3_Death_brown.png",
+    "Death/Plant3_Death_full.png",
+    "Death/Plant3_Death_head.png",
+    "Death/Plant3_Death_shadow.png",
+    "Hurt/Plant3_Hurt_body.png",
+    "Hurt/Plant3_Hurt_full.png",
+    "Hurt/Plant3_Hurt_head.png",
+    "Hurt/Plant3_Hurt_red.png",
+    "Hurt/Plant3_Hurt_shadow.png",
+    "Idle/Plant3_Idle_body.png",
+    "Idle/Plant3_Idle_full.png",
+    "Idle/Plant3_Idle_head.png",
+    "Idle/Plant3_Idle_shadow.png",
+    "Run/Plant3_Run_body.png",
+    "Run/Plant3_Run_full.png",
+    "Run/Plant3_Run_head.png",
+    "Run/Plant3_Run_shadow.png",
+    "Walk/Plant3_Walk_body.png",
+    "Walk/Plant3_Walk_full.png",
+    "Walk/Plant3_Walk_head.png",
+    "Walk/Plant3_Walk_shadow.png"
+  ],
+  "source": "pixel_predator_plant_mob_character.zip, uploaded by the owner on 2026-10-30. Its coupon (an advert) and two web links were left out.",
+  "review": "Credited (OGA-BY 3.0, CraftPix.net), but it is not LPC art: CraftPix's own top-down style and frame layout (separate head, body and shadow strips per animation). The owner's rule is LPC art only; it moves to lpc-packs if the owner says to use it anyway."
+}

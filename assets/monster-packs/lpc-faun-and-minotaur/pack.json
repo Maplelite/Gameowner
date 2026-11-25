@@ -1,0 +1,13 @@
+{
+  "name": "LPC Faun and Minotaur",
+  "url": "https://opengameart.org/content/lpc-faun-and-minotaur",
+  "artist": "Evert; cow head by Daniel Eddeland (daneeklu); horns by Nila122; body by Stephen Challener (Redshrike); muscular body by Dalonedrau and ElizaWy",
+  "licence": "CC-BY-SA 3.0, GPL 3.0",
+  "creatures": [
+    "minotaur (normal and muscular body)",
+    "faun"
+  ],
+  "frame_size": "unknown (not stated; LPC character base)",
+  "directions": "unknown (not stated; LPC character base)",
+  "animations": "unknown in detail; page says both can use normal LPC weapons and shirts and mentions archery frames"
+}

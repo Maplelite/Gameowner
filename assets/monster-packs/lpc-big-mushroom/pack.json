@@ -1,0 +1,12 @@
+{
+  "name": "[LPC] Big Mushroom",
+  "url": "https://opengameart.org/content/lpc-big-mushroom",
+  "artist": "Ba\u015dto (adapted from AntumDeluge's Mushroom Houses)",
+  "licence": "CC-BY-SA 3.0, GPL 3.0",
+  "creatures": [
+    "mushroom monster (human-sized mob)"
+  ],
+  "frame_size": "unknown (human-sized per page)",
+  "directions": "unknown (not stated on page)",
+  "animations": "unknown (not stated on page)"
+}

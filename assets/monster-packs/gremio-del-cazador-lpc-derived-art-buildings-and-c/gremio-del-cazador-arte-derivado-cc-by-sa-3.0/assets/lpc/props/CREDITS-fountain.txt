@@ -1,0 +1,7 @@
+fountain.png — "[LPC] Water Fountain"
+https://opengameart.org/content/lpc-water-fountain
+Autores: Sharm (Lanea Zimmerman, diseño original), Curt (animación),
+William.Thompsonj (colaboración).
+Licencia: CC-BY 3.0
+2 frames de 64x96 (animación del agua), fondo transparente.
+Uso en el juego: la Fuente Milagrosa de la aldea (resurrección de héroes).

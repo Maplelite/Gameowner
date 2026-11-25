@@ -1,0 +1,12 @@
+{
+  "name": "Reorganised LPC rabbit",
+  "url": "https://opengameart.org/content/reorganised-lpc-rabbit",
+  "artist": "Stephen Challener (Redshrike), commissioned by Tebruno99; reorganised by Evert (no credit needed)",
+  "licence": "CC-BY 3.0, CC-BY-SA 3.0, OGA-BY 3.0",
+  "creatures": [
+    "rabbit / bunny"
+  ],
+  "frame_size": "unknown size; page says sprites are put on a regular grid, hop assumes 32 px movement per cycle",
+  "directions": "4, reordered to match standard LPC sprites",
+  "animations": "hop, grass-munching (from the original)"
+}

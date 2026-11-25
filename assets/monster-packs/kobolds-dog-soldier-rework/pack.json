@@ -1,0 +1,16 @@
+{
+  "name": "Kobolds (Dog Soldier Rework)",
+  "url": "https://opengameart.org/content/kobolds-dog-soldier-rework",
+  "artist": "yolkati, Svetlana Kushnariova (Cabbit), diamonddmgirl, Michael Williams (BizmasterStudios), GrumpyDiamond, Jordan Irwin (AntumDeluge)",
+  "licence": "CC-BY-SA 3.0",
+  "creatures": [
+    "kobold",
+    "soldier kobold",
+    "archer kobold",
+    "veteran kobold",
+    "leader kobold"
+  ],
+  "frame_size": "24x32, 48x64, 96x128",
+  "directions": "4 (N/E/S/W)",
+  "animations": "idle (center frames), walking 12 frames (3 per direction)"
+}

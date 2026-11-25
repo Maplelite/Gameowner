@@ -1,0 +1,13 @@
+{
+  "name": "Chest and Mimic",
+  "url": "https://opengameart.org/content/chest-and-mimic",
+  "artist": "Stephen Challener (Redshrike); edit by IndigoFenix (credit not required)",
+  "licence": "CC-BY 3.0, OGA-BY 3.0",
+  "creatures": [
+    "mimic",
+    "chest"
+  ],
+  "frame_size": "unknown (tagged 16x16)",
+  "directions": "4 (open-still frames added for each direction)",
+  "animations": "mimic frames, standing still while open, open empty chest"
+}

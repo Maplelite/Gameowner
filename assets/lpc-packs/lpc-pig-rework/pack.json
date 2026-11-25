@@ -1,0 +1,27 @@
+{
+  "title": "LPC Farm Animals: Pig (rework)",
+  "url": "https://opengameart.org/node/83210",
+  "authors": [
+    "Daniel Eddeland (daneeklu)",
+    "Jordan Irwin (AntumDeluge)"
+  ],
+  "licenses": [
+    "CC-BY 3.0"
+  ],
+  "creditFiles": [
+    "README.txt",
+    "sources.md"
+  ],
+  "files": [
+    "CHANGES.txt",
+    "LICENSE.txt",
+    "PNG/48x64/piglet.png",
+    "PNG/64x64/boar.png",
+    "PNG/64x64/pig.png",
+    "README.txt",
+    "preview.gif",
+    "preview.png",
+    "sources.md"
+  ],
+  "source": "Uploaded by the owner on 2026-10-29"
+}

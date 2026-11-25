@@ -1,0 +1,12 @@
+{
+  "name": "Ice Elemental (Wolfgang Wozniak)",
+  "url": "https://opengameart.org/content/ice-elemental",
+  "artist": "Wolfgang Wozniak (uploaded by Ouren)",
+  "licence": "CC-BY 3.0",
+  "creatures": [
+    "ice elemental"
+  ],
+  "frame_size": "unknown",
+  "directions": "unknown",
+  "animations": "walk, attack, dead"
+}

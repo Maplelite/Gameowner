@@ -1,0 +1,34 @@
+{
+  "title": "LPC Horses (rework)",
+  "url": "https://opengameart.org/node/77472",
+  "authors": [
+    "bluecarrot16",
+    "Jordan Irwin (AntumDeluge)"
+  ],
+  "licenses": [
+    "CC-BY-SA 3.0",
+    "OGA-BY 3.0",
+    "CC-BY 3.0",
+    "GPL 2.0",
+    "GPL 3.0"
+  ],
+  "creditFiles": [
+    "README.txt"
+  ],
+  "files": [
+    "CHANGES.txt",
+    "LICENSE.txt",
+    "PNG/48x64/horse-white.png",
+    "PNG/64x64/horse-brown.png",
+    "PNG/64x64/horse-white.png",
+    "PNG/64x64/unicorn.png",
+    "PNG/64x85/horse-brown.png",
+    "PNG/64x85/horse-fullsheet.png",
+    "PNG/64x85/horse-white.png",
+    "PNG/64x85/unicorn.png",
+    "README.txt",
+    "preview.gif",
+    "preview.png"
+  ],
+  "source": "Uploaded by the owner on 2026-10-29"
+}

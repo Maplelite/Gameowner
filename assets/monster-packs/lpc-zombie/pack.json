@@ -1,0 +1,12 @@
+{
+  "name": "[LPC] Zombie",
+  "url": "https://opengameart.org/content/lpc-zombie",
+  "artist": "Benjamin K. Smith (BenCreating), commissioned by castelonia; based on Redshrike's LPC male and wulax's thrust/shoot",
+  "licence": "CC-BY-SA 3.0, GPL 3.0",
+  "creatures": [
+    "zombie (+ damage overlays: bleeding eye, bloody arm, bloody mouth, exposed brain, exposed ribs)"
+  ],
+  "frame_size": "unknown (not stated; built on the LPC male base)",
+  "directions": "unknown (not stated; standard LPC sheets)",
+  "animations": "magic (spellcast), thrust, walk, swing (slash), shoot, hurt"
+}

@@ -1,0 +1,29 @@
+{
+  "title": "[LPC] Conifers",
+  "url": "https://opengameart.org/content/lpc-conifers",
+  "authors": [
+    "bluecarrot16",
+    "b_o",
+    "Lanea Zimmerman (Sharm)",
+    "Johann Charlot",
+    "Yar",
+    "Jetrel",
+    "Zabin",
+    "Hyptosis",
+    "Surt",
+    "KnoblePersona"
+  ],
+  "licenses": [
+    "CC-BY-SA 3.0",
+    "GPL 2.0",
+    "GPL 3.0"
+  ],
+  "creditFiles": [
+    "CREDITS-conifers.txt"
+  ],
+  "files": [
+    "CREDITS-conifers.txt",
+    "conifers.png"
+  ],
+  "source": "Uploaded by the owner on 2026-10-29"
+}

@@ -1,0 +1,21 @@
+{
+  "title": "LPC More Water Transitions",
+  "url": "https://opengameart.org/node/21367",
+  "authors": [
+    "billknye",
+    "caeles",
+    "Daniel Eddeland",
+    "Mark Weyer"
+  ],
+  "licenses": [
+    "GPL 3.0",
+    "CC-BY-SA 3.0"
+  ],
+  "attribution": "Based on the LPC terrain extension (deepwater.png, deepwater2.png by Daniel Eddeland 2012, modified by Mark Weyer).",
+  "files": [
+    "coldwaterdeepwater.png",
+    "coldwaterice.png",
+    "watercoldwater.png"
+  ],
+  "source": "Uploaded by the owner on 2026-10-29"
+}

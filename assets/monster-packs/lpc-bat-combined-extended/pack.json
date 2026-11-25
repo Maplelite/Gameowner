@@ -1,0 +1,12 @@
+{
+  "name": "[LPC] Bat combined/extended",
+  "url": "https://opengameart.org/content/lpc-bat-combinedextended",
+  "artist": "bagzie (original bat), bluecarrot16 (attack); tweaks by Evert (no credit needed)",
+  "licence": "OGA-BY 3.0",
+  "creatures": [
+    "bat"
+  ],
+  "frame_size": "32x32 grid",
+  "directions": "4 for flap/attack; death and idle are south-facing only",
+  "animations": "flap/move (4-frame), attack, death (falls down), idle (hanging upside down)"
+}

@@ -1,0 +1,13 @@
+{
+  "name": "[LPC] Medieval fantasy character sprites",
+  "url": "https://opengameart.org/content/lpc-medieval-fantasy-character-sprites",
+  "artist": "wulax (Johannes Sj\u00f6lund)",
+  "licence": "CC-BY-SA 3.0, GPL 3.0, OGA-BY 3.0",
+  "creatures": [
+    "skeleton (with bow animations)",
+    "combat dummy"
+  ],
+  "frame_size": "unknown (not stated on page)",
+  "directions": "unknown (not stated on page)",
+  "animations": "various; the expansion pack adds slash shield/longsword/rapier, a longer thrust spear, bow animations for the skeleton, and a combat dummy death"
+}

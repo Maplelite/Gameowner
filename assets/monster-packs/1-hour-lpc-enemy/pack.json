@@ -1,0 +1,12 @@
+{
+  "name": "1 Hour LPC Enemy",
+  "url": "https://opengameart.org/content/1-hour-lpc-enemy",
+  "artist": "Stephen Challener (Redshrike)",
+  "licence": "CC-BY 3.0, CC-BY-SA 3.0, GPL 3.0, GPL 2.0, OGA-BY 3.0",
+  "creatures": [
+    "flying critter / monster"
+  ],
+  "frame_size": "unknown (not stated on page)",
+  "directions": "unknown (not stated on page)",
+  "animations": "flying only"
+}

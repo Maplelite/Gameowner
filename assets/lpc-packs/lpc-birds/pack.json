@@ -1,0 +1,35 @@
+{
+  "title": "[LPC] Birds",
+  "url": "https://opengameart.org/content/lpc-birds",
+  "authors": [
+    "bluecarrot16"
+  ],
+  "licenses": [
+    "CC-BY 4.0",
+    "CC-BY 3.0",
+    "CC-BY-SA 4.0",
+    "CC-BY-SA 3.0",
+    "GPL 3.0",
+    "GPL 2.0",
+    "OGA-BY 3.0"
+  ],
+  "attribution": "\"[LPC] Birds\" by bluecarrot16, commissioned by castelonia. Please include a link back to this page on OpenGameArt. The cardinal uses colours from \"Winter Birds\" by Refuzzle (CC0).",
+  "files": [
+    "bird_1_bluejay.png",
+    "bird_1_brown.png",
+    "bird_1_red.png",
+    "bird_1_white.png",
+    "bird_1_white_crest.png",
+    "bird_2_black.png",
+    "bird_2_blue.png",
+    "bird_2_brown_1.png",
+    "bird_2_brown_2.png",
+    "bird_2_cardinal.png",
+    "bird_2_eagle.png",
+    "bird_2_red.png",
+    "bird_2_white.png",
+    "bird_3_robin_0.png",
+    "bird_3_sparrow.png"
+  ],
+  "source": "Fetched from the page with pnpm lpc:fetch on 2026-10-30: the owner pasted all 15 sheets in chat."
+}
