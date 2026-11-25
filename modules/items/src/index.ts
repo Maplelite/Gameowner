@@ -6,7 +6,7 @@ import { ItemFailure } from './errors.js';
 import { COSTUME_PRIORITY, ItemsService } from './items.js';
 import { collectionMessage, wardrobeMessage, wearCostume } from './messages.js';
 import { migrations, TABLES } from './migrations.js';
-import { SAMPLE_AMMO, SAMPLE_GRADES, SAMPLE_STRINGS } from './sample.js';
+import { SAMPLE_AMMO, SAMPLE_GRADES, SAMPLE_ITEMS, SAMPLE_STRINGS, SAMPLE_USES } from './sample.js';
 import { settingsSchema, type ItemSettings } from './settings.js';
 import { checkReferences } from './validate.js';
 
@@ -215,6 +215,22 @@ export default defineModule<ItemsApi>({
       for (const a of SAMPLE_AMMO) {
         const row = { ...a, name: `items.ammo.${a.key}` };
         await ctx.content.saveDraft(ammoTypes, ammoTypes.schema.parse(row), author);
+      }
+    }
+    if ((await ctx.content.drafts(useDefs)).length === 0) {
+      for (const use of SAMPLE_USES) {
+        await ctx.content.saveDraft(useDefs, useDefs.schema.parse(use), author);
+      }
+    }
+    // A new game's first items: real equipment and a potion, drawn from the character rig,
+    // so the bag, the ground and the character have something to show from the start.
+    if ((await ctx.content.drafts(itemDefs)).length === 0) {
+      for (const item of SAMPLE_ITEMS) {
+        await ctx.content.saveDraft(
+          itemDefs,
+          itemDefs.schema.parse({ ...item, value: item.value }),
+          author,
+        );
       }
     }
   },

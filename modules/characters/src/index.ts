@@ -996,6 +996,15 @@ export default defineModule<CharactersApi>({
         map_id: STARTER_MAP.id,
         x: STARTER_MAP.spawn.x,
         y: STARTER_MAP.spawn.y,
+        // A sword in hand and clothes on its back, so a new character can fight and be
+        // seen wearing the game's art; the potion and the shield go in the bag.
+        items: [
+          { item: '1', quantity: 1, equip: true },
+          { item: '4', quantity: 1 },
+          { item: '5', quantity: 1 },
+          { item: '6', quantity: 1 },
+          { item: '7', quantity: 5 },
+        ],
       }),
       { author: 'seed' },
     );

@@ -19,6 +19,7 @@ import { MobSight } from './info.js';
 import { announce, bossBar, bossShout, mobInfo } from './messages.js';
 import { migrations, TABLES } from './migrations.js';
 import { MobsService, type MobsState } from './mobs.js';
+import { SAMPLE_MOBS, SAMPLE_SPAWNERS, SAMPLE_STRINGS } from './sample.js';
 import { settingsSchema, type MobsSettings } from './settings.js';
 
 export {
@@ -89,6 +90,7 @@ const STRINGS: Record<string, string> = {
   'mobs.boss.phase': 'Phase {phase} of {phases}',
   'mobs.boss.enrage': 'Enrage in {time}',
   'mobs.boss.enraged': 'Enraged',
+  ...SAMPLE_STRINGS,
 };
 
 /** Up to this many monsters at once from a command or an effect. */
@@ -444,6 +446,21 @@ export default defineModule<MobsApi, MobsState>({
 
   serialize: (ctx) => runtimeOf(ctx).service.serialize(),
   restore: (ctx, state) => runtimeOf(ctx).service.takeOver(state),
+
+  /**
+   * A new game gets the sample monsters and where they stand on the starter map (drawn on
+   * the character rig, so they need no other art), unless the game wrote its own.
+   */
+  async seed(ctx) {
+    const author = { author: 'seed' };
+    if ((await ctx.content.drafts(mobDefs)).length > 0) return;
+    for (const mob of SAMPLE_MOBS) {
+      await ctx.content.saveDraft(mobDefs, mobDefs.schema.parse(mob), author);
+    }
+    for (const spawner of SAMPLE_SPAWNERS) {
+      await ctx.content.saveDraft(spawners, spawners.schema.parse(spawner), author);
+    }
+  },
 
   async start(ctx) {
     const runtime = runtimeOf(ctx);
