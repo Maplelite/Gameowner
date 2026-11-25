@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import {
   bodyAt,
   groundBetween,
+  starterPlatformerMap,
+  STARTER_LEVEL_SPAWN,
   jumpArc,
   newBody,
   ropeNear,
@@ -266,5 +268,42 @@ describe('platformer movement', () => {
     expect(down.z).toBe(100);
     expect(down.rope).toBeNull();
     expect(down.grounded).toBe(true);
+  });
+});
+
+describe('starter level', () => {
+  it('spawns a body standing on the ground', () => {
+    const map = starterPlatformerMap();
+    expect(supportAt(map, STARTER_LEVEL_SPAWN.x, STARTER_LEVEL_SPAWN.z)?.z).toBe(
+      STARTER_LEVEL_SPAWN.z,
+    );
+    expect(bodyAt(map, STARTER_LEVEL_SPAWN.x, STARTER_LEVEL_SPAWN.z).grounded).toBe(true);
+  });
+
+  it('puts the first ledge within one jump of the ground', () => {
+    const map = starterPlatformerMap();
+    const ledge = map.footholds.find((f) => f.id === 3)!;
+    const reach = jumpArc().height;
+    expect(ledge.z1 - STARTER_LEVEL_SPAWN.z).toBeLessThanOrEqual(reach);
+    expect(ledge.z1 - STARTER_LEVEL_SPAWN.z).toBeGreaterThan(reach * 0.8);
+  });
+
+  it('is traversable: a jump from the ground lands on the ledge', () => {
+    const map = starterPlatformerMap();
+    const start = bodyAt(map, 250, STARTER_LEVEL_SPAWN.z);
+    const { body } = run(map, start, { ...WALK, moveX: 1, jump: true }, 90);
+    expect(body.z).toBe(420);
+    expect(body.grounded).toBe(true);
+  });
+
+  it('has one of everything the physics does: a plate, a rope and a wall', () => {
+    const map = starterPlatformerMap();
+    expect(map.footholds.some((f) => f.oneWay)).toBe(true);
+    expect(map.footholds.some((f) => f.x1 === f.x2)).toBe(true);
+    expect(map.ropes.length).toBeGreaterThan(0);
+    const rope = map.ropes[0]!;
+    expect(ropeNear(map, rope.x + 2, (rope.z1 + rope.z2) / 2, 12)?.id).toBe(rope.id);
+    expect(wallBetween(map, 1090, 1110, 400)).toBe(true);
+    expect(wallBetween(map, 1090, 1110, 600)).toBe(false);
   });
 });
