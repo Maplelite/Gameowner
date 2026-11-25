@@ -1,8 +1,0 @@
-{
-  "key": "bird-2-cardinal",
-  "file": "lpc-packs/lpc-birds/bird_2_cardinal.png",
-  "pack": "lpc-packs/lpc-birds",
-  "frame": [32, 32],
-  "rows": { "left": 4, "up": 5, "down": 6, "right": 7 },
-  "walk": { "from": 0, "count": 3 }
-}

@@ -18,7 +18,6 @@ export * from './art/object-atlas.js';
 export * from './art/sprite-def.js';
 export * from './art/mob-look.js';
 export * from './art/effect-names.js';
-export * from './art/monster-art.js';
 export * from './ui/quest-arrow.js';
 export * from './ui/item-icon.js';
 export * from './ui/layout.js';

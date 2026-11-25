@@ -1,8 +1,0 @@
-{
-  "key": "horse-white",
-  "file": "lpc-packs/lpc-horses-rework/PNG/64x85/horse-white.png",
-  "pack": "lpc-packs/lpc-horses-rework",
-  "frame": [64, 85],
-  "rows": { "up": 0, "right": 1, "down": 2, "left": 3 },
-  "walk": { "from": 0, "count": 3 }
-}

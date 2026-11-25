@@ -1,8 +1,0 @@
-{
-  "key": "fox-woods",
-  "file": "lpc-packs/lpc-animals-2022/lpc animals 2022 v1.1/individual creature spritesheets/fox, woods.png",
-  "pack": "lpc-packs/lpc-animals-2022",
-  "frame": [64, 64],
-  "rows": { "down": 0, "right": 1, "left": 2, "up": 3 },
-  "walk": { "from": 0, "count": 4 }
-}

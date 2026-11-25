@@ -278,9 +278,6 @@ async function copySources(appDir) {
   for (const art of [
     'packages/client-web/public/assets/lpc-objects',
     'packages/client-web/public/assets/lpc-effects',
-    // The first island (OG4): its objects and its terrain tiles.
-    'packages/client-web/public/assets/opening-objects/isle',
-    'packages/client-web/public/assets/opening-tiles/terrain-v7',
   ]) {
     await cp(join(root, art), join(appDir, art), { recursive: true });
   }

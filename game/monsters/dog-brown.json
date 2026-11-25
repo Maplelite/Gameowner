@@ -1,9 +1,0 @@
-{
-  "key": "dog-brown",
-  "file": "lpc-packs/lpc-cats-and-dogs/dog_2.png",
-  "pack": "lpc-packs/lpc-cats-and-dogs",
-  "frame": [32, 32],
-  "origin": [128, 0],
-  "rows": { "right": 0, "up": 1, "down": 2, "left": 3 },
-  "walk": { "from": 0, "count": 3 }
-}

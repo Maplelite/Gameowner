@@ -1,8 +1,0 @@
-{
-  "key": "bird-2-black-flying",
-  "file": "lpc-packs/lpc-birds/bird_2_black.png",
-  "pack": "lpc-packs/lpc-birds",
-  "frame": [32, 32],
-  "rows": { "left": 0, "up": 1, "down": 2, "right": 3 },
-  "walk": { "from": 0, "count": 3 }
-}

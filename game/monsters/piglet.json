@@ -1,8 +1,0 @@
-{
-  "key": "piglet",
-  "file": "lpc-packs/lpc-pig-rework/PNG/48x64/piglet.png",
-  "pack": "lpc-packs/lpc-pig-rework",
-  "frame": [48, 64],
-  "rows": { "up": 0, "right": 1, "down": 2, "left": 3 },
-  "walk": { "from": 0, "count": 3 }
-}

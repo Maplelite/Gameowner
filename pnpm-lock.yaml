@@ -44,9 +44,6 @@ importers:
       '@mmorpg/module-crafting':
         specifier: workspace:*
         version: link:modules/crafting
-      '@mmorpg/module-demo-world':
-        specifier: workspace:*
-        version: link:modules/demo-world
       '@mmorpg/module-dungeons':
         specifier: workspace:*
         version: link:modules/dungeons
@@ -80,9 +77,6 @@ importers:
       '@mmorpg/module-npcs':
         specifier: workspace:*
         version: link:modules/npcs
-      '@mmorpg/module-opening':
-        specifier: workspace:*
-        version: link:modules/opening
       '@mmorpg/module-p2d':
         specifier: workspace:*
         version: link:modules/p2d
@@ -425,70 +419,6 @@ importers:
       '@mmorpg/module-status-effects':
         specifier: workspace:*
         version: link:../status-effects
-
-  modules/demo-world:
-    dependencies:
-      '@mmorpg/module-characters':
-        specifier: workspace:*
-        version: link:../characters
-      '@mmorpg/module-classes':
-        specifier: workspace:*
-        version: link:../classes
-      '@mmorpg/module-combat':
-        specifier: workspace:*
-        version: link:../combat
-      '@mmorpg/module-core-world':
-        specifier: workspace:*
-        version: link:../core-world
-      '@mmorpg/module-hints':
-        specifier: workspace:*
-        version: link:../hints
-      '@mmorpg/module-inventory':
-        specifier: workspace:*
-        version: link:../inventory
-      '@mmorpg/module-items':
-        specifier: workspace:*
-        version: link:../items
-      '@mmorpg/module-loot':
-        specifier: workspace:*
-        version: link:../loot
-      '@mmorpg/module-mobs':
-        specifier: workspace:*
-        version: link:../mobs
-      '@mmorpg/module-skills':
-        specifier: workspace:*
-        version: link:../skills
-      '@mmorpg/module-status-effects':
-        specifier: workspace:*
-        version: link:../status-effects
-      '@mmorpg/sdk':
-        specifier: workspace:*
-        version: link:../../packages/sdk
-    devDependencies:
-      '@mmorpg/client-core':
-        specifier: workspace:*
-        version: link:../../packages/client-core
-      '@mmorpg/module-accounts':
-        specifier: workspace:*
-        version: link:../accounts
-      '@mmorpg/module-movement':
-        specifier: workspace:*
-        version: link:../movement
-      '@mmorpg/module-p2d':
-        specifier: workspace:*
-        version: link:../p2d
-      '@mmorpg/module-paperdoll':
-        specifier: workspace:*
-        version: link:../paperdoll
-      '@mmorpg/module-sessions':
-        specifier: workspace:*
-        version: link:../sessions
-      '@mmorpg/module-summons':
-        specifier: workspace:*
-        version: link:../summons
-      '@mmorpg/module-targeting':
-        specifier: workspace:*
-        version: link:../targeting
 
   modules/dungeons:
     dependencies:
@@ -1139,109 +1069,6 @@ importers:
         specifier: workspace:*
         version: link:../sessions
 
-  modules/opening:
-    dependencies:
-      '@mmorpg/module-cash-shop':
-        specifier: workspace:*
-        version: link:../cash-shop
-      '@mmorpg/module-characters':
-        specifier: workspace:*
-        version: link:../characters
-      '@mmorpg/module-classes':
-        specifier: workspace:*
-        version: link:../classes
-      '@mmorpg/module-combat':
-        specifier: workspace:*
-        version: link:../combat
-      '@mmorpg/module-core-world':
-        specifier: workspace:*
-        version: link:../core-world
-      '@mmorpg/module-crafting':
-        specifier: workspace:*
-        version: link:../crafting
-      '@mmorpg/module-dungeons':
-        specifier: workspace:*
-        version: link:../dungeons
-      '@mmorpg/module-events':
-        specifier: workspace:*
-        version: link:../events
-      '@mmorpg/module-factions':
-        specifier: workspace:*
-        version: link:../factions
-      '@mmorpg/module-hot-time':
-        specifier: workspace:*
-        version: link:../hot-time
-      '@mmorpg/module-inventory':
-        specifier: workspace:*
-        version: link:../inventory
-      '@mmorpg/module-items':
-        specifier: workspace:*
-        version: link:../items
-      '@mmorpg/module-loot':
-        specifier: workspace:*
-        version: link:../loot
-      '@mmorpg/module-mail':
-        specifier: workspace:*
-        version: link:../mail
-      '@mmorpg/module-mobs':
-        specifier: workspace:*
-        version: link:../mobs
-      '@mmorpg/module-npcs':
-        specifier: workspace:*
-        version: link:../npcs
-      '@mmorpg/module-pets':
-        specifier: workspace:*
-        version: link:../pets
-      '@mmorpg/module-quests':
-        specifier: workspace:*
-        version: link:../quests
-      '@mmorpg/module-season-pass':
-        specifier: workspace:*
-        version: link:../season-pass
-      '@mmorpg/module-shops':
-        specifier: workspace:*
-        version: link:../shops
-      '@mmorpg/module-skills':
-        specifier: workspace:*
-        version: link:../skills
-      '@mmorpg/module-status-effects':
-        specifier: workspace:*
-        version: link:../status-effects
-      '@mmorpg/module-summons':
-        specifier: workspace:*
-        version: link:../summons
-      '@mmorpg/module-titles':
-        specifier: workspace:*
-        version: link:../titles
-      '@mmorpg/module-travel':
-        specifier: workspace:*
-        version: link:../travel
-      '@mmorpg/sdk':
-        specifier: workspace:*
-        version: link:../../packages/sdk
-    devDependencies:
-      '@mmorpg/client-core':
-        specifier: workspace:*
-        version: link:../../packages/client-core
-      '@mmorpg/module-accounts':
-        specifier: workspace:*
-        version: link:../accounts
-      '@mmorpg/module-movement':
-        specifier: workspace:*
-        version: link:../movement
-      '@mmorpg/module-p2d':
-        specifier: workspace:*
-        version: link:../p2d
-      '@mmorpg/module-paperdoll':
-        specifier: workspace:*
-        version: link:../paperdoll
-      '@mmorpg/module-sessions':
-        specifier: workspace:*
-        version: link:../sessions
-      '@mmorpg/module-targeting':
-        specifier: workspace:*
-        version: link:../targeting
-
   modules/p2d:
     dependencies:
       '@mmorpg/sdk':
@@ -1327,6 +1154,43 @@ importers:
       '@mmorpg/module-status-effects':
         specifier: workspace:*
         version: link:../status-effects
+
+  modules/pets:
+    dependencies:
+      '@mmorpg/module-characters':
+        specifier: workspace:*
+        version: link:../characters
+      '@mmorpg/module-combat':
+        specifier: workspace:*
+        version: link:../combat
+      '@mmorpg/module-core-world':
+        specifier: workspace:*
+        version: link:../core-world
+      '@mmorpg/module-inventory':
+        specifier: workspace:*
+        version: link:../inventory
+      '@mmorpg/module-items':
+        specifier: workspace:*
+        version: link:../items
+      '@mmorpg/module-loot':
+        specifier: workspace:*
+        version: link:../loot
+      '@mmorpg/module-status-effects':
+        specifier: workspace:*
+        version: link:../status-effects
+      '@mmorpg/module-summons':
+        specifier: workspace:*
+        version: link:../summons
+      '@mmorpg/module-targeting':
+        specifier: workspace:*
+        version: link:../targeting
+      '@mmorpg/sdk':
+        specifier: workspace:*
+        version: link:../../packages/sdk
+    devDependencies:
+      '@mmorpg/client-core':
+        specifier: workspace:*
+        version: link:../../packages/client-core
 
   modules/players:
     dependencies:
@@ -1812,43 +1676,6 @@ importers:
         specifier: workspace:*
         version: link:../../packages/sdk
 
-  modules/pets:
-    dependencies:
-      '@mmorpg/module-characters':
-        specifier: workspace:*
-        version: link:../characters
-      '@mmorpg/module-combat':
-        specifier: workspace:*
-        version: link:../combat
-      '@mmorpg/module-core-world':
-        specifier: workspace:*
-        version: link:../core-world
-      '@mmorpg/module-inventory':
-        specifier: workspace:*
-        version: link:../inventory
-      '@mmorpg/module-items':
-        specifier: workspace:*
-        version: link:../items
-      '@mmorpg/module-loot':
-        specifier: workspace:*
-        version: link:../loot
-      '@mmorpg/module-status-effects':
-        specifier: workspace:*
-        version: link:../status-effects
-      '@mmorpg/module-summons':
-        specifier: workspace:*
-        version: link:../summons
-      '@mmorpg/module-targeting':
-        specifier: workspace:*
-        version: link:../targeting
-      '@mmorpg/sdk':
-        specifier: workspace:*
-        version: link:../../packages/sdk
-    devDependencies:
-      '@mmorpg/client-core':
-        specifier: workspace:*
-        version: link:../../packages/client-core
-
   modules/wanted:
     dependencies:
       '@mmorpg/module-characters':
@@ -1988,6 +1815,9 @@ importers:
       '@mmorpg/module-parties':
         specifier: workspace:*
         version: link:../../modules/parties
+      '@mmorpg/module-pets':
+        specifier: workspace:*
+        version: link:../../modules/pets
       '@mmorpg/module-players':
         specifier: workspace:*
         version: link:../../modules/players
@@ -2027,9 +1857,6 @@ importers:
       '@mmorpg/module-trade':
         specifier: workspace:*
         version: link:../../modules/trade
-      '@mmorpg/module-pets':
-        specifier: workspace:*
-        version: link:../../modules/pets
       '@mmorpg/module-wanted':
         specifier: workspace:*
         version: link:../../modules/wanted

@@ -1,2 +1,0 @@
-- Create outfits.
-- Edit outfit for female chef.
