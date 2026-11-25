@@ -2,19 +2,19 @@
 
 Every engine row of docs/PLAN.md once (the test game rows O, K, G and J are left out), weighted by size: 1 small (one rule, one screen fix), 3 medium (one feature or editor panel), 8 large (a whole system), 20 foundational (the kernel, accounts, the editor shell, the server app). Hub and website rows count at most medium, since they build on accounts, the server app and the website that exist (payments stay large); umbrella rows split into parts (H5, H6, H7, H8) count through their parts only. Sizes are estimates; a row in progress counts the share merged. Made by tools/progress/report.py.
 
-**Basic completion: 83% of the work** (595 of 718 points). Without the creator hub: 83%. By plain row count: 149 of 191 rows (78%).
+**Basic completion: 82% of the work** (568 of 691 points). Without the creator hub: 82%. By plain row count: 142 of 184 rows (77%).
 
 ## By area
 
 | Area | Rows done | Work done | Share of all work |
 |---|---|---|---|
-| Editor | 27 of 35 | 81% | 19% |
+| Editor | 27 of 35 | 81% | 20% |
 | Engine server | 23 of 24 | 98% | 19% |
 | Combat and skills | 19 of 21 | 93% | 12% |
-| Game client | 22 of 28 | 90% | 10% |
-| Items and economy | 11 of 14 | 76% | 9% |
-| Social and world | 9 of 13 | 69% | 9% |
-| Art and rendering | 19 of 20 | 95% | 9% |
+| Items and economy | 11 of 14 | 76% | 10% |
+| Game client | 20 of 26 | 90% | 9% |
+| Social and world | 8 of 12 | 64% | 8% |
+| Art and rendering | 15 of 16 | 94% | 7% |
 | Server app and hosting | 6 of 12 | 63% | 6% |
 | Tests and tooling | 4 of 8 | 33% | 3% |
 | Creator hub | 5 of 6 | 83% | 3% |
@@ -25,7 +25,7 @@ Every engine row of docs/PLAN.md once (the test game rows O, K, G and J are left
 
 | Row | What | Size | Done | Adds when finished |
 |---|---|---|---|---|
-| B7.7 | Guilds with symbol editor (part 1 of 11 in fix round) | 8 | 8% | 1.0% |
+| B7.7 | Guilds with symbol editor (part 1 of 11 in fix round) | 8 | 8% | 1.1% |
 | B8.2 | PvP zones module (part 1 of 7 in fix round) | 8 | 12% | 1.0% |
 | B8.9 | Admin branch work (built, waiting for review) | 3 | 75% | 0.1% |
 | B8.10 | Load test and performance (built, waiting for review) | 3 | 75% | 0.1% |
@@ -66,19 +66,19 @@ In the order of docs/PLAN.md; "Adds" is how much the total rises when the row is
 |---|---|---|---|
 | B5.4f | Skill learned switch | 1 | 0.1% |
 
+### Items and economy
+
+| Row | What | Size | Adds |
+|---|---|---|---|
+| B7.6 | Trade with crash tests | 8 | 1.2% |
+| B7.11 | Cash shop | 8 | 1.2% |
+
 ### Game client
 
 | Row | What | Size | Adds |
 |---|---|---|---|
 | B7.12 | Player windows II | 3 | 0.4% |
 | B5.9i | PC HUD like touch | 3 | 0.4% |
-
-### Items and economy
-
-| Row | What | Size | Adds |
-|---|---|---|---|
-| B7.6 | Trade with crash tests | 8 | 1.1% |
-| B7.11 | Cash shop | 8 | 1.1% |
 
 ### Social and world
 
@@ -110,7 +110,7 @@ In the order of docs/PLAN.md; "Adds" is how much the total rises when the row is
 |---|---|---|---|
 | B6.11 | Items acceptance test | 1 | 0.1% |
 | B9.2 | Documentation | 3 | 0.4% |
-| A1 | The hard look review | 8 | 1.1% |
+| A1 | The hard look review | 8 | 1.2% |
 
 ### Creator hub
 
@@ -129,7 +129,7 @@ In the order of docs/PLAN.md; "Adds" is how much the total rises when the row is
 
 ## Extra, after basic completion (not counted above)
 
-Owner, 12 November: "Our goal is to reach basic completion- the extra stuff is on top of that." 53 rows, 1% done.
+Owner, 12 November: "Our goal is to reach basic completion- the extra stuff is on top of that." 48 rows, 1% done.
 
 | Row | What | Size | Done |
 |---|---|---|---|
@@ -169,18 +169,13 @@ Owner, 12 November: "Our goal is to reach basic completion- the extra stuff is o
 | B11.1 | Android build of the game | 8 | 0% |
 | W2 | website admin suite and its own editor | 3 | 0% |
 | W1 | the full engine website (W1a, the showcase, is basic) | 3 | 0% |
-| H3 | editor desktop app | 8 | 0% |
 | E5 | where-used links | 3 | 0% |
 | E6 | test button on screens | 3 | 0% |
 | E7 | duplicate and bulk edit | 1 | 0% |
 | E9 | search across everything | 3 | 0% |
 | E10 | shortcuts and autosaved drafts | 1 | 0% |
 | E20 | font upload and choice | 3 | 0% |
-| B6.10d | resources from maps | 3 | 0% |
-| B6.10e | profession skill trees | 3 | 0% |
 | B8.15 | channels | 3 | 0% |
-| B7.14 | housing | 8 | 0% |
-| B7.15 | marriage | 3 | 0% |
 | W0z | developer help section (the docs, B9.2, are basic) | 3 | 0% |
 | B5.1d | editable hit reactions and an effect maker | 3 | 0% |
 | E16 | moving objects | 3 | 0% |
@@ -201,21 +196,21 @@ B0.1 Server kernel and SDK, B0.4 SDK standard events catalog, B0.5 Scripted comm
 
 B5.1b MapleStory damage rules, B5.1c Hit reactions, B5.4d Skill master levels, B5.4c Skill kinds III, B5.1 Combat I, B5.2 Projectiles and ground zones, B5.3 Status effects module, B5.4 Skills module, B5.4b Skill cast pipeline, B5.5 Targeting module, B5.6 Mobs module, B5.6c Monster aggro areas, B5.8 Summons module, B5.11 Class kit, B5.12 Class bars, B5.13 Healer kit, B8.4 Bosses, B5.1e Weapon-based damage, B5.5b Targeting rules fix.
 
-### Game client (22 rows)
-
-B2.1 Client web shell, B2.19 Frame rate setting, B3.12 Character select and creation, B3.14 Portals in play, B3.10b Loading and rejoining, B2.19b Settings window, B2.19c Settings window tabs, B5.9 Death respawn and HUD, B5.9b Combat on screen, B5.9g Controller support, B5.9h Phone HUD match, B5.9c Touch controls, B5.4e Skill window, B5.9d Phone HUD layout, B5.9e Draggable windows, B6.12 Player windows I, B7.6b Name tags and player menu, B8.19 Quest arrow, B9.3 Installable phone apps, B9.3b Switching between installed apps, B3.10c Automatic updates, B5.1f Real crit chance shown.
-
 ### Items and economy (11 rows)
 
 B5.7 Loot module, B5.7b Kill rewards, B5.7c Level-gap EXP setting, B6.1 Items module, B6.2 Inventory module, B6.3 Item use and ammo, B6.3b Item services, B6.4 Mail module, B6.5 Enhancement module, B6.7 Shops module, B6.10 Crafting module.
 
-### Social and world (9 rows)
+### Game client (20 rows)
 
-B6.6 NPCs module, B7.1 Quests module, B7.1b NPC conditions and roles, B7.2 Dungeons module, B7.3 Chat module, B7.4 Friends module, B7.5 Parties module, B7.5b Party EXP share setting, B8.1 Factions module.
+B2.1 Client web shell, B2.19 Frame rate setting, B3.12 Character select and creation, B3.14 Portals in play, B3.10b Loading and rejoining, B2.19b Settings window, B2.19c Settings window tabs, B5.9 Death respawn and HUD, B5.9b Combat on screen, B5.9g Controller support, B5.9h Phone HUD match, B5.9c Touch controls, B5.4e Skill window, B5.9d Phone HUD layout, B5.9e Draggable windows, B6.12 Player windows I, B7.6b Name tags and player menu, B8.19 Quest arrow, B3.10c Automatic updates, B5.1f Real crit chance shown.
 
-### Art and rendering (19 rows)
+### Social and world (8 rows)
 
-B2.2 Map data format, B2.3 Render camera and zoom, B2.4 Chunked tile meshes, B2.5 Placeholder art generator, B2.6 Sprites and objects rendering, B2.7 Paper-doll baking atlas, B2.9 Tilt-shift depth of field, B2.10 LPC character importer, B2.11 LPC tiles and catalogue, B2.12 LPC oversize attack sheets, B2.13 LPC props and trees, B2.14 LPC idle and run, B2.15 Weapon display rules, B2.16 LPC art only, B2.16b Whole LPC character generator, B2.17 World atmosphere effects, B2.18 Buildings with sloped roofs, B2.20 LPC monster parts, B3.13 Paper-doll looks II.
+B6.6 NPCs module, B7.1 Quests module, B7.1b NPC conditions and roles, B7.2 Dungeons module, B7.3 Chat module, B7.4 Friends module, B7.5 Parties module, B7.5b Party EXP share setting.
+
+### Art and rendering (15 rows)
+
+B2.2 Map data format, B2.3 Render camera and zoom, B2.4 Chunked tile meshes, B2.5 Placeholder art generator, B2.6 Sprites and objects rendering, B2.7 Paper-doll baking atlas, B2.10 LPC character importer, B2.11 LPC tiles and catalogue, B2.12 LPC oversize attack sheets, B2.13 LPC props and trees, B2.14 LPC idle and run, B2.15 Weapon display rules, B2.16 LPC art only, B2.20 LPC monster parts, B3.13 Paper-doll looks II.
 
 ### Server app and hosting (6 rows)
 

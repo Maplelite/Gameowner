@@ -350,6 +350,11 @@ backups. Factions are the one thing dropped from the design (24 November). All o
    `modules.json`, and the cut rows are dropped from the plan.
 9. Which modules launch on: the built extras (pets, cash shop, crafting, season pass, titles, hot
    time) can all go off, and only factions has to. **Open.**
+10. The H and W rows: section 6 cuts them all (hub, hosting, website), but `docs/PLAN.md`'s own
+    "now" list puts W0y (the game's own website) and H10c (the editor usable on a phone) next, and
+    the real-Android-app requirement leans on the same family. Until the owner names which stay,
+    only the rows section 6 names outright are marked `[-]`, and the H and W rows keep counting.
+    **Open.**
 
 ## 9. Next action
 
@@ -360,7 +365,13 @@ lane feel, porting the tests) can proceed, because it needs no MapleStory number
 
 82.9% counts rows this plan now cuts (hub, website, factions, sieges, housing, LPC art) and rows
 that must be redone for the side view. The cuts were approved on 25 November (`factions` and
-`wanted` off, `crafting` and `dungeons` kept), so the re-baseline can run over the kept rows. It is no longer a useful headline. The honest split after
+`wanted` off, `crafting` and `dungeons` kept), and the re-baseline has run: **82.2% (568 of 691
+points, 142 of 184 rows)**. Most of the cuts never counted, because sieges, housing, the layout and
+particle editors, Tauri, achievements and the Discord/site rows already sat in `extra.json`
+("extra, after basic completion"). The seven counted rows that did move were `factions`, the two
+PWA app rows, tilt-shift, the LPC generator, atmosphere and sloped roofs: marked `[-]` in
+`docs/PLAN.md`, which is the marker the report already skips. The H and W rows are not marked
+yet (decision 10). It is no longer a useful headline. The honest split after
 this audit is: engine and editor largely built, game content at the sample stage. After the cuts are
 approved, re-run `tools/progress/report.py` over the kept rows only, and track the pivot ladder
 (P0-P8) beside it, because every step on that ladder needs content that does not exist yet.
