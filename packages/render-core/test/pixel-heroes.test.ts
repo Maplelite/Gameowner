@@ -10,7 +10,7 @@ import {
   PACK_FRAMES,
   PIXEL_HEROES_PRESET,
   PaperdollBaker,
-  Raster,
+  type Raster,
   type AtlasUploader,
   type Look,
   type PixelHeroesManifest,
