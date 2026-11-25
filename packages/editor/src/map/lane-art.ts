@@ -10,8 +10,8 @@ import {
 /**
  * The tile sheet the lane is drawn with, in the editor: one image that both the 2D lane view
  * cuts cells out of and the 3D preview puts on a texture. It is the same fourSeasons sheet the
- * game draws with (`pnpm tiles:build` writes it into the editor too), so the ground being
- * painted is the ground the player will see.
+ * game draws with, read from the site root, so the ground being painted is the ground the
+ * player will see.
  */
 export interface LaneSheet {
   image: HTMLImageElement;

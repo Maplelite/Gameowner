@@ -1,8 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { FOURSEASONS_CELLS, FOURSEASONS_ATLAS, laneArt } from '@mmorpg/render-core';
-import { skyLayers } from '../src/render/lane-art.js';
+import { FOURSEASONS_CELLS, FOURSEASONS_ATLAS, laneArt, skyLayers } from '@mmorpg/render-core';
 
-describe('the lane’s art in the client', () => {
+describe('the lane’s art and sky', () => {
   it('turns a map’s sky into layers the side view scrolls', () => {
     const sky = skyLayers([
       { color: '#8fb8d8', parallax: 0.02, distance: 0 },

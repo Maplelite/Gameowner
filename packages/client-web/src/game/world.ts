@@ -1,5 +1,4 @@
 import { setSceneWeather, setWeather, type WeatherData } from '../ui/Weather.js';
-import { skyLayers } from '../render/lane-art.js';
 import * as THREE from 'three';
 import { useUi } from '../store.js';
 import {
@@ -29,6 +28,8 @@ import {
   type SheetDef,
   type SpritePreset,
   type SpriteTint,
+  skyLayers,
+  type BackgroundLayer,
   type SideMapView,
   type Tileset,
 } from '@mmorpg/render-core';
@@ -367,7 +368,7 @@ export class LiveWorld implements WorldRunner {
    */
   private sideLevel: PlatformerMap = starterPlatformerMap();
   /** The map's sky, furthest layer first; undefined for the side view's own default sky. */
-  private sideBackground: { color: number; parallax: number; distance: number }[] | undefined;
+  private sideBackground: BackgroundLayer[] | undefined;
   /** The map behind the menus (core-world's title map), while it is the one on screen. */
   private titleScene: { mapId: number; width: number; height: number } | undefined;
   private title: Screens['title'] = null;
@@ -1662,7 +1663,7 @@ export class LiveWorld implements WorldRunner {
     const { stage } = this.deps;
     this.textures.push(...scene.textures);
     // The level's side view: the only view the client draws, its footholds the ground.
-    stage.setSideView(this.sideLevel, undefined, this.sideBackground);
+    stage.setSideView(this.sideLevel, this.sideBackground);
     this.placeObjects(scene);
     this.portals = withPortals ? (scene.payload.portals ?? []) : [];
     this.portalLayer = new PortalLayer(

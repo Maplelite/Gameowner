@@ -51,17 +51,20 @@ export function laneArt(atlas: LaneAtlas, cells: LaneCells): SideMapArt {
 }
 
 /**
- * The fourSeasonsPlatformer terrain sheet (8 columns of 32 px), as the lane uses it: its
- * brown grass block for ground, the thin brown edge strip for one-way plates, the darker
- * brown block under a platform, and the grey stone block for walls. The sheet is cut into
- * five four-row themes (brown, two stones, dark stone, rust); these are the first theme's
- * rows 2 to 3 and the grey theme's row 2.
+ * The fourSeasonsPlatformer terrain sheet (8 columns of 32 px), as the lane uses it: 26 is
+ * the brown dirt block whose lit top band reads as the ground's surface and which has no
+ * dark outline on its edges (17, the block beside it, carries a black top line that shows
+ * against the sky); 10 is the thin strip that sits in the top of its cell, so a one-way plate
+ * hangs from its walking line; 34 is dark packed earth, read as the ground under a platform
+ * because it is clearly darker than the surface; 58 is the plain grey stone block for a
+ * wall's face. The 54 %-coverage cells of each theme are edge strips with a transparent half,
+ * so only full blocks are used for ground and nothing shows a gap.
  */
 export const FOURSEASONS_CELLS: LaneCells = {
-  surface: 17,
-  plate: 2,
-  under: 25,
-  wall: 57,
+  surface: 26,
+  plate: 10,
+  under: 34,
+  wall: 58,
 };
 
 /** The fourSeasons terrain sheet's shape, for `loadLaneArt`. */

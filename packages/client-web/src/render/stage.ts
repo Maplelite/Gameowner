@@ -269,11 +269,6 @@ export class Stage implements Renderer {
   }
 
   /**
-   * Puts a platformer level on screen as its side view: the cross-section a body walks in
-   * front of, seen by the low-offset camera. `undefined` takes it away and puts the camera
-   * back to its map tilt.
-   */
-  /**
    * Sets the lane's tile art once, at load; every side view after it draws with it, so no
    * caller has to remember to carry the art around.
    */
@@ -281,9 +276,13 @@ export class Stage implements Renderer {
     this.sideArt = art;
   }
 
+  /**
+   * Puts a platformer level on screen as its side view: the cross-section a body walks in
+   * front of, seen by the low-offset camera. `undefined` takes it away and puts the camera
+   * back to its map tilt.
+   */
   setSideView(
     level: PlatformerMap | undefined,
-    art: SideMapArt | null = this.sideArt,
     background?: readonly BackgroundLayer[],
   ): SideMapView | undefined {
     if (this.sideView) {
@@ -295,7 +294,7 @@ export class Stage implements Renderer {
       this.view.setPitch(DEFAULT_CAMERA.pitch);
       return undefined;
     }
-    this.sideView = new SideMapView(level, art, background ? { background } : {});
+    this.sideView = new SideMapView(level, this.sideArt, background ? { background } : {});
     this.scene.add(this.sideView.group);
     this.view.setPitch(PLATFORMER_CAMERA.pitch);
     this.view.bounds = { width: level.width, height: level.height };

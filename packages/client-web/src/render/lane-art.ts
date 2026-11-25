@@ -23,15 +23,3 @@ export async function loadLaneArt(base: string): Promise<SideMapArt | null> {
     return null;
   }
 }
-
-/** The map's sky as the side view draws it: hex colours turned into render colours. */
-export function skyLayers(
-  background: readonly { color: string; parallax: number; distance: number }[] | undefined,
-): { color: number; parallax: number; distance: number }[] | undefined {
-  if (!background || background.length === 0) return undefined;
-  return background.map((layer) => ({
-    color: Number.parseInt(layer.color.replace('#', ''), 16) || 0x8fb8d8,
-    parallax: layer.parallax,
-    distance: layer.distance,
-  }));
-}

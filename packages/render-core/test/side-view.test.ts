@@ -100,6 +100,8 @@ describe('the side-view map', () => {
       ],
     });
     const far = view.backgroundMesh!;
+    // Behind the lane, never in front of it: the ground must be drawn over the sky.
+    expect(far.position.y).toBeGreaterThan(0);
     view.update(600, 320);
     const before = far.position.x;
     view.update(1000, 320);

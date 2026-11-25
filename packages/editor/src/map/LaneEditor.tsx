@@ -25,6 +25,7 @@ export function LaneEditor({
   readOnly = false,
   sheet = null,
   sky,
+  onFocus,
 }: {
   doc: MapDocument;
   readOnly?: boolean;
@@ -32,6 +33,8 @@ export function LaneEditor({
   sheet?: LaneSheet | null;
   /** The map's sky: its furthest layer is the view's backdrop, so the lane sits in its sky. */
   sky?: readonly { color: string; parallax: number; distance: number }[];
+  /** Where the view is looking, reported when it moves, so the 3D preview can follow it. */
+  onFocus?(point: LanePoint): void;
 }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const box = useRef<HTMLDivElement>(null);
@@ -42,6 +45,8 @@ export function LaneEditor({
   const viewRef = useRef(view);
   viewRef.current = view;
   const [counts, setCounts] = useState({ footholds: 0, ropes: 0 });
+  /** The focus last reported to the editor, so it is told only when the view really moved. */
+  const reported = useRef('');
   const [canUndo, setCanUndo] = useState(false);
   const [canRedo, setCanRedo] = useState(false);
   const dirty = useRef(true);
@@ -83,6 +88,18 @@ export function LaneEditor({
         viewRef.current = fitted;
         setView(fitted);
       }
+      // The middle of what is shown: the 3D preview looks where the lane view looks.
+      const shown = viewRef.current;
+      if (onFocus && shown) {
+        const key = `${shown.x},${shown.z},${shown.zoom},${rect.width},${rect.height}`;
+        if (key !== reported.current) {
+          reported.current = key;
+          onFocus({
+            x: shown.x + rect.width / 2 / shown.zoom,
+            z: shown.z - rect.height / 2 / shown.zoom,
+          });
+        }
+      }
       if (dirty.current && viewRef.current) {
         dirty.current = false;
         draw(
@@ -100,7 +117,7 @@ export function LaneEditor({
     };
     frame = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(frame);
-  }, [doc, tool, sheet, sky]);
+  }, [doc, tool, sheet, sky, onFocus]);
 
   const brushFor = () => brush.current;
 
@@ -175,11 +192,15 @@ export function LaneEditor({
         onWheel={(e) => {
           const v = viewRef.current;
           if (!v) return;
+          // The page must not scroll under the hand that is zooming the lane.
+          e.preventDefault();
           const rect = box.current!.getBoundingClientRect();
           const sx = e.clientX - rect.left;
           const sy = e.clientY - rect.top;
           const zoom = Math.min(4, Math.max(0.1, v.zoom * (e.deltaY < 0 ? 1.25 : 0.8)));
           const under = screenToLane(v, sx, sy);
+          // A new view is a new picture: the loop only draws when something changed.
+          dirty.current = true;
           setView({
             zoom,
             x: under.x - sx / zoom,

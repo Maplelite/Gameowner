@@ -43,6 +43,26 @@ export interface BackgroundLayer {
   distance: number;
 }
 
+/** A layer of a map's sky, as the map row keeps it: a hex colour. */
+export interface MapSkyLayer {
+  color: string;
+  parallax: number;
+  distance: number;
+}
+
+/**
+ * A map's sky as the side view draws it: the row's hex colours turned into render colours.
+ * Undefined for a map with no layers, so the side view draws its own flat sky.
+ */
+export function skyLayers(sky: readonly MapSkyLayer[] | undefined): BackgroundLayer[] | undefined {
+  if (!sky || sky.length === 0) return undefined;
+  return sky.map((layer) => ({
+    color: Number.parseInt(layer.color.replace('#', ''), 16) || 0x8fb8d8,
+    parallax: layer.parallax,
+    distance: layer.distance,
+  }));
+}
+
 export interface SideMapViewOptions {
   /** The walkable lane's depth in pixels (the map's y extent): 64, two tiles. */
   lane?: number;
@@ -247,17 +267,27 @@ export class SideMapView {
     for (const layer of layers) {
       const geometry = new THREE.PlaneGeometry(1, 1);
       this.disposables.push(geometry);
-      const layerMaterial =
-        layer.texture !== undefined
-          ? new THREE.MeshBasicMaterial({ map: layer.texture, depthWrite: false })
-          : new THREE.MeshBasicMaterial({ color: layer.color ?? 0x8fb8d8, depthWrite: false });
+      const layerMaterial = new THREE.MeshBasicMaterial({
+        ...(layer.texture !== undefined
+          ? { map: layer.texture }
+          : { color: layer.color ?? 0x8fb8d8 }),
+        // Facing the camera whichever way the layer is turned, so a sky can never be lost.
+        side: THREE.DoubleSide,
+        depthWrite: false,
+      });
       this.disposables.push(layerMaterial);
       const mesh = new THREE.Mesh(geometry, layerMaterial);
-      mesh.position.set(level.width / 2, -layer.distance, level.height / 2);
+      // Behind the lane, so the map's front face is drawn over it: the camera looks from
+      // negative y, so further away is further up. At least a pixel back, so a layer at
+      // distance 0 does not fight the ground for the same depth.
+      mesh.position.set(level.width / 2, Math.max(1, layer.distance), level.height / 2);
       // Big enough to cover the view whatever the screen shape.
       mesh.scale.set(level.width * 2, level.height * 2, 1);
-      mesh.rotation.x = -Math.PI / 2;
+      mesh.rotation.x = Math.PI / 2;
       mesh.frustumCulled = false;
+      // The layers write no depth, so they are painted in draw order: the nearest last, or a
+      // far layer would cover the sky in front of it. Nearer is higher.
+      mesh.renderOrder = -layer.distance;
       this.group.add(mesh);
       this.canvas.push({ mesh, parallax: layer.parallax });
     }

@@ -5,6 +5,7 @@ import {
   tileCell,
   tilesetFromData,
   type AtmosphereData,
+  type MapSkyLayer,
   type Tileset,
   type TilesetData,
 } from '@mmorpg/render-core';
@@ -634,6 +635,19 @@ export function MapEditor({
   const [mapTab, setMapTab] = useState<'tiles' | 'lane'>('tiles');
   /** The tile sheet the lane is drawn with, loaded once; null draws flat colours. */
   const [laneSheet, setLaneSheet] = useState<LaneSheet | null>(null);
+  /** Where the lane view is looking: the 3D preview follows it while the Lane tab is open. */
+  const [laneFocus, setLaneFocus] = useState<{ x: number; z: number } | null>(null);
+  // The lane's tile art, once: the 2D lane view cuts cells out of it and the 3D preview
+  // textures its platforms with it, so both show the ground the game will draw.
+  useEffect(() => {
+    let live = true;
+    void loadLaneSheet().then((sheet) => {
+      if (live) setLaneSheet(sheet);
+    });
+    return () => {
+      live = false;
+    };
+  }, []);
   const [selection, setSelection] = useState<Rect | null>(null);
   const [clipboard, setClipboard] = useState<Clipboard | null>(null);
   const [, setTick] = useState(0);
@@ -2061,17 +2075,6 @@ export function MapEditor({
     })),
   ].filter((t) => kindFilter === 'all' || t.kind === kindFilter);
   const hoverTile = hover && doc.grid.inBounds(hover.tx, hover.ty) ? hover : null;
-  // The lane's tile art, once: the 2D lane view cuts cells out of it and the 3D preview
-  // textures its platforms with it, so both show the ground the game will draw.
-  useEffect(() => {
-    let live = true;
-    void loadLaneSheet().then((sheet) => {
-      if (live) setLaneSheet(sheet);
-    });
-    return () => {
-      live = false;
-    };
-  }, []);
   const closeHelp = () => {
     rememberHelpSeen();
     setHelp('none');
@@ -2094,10 +2097,13 @@ export function MapEditor({
                 x: (hover.tx + 0.5) * map.tile_size,
                 z: doc.level.height - (hover.ty + 0.5) * map.tile_size,
               }
-            : {
-                x: view.x + areaSize.width / 2 / view.zoom,
-                z: doc.level.height - (view.y + areaSize.height / 2 / view.zoom),
-              }
+            : mapTab === 'lane' && laneFocus
+              ? // The tile view is not on screen on the Lane tab: look at the lane instead.
+                laneFocus
+              : {
+                  x: view.x + areaSize.width / 2 / view.zoom,
+                  z: doc.level.height - (view.y + areaSize.height / 2 / view.zoom),
+                }
         }
       />
       <div className="preview-3d-bar" role="toolbar" aria-label="3D view options">
@@ -3546,7 +3552,15 @@ export function MapEditor({
               setHover(at);
             }}
           />
-          {mapTab === 'lane' && <LaneEditor doc={doc} readOnly={readOnly} sheet={laneSheet} />}
+          {mapTab === 'lane' && (
+            <LaneEditor
+              doc={doc}
+              readOnly={readOnly}
+              sheet={laneSheet}
+              sky={map.background as MapSkyLayer[] | undefined}
+              onFocus={setLaneFocus}
+            />
+          )}
           {held && (
             <div
               className="held-menu"
