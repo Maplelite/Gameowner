@@ -71,6 +71,8 @@ class Bake implements BakedAnimation {
     readonly size: number,
     readonly big: boolean,
     readonly lift: number,
+    /** Directions drawn with another's frames, flipped (a one-sided sprite, design 4). */
+    private readonly mirror: Partial<Record<Direction, Direction>> = {},
   ) {
     this.total = frames * directions.length;
   }
@@ -108,11 +110,19 @@ class Bake implements BakedAnimation {
   }
 
   uv(direction: Direction, frame: number): UvRect {
-    return this.pool.uv(this.entry, this.index(direction, frame));
+    return this.uvInto(direction, frame, { u0: 0, v0: 0, u1: 1, v1: 1 });
   }
 
   uvInto(direction: Direction, frame: number, out: UvRect): UvRect {
-    return this.pool.uvInto(this.entry, this.index(direction, frame), out);
+    this.pool.uvInto(this.entry, this.index(direction, frame), out);
+    // Facing the mirrored way draws the same frame backwards. A direction the art has its
+    // own frames for is never flipped, so this changes nothing for four-direction art.
+    if (this.mirror[direction] !== undefined && this.directions.length === 1) {
+      const u0 = out.u0;
+      out.u0 = out.u1;
+      out.u1 = u0;
+    }
+    return out;
   }
 }
 
@@ -278,6 +288,7 @@ export class PaperdollBaker {
       size,
       atlas > 0,
       -(size - this.preset.frameHeight) / 2,
+      this.preset.mirror ?? {},
     );
     this.cache.set(full, bake);
     if (slot >= 0) {

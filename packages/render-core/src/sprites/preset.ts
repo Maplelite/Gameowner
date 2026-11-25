@@ -57,6 +57,14 @@ export interface SpritePreset {
   layerOrder: (animation: string, direction: Direction) => PaperdollLayer[];
   /** Frame size for oversize weapons, anchored at the hand point (design 4). */
   oversizeFrame: number;
+  /**
+   * Directions drawn with another direction's frames, flipped left to right. Art drawn
+   * from one side (a side-scroller's character) bakes that side once and faces the other
+   * way by mirroring: `{ left: 'right' }` draws a left-facing sprite as the right-facing
+   * frames, backwards. A direction listed here and also drawn by the art itself keeps its
+   * own frames, so LPC's four directions are unaffected.
+   */
+  mirror?: Partial<Record<Direction, Direction>>;
 }
 
 /** The preset render-core bakes with, from a sprite definition (content or the default). */
