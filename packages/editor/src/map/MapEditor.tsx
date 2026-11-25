@@ -46,6 +46,7 @@ import { NpcPicker, ObjectPicker } from './PlacePicker.js';
 import { isTouch, useTouch } from '../touch.js';
 import { SplitHandle, trackWidth, useSplitState } from '../ui/Split.js';
 import { MAP_3D_SIZE, MAP_SIDE_SIZE, MAP_TOOLS_SIZE } from '../ui/sizes.js';
+import { LaneEditor } from './LaneEditor.js';
 import { Preview3D } from './Preview3D.js';
 import {
   Ban,
@@ -628,6 +629,8 @@ export function MapEditor({
     if (debug) debug.view = view;
   }, [view]);
   const [hover, setHover] = useState<Pointer | null>(null);
+  /** Which view of the map the centre shows: its tiles from above, or the lane from the side. */
+  const [mapTab, setMapTab] = useState<'tiles' | 'lane'>('tiles');
   const [selection, setSelection] = useState<Rect | null>(null);
   const [clipboard, setClipboard] = useState<Clipboard | null>(null);
   const [, setTick] = useState(0);
@@ -3467,7 +3470,27 @@ export function MapEditor({
       />
 
       <div className="map-centre" ref={centre}>
-        <div className="map-area" ref={area}>
+        <div className="map-area" ref={area} data-tab={mapTab}>
+          <div className="map-tabs" role="tablist" aria-label="Map view">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={mapTab === 'tiles'}
+              title="The map's tiles, from above"
+              onClick={() => setMapTab('tiles')}
+            >
+              Tiles
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={mapTab === 'lane'}
+              title="The map's ground and climbs, from the side: what a body stands on"
+              onClick={() => setMapTab('lane')}
+            >
+              Lane
+            </button>
+          </div>
           <MapCanvas
             hand={touch && hand}
             doc={doc}
@@ -3504,6 +3527,7 @@ export function MapEditor({
               setHover(at);
             }}
           />
+          {mapTab === 'lane' && <LaneEditor doc={doc} readOnly={readOnly} />}
           {held && (
             <div
               className="held-menu"
