@@ -2,41 +2,38 @@
 
 Every engine row of docs/PLAN.md once (the test game rows O, K, G and J are left out), weighted by size: 1 small (one rule, one screen fix), 3 medium (one feature or editor panel), 8 large (a whole system), 20 foundational (the kernel, accounts, the editor shell, the server app). Hub and website rows count at most medium, since they build on accounts, the server app and the website that exist (payments stay large); umbrella rows split into parts (H5, H6, H7, H8) count through their parts only. Sizes are estimates; a row in progress counts the share merged. Made by tools/progress/report.py.
 
-**Basic completion: 82% of the work** (568 of 691 points). Without the creator hub: 82%. By plain row count: 142 of 184 rows (77%).
+**Basic completion: 84% of the work** (520 of 621 points). By plain row count: 129 of 161 rows (80%).
 
 ## By area
 
 | Area | Rows done | Work done | Share of all work |
 |---|---|---|---|
-| Editor | 27 of 35 | 81% | 20% |
-| Engine server | 23 of 24 | 98% | 19% |
-| Combat and skills | 19 of 21 | 93% | 12% |
-| Items and economy | 11 of 14 | 76% | 10% |
-| Game client | 20 of 26 | 90% | 9% |
-| Social and world | 8 of 12 | 64% | 8% |
-| Art and rendering | 15 of 16 | 94% | 7% |
-| Server app and hosting | 6 of 12 | 63% | 6% |
+| Editor | 27 of 35 | 81% | 22% |
+| Engine server | 23 of 24 | 98% | 21% |
+| Combat and skills | 19 of 21 | 93% | 13% |
+| Items and economy | 11 of 14 | 76% | 11% |
+| Game client | 20 of 26 | 90% | 10% |
+| Social and world | 8 of 12 | 64% | 9% |
+| Art and rendering | 15 of 16 | 94% | 8% |
 | Tests and tooling | 4 of 8 | 33% | 3% |
-| Creator hub | 5 of 6 | 83% | 3% |
-| Website | 2 of 7 | 42% | 2% |
+| Server app and hosting | 0 of 2 | 0% | 1% |
 | Other | 2 of 3 | 85% | 1% |
 
 ## In progress
 
 | Row | What | Size | Done | Adds when finished |
 |---|---|---|---|---|
-| B7.7 | Guilds with symbol editor (part 1 of 11 in fix round) | 8 | 8% | 1.1% |
-| B8.2 | PvP zones module (part 1 of 7 in fix round) | 8 | 12% | 1.0% |
+| B7.7 | Guilds with symbol editor (part 1 of 11 in fix round) | 8 | 8% | 1.2% |
+| B8.2 | PvP zones module (part 1 of 7 in fix round) | 8 | 12% | 1.1% |
 | B8.9 | Admin branch work (built, waiting for review) | 3 | 75% | 0.1% |
 | B8.10 | Load test and performance (built, waiting for review) | 3 | 75% | 0.1% |
-| B5.11b | Class kit II (8 of 18 groups done; partner on the rest) | 8 | 45% | 0.6% |
-| W1a | Simple showcase website (built, waiting for review) | 3 | 75% | 0.1% |
-| P5 | Database polish (part 1 of 19 merged) | 8 | 5% | 1.1% |
+| B5.11b | Class kit II (8 of 18 groups done; partner on the rest) | 8 | 45% | 0.7% |
+| P5 | Database polish (part 1 of 19 merged) | 8 | 5% | 1.2% |
 | E13 | Content updates reach worlds (review in progress) | 3 | 85% | 0.1% |
 | B5.9l | Touch shop buying (partner fix round) | 1 | 85% | 0.0% |
 | B2.19d | Small screen windows (small-screen part merged; frame-rate test left) | 1 | 50% | 0.1% |
 | E22 | Edited item stats copies (first half merged) | 1 | 50% | 0.1% |
-| E21 | Editor layout rework (menu bar and Sections toolbar merged) | 8 | 30% | 0.8% |
+| E21 | Editor layout rework (menu bar and Sections toolbar merged) | 8 | 30% | 0.9% |
 | B5.9k | Touch skill bar editing (merged (row not yet ticked)) | 3 | 100% | 0.0% |
 | B5.9j | Touch layout on tablets (merged; one follow-up queued) | 1 | 90% | 0.0% |
 
@@ -48,88 +45,69 @@ In the order of docs/PLAN.md; "Adds" is how much the total rises when the row is
 
 | Row | What | Size | Adds |
 |---|---|---|---|
-| B4.6b | Look builder in editor | 3 | 0.4% |
-| B4.9 | Editor pass for test | 3 | 0.4% |
-| P4 | Event mode and quick events | 3 | 0.4% |
-| P6 | First-time help | 1 | 0.1% |
-| E1 | Undo and history | 3 | 0.4% |
+| B4.6b | Look builder in editor | 3 | 0.5% |
+| B4.9 | Editor pass for test | 3 | 0.5% |
+| P4 | Event mode and quick events | 3 | 0.5% |
+| P6 | First-time help | 1 | 0.2% |
+| E1 | Undo and history | 3 | 0.5% |
 
 ### Engine server
 
 | Row | What | Size | Adds |
 |---|---|---|---|
-| B3.1g | Mail service | 3 | 0.4% |
+| B3.1g | Mail service | 3 | 0.5% |
 
 ### Combat and skills
 
 | Row | What | Size | Adds |
 |---|---|---|---|
-| B5.4f | Skill learned switch | 1 | 0.1% |
+| B5.4f | Skill learned switch | 1 | 0.2% |
 
 ### Items and economy
 
 | Row | What | Size | Adds |
 |---|---|---|---|
-| B7.6 | Trade with crash tests | 8 | 1.2% |
-| B7.11 | Cash shop | 8 | 1.2% |
+| B7.6 | Trade with crash tests | 8 | 1.3% |
+| B7.11 | Cash shop | 8 | 1.3% |
 
 ### Game client
 
 | Row | What | Size | Adds |
 |---|---|---|---|
-| B7.12 | Player windows II | 3 | 0.4% |
-| B5.9i | PC HUD like touch | 3 | 0.4% |
+| B7.12 | Player windows II | 3 | 0.5% |
+| B5.9i | PC HUD like touch | 3 | 0.5% |
 
 ### Social and world
 
 | Row | What | Size | Adds |
 |---|---|---|---|
-| B7.4b | Report and block | 3 | 0.4% |
-| B8.8 | World map and minimap | 3 | 0.4% |
+| B7.4b | Report and block | 3 | 0.5% |
+| B8.8 | World map and minimap | 3 | 0.5% |
 
 ### Art and rendering
 
 | Row | What | Size | Adds |
 |---|---|---|---|
-| B6.14 | Faces and eye colours | 3 | 0.4% |
-
-### Server app and hosting
-
-| Row | What | Size | Adds |
-|---|---|---|---|
-| B8.11 | Backups and safe updates | 3 | 0.4% |
-| B8.12 | Monitoring and alerts | 3 | 0.4% |
-| H2 | Game controls in server app | 3 | 0.4% |
-| H2b | Staff list and roles | 1 | 0.1% |
-| H4c | Update scheduler | 3 | 0.4% |
-| H4d | Maintenance mode | 3 | 0.4% |
+| B6.14 | Faces and eye colours | 3 | 0.5% |
 
 ### Tests and tooling
 
 | Row | What | Size | Adds |
 |---|---|---|---|
-| B6.11 | Items acceptance test | 1 | 0.1% |
-| B9.2 | Documentation | 3 | 0.4% |
-| A1 | The hard look review | 8 | 1.2% |
+| B6.11 | Items acceptance test | 1 | 0.2% |
+| B9.2 | Documentation | 3 | 0.5% |
+| A1 | The hard look review | 8 | 1.3% |
 
-### Creator hub
-
-| Row | What | Size | Adds |
-|---|---|---|---|
-| H6e | Control panel on the web | 3 | 0.4% |
-
-### Website
+### Server app and hosting
 
 | Row | What | Size | Adds |
 |---|---|---|---|
-| W0p | Website profile menu | 1 | 0.1% |
-| W0t | Website theme picker | 1 | 0.1% |
-| W0a2 | One Kichi Account | 3 | 0.4% |
-| W0 | Website repository merge | 3 | 0.4% |
+| B8.11 | Backups and safe updates | 3 | 0.5% |
+| B8.12 | Monitoring and alerts | 3 | 0.5% |
 
 ## Extra, after basic completion (not counted above)
 
-Owner, 12 November: "Our goal is to reach basic completion- the extra stuff is on top of that." 48 rows, 1% done.
+Owner, 12 November: "Our goal is to reach basic completion- the extra stuff is on top of that." 45 rows, 1% done.
 
 | Row | What | Size | Done |
 |---|---|---|---|
@@ -167,8 +145,6 @@ Owner, 12 November: "Our goal is to reach basic completion- the extra stuff is o
 | B8.21 | push notifications | 3 | 0% |
 | B10.1 | PC build of the game | 8 | 0% |
 | B11.1 | Android build of the game | 8 | 0% |
-| W2 | website admin suite and its own editor | 3 | 0% |
-| W1 | the full engine website (W1a, the showcase, is basic) | 3 | 0% |
 | E5 | where-used links | 3 | 0% |
 | E6 | test button on screens | 3 | 0% |
 | E7 | duplicate and bulk edit | 1 | 0% |
@@ -176,7 +152,6 @@ Owner, 12 November: "Our goal is to reach basic completion- the extra stuff is o
 | E10 | shortcuts and autosaved drafts | 1 | 0% |
 | E20 | font upload and choice | 3 | 0% |
 | B8.15 | channels | 3 | 0% |
-| W0z | developer help section (the docs, B9.2, are basic) | 3 | 0% |
 | B5.1d | editable hit reactions and an effect maker | 3 | 0% |
 | E16 | moving objects | 3 | 0% |
 | E17 | more character parts from the packs | 3 | 0% |
@@ -212,21 +187,9 @@ B6.6 NPCs module, B7.1 Quests module, B7.1b NPC conditions and roles, B7.2 Dunge
 
 B2.2 Map data format, B2.3 Render camera and zoom, B2.4 Chunked tile meshes, B2.5 Placeholder art generator, B2.6 Sprites and objects rendering, B2.7 Paper-doll baking atlas, B2.10 LPC character importer, B2.11 LPC tiles and catalogue, B2.12 LPC oversize attack sheets, B2.13 LPC props and trees, B2.14 LPC idle and run, B2.15 Weapon display rules, B2.16 LPC art only, B2.20 LPC monster parts, B3.13 Paper-doll looks II.
 
-### Server app and hosting (6 rows)
-
-H1 Server app, H2c Keys and tokens place, H4 Releases and Update button, H4b Save game to GitHub, H4g Optional backups schedule, H4e Remove local links.
-
 ### Tests and tooling (4 rows)
 
 B0.2 Design and code review fixes, B2.8 Rendering acceptance test, B4.8 Map-building acceptance test, B5.10 Combat acceptance test.
-
-### Creator hub (5 rows)
-
-H5a Agent package, H7a0 Auth-kit move, H8a Licence library, H7s Signer, W0x Creator hub for own game.
-
-### Website (2 rows)
-
-W0k Kichi mascot, W0w Website at front of play.
 
 ### Other (2 rows)
 

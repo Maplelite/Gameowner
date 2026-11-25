@@ -265,20 +265,20 @@ as a new module beside the engine, not as a change to the kernel. Third-party mo
 
 ### Switched off in `modules.json`
 
-| Rows                             | Module(s)                            | What goes with it                                                   | Why                                                                 |
-| -------------------------------- | ------------------------------------ | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| B8.1, B8.2c, B8.3, B8.3b         | `factions`, `wanted`                 | Sides, sieges, faction battlefields, bounties                       | No factions; PvP is a map flag. Red names stay in `pvp` (B8.2b)     |
-| B7.8, B7.8b                      | none (row only)                      | Guild halls, alliances and wars                                     | v83 has guilds; the `guilds` module stays on                        |
-| B7.14, B7.15                     | none (row only)                      | Housing, marriage                                                   | Not in v62/v83                                                      |
-| B7.13                            | none (row only)                      | Achievements                                                        | Later MapleStory; `titles` and rankings are already built as extras |
-| B6.10d, B6.10e                   | none (row only; `crafting` stays on) | Deep professions: gathering from maps, profession trees             | Not v83; kept for recipes (decision 8, 25 November)                 |
-| B8.4b                            | none (row only; `dungeons` stays on) | Raid tiers                                                          | v83 has party quests; kept for them (decision 8)                    |
-| B8.6, B8.7, B8.20, B8.20b, B8.21 | none (row only)                      | Calendar and weather, live events, Discord/site, push notifications | Not the game; the community can come later                          |
-| B10.1, H3, B9.3, B9.3b           | none (row only)                      | Tauri, the desktop editor, PWA install and switching                | Android is the app; the web client stays for PC play                |
-| B4.11, B4.11b, B4.12, B8.5       | none (row only)                      | Layout editor, window editor, particle editor, FX                   | Fixed MapleStory-style UI; effects come from the art packs          |
-| B2.9, B2.18, B2.17, B2.16b       | none (row only)                      | Tilt-shift, sloped roofs, atmosphere, LPC generator and imports     | Replaced by the side view and the Hippo/Hero Pixel art pipeline     |
-| All H rows, all W rows           | `agent`, `licence`, `signer`, `site` | Hub, hosting, website                                               | One game run by the owner; the website is already built and off     |
-| B9.1, B9.1b-g, O, K, G, J rows   | none (row only)                      | The sample game's plan and content                                  | The real game replaces it                                           |
+| Rows                                    | Module(s)                            | What goes with it                                                   | Why                                                                 |
+| --------------------------------------- | ------------------------------------ | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| B8.1, B8.2c, B8.3, B8.3b                | `factions`, `wanted`                 | Sides, sieges, faction battlefields, bounties                       | No factions; PvP is a map flag. Red names stay in `pvp` (B8.2b)     |
+| B7.8, B7.8b                             | none (row only)                      | Guild halls, alliances and wars                                     | v83 has guilds; the `guilds` module stays on                        |
+| B7.14, B7.15                            | none (row only)                      | Housing, marriage                                                   | Not in v62/v83                                                      |
+| B7.13                                   | none (row only)                      | Achievements                                                        | Later MapleStory; `titles` and rankings are already built as extras |
+| B6.10d, B6.10e                          | none (row only; `crafting` stays on) | Deep professions: gathering from maps, profession trees             | Not v83; kept for recipes (decision 8, 25 November)                 |
+| B8.4b                                   | none (row only; `dungeons` stays on) | Raid tiers                                                          | v83 has party quests; kept for them (decision 8)                    |
+| B8.6, B8.7, B8.20, B8.20b, B8.21        | none (row only)                      | Calendar and weather, live events, Discord/site, push notifications | Not the game; the community can come later                          |
+| B10.1, H3, B9.3, B9.3b                  | none (row only)                      | Tauri, the desktop editor, PWA install and switching                | Android is the app; the web client stays for PC play                |
+| B4.11, B4.11b, B4.12, B8.5              | none (row only)                      | Layout editor, window editor, particle editor, FX                   | Fixed MapleStory-style UI; effects come from the art packs          |
+| B2.9, B2.18, B2.17, B2.16b              | none (row only)                      | Tilt-shift, sloped roofs, atmosphere, LPC generator and imports     | Replaced by the side view and the Hippo/Hero Pixel art pipeline     |
+| All H and W rows but four (decision 10) | `agent`, `licence`, `signer`, `site` | Hub, hosting, website                                               | One game run by the owner; the website is already built and off     |
+| B9.1, B9.1b-g, O, K, G, J rows          | none (row only)                      | The sample game's plan and content                                  | The real game replaces it                                           |
 
 ### Added as new modules (the clone's real work)
 
@@ -350,11 +350,10 @@ backups. Factions are the one thing dropped from the design (24 November). All o
    `modules.json`, and the cut rows are dropped from the plan.
 9. Which modules launch on: the built extras (pets, cash shop, crafting, season pass, titles, hot
    time) can all go off, and only factions has to. **Open.**
-10. The H and W rows: section 6 cuts them all (hub, hosting, website), but `docs/PLAN.md`'s own
-    "now" list puts W0y (the game's own website) and H10c (the editor usable on a phone) next, and
-    the real-Android-app requirement leans on the same family. Until the owner names which stay,
-    only the rows section 6 names outright are marked `[-]`, and the H and W rows keep counting.
-    **Open.**
+10. ~~The H and W rows: section 6 cuts them all, but PLAN's own "now" list puts W0y and H10c
+    next.~~ **Four stay** (owner, 25 November): W0y (the game's own website), H10c (the editor
+    usable on a phone), H10f (a stopped or suspended game keeps its website) and H10k (an optional
+    newsletter link). Every other H and W row is marked `[-]`.
 
 ## 9. Next action
 
@@ -365,13 +364,11 @@ lane feel, porting the tests) can proceed, because it needs no MapleStory number
 
 82.9% counts rows this plan now cuts (hub, website, factions, sieges, housing, LPC art) and rows
 that must be redone for the side view. The cuts were approved on 25 November (`factions` and
-`wanted` off, `crafting` and `dungeons` kept), and the re-baseline has run: **82.2% (568 of 691
-points, 142 of 184 rows)**. Most of the cuts never counted, because sieges, housing, the layout and
+`wanted` off, `crafting` and `dungeons` kept), and the re-baseline has run: **83.7% (520 of 621
+points, 129 of 161 rows)** after the H and W rows of decision 10 left the count. Most of the cuts never counted, because sieges, housing, the layout and
 particle editors, Tauri, achievements and the Discord/site rows already sat in `extra.json`
 ("extra, after basic completion"). The seven counted rows that did move were `factions`, the two
 PWA app rows, tilt-shift, the LPC generator, atmosphere and sloped roofs: marked `[-]` in
-`docs/PLAN.md`, which is the marker the report already skips. The H and W rows are not marked
-yet (decision 10). It is no longer a useful headline. The honest split after
-this audit is: engine and editor largely built, game content at the sample stage. After the cuts are
-approved, re-run `tools/progress/report.py` over the kept rows only, and track the pivot ladder
+`docs/PLAN.md`, which is the marker the report already skips. The H and W rows the owner kept (decision 10) still count. It is no longer a useful headline. The honest split after
+this audit is: engine and editor largely built, game content at the sample stage. The re-baseline is done; track the pivot ladder
 (P0-P8) beside it, because every step on that ladder needs content that does not exist yet.

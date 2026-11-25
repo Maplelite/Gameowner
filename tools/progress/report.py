@@ -36,15 +36,20 @@ area = defaultdict(lambda: [0, 0, 0, 0])
 for r in rows:
     a, w = sz[r['id']]['area'], sz[r['id']]['w']
     area[a][0] += w; area[a][1] += w * done(r); area[a][2] += 1; area[a][3] += r['state'] == 'x'
-hubT = area['Creator hub'][0]; hubD = area['Creator hub'][1]
+# The hub rows are dropped on the own-game branch, so the area can hold nothing at all.
+hubT = area['Creator hub'][0] if 'Creator hub' in area else 0
+hubD = area['Creator hub'][1] if 'Creator hub' in area else 0
+hub_note = f' Without the creator hub: {100*(D-hubD)/(T-hubT):.0f}%.' if hubT else ''
 nd = sum(1 for r in rows if r['state'] == 'x')
 order = sorted(area, key=lambda a: -area[a][0])
 L = ['# KichiCreator progress\n',
      'Every engine row of docs/PLAN.md once (the test game rows O, K, G and J are left out), weighted by size: 1 small (one rule, one screen fix), 3 medium (one feature or editor panel), 8 large (a whole system), 20 foundational (the kernel, accounts, the editor shell, the server app). Hub and website rows count at most medium, since they build on accounts, the server app and the website that exist (payments stay large); umbrella rows split into parts (H5, H6, H7, H8) count through their parts only. Sizes are estimates; a row in progress counts the share merged. Made by tools/progress/report.py.\n',
-     f'**Basic completion: {100*D/T:.0f}% of the work** ({D:.0f} of {T} points). Without the creator hub: {100*(D-hubD)/(T-hubT):.0f}%. By plain row count: {nd} of {len(rows)} rows ({100*nd/len(rows):.0f}%).\n',
+     f'**Basic completion: {100*D/T:.0f}% of the work** ({D:.0f} of {T} points).{hub_note} By plain row count: {nd} of {len(rows)} rows ({100*nd/len(rows):.0f}%).\n',
      '## By area\n', '| Area | Rows done | Work done | Share of all work |', '|---|---|---|---|']
 for a in order:
-    w, d, n, x = area[a]; L.append(f'| {a} | {x} of {n} | {100*d/w:.0f}% | {100*w/T:.0f}% |')
+    w, d, n, x = area[a]
+    if w == 0: continue
+    L.append(f'| {a} | {x} of {n} | {100*d/w:.0f}% | {100*w/T:.0f}% |')
 L += ['\n## In progress\n', '| Row | What | Size | Done | Adds when finished |', '|---|---|---|---|---|']
 for r in rows:
     if r['state'] != 'x' and r['id'] in part:
@@ -64,4 +69,5 @@ for a in order:
     items = [r for r in rows if sz[r['id']]['area'] == a and r['state'] == 'x']
     if items: L += [f'\n### {a} ({len(items)} rows)\n', ', '.join(f"{r['id']} {sz[r['id']]['name']}" for r in items) + '.']
 open(os.path.join(root, 'docs/progress.md'), 'w').write('\n'.join(L) + '\n')
-print(f'{100*D/T:.1f}% ({D:.0f}/{T}); without hub {100*(D-hubD)/(T-hubT):.1f}%; rows {nd}/{len(rows)}')
+hub = f' without hub {100*(D-hubD)/(T-hubT):.1f}%;' if hubT else ''
+print(f'{100*D/T:.1f}% ({D:.0f}/{T});{hub} rows {nd}/{len(rows)}')
