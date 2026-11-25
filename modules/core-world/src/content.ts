@@ -144,11 +144,44 @@ export type Atmosphere = z.output<typeof atmosphereSchema>;
  * A map (design 3.1): its size, tileset and music. Its layers are in map chunks. A field
  * map has one shared space; an instance map gets a space per run (dungeons, guild halls).
  */
+/**
+ * A map's lane (design 3.1, side view): the footholds a body stands on and the ropes it
+ * climbs, in the map's pixels. The server's simulation and the client's side view are both
+ * built from this, so the two never disagree about where the ground is. Empty until the map
+ * is painted: the starter level keeps it standable meanwhile.
+ */
+export const levelSchema = z.object({
+  footholds: z
+    .array(
+      z.object({
+        id: z.number().int().positive(),
+        x1: z.number().int(),
+        z1: z.number().int(),
+        x2: z.number().int(),
+        z2: z.number().int(),
+        /** One-way: landed on from above only, and dropped through with down and jump. */
+        oneWay: z.boolean().default(false),
+      }),
+    )
+    .default([]),
+  ropes: z
+    .array(
+      z.object({
+        id: z.number().int().positive(),
+        x: z.number().int(),
+        z1: z.number().int(),
+        z2: z.number().int(),
+        kind: z.enum(['rope', 'ladder']).default('rope'),
+      }),
+    )
+    .default([]),
+});
+
 export const maps = defineContentType({
   id: 'core-world.map',
   table: 'core_world_maps',
   key: 'id',
-  schemaVersion: 3,
+  schemaVersion: 4,
   migrations: {
     // Version 1 maps have no atmosphere: the defaults (every effect off) fill it.
     1: (row) => ({ ...row, atmosphere: row.atmosphere ?? {} }),
@@ -161,6 +194,9 @@ export const maps = defineContentType({
           ? row.tilesets
           : [typeof tileset === 'string' ? tileset : ''],
     }),
+    // Version 3 maps have no lane: an empty one says the map is not painted in the side view
+    // yet, and its space stands on the starter level until it is.
+    3: (row) => ({ ...row, level: row.level ?? { footholds: [], ropes: [] } }),
   },
   // One person edits a map and its layers, regions and portals at a time (2.26.8).
   lease: (r) => `map:${r.id}`,
@@ -188,6 +224,8 @@ export const maps = defineContentType({
     /** Tilt-shift blur by screen band (the cheap depth of field). */
     tilt_shift: z.boolean().default(false),
     atmosphere: atmosphereSchema.prefault({}),
+    /** The map's lane: its footholds and ropes, in pixels. */
+    level: levelSchema.prefault({}),
     /** Where a player arrives with no other position (pixels). */
     spawn_x: z.number().int().nonnegative().default(0),
     spawn_y: z.number().int().nonnegative().default(0),

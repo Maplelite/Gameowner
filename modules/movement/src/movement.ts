@@ -97,6 +97,10 @@ export class MovementService {
   cliffs: CliffRule = () => false;
   /** The footholds each map space runs on, and the ones content supplied for it. */
   private readonly platformerMaps = new Map<string, PlatformerMap>();
+  /** What each cached map was made from: the map's own level object, or none at all. */
+  private readonly platformerFrom = new Map<string, PlatformerMap | null>();
+  /** Levels set here (a test play, the editor's Play from here): they win over the map's own. */
+  private readonly platformerSet = new Set<string>();
 
   constructor(
     private readonly ctx: ModuleContext,
@@ -162,14 +166,23 @@ export class MovementService {
    * (the map editor paints them), the starter level keeps the space standable.
    */
   platformerMap(spaceId: string): PlatformerMap {
-    let map = this.platformerMaps.get(spaceId);
-    if (!map) this.platformerMaps.set(spaceId, (map = starterPlatformerMap()));
+    // A level set here wins; then the map's own lane when it has one painted; then the
+    // starter level until the map is painted.
+    if (this.platformerSet.has(spaceId)) return this.platformerMaps.get(spaceId)!;
+    const own = this.world().level(spaceId);
+    const cached = this.platformerMaps.get(spaceId);
+    if (cached && this.platformerFrom.get(spaceId) === own) return cached;
+    const map = own ?? starterPlatformerMap();
+    this.platformerMaps.set(spaceId, map);
+    this.platformerFrom.set(spaceId, own);
     return map;
   }
 
   /** Sets a space's footholds (content, or the editor's Play from here). */
   setPlatformerMap(spaceId: string, map: PlatformerMap): void {
     this.platformerMaps.set(spaceId, map);
+    this.platformerFrom.delete(spaceId);
+    this.platformerSet.add(spaceId);
   }
 
   /** The physics a mover walks with: its own speed, the game's gravity and jump. */

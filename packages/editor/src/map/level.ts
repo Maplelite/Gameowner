@@ -65,6 +65,11 @@ export class LevelDocument {
     return this.ropes.length;
   }
 
+  /** The lane as one string, so an unchanged lane is not written again. */
+  get signature(): string {
+    return JSON.stringify(this.toJSON());
+  }
+
   get canUndo(): boolean {
     return this.undoStack.length > 0;
   }
@@ -123,6 +128,22 @@ export class LevelDocument {
     const r: Rope = { id: ++this.lastId, x: low.x, z1: low.z, z2: high.z, kind };
     this.apply({ kind: 'rope', item: r, added: true });
     return r.id;
+  }
+
+  /**
+   * Replaces the lane with one loaded from content (a map opened for editing): its footholds
+   * and ropes as stored, a clean undo history and nothing unsaved.
+   */
+  load(data: { footholds?: readonly Foothold[]; ropes?: readonly Rope[] }): void {
+    this.footholds = (data.footholds ?? []).map((f) => ({ ...f }));
+    this.ropes = (data.ropes ?? []).map((r) => ({ ...r }));
+    for (const f of this.footholds) this.lastId = Math.max(this.lastId, f.id);
+    for (const r of this.ropes) this.lastId = Math.max(this.lastId, r.id);
+    this.undoStack.length = 0;
+    this.redoStack.length = 0;
+    this.stroke = null;
+    this.edits = 0;
+    this.emit();
   }
 
   /** Takes a foothold or a rope out by its id. */

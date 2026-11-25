@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import {
   decodeChunks,
+  levelOf,
   standardEvents,
   type ComponentType,
   type ConditionContext,
@@ -8,6 +9,7 @@ import {
   type EntityId,
   type MapGrid,
   type ModuleContext,
+  type PlatformerMap,
   type Space,
 } from '@mmorpg/sdk';
 import {
@@ -46,6 +48,11 @@ export interface MapInstance {
   stale: boolean;
   /** The private copy of the world the space belongs to (a test play, B4.8b), or null. */
   copy: string | null;
+  /**
+   * The lane the map runs on: its stored footholds and ropes. Null until the map is painted in
+   * the side view, and the space stands on the starter level meanwhile.
+   */
+  level: PlatformerMap | null;
 }
 
 /**
@@ -223,15 +230,17 @@ export class WorldService {
     const map = snapshot.get(maps, mapId);
     if (!map) throw new Error(`map ${mapId} does not exist`);
     const space = this.ctx.spaces.create(MAP_SPACE, { contentVersion: snapshot.versionId });
+    const grid = this.gridFor(snapshot, map);
     const instance: MapInstance = {
       space,
       mapId,
       map,
-      grid: this.gridFor(snapshot, map),
+      grid,
       snapshot,
       kind,
       stale: false,
       copy: copy?.id ?? null,
+      level: levelOf(map.level, grid.pixelWidth, grid.pixelHeight),
     };
     this.instances.set(space.id, instance);
     return instance;
@@ -321,6 +330,14 @@ export class WorldService {
 
   instance(spaceId: string): MapInstance | undefined {
     return this.instances.get(spaceId);
+  }
+
+  /**
+   * The lane a map space runs on: its footholds and ropes, built once when the space is made.
+   * Null while the map has none painted (the caller falls back to the starter level).
+   */
+  level(spaceId: string): PlatformerMap | null {
+    return this.instances.get(spaceId)?.level ?? null;
   }
 
   /**

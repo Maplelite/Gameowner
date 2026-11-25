@@ -7,6 +7,7 @@ export * from './map/rle.js';
 export * from './map/map.js';
 export * from './map/p2d.js';
 export * from './map/foothold.js';
+export * from './map/level-data.js';
 export * from './map/platformer.js';
 export * from './map/starter-level.js';
 export * from './map/roof.js';

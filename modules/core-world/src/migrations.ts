@@ -114,6 +114,12 @@ ALTER TABLE core_world_maps ADD COLUMN sort integer NOT NULL DEFAULT 0;
 `,
   },
   {
+    // A map's lane (side view): its footholds and ropes, in the map's pixels. Maps stored
+    // before the side view have none, and stand on the starter level until they are painted.
+    id: '0010_map_level',
+    sql: `ALTER TABLE core_world_maps ADD COLUMN level jsonb NOT NULL DEFAULT '{"footholds":[],"ropes":[]}'::jsonb;`,
+  },
+  {
     // Terrains (E14): a tileset's fill, edge and corner tiles for the terrain brush. Stored
     // tilesets have none.
     id: '0009_tileset_terrains',

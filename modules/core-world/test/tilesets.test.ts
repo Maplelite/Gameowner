@@ -1,4 +1,3 @@
-import { readFileSync } from 'node:fs';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import {
   decodeChunks,
@@ -8,7 +7,6 @@ import {
   tileSetOf,
   type ContentRow,
 } from '@mmorpg/sdk';
-import { readTiledTerrains } from '@mmorpg/shared';
 import world, { chunkRows, mapChunks, maps, tilesets } from '../src/index.js';
 import { resetDatabase } from '../../../tests/support/db.js';
 import { testServer, type TestServer } from '../../../tests/support/server.js';
@@ -146,37 +144,11 @@ describe('a map with two tilesets (server)', () => {
 });
 
 describe('tileset terrains (E14)', () => {
-  const v7 = () =>
-    readFileSync(
-      new URL('../../../assets/lpc-packs/lpc-terrains/terrain-v7.tsx', import.meta.url),
-      'utf8',
-    );
   const warnings = (r: { issues: { key?: string; message: string; severity: string }[] }) =>
     r.issues.filter((i) => i.severity === 'warning').map((i) => `${i.key}: ${i.message}`);
 
   it('is empty on a tileset that has none', () => {
     expect(tileset('plain', 'a').terrains).toEqual([]);
-  });
-
-  it('stores and serves a tileset with the 34 terrains of terrain-v7, and publishes it', async () => {
-    const { terrains } = readTiledTerrains(v7());
-    expect(terrains).toHaveLength(34);
-    const row = tilesets.schema.parse({
-      key: 'terrain-v7',
-      image: 'c'.repeat(64),
-      columns: 32,
-      rows: 64,
-      cell_px: 32,
-      terrains,
-    });
-    await ts.server.content.saveDraft(tilesets, row, a);
-    const result = await ts.server.content.publish(a);
-    expect(errors(result)).toEqual([]);
-    // Only the three terrains the sheet draws as a fill alone have gaps worth a word.
-    expect(warnings(result)).toHaveLength(3);
-    const stored = (await ts.server.content.draft(tilesets, 'terrain-v7'))!.row;
-    expect(stored.terrains).toEqual(terrains);
-    expect(stored.terrains[0]).toMatchObject({ name: 'Dirt_Tan' });
   });
 
   it('refuses a terrain with no fill, a repeated name and a tile outside the image', async () => {

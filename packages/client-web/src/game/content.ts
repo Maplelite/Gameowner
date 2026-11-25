@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { assetHash, ContentCache, type BlobStore } from '@mmorpg/client-core';
 import type { AtmosphereData, ObjectSetData, TilesetData } from '@mmorpg/render-core';
+import type { LevelData } from '@mmorpg/shared';
 import { ApiError } from './api.js';
 
 /** A map as core-world serves it: its layers, its tileset and its placed objects. */
@@ -19,6 +20,8 @@ export interface MapPayload {
     tilt_shift?: boolean;
     /** Fog, sun, shadows, glow, depth of field and particles (B2.17). */
     atmosphere?: AtmosphereData;
+    /** The map's lane (side view): its footholds and ropes, in pixels. */
+    level?: LevelData;
     spawn_x: number;
     spawn_y: number;
   };

@@ -795,6 +795,8 @@ export function MapEditor({
 
   /** The map row as last known, and the saves of it in turn (each with the last revision). */
   const mapRow = useRef<MapRow | null>(null);
+  /** The lane as last saved on the map row, so an unchanged one is not written again. */
+  const savedLane = useRef('');
   const mapSaves = useRef(Promise.resolve());
 
   /** Shows and keeps the map's tileset list: at once on screen, saved on the map row. */
@@ -927,6 +929,9 @@ export function MapEditor({
           blobs,
         );
         mapRevision.current = m.revision;
+        // The lane the map already has: what the side view previews and the game runs on.
+        d.level.load(m.row.level ?? {});
+        savedLane.current = d.level.signature;
         const keys = m.row.tilesets?.length ? m.row.tilesets : [''];
         await Promise.all(keys.map((k) => loadLib(k)));
         if (!live) return;
@@ -1001,6 +1006,20 @@ export function MapEditor({
     try {
       // The map row first: its tileset list says what the chunks' tile ids mean.
       await mapSaves.current;
+      // The lane goes with it: it is the ground a body stands on, not a drawing.
+      const lane = doc.level.signature;
+      let laneSaved = false;
+      if (mapRow.current && lane !== savedLane.current) {
+        const row = { ...mapRow.current, level: doc.level.toJSON() };
+        const saved = await editorApi.put<{ revision: number }>(
+          `/content/core-world.map/${mapId}`,
+          { row, revision: mapRevision.current },
+        );
+        mapRevision.current = saved.revision;
+        mapRow.current = row;
+        savedLane.current = lane;
+        laneSaved = true;
+      }
       const changed = doc.changedChunks();
       const rows = changed.map((c) => ({
         row: {
@@ -1030,7 +1049,7 @@ export function MapEditor({
           ? { kind: 'error', text: `${failed.length} chunks were not saved (${failed[0]!.error}).` }
           : {
               kind: 'ok',
-              text: `${changed.length ? `Saved ${changed.length} chunks.` : 'Nothing to save.'} Saved as a draft: players do not see it yet.`,
+              text: `${changed.length ? `Saved ${changed.length} chunks.` : 'Nothing to save.'}${laneSaved ? ' The lane was saved too.' : ''} Saved as a draft: players do not see it yet.`,
             },
       );
     } catch (err) {

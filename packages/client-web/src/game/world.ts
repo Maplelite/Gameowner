@@ -33,6 +33,7 @@ import {
 } from '@mmorpg/render-core';
 import {
   decodeChunks,
+  levelOf,
   starterPlatformerMap,
   surfaceZ,
   type LayerName,
@@ -1581,6 +1582,11 @@ export class LiveWorld implements WorldRunner {
         data: bytes(c.data),
       })),
     );
+    // The map's own lane from the same rows the server simulates on, so the ground the client
+    // draws is the ground the body stands on. A map not painted in the side view yet falls
+    // back to the starter level, exactly as the server does.
+    this.sideLevel =
+      levelOf(payload.map.level, grid.pixelWidth, grid.pixelHeight) ?? starterPlatformerMap();
     const textures: THREE.Texture[] = [];
     let tileset = this.deps.tileset;
     let tiles = this.deps.tiles;

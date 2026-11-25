@@ -279,6 +279,34 @@ describe('server movement', () => {
     expect(worldApi.position(walker.e)!.y).toBe(100);
   });
 
+  it('walks on the lane stored on the map, not on the starter level', async () => {
+    const a = { author: 'test' };
+    // A map of its own, painted in the side view: one floor 500 px up.
+    await ts.server.content.saveDraft(
+      maps,
+      maps.schema.parse({
+        id: 2,
+        width: 30,
+        height: 30,
+        level: {
+          footholds: [{ id: 1, x1: 0, z1: 500, x2: 960, z2: 500, oneWay: false }],
+          ropes: [],
+        },
+      }),
+      a,
+    );
+    expect((await ts.server.content.publish(a)).issues).toEqual([]);
+    const space = worldApi.field(2).id;
+    const map = api.platformerMap(space);
+    expect(map.footholds).toHaveLength(1);
+    expect(map.footholds[0]!.z1).toBe(500);
+    expect([map.width, map.height]).toEqual([960, 960]);
+    // A body put on the map stands on that floor, not on the starter level's ground.
+    const e = worldApi.spawn(space, { x: 100, y: 100 });
+    api.makeMover(e);
+    expect(worldApi.position(e)!.z).toBe(500);
+  });
+
   it('puts a body spawned under the lane on its floor, and never lets it sink', () => {
     const spaceId = worldApi.field(1).id;
     api.setPlatformerMap(spaceId, {

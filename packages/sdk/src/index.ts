@@ -104,6 +104,8 @@ export {
   jumpArc,
   floorAt,
   LANE_DEPTH,
+  levelOf,
+  type LevelData,
   newBody,
   ontoLane,
   PLATFORMER_DEFAULTS,

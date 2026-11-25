@@ -80,6 +80,35 @@ describe('the editor lane', () => {
     expect(heard).toHaveBeenCalledTimes(2);
   });
 
+  it('opens a saved lane as it was, with nothing to undo and nothing unsaved', () => {
+    const l = level();
+    l.addFoothold({ x: 0, z: 300 }, { x: 100, z: 300 });
+    l.load({
+      footholds: [{ id: 7, x1: 0, z1: 320, x2: 640, z2: 320, oneWay: false }],
+      ropes: [{ id: 9, x: 300, z1: 320, z2: 480, kind: 'rope' }],
+    });
+    expect(l.footholdCount).toBe(1);
+    expect(l.ropeCount).toBe(1);
+    expect(l.canUndo).toBe(false);
+    expect(l.edits).toBe(0);
+    // Ids carry on after the highest one loaded.
+    expect(l.addFoothold({ x: 0, z: 400 }, { x: 100, z: 400 })! > 9).toBe(true);
+    l.load({});
+    expect(l.footholdCount + l.ropeCount).toBe(0);
+  });
+
+  it('tells an unchanged lane from a changed one by its signature', () => {
+    const l = level();
+    const before = l.signature;
+    l.addFoothold({ x: 0, z: 300 }, { x: 100, z: 300 });
+    expect(l.signature).not.toBe(before);
+    const saved = l.signature;
+    l.undo();
+    expect(l.signature).toBe(before);
+    l.redo();
+    expect(l.signature).toBe(saved);
+  });
+
   it('saves and loads the whole lane, ids and all', () => {
     const l = level();
     const f = l.addFoothold({ x: 0, z: 300 }, { x: 200, z: 320 }, true)!;
