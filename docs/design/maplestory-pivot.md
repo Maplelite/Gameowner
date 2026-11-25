@@ -7,13 +7,13 @@ same class branches, plus our races and PvP. PvP is a per-map flag (owner, 24 No
 PvP map or it is not, so a dedicated PvP map is one marked for it, and red names keep their name
 effects while village guards hunt them. Factions are dropped (owner, 24 November: "we dont need
 factions"); the module stays in the tree but no game content or map plan uses it. The editor stops
-publishing straight to live: a creator submits, an admin sees the diff and applies or denies it. The Android app must be
-a real app, not a shell. Art comes from the owner's packs (Hippo games, Hero Pixel editor
-megapack).
+publishing straight to live: a creator submits, an admin sees the diff and applies or denies it. The
+Android app must be a real app, not a shell. Art comes from the owner's packs (Hippo games, Hero
+Pixel editor megapack).
 
-This is the list of systems to change and the order to do them in. It is a plan, not a promise of
-dates; sizes are rough and marked S/M/L. Numbers marked "from the v83 reference" are the only ones
-sourced so far; everything else needs the owner's v62/v83 server data.
+This document was rewritten after reading the whole tree (24 November): every module, package and
+app was inventoried by its README, its source and its tests. The short version: **the engine is
+mostly built and the game content is mostly missing.** The order below follows from that.
 
 ## 1. What MapleStory v83 does (what we copy)
 
@@ -44,164 +44,189 @@ range, mob count, duration), item stats and prices, drop tables and quest data.
 **Decision to lock:** which version is the target. The reference is v83; the notes say v62/v83.
 One version, written down, or numbers will drift between systems.
 
-## 2. Where the code already stands
+## 2. What the source already has (read 24 November)
 
-The pivot is not from zero. Already in the tree, from the last weeks of work:
+The tree holds 48 modules, 17 packages and two Android apps, with about 3,600 tests in 451 test
+files. The table groups them by what a MapleStory player would call the system. "Built" means
+there is a working module with passing tests, not a sketch; "content" means a sample, not v83.
 
-- **Side view and gravity:** `modules/movement` defaults to `mode: 'platformer'`; the lane is
-  `LANE_DEPTH = 64` (2 x 32 px); footholds, one-way plates, walls, ropes and ladders are in
-  `packages/shared/src/map/foothold.ts`; the starter map is a real painted lane
-  (`packages/shared/src/map/starter-level.ts`); the HUD has a jump button.
-- **Camera:** `packages/render-core/src/platformer-camera.ts` and `side-map-view.ts`; the hero rig
-  is drawn at tile size with a zoomed view.
-- **Map editor lane:** `packages/editor/src/map/LaneEditor.tsx` paints floor/plate/wall/rope/ladder
-  with half-tile snapping; `packages/render-core/src/tileset.ts` already carries autotile rules.
-- **Skills engine:** full cast pipeline, kinds, class kits, healer kit, master levels, books, SP
-  reset, hotbar/touch bar; 143 tests, all green.
-- **Storage and bank:** built in `modules/inventory` (owner, 18 November): a character's storage and
-  the account's shared bank. A game uses it by making an NPC with the `storage` role and placing it
-  in the editor; the role button opens both boxes. No code work.
-- **NPC shops:** `modules/shops` is built and the editor has the shop screen, so a game sets a
-  shop's stock and prices as content (the starter trader uses it).
-- **Auction house:** `modules/auction` is built (owner, 18 November) and enabled: an NPC with the
-  `auction` role, buyout-only listings, escrow, fees, 10 slots, delivery and payout by mail, and
-  price history (last, lowest, average of the last 50). One market for everyone.
-- **Trade:** `modules/trade` (the player-to-player window) exists. The Free Market is content: five
-  rooms where players meet and trade, with no player shops (owner, 24 November).
-- **PvP:** `modules/pvp` exists and is enabled: a per-map zone row (`safe`, `home`, `normal`,
-  `contested`, `lawless`), pink and red name colours (`src/colours.ts`), honour. The NPC module
-  already lets a guard attack outlaws (`fighting.outlaws`); what is missing is the player-killing
-  side registering a red name, and the zone rules still speak in factions.
-- **Guards:** NPCs can be combatants and attack outlaws on sight (`modules/npcs` `Fights` section).
-  Villages keep their guards; that is content, not code.
-- **Factions:** `modules/factions` is dropped from the design (24 November) but still enabled. It is
-  woven into about ten modules, so it is left dormant rather than cut out in this pass.
-- **Android:** a real APK with the client's files inside it and the server for sign-in/API/ws
-  (`android/game`, `android/editor`), not a URL-only shell, but still a WebView.
+| Area                  | In the tree                                                                                                                                                                                                                                                   | State                        |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- |
+| Accounts              | `accounts` 5.3k lines, 140 tests: login, sessions, email verification, password reset, 2FA for staff, consent, age, deletion window and purge                                                                                                                 | Built                        |
+| Sign-in providers     | Google, Discord, Apple, Twitch, Facebook (authorization code + PKCE, state, nonce), linked sign-ins                                                                                                                                                           | Built                        |
+| World and maps        | `core-world` 2.1k, 59 tests: maps, regions, portals, instances, private copies, Tiled/LPC terrain import                                                                                                                                                      | Built                        |
+| Movement              | `movement` 1.3k, 14 tests: platformer by default, footholds, walls, ropes, ladders, cliffs, speed check, blockers                                                                                                                                             | Built, feel unproven         |
+| Camera and renderer   | `render-core` 9.2k, 196 tests: Three.js stage, platformer camera, side map view, tile-size hero, autotile rules                                                                                                                                               | Built                        |
+| Characters and stats  | `characters` 5.1k, 76 tests: slots, names, creation, soft delete/restore, content-defined base and derived stats, modifiers, AP, HP/MP, name rules                                                                                                            | Built                        |
+| Looks                 | `paperdoll` 1k, 23 tests: layered looks, look sources, sync, client resolution                                                                                                                                                                                | Built                        |
+| Classes and EXP       | `classes` 807 lines, 12 tests: job tiers, advancement, level growth, AP gain, EXP table as content                                                                                                                                                            | Built, no job rows           |
+| Skills                | `skills` 6.5k, 143 tests: definitions, learning, SP, master levels, books, cast pipeline, kinds, class kits, healer kit, hotbar                                                                                                                               | Built, no skill rows         |
+| Combat                | `combat` 4k, 63 tests: hit shapes, lag compensation, rolls, crit, elements, projectiles, ground zones, hit limits, blink, stealth, death                                                                                                                      | Built, own formulas          |
+| Monsters              | `mobs` 3.5k, 79 tests: definitions, AI registry and states, 5 Hz tick, spawners, sleeping maps, steering, touch damage, boss phases, guards                                                                                                                   | Built, no monster rows       |
+| Buffs and summons     | `status-effects` 1.2k/21, `summons` 1.6k/45, `targeting` 1.1k/42                                                                                                                                                                                              | Built                        |
+| Items                 | `items` 2k/36: grades, stats rolled per item, uses, **sets with bonuses**, collections, ammo, weapon, costumes; bonus-line fields exist                                                                                                                       | Built, no item rows          |
+| Upgrading             | `enhancement` 1.8k/39: scroll families, slots by gear kind and tier, protect/support items                                                                                                                                                                    | Built                        |
+| Bag, storage and bank | `inventory` 5.8k/91: tabs and slots as content, operations, ledger, equip, **storage and account bank**, starting kit, gifts, charm                                                                                                                           | Built                        |
+| Shops                 | `shops` 1.8k/38: stock (unlimited, player, daily), buy/sell/buyback, conditions; editor screen exists                                                                                                                                                         | Built                        |
+| Trade and auction     | `trade` 916/8: offer, lock, confirm, atomic swap, gold tax. `auction` 1.5k/6: NPC role, buyout, escrow, fees, slots, mail payouts, price history                                                                                                              | Built                        |
+| Mail                  | `mail` 2.3k/36: player mail plus system mail, attachments with instance data, overflow registry                                                                                                                                                               | Built                        |
+| Loot and EXP          | `loot` 1.9k/33: damage credit, EXP shares, drops with rates, ownership, gold shares                                                                                                                                                                           | Built                        |
+| Quests                | `quests` 2.9k/50: steps, objectives, prerequisites, rewards, repeat rules, progress from events, markers, arrow, log, tracker, one-transaction hand-in                                                                                                        | Built, no quest rows         |
+| Scripting             | `events` 4.8k/61: RPG Maker MZ-style pages, conditions, switches, variables, common events, touch/autorun/parallel, solid pages                                                                                                                               | Built                        |
+| NPCs                  | `npcs` 3.4k/29: definitions, placements, roles, outlaws registry, combat and guards, escorts, idle wander                                                                                                                                                     | Built                        |
+| Instances             | `dungeons` 1.3k/32: per-party copies, join/leave/close, death return, daily/weekly entry limits                                                                                                                                                               | Built                        |
+| Chat and social       | `chat` 2k/27 (map/world/whisper, channels, slash commands, notices, flood, report hooks), `parties` 1.9k/53, `friends` 1.6k/39, `guilds` 3.1k/28, `players` 1k/17                                                                                             | Built                        |
+| PvP                   | `pvp` 1.4k/44: per-map zone rules, relation answers, kill log, honour, ranks, DoT attribution; `wanted` 581 lines                                                                                                                                             | Built, faction-shaped        |
+| Factions              | `factions` 842, 29 tests: sides, map and portal rules, capital returns, chat/party/mail/trade guards, conditions                                                                                                                                              | Built, dropped from design   |
+| Sessions              | `sessions` 1.2k/37: enter/leave, second device, reconnect token, combat logout, idle timeout, shutdown                                                                                                                                                        | Built                        |
+| Safety                | `security` 655/6: staff flags for floods, early casts/attacks, long sessions, shared devices/network                                                                                                                                                          | Built                        |
+| Our extras            | `pets` 1.1k/3, `cash-shop` 2.4k/8 (boxes, stylers, locker, dye), `crafting` 2.7k/64 (professions, recipes, nodes, disassembly), `season-pass` 766/2, `titles` 649/2, `hot-time` 536/4, `hints` 312/6, `themes` 989/15, `audio` 672/8                          | Built, some thin test suites |
+| Travel                | `travel` 280, no tests: routes content and a service                                                                                                                                                                                                          | Thin                         |
+| Editor (server side)  | `editor` 6.2k/148: drafts and revisions, validation, publish and rollback, diff, CSV/Excel import-export, templates, GitHub save, bulk edit                                                                                                                   | Built                        |
+| Editor (app)          | `packages/editor` 38.7k/134: map screen with lane painting, database screens per content type, sprites, looks, themes, publish panel, hot-time calendar, PvP screen                                                                                           | Built                        |
+| Client                | `packages/client-web` 38.7k/222 and `client-core` 1.8k/54: Three stage, React overlay, ~50 windows (bag, stats, skills, shop, trade, auction, mail, quests, guild, party, cash shop, PvP, wanted, season pass, rankings, pets, settings), touch controls, PWA | Built                        |
+| Kernel and server app | `packages/core` 12.5k/226: HTTP and socket servers, ticks, sessions, module loading, content publish, admin console. `server-app` 1.2k/187 with `agent` 5.7k/51: embedded Postgres, panel, backups, Save to GitHub                                            | Built                        |
+| Android               | `android/game` and `android/editor`: WebView APKs with the client's files inside, server for sign-in/API/ws                                                                                                                                                   | Built, WebView only          |
+| Website               | `site/`: static page builder, docs map, screenshots, its own tests                                                                                                                                                                                            | Built (cut from the design)  |
+| Content               | Seeds in 12 modules: creation options, starter map, bag tabs, item grades and ammo, two loot tables, a monster or two, NPCs, paper doll, pets, a quest, one shop, faction sides                                                                               | Sample only                  |
 
-What is still top-down or old: stats and damage, job data (none seeded), EXP curve, item/mob data,
-the editor's publish flow, menu/UI authoring, and the camera/lane feel.
+What is **not** in the tree: race content rows, job rows, skill rows, MapleStory item, monster, map
+or quest data, the v83 EXP table as data, a submit/approve/deny review queue, and an art import of
+the owner's packs into the tileset and sprite libraries.
 
-## 3. Systems to change, in order
+## 3. What is actually missing
 
-Each phase ends with tests that would fail today; nothing moves on until the phase's play-through
-works with keyboard, touch and the Android build.
+| #   | Missing                                                                                            | Where it bites                           |
+| --- | -------------------------------------------------------------------------------------------------- | ---------------------------------------- |
+| 1   | Every v83 number (section 1's "still missing" list)                                                | Combat, mobs, skills, items, EXP         |
+| 2   | Job rows (five branches, tiers, requirements) and skill rows (numbers, kinds)                      | Nothing to advance into or learn         |
+| 3   | Item, monster, map, drop and quest content                                                         | The world is a sample map with a slime   |
+| 4   | Races: no content type, no stat deltas, no creation step                                           | The owner's own addition                 |
+| 5   | v83 damage and EXP formulas (the engine has its own)                                               | Fights and levelling feel wrong          |
+| 6   | PvP: zone rules are faction-shaped; player kills never register a red name for guards              | The owner's rule cannot be expressed yet |
+| 7   | Review gate: publish is a permission and goes live; no submit, no admin diff, no approve/deny      | The owner's editor rule                  |
+| 8   | Lane and camera feel, and tests that still assume the top-down grid                                | Movement and skills                      |
+| 9   | Art pipeline: Hippo and Hero Pixel packs are in the repo root, not in the tileset/sprite libraries | The MapleStory look                      |
+| 10  | Android hardening: WebView, no store build, input latency untested                                 | The owner's app                          |
+| 11  | Menu/title screen authoring in the editor                                                          | The menu editor requirement              |
+| 12  | Faction references inside about ten modules (dormant, not removed)                                 | Wording and hooks, not play              |
+
+## 4. The rebuilt order
+
+Each phase ends with something playable and a test that fails today. The difference from the
+first version of this plan: most phases are now **data plus wiring**, not new systems.
 
 ### Phase 0 — Data bible and decisions (S, blocks everything)
 
 Collect the v62/v83 server data (WZ or database extracts) and turn every number in section 1 into
-one checked table: stats, formulas, weapon multipliers, mobs, skills, items, drops, quests, maps,
-quests. Pick the target version. Record the race list and their stat deltas, and what PvP allows.
-Nothing else starts until this exists, because every later phase reads it.
+one checked table: formulas, weapon multipliers, mobs, skills, items, drops, quests, maps. Pick the
+target version. Record the race list with stat deltas, and the PvP name-colour rules. Nothing else
+that reads numbers starts until this exists.
 
-### Phase 1 — Side-scroller foundation (M, mostly exists)
+### Phase 1 — Lane, movement and camera (S/M; the system exists)
 
-Finish and prove the movement: lane 64 px, gravity, weight (fall speed, knockback), jump, drop
-through one-way plates, ropes/ladders, walls and slopes; camera offset low with the lane in view;
-monsters and NPCs stand on the lane; portals and spawns carry a z; map edges and cliffs stop
-bodies. Port the movement, skills and combat tests to the lane where they still assume the 2D grid
-(the skills cliff test was the first). Done when a character walks, jumps, climbs and fights across
-the starter map on PC and touch, and the server and client agree to the pixel.
+The platformer lane, footholds, walls, ropes, ladders, cliffs and blockers are built, and the map
+editor already paints them. What is left is the feel and the proof: gravity and weight tuning,
+camera offset with the lane low in view, monsters and NPCs standing on the lane, portals and spawns
+carrying a z, edges and cliffs stopping bodies. Port the movement, skills and combat tests that
+still assume the 2D grid (the skills cliff test was the first). Done when a character walks, jumps,
+climbs and fights across the starter map on PC and touch, and the server and client agree to the
+pixel.
 
-### Phase 2 — Map format and map editor (M)
+### Phase 2 — Map format and map editor (S/M; the editor exists)
 
-The lane is the map now: floors, walls, ropes, portals and spawn points painted in the side view;
-auto-tiling for ground and walls (rules exist in `tileset.ts`) with a brush that just works;
-parallax background layers for depth; map tree (village → field → dungeon); large maps without
-frame drops. Migrate the old top-down maps or retire them. Done when a four-village world can be
-laid out in the editor by a person who has not read the code, and it plays.
+The lane map format, the side-view viewer and the lane painter exist. Left: prove the autotile brush
+on ground and walls with the owner's tiles, parallax background layers, the map tree (village →
+field → dungeon), large maps without frame drops, and retiring the old top-down maps. Done when a
+four-village world can be laid out by a person who has not read the code, and it plays.
 
-### Phase 3 — Stats, AP and races (M)
+### Phase 3 — Stats, AP and races (S/M; stats and AP exist)
 
-Four stats: STR, DEX, INT, LUK as content rows (the stat system is already content-driven), 5 AP
-per level and an AP allocation window, classic 4-to-13 rolls at creation summing to 25, job
-requirements checked against stats. HP/MP growth per job and level from the data bible. Races as a
-new content type: base stat deltas (orc +2 STR −2 INT, elf +2 DEX −2 STR, and the rest), sprite
-set, maybe start map; chosen at creation. Done when a new character picks a race, rolls stats,
-spends AP, meets a Warrior's 35 STR and the numbers match the table.
+Four stats are already content rows, and AP allocation, reset and modifiers are built. Left: set the
+four stats and the 5 AP per level, the classic creation rolls (summing to 25), HP/MP growth from the
+table, job requirements read from stats, and a **race** content type with base stat deltas, a look
+and maybe a start map, chosen at creation. Done when a new character picks a race, rolls stats,
+spends AP, meets a Warrior's 35 STR, and the numbers match the table.
 
-### Phase 4 — Combat, damage and monsters (L)
+### Phase 4 — Combat, damage and monsters (M; the engine exists)
 
-Replace the current damage with v83's min/max formulas per weapon type (content rows for weapon
-attack and multiplier), mastery, accuracy/avoidability, defense, crit, damage ranges shown on the
-HUD, knockback and hit stun. Import mob stats and spawns; monsters patrol, jump platforms, chase,
-attack with touch damage and skills; bosses. Death, respawn and EXP loss. Done when a level-1
-Beginner and a level-10 Warrior hit the same mob for the ranges the formulas predict, on PC and
-touch.
+Hit shapes, rolls, crit, elements, projectiles, zones, stealth and death are built. Left: v83's
+min/max formulas per weapon (weapon attack and multipliers as content), mastery, accuracy and
+avoidability, defense, knockback and hit stun feel, damage ranges on the HUD, and the monster and
+spawn data from the bible. Done when a level-1 Beginner and a level-10 Warrior hit the same mob for
+the ranges the formulas predict, on PC and touch.
 
-### Phase 5 — Classes and skills (L)
+### Phase 5 — Classes and skills (M; the engine exists)
 
-Five branches with advancements at 10/30/70/120, job requirements, SP per level and advancement,
-skill trees and prerequisites, skill books and master levels (already built). Import v83 skill
-data and retune the existing kinds (MP costs, ranges, mob counts, durations) to it. Begin with
-Beginner + Warrior so the loop is playable, then the other four branches. Done when one branch per
-job is playable from level 1 to 30 with its skills learned and cast.
+The cast pipeline, kinds, class kits, healer kit, master levels, books, SP reset and hotbar are
+built and tested. Left: the five branches as content, advancements at 10/30/70/120, SP rules, the
+v83 skill numbers retuned into the existing kinds, and Beginner plus Warrior first so the loop is
+playable. Done when one branch per job is playable from 1 to 30 with its skills learned and cast.
 
-### Phase 6 — EXP and progression (S/M)
+### Phase 6 — EXP and progression (S; the system exists)
 
-The v83 EXP table to 200 as content, level-up rewards, unspent SP blocking advancement, party EXP
-split, death penalty. Done when 1 to 30 takes the expected number of mobs and the table is checked
-against the server.
+The EXP table is content, levelling and AP/SP gains are built, party EXP splitting exists. Left:
+the v83 table to 200, level-up rewards, unspent SP blocking advancement, and the death penalty.
+Done when 1 to 30 takes the expected number of mobs and the table is checked against the server.
 
-### Phase 7 — Items, economy and drops (L)
+### Phase 7 — Items, economy and drops (M; the systems exist)
 
-Equipment slots, weapon attack/defense, scrolls, potions, mesos, inventory tabs, drop tables and
-upgrade chances, plus the post-v83 gear kept by the owner (bonus stat lines, equipment sets and
-elemental gear). NPC shops, storage, the account bank, player-to-player trade and the auction
-house are built; import item data and prices, and place the keepers (an NPC with the `storage`
-role), the shops and the auction NPC with the editor. The Free Market itself is Phase 8's map. Done when a character buys, equips,
-scrolls, drops and trades gear, stores and withdraws it, and sells and buys through the auction
-house, and the numbers match the table.
+Bag, equipment, scrolls, sets with bonuses, shops, storage, bank, trade, auction, mail and loot are
+built. Left: the item and price data, the remaining gear systems the owner kept (bonus stat lines
+are half there: the roll fields exist, the display and re-roll do not; elemental gear needs gear
+elements and resist stats), and placing the keepers, shops and auction NPCs with the editor. The
+Free Market map itself belongs to Phase 8. Done when a character buys, equips, scrolls, drops and
+trades gear, stores and withdraws it, and sells and buys through the auction house, with numbers
+from the table.
 
-### Phase 8 — World, NPCs and quests (L)
+### Phase 8 — World, NPCs and quests (L; the systems exist)
 
-The four villages (Henesys, Ellinia, Kerning, Perion) connected to a central dungeon, with the
-small maps between them; NPCs, shops, quests and rewards in MapleStory's shape. The **Free Market**
-is a meeting map of five rooms where players trade with each other, with no player-run shops; the
-aution house is an NPC service (Phase 7), not a Free Market stall. No faction variants: one world
-for everyone. Done when a new character walks village to dungeon, trades in the Free Market, takes
-and finishes the first quests.
+Quests, events, NPCs, guards, escorts, dungeons and portals are built. Left: the four villages
+(Henesys, Ellinia, Kerning, Perion) and the fields between them, a dungeon, the **five-room Free
+Market** as a meeting map (no player shops; the auction is an NPC service), NPC placements, quest
+content and rewards, and the first quest chain. No faction variants: one world for everyone. Done
+when a new character walks village to dungeon, trades in the Free Market, and takes and finishes the
+first quests.
 
-### Phase 9 — PvP: maps marked for it, names, guards (M)
+### Phase 9 — PvP: maps marked for it, names, guards (S/M; the module exists)
 
-The rule is a map flag (owner, 24 November): **a map is a PvP map or it is not.** A PvP map is the
-open world's fight; a dedicated PvP map is simply one marked for it (arenas can be marked too). No
-factions and no contested zones. Keep the name effects: attacking turns a name pink, killing a
-player who was not fighting turns it red, and the colour wears off over time. Keep guards in the
-villages: villages are not PvP maps, and a guard attacks a red name on sight. Simplify
-`modules/pvp`'s five zone rules to two (safe and PvP), drop the faction side, wire the red name into
-`fighting.outlaws`, and apply the four-stat and v83 formulas so fights are not one-shot. Done when a
-player can be attacked on a marked map and not in a village, a killer turns red, a village guard
-attacks the red name, and no UI asks for a faction or a contested zone.
+The rule is a map flag (owner, 24 November): **a map is a PvP map or it is not.** Collapse the five
+faction-shaped zone rules to two (safe and PvP) and drop the faction side. Keep the name effects:
+attacking turns a name pink, killing a player who was not fighting turns it red, and it wears off.
+Villages are safe maps with guards, and a guard attacks a red name on sight: the NPC side exists
+(`fighting.outlaws`); the missing half is player kills registering the killer as an outlaw. Done
+when a player can be attacked on a marked map and not in a village, a killer turns red, a village
+guard attacks that red name, and no UI asks for a faction or a contested zone.
 
-### Phase 10 — Editor simplification and the review gate (M)
+### Phase 10 — Editor review gate and the menu editor (M; half exists)
 
-The editor stops publishing live. **Submit for review** creates a proposed patch of row changes;
-the admin panel shows what changed (row by row, with validation results) and applies the patch or
-denies it with a reason. Remove options we do not use, keep the modular content browser. Menu
-editor for the title/menu screen. Done when a creator submits a change, the admin applies it, and
-the game shows it without the creator ever touching live content; a denied patch changes nothing.
+Publish is currently a permission (`editor.publish`) that goes live, and Save to GitHub pushes a
+`content/...` branch for review outside the game. Left: **submit for review** as a first-class
+queue: a creator's patch of row changes, an admin screen showing the diff with validation results,
+and apply or deny with a reason. Then the menu/title screen authoring the owner asked for, and
+removing editor options the clone does not use. Done when a creator submits, the admin applies, and
+the game shows the change without the creator touching live content; a denied patch changes nothing.
 
-### Phase 11 — Android, assets and nostalgia pass (L)
+### Phase 11 — Android, art and the nostalgia pass (L)
 
-Decide native rendering versus a hardened WebView; the current APK already ships the client inside
-itself, so the gap is feel (input latency, safe areas, performance, offline start), not packaging.
-Import the Hippo games and Hero Pixel megapack assets into the tileset/object/sprite libraries with
-credits; build the MapleStory-feeling HUD, fonts and sounds from them. Done when the game installs
-from the store build, plays on a phone without a browser, and a newcomer recognises the look.
+The APK already ships the client inside itself; the gap is feel and the store, not packaging. Choose
+a hardened WebView or a native renderer, fix input latency, safe areas and performance, and produce
+the store build. Import the Hippo games and Hero Pixel megapack into the tileset, object and sprite
+libraries with credits, and build the MapleStory-feeling HUD, fonts and sounds from them. Done when
+the game installs from the store build, plays on a phone without a browser, and a newcomer
+recognises the look.
 
-## 4. What matters most, in order
+## 5. What matters most, in order
 
-The phases above are the build order; this is the ladder that proves the game works. Each step is
-one vertical slice through server, client and editor, playable before the next starts.
+The phases are the build order; this is the ladder that proves the game works.
 
 | Step | What it proves        | Done when                                                                                        |
 | ---- | --------------------- | ------------------------------------------------------------------------------------------------ |
-| P0   | The numbers exist     | Data bible from the server files; version, races and PvP rules written down                      |
-| P1   | A body on a lane      | Walk, jump, climb, fall, collide on a painted map; camera feels right on PC and phone            |
+| P0   | The numbers exist     | Data bible from the server files; version, races, name-colour rules written down                 |
+| P1   | A body on a lane      | Walk, jump, climb, fall and collide on a painted map; the camera feels right on PC and phone     |
 | P2   | A fight with v83 math | One mob on one field: damage ranges, hits, death, EXP, level up, four stats and AP               |
 | P3   | A character builds    | Race chosen, Warrior to level 10, skills learned and cast, weapon and potion bought and equipped |
-| P4   | A world               | One village, three fields, a dungeon and the five-room Free Market, NPCs, the first quests       |
+| P4   | A world               | One village, three fields, a dungeon and the five-room Free Market, NPCs, and the first quests   |
 | P5   | A class works         | All five 1st jobs playable to 30 with their skills, from imported data                           |
 | P6   | Players fight players | A map flagged PvP, pink/red names, a village guard attacking a red name                          |
 | P7   | The pipeline is safe  | Submit-for-review editor, Android build, the owner's art in the game                             |
@@ -209,41 +234,45 @@ one vertical slice through server, client and editor, playable before the next s
 
 Anything that does not move one of these steps is not next, whatever the old plan says.
 
-## 5. Proposed cuts
+## 6. Cuts, dormant code and the built extras
 
-Grouped by what happens to them. Rows are the old plan's ids so they can be ticked off in
-`docs/PLAN.md` if you approve. Cutting a row does not delete code that already works: a cut module
-stays dormant, like factions, until the pivot branch decides otherwise.
+Rows are the old plan's ids so they can be ticked off in `docs/PLAN.md` if you approve. Cutting a
+row does not delete code that already works: a cut module stays dormant until the pivot branch
+decides otherwise.
 
-### Cut now (not MapleStory v83 and not in your notes)
+### Cut from the design (code stays dormant)
 
-| Rows                                    | What                                                                     | Why                                                                           |
-| --------------------------------------- | ------------------------------------------------------------------------ | ----------------------------------------------------------------------------- |
-| B8.1, B8.2c, B8.3, B8.3b                | Factions, wanted board, sieges, faction battlefields                     | No factions; PvP is a map flag. Red names and their name effects stay (B8.2b) |
-| B7.8, B7.8b                             | Guild halls, guild alliances and wars                                    | v83 has guilds, not halls or wars                                             |
-| B7.14, B7.15                            | Housing, marriage                                                        | Not in v62/v83                                                                |
-| B7.13                                   | Achievements, titles, rankings                                           | Later MapleStory; not a launch system                                         |
-| B6.10d, B6.10e                          | Resources from maps, profession skill trees                              | Professions are not v83; the crafting module stays dormant                    |
-| B8.4b                                   | Dungeon tiers and raids                                                  | v83 has party quests, not raids                                               |
-| B8.6, B8.7, B8.20, B8.20b, B8.21        | Calendar and weather, live events, Discord/site, push notifications      | Not the game; the community can come later                                    |
-| B10.1, H3, B9.3, B9.3b                  | PC build (Tauri), editor desktop app, PWA install/switching              | Android is the app; the web client stays for PC play                          |
-| B4.11, B4.11b, B4.12, B8.5, B5.9f       | Layout editor, custom windows, particle editor, FX module, blood         | Fixed MapleStory-style UI; effects come from the art packs                    |
-| B2.9, B2.18, B2.17, B2.16b, B2.10-B2.16 | Tilt-shift, sloped-roof buildings, atmosphere, LPC generator and imports | Replaced by the side view and the Hippo/Hero Pixel art pipeline               |
-| All H rows, all W rows                  | Creator hub, hosting, website                                            | One game run by the owner; keep only the account pages the game itself uses   |
-| B9.1, B9.1b-g, O, K, G, J rows          | Sample game plan and content                                             | Already excluded from the engine count; the real game replaces it             |
+| Rows                             | What                                                                     | Why                                                               |
+| -------------------------------- | ------------------------------------------------------------------------ | ----------------------------------------------------------------- |
+| B8.1, B8.2c, B8.3, B8.3b         | Factions, wanted board, sieges, faction battlefields                     | No factions; PvP is a map flag. Red names stay (B8.2b)            |
+| B7.8, B7.8b                      | Guild halls, guild alliances and wars                                    | v83 has guilds, not halls or wars                                 |
+| B7.14, B7.15                     | Housing, marriage                                                        | Not in v62/v83                                                    |
+| B7.13                            | Achievements, titles, rankings                                           | Later MapleStory; titles and rankings are already built as extras |
+| B6.10d, B6.10e                   | Resources from maps, profession skill trees                              | Professions are not v83; the crafting module stays dormant        |
+| B8.4b                            | Dungeon tiers and raids                                                  | v83 has party quests, not raids                                   |
+| B8.6, B8.7, B8.20, B8.20b, B8.21 | Calendar and weather, live events, Discord/site, push notifications      | Not the game; the community can come later                        |
+| B10.1, H3, B9.3, B9.3b           | PC build (Tauri), editor desktop app, PWA install/switching              | Android is the app; the web client stays for PC play              |
+| B4.11, B4.11b, B4.12, B8.5       | Layout editor, custom windows, particle editor, FX module                | Fixed MapleStory-style UI; effects come from the art packs        |
+| B2.9, B2.18, B2.17, B2.16b       | Tilt-shift, sloped-roof buildings, atmosphere, LPC generator and imports | Replaced by the side view and the Hippo/Hero Pixel art pipeline   |
+| All H rows, all W rows           | Creator hub, hosting, website                                            | One game run by the owner; the website is already built and cut   |
+| B9.1, B9.1b-g, O, K, G, J rows   | Sample game plan and content                                             | The real game replaces it                                         |
 
-### Defer (keeps the plan, after the clone works)
+### Built extras: no work, keep unless they clash
+
+These were owner requests and are already in the tree with tests: pets, the cash shop, professions
+and crafting, the season pass, titles, hot time, hints, themes, the auction house, mail, storage and
+bank. They need no phase work. Only factions clash with the design; the rest can stay enabled and
+be decorated with content later.
+
+### Defer (kept in the plan, after the clone works)
 
 | Rows                            | What                                                                                 | Why later                                                        |
 | ------------------------------- | ------------------------------------------------------------------------------------ | ---------------------------------------------------------------- |
-| B7.9, B7.9b                     | Pets                                                                                 | v83 has them; not needed for the loop                            |
-| B7.11                           | Cash shop                                                                            | v83 has it; no payments needed at first                          |
-| B6.13                           | Costumes                                                                             | Cosmetic only                                                    |
-| B8.15                           | Channels                                                                             | One world is enough until players arrive                         |
 | B7.4b                           | Report and block                                                                     | Needed with a public server, not before                          |
 | B8.11, B8.12, H2, H2b, H4c, H4d | Backups, monitoring, maintenance, scheduler                                          | The server app's basics are done; this is live-operations polish |
 | A1                              | The hard look                                                                        | Refocus it on the pivot's systems, not the old top-down UI       |
 | E1, E5-E10, E20, P4, P6         | Undo, where-used, test button, bulk edit, search, fonts, event mode, first-time help | Editor comfort, not content the clone needs                      |
+| B8.15                           | Channels                                                                             | One world is enough until players arrive                         |
 
 ### Rework (already built, wrong shape)
 
@@ -258,16 +287,15 @@ stays dormant, like factions, until the pivot branch decides otherwise.
 | B11.1                                       | Android: from extra to core; hardened WebView or native renderer                                                                        |
 | B2.16c                                      | Art import pipeline becomes the Hippo/Hero Pixel pack pipeline                                                                          |
 
-## 6. What stays
+## 7. What stays
 
-Accounts, the module/content system, the content editor's forms and validation, skills' cast
-pipeline, quests, NPC shops, storage and bank, mail, trade (including the Free Market), the auction
-house, bonus stat lines, equipment sets and elemental gear, party, guilds, PvP (map flag,
-pink/red name effects, honour), village guards, the server app and the hub rules. The
-pivot changes the game's shape, not the engine's structure. Factions are the one thing dropped
-from the design (24 November).
+The whole engine: accounts, the module/content system, the editor's forms, validation, drafts and
+publish, the skill cast pipeline, quests, events, NPCs, dungeons, shops, storage and bank, mail,
+trade (including the Free Market), the auction house, bonus stat lines and equipment sets, party,
+guilds, PvP (map flag, pink/red name effects, honour), village guards, the server app and its
+backups. Factions are the one thing dropped from the design (24 November).
 
-## 7. Decisions the owner must make
+## 8. Decisions the owner must make
 
 1. Target version: v62 or v83 (one), and the server files for the numbers.
 2. Race list and their stat deltas, and whether races change classes or only starting stats.
@@ -277,16 +305,17 @@ from the design (24 November).
 6. Which existing top-down content is migrated and which is retired.
 7. Factions code: leave the module dormant (recommended, one line in `modules.json`), or remove it
    from the ten modules that reference it when the pivot branch is cut.
-8. The cuts in section 5: approve them, or name the ones to keep.
+8. The cuts in section 6: approve them, or name the ones to keep.
 
-## 8. Next action
+## 9. Next action
 
-Phase 0: the data bible. Until the server files are in hand, Phase 1's remaining work (porting the
-tests and tuning the camera/lane feel) can proceed, because it needs no MapleStory numbers.
+Phase 0: the data bible. Until the server files are in hand, Phase 1's remaining work (camera and
+lane feel, porting the tests) can proceed, because it needs no MapleStory numbers.
 
-## 9. What this does to the number
+## 10. What this does to the number
 
 82.9% counts rows this plan now cuts (hub, website, factions, sieges, housing, LPC art) and rows
-that must be redone for the side view. It is no longer a useful headline. After the cuts are
-approved, re-run `tools/progress/report.py` over the kept rows only and track the pivot ladder
-(P0-P8) beside it.
+that must be redone for the side view. It is no longer a useful headline. The honest split after
+this audit is: engine and editor largely built, game content at the sample stage. After the cuts are
+approved, re-run `tools/progress/report.py` over the kept rows only, and track the pivot ladder
+(P0-P8) beside it, because every step on that ladder needs content that does not exist yet.
