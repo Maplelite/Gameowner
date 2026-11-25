@@ -1,0 +1,31 @@
+{
+  "name": "@mmorpg/module-chat",
+  "version": "0.1.0",
+  "private": true,
+  "description": "chat: map, world and whisper channels, group channels over characters' groups (Review D4), system notices, slash commands other modules add, rate limits, flood checks, a word filter, GM mutes, recent history for players who join, and chat bubbles over the speaker's head (design 2.14.2).",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./client": "./src/client.ts"
+  },
+  "mmorpg": {
+    "entry": "./src/index.ts"
+  },
+  "dependencies": {
+    "@mmorpg/module-characters": "workspace:*",
+    "@mmorpg/module-mail": "workspace:*",
+    "@mmorpg/sdk": "workspace:*"
+  },
+  "devDependencies": {
+    "@mmorpg/client-core": "workspace:*",
+    "@mmorpg/module-accounts": "workspace:*",
+    "@mmorpg/module-audio": "workspace:*",
+    "@mmorpg/module-classes": "workspace:*",
+    "@mmorpg/module-core-world": "workspace:*",
+    "@mmorpg/module-movement": "workspace:*",
+    "@mmorpg/module-p2d": "workspace:*",
+    "@mmorpg/module-paperdoll": "workspace:*",
+    "@mmorpg/module-pvp": "workspace:*",
+    "@mmorpg/module-sessions": "workspace:*"
+  }
+}

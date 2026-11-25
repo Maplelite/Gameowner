@@ -1,0 +1,26 @@
+{
+  "name": "@mmorpg/module-security",
+  "version": "0.1.0",
+  "private": true,
+  "description": "security: flags for staff to review (floods, early casts and attacks, long sessions, accounts sharing a device or network) and the list of shared logins; never punishes (design 2.6, B3.1b).",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "mmorpg": {
+    "entry": "./src/index.ts"
+  },
+  "dependencies": {
+    "@mmorpg/sdk": "workspace:*"
+  },
+  "devDependencies": {
+    "@mmorpg/client-core": "workspace:*",
+    "@mmorpg/module-accounts": "workspace:*",
+    "@mmorpg/module-characters": "workspace:*",
+    "@mmorpg/module-combat": "workspace:*",
+    "@mmorpg/module-core-world": "workspace:*",
+    "@mmorpg/module-movement": "workspace:*",
+    "@mmorpg/module-sessions": "workspace:*",
+    "@mmorpg/module-skills": "workspace:*"
+  }
+}

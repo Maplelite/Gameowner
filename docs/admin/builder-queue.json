@@ -1,0 +1,15 @@
+{
+  "about": "The owner's builder works through this queue by itself (owner, 13 November: \"Have the builder work continuously\"; docs/builder.md, tools/builder/pick-next.mjs). Each entry is a block id from docs/admin/worker-blocks.json, or an object with block and, if needed, task, model, budget (US dollars, at most 40), turns and since. The builder takes the first entry that is ready; a block it built or tried waits for the admin. The admin removes a block once it is merged, or gives it a newer since (with a task) for a fix round or a retry. Only the admin changes this file; keep accounts, security and payments out of it.",
+  "paused": true,
+  "queue": [
+    {
+      "block": "plan1",
+      "model": "claude-opus-5-5",
+      "budget": 30
+    },
+    {
+      "block": "drop1",
+      "budget": 15
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "jsx": "react-jsx",
+    "types": ["node", "vite/client"]
+  },
+  "include": [
+    "packages/client-web/src",
+    "packages/client-web/test",
+    "packages/editor/src",
+    "packages/editor/test",
+    "packages/render-core/src",
+    "packages/render-core/test"
+  ]
+}

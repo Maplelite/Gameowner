@@ -1,0 +1,617 @@
+{
+  "name": "demo",
+  "columns": 8,
+  "rows": 8,
+  "cellPx": 32,
+  "tiles": {
+    "1": {
+      "label": "grass",
+      "pack": "lpc-tile-atlas"
+    },
+    "2": {
+      "label": "grass with tufts",
+      "pack": "lpc-tile-atlas"
+    },
+    "3": {
+      "label": "dirt path",
+      "pack": "lpc-tile-atlas"
+    },
+    "4": {
+      "label": "sand",
+      "pack": "lpc-tile-atlas"
+    },
+    "5": {
+      "label": "water, frame 1",
+      "pack": "lpc-animated-water-and-waterfalls"
+    },
+    "6": {
+      "label": "water, frame 2",
+      "pack": "lpc-animated-water-and-waterfalls"
+    },
+    "7": {
+      "label": "water, frame 3",
+      "pack": "lpc-animated-water-and-waterfalls"
+    },
+    "8": {
+      "label": "water, frame 4",
+      "pack": "lpc-animated-water-and-waterfalls"
+    },
+    "9": {
+      "label": "cliff face",
+      "pack": "lpc-cliffsmountains-with-grass-top-and-more"
+    },
+    "10": {
+      "label": "roof",
+      "pack": "lpc-tile-atlas"
+    },
+    "11": {
+      "label": "flowers",
+      "pack": "lpc-tile-atlas"
+    },
+    "12": {
+      "label": "stone floor",
+      "pack": "lpc-tile-atlas"
+    },
+    "13": {
+      "label": "rock face",
+      "pack": "lpc-cliffsmountains-with-grass-top-and-more"
+    },
+    "14": {
+      "label": "stone wall",
+      "pack": "lpc-tile-atlas"
+    },
+    "15": {
+      "label": "stone stairs",
+      "pack": "lpc-tile-atlas"
+    },
+    "16": {
+      "label": "grey paving",
+      "pack": "lpc-tile-atlas"
+    },
+    "17": {
+      "label": "blue cobbles",
+      "pack": "lpc-tile-atlas"
+    },
+    "18": {
+      "label": "gold cobbles",
+      "pack": "lpc-tile-atlas"
+    },
+    "19": {
+      "label": "hedge top",
+      "pack": "lpc-tile-atlas"
+    },
+    "20": {
+      "label": "hedge side",
+      "pack": "lpc-tile-atlas"
+    },
+    "21": {
+      "label": "mansion wall",
+      "pack": "lpc-tile-atlas"
+    },
+    "22": {
+      "label": "lit window",
+      "pack": "lpc-tile-atlas"
+    },
+    "23": {
+      "label": "mansion roof",
+      "pack": "lpc-tile-atlas"
+    },
+    "24": {
+      "label": "red roof",
+      "pack": "lpc-revised-4-seasons-tilesets"
+    },
+    "25": {
+      "label": "slate roof",
+      "pack": "lpc-revised-4-seasons-tilesets"
+    },
+    "26": {
+      "label": "slate roof eave",
+      "pack": "lpc-revised-4-seasons-tilesets"
+    },
+    "27": {
+      "label": "brown roof",
+      "pack": "lpc-revised-4-seasons-tilesets"
+    },
+    "28": {
+      "label": "brick wall",
+      "pack": "lpc-revised-4-seasons-tilesets"
+    },
+    "29": {
+      "label": "cream stone wall",
+      "pack": "lpc-revised-4-seasons-tilesets"
+    },
+    "30": {
+      "label": "door",
+      "pack": "lpc-submissions-merged",
+      "under": "lpc-revised-4-seasons-tilesets"
+    },
+    "31": {
+      "label": "door top",
+      "pack": "lpc-submissions-merged",
+      "under": "lpc-revised-4-seasons-tilesets"
+    },
+    "32": {
+      "label": "flower window",
+      "pack": "lpc-submissions-merged",
+      "under": "lpc-revised-4-seasons-tilesets"
+    },
+    "33": {
+      "label": "flower window top",
+      "pack": "lpc-submissions-merged",
+      "under": "lpc-revised-4-seasons-tilesets"
+    },
+    "34": {
+      "label": "lattice window",
+      "pack": "lpc-revised-4-seasons-tilesets"
+    },
+    "35": {
+      "label": "lattice window top",
+      "pack": "lpc-revised-4-seasons-tilesets"
+    },
+    "36": {
+      "label": "lit window",
+      "pack": "lpc-revised-4-seasons-tilesets"
+    },
+    "37": {
+      "label": "lit window top",
+      "pack": "lpc-revised-4-seasons-tilesets"
+    },
+    "38": {
+      "label": "stone door",
+      "pack": "lpc-submissions-merged",
+      "under": "lpc-revised-4-seasons-tilesets"
+    },
+    "39": {
+      "label": "stone door top",
+      "pack": "lpc-submissions-merged",
+      "under": "lpc-revised-4-seasons-tilesets"
+    },
+    "40": {
+      "label": "dark wall top",
+      "pack": "lpc-tile-atlas"
+    },
+    "41": {
+      "label": "interior wall",
+      "pack": "lpc-base-assets"
+    },
+    "42": {
+      "label": "wood floor",
+      "pack": "lpc-base-assets"
+    },
+    "43": {
+      "label": "roof cap",
+      "pack": "lpc-revised-4-seasons-tilesets"
+    },
+    "44": {
+      "label": "timber wall",
+      "pack": "lpc-revised-4-seasons-tilesets"
+    },
+    "45": {
+      "label": "interior wall foot",
+      "pack": "lpc-base-assets"
+    },
+    "46": {
+      "label": "interior wall top",
+      "pack": "lpc-base-assets"
+    }
+  },
+  "packs": {
+    "lpc-tile-atlas": {
+      "title": "LPC Tile Atlas",
+      "url": "https://opengameart.org/content/lpc-tile-atlas",
+      "authors": [
+        "adrix89 (atlas)",
+        "Lanea Zimmerman (Sharm)",
+        "Casper Nilsson",
+        "Daniel Eddeland",
+        "Johann Charlot",
+        "Skyler Robert Colladay",
+        "Stephen Challener (Redshrike)",
+        "Charles Sanchez (CharlesGabriel)",
+        "Manuel Riecke (MrBeast)",
+        "Daniel Armstrong (HughSpectrum)"
+      ],
+      "licenses": [
+        "CC-BY-SA 3.0",
+        "GPL 3.0"
+      ],
+      "attribution": "Assembled from the Liberated Pixel Cup base assets and entries; the per-file credits are in Atlas_0/Attribution.txt.",
+      "files": [
+        "Atlas_0/Attribution.txt",
+        "Atlas_0/base_out_atlas.png",
+        "Atlas_0/terrain_atlas.png"
+      ]
+    },
+    "lpc-animated-water-and-waterfalls": {
+      "title": "LPC Animated Water and waterfalls",
+      "url": "https://opengameart.org/content/lpc-animated-water-and-waterfalls",
+      "authors": [
+        "ZaPaper",
+        "Lanea Zimmerman (Sharm)"
+      ],
+      "licenses": [
+        "CC-BY-SA 3.0"
+      ],
+      "files": [
+        "wateranimate2.png"
+      ],
+      "attribution": "Animated from the LPC base water and waterfall tiles by Lanea Zimmerman."
+    },
+    "lpc-cliffsmountains-with-grass-top-and-more": {
+      "title": "LPC cliffs/mountains with grass top and more!",
+      "url": "https://opengameart.org/content/lpc-cliffsmountains-with-grass-top-and-more",
+      "authors": [
+        "Evert",
+        "Lanea Zimmerman (Sharm)"
+      ],
+      "licenses": [
+        "CC-BY-SA 3.0",
+        "GPL 3.0"
+      ],
+      "files": [
+        "LPC_cliffs_grass.png",
+        "LPC_cliffs_ddirt_0.png",
+        "LPC_cliffs_snow_0.png",
+        "LPC_cliffs_sand.png"
+      ],
+      "attribution": "Based on the LPC base mountain and grass tiles by Lanea Zimmerman."
+    },
+    "lpc-revised-4-seasons-tilesets": {
+      "title": "[LPC Revised] Fully Configured 4-Seasons Tilesets for Tiled Map Editor",
+      "url": "https://opengameart.org/content/lpc-revised-fully-configured-4-seasons-tilesets-for-tiled-map-editor",
+      "authors": [
+        "JaidynReiman",
+        "Eliza Wyatt (DeathsDarling)",
+        "Lanea Zimmerman (Sharm)",
+        "Stephen Challener (Redshrike)",
+        "Johannes Sjölund (Wulax)",
+        "bluecarrot16",
+        "BenCreating",
+        "Durrani",
+        "YuriNikolai",
+        "Craftpix.net 2D Game Assets"
+      ],
+      "licenses": [
+        "CC-BY 3.0",
+        "OGA-BY 3.0"
+      ],
+      "attribution": "JaidynReiman for compiling the assets from LPC Revised and configuring the Tiled Map Editor tilesets for it. Also created a winter version of the bushes with a simple palette recolor to make the collision easier to convert between seasons. Original LPC Revised (https://github.com/ElizaWy/LPC) asset contributors include Eliza Wyatt (DeathsDarling), Lanea Zimmerman (Sharm), Stephen Challener (Redshrike), Johannes Sjölund (Wulax), BlueCarrot16, BenCreating, Durrani, YuriNikolai and Craftpix.net 2D Game Assets. https://github.com/ElizaWy/LPC/blob/main/Credits.txt",
+      "creditFiles": [
+        "Credits-LPC-Revised.txt"
+      ],
+      "files": [
+        "Credits-LPC-Revised.txt",
+        "lpc-tileset-buildings.png",
+        "lpc-tileset-buildings.tsx",
+        "lpc-tileset-terrain-autumn-old.tsx",
+        "lpc-tileset-terrain-autumn.png",
+        "lpc-tileset-terrain-spring.png",
+        "lpc-tileset-terrain-spring.tsx",
+        "lpc-tileset-terrain-summer.png",
+        "lpc-tileset-terrain-summer.tsx",
+        "lpc-tileset-terrain-winter.png",
+        "lpc-tileset-terrain-winter.tsx"
+      ],
+      "source": "lpc-revised-exterior-tilesets.zip, uploaded by the owner on 2026-10-30 (with five of its images pasted in chat). The zip has no credit file; LPC Revised's own Credits.txt is added as Credits-LPC-Revised.txt."
+    },
+    "lpc-submissions-merged": {
+      "title": "LPC Submissions Merged",
+      "url": "https://opengameart.org/content/lpc-submissions-merged",
+      "authors": [
+        "DeadlyEssence01 (merge)",
+        "Lanea Zimmerman (Sharm)",
+        "Daniel Eddeland",
+        "William.Thompsonj",
+        "Casper Nilsson",
+        "Barbara Rivera",
+        "Chris Phillips",
+        "Daniel Armstrong (HughSpectrum)",
+        "Janna",
+        "Matthew Krohn (Makrohn)",
+        "Matthew Nash",
+        "Nushio",
+        "Skorpio",
+        "Skyler Robert Colladay",
+        "Amaris",
+        "Krusimira",
+        "Tuomo Untinen",
+        "Xenodora",
+        "Leo Villeveygoux",
+        "caeles",
+        "bagzie",
+        "Curt",
+        "Johann Charlot",
+        "Guido Bos",
+        "Buch"
+      ],
+      "licenses": [
+        "CC-BY-SA 3.0",
+        "GPL 3.0",
+        "GPL 2.0"
+      ],
+      "creditFiles": [
+        "merged-2.0/Final Attributions/Final Attribution.txt",
+        "animations/Attributions for PNGS.txt",
+        "submissions-1.0/Attributions/ReadMe-Attributions.txt",
+        "submissions-1.0/Attributions/Credits.txt"
+      ],
+      "files": [
+        "animations/32x32-bat-sprite.png",
+        "animations/Attributions for PNGS.txt",
+        "animations/WaterAndFire.png",
+        "animations/animated_clock.png",
+        "animations/chicken_eat.png",
+        "animations/chicken_shadow.png",
+        "animations/chicken_walk.png",
+        "animations/cow_eat.png",
+        "animations/cow_shadow.png",
+        "animations/cow_walk.png",
+        "animations/fireplace.png",
+        "animations/lights.png",
+        "animations/llama_eat.png",
+        "animations/llama_shadow.png",
+        "animations/llama_walk.png",
+        "animations/lpc leaf recolors.png",
+        "animations/lpc-doors-animated-1.png",
+        "animations/lpc-doors-animated-2.png",
+        "animations/lpccatratdog.png",
+        "animations/pig_eat.png",
+        "animations/pig_walk.png",
+        "animations/sheep_eat.png",
+        "animations/sheep_walk.png",
+        "animations/wateranimate2.png",
+        "merged-2.0/Exterior Tiles.png",
+        "merged-2.0/Final Attributions/Final Attribution.txt",
+        "merged-2.0/Final Attributions/Individual Assets/!!!Individual PNGS/ColdWater Grass by Cemkalyoncu based on Nushio.png",
+        "merged-2.0/Final Attributions/Individual Assets/!!!Individual PNGS/Desert_house_ext.txt",
+        "merged-2.0/Final Attributions/Individual Assets/!!!Individual PNGS/House Objects 1 Revised by Janna.png",
+        "merged-2.0/Final Attributions/Individual Assets/!!!Individual PNGS/House Objects 1 by Janna.png",
+        "merged-2.0/Final Attributions/Individual Assets/!!!Individual PNGS/Limestone_wall01 by Leo Villeveygoux.png",
+        "merged-2.0/Final Attributions/Individual Assets/!!!Individual PNGS/Misc Tiles by Matthew Nash.png",
+        "merged-2.0/Final Attributions/Individual Assets/!!!Individual PNGS/Modifications by Ak-Blanc based on Sharm, Janna, Tuomo, Casper, Barbara, and Daniel Eddeland.png",
+        "merged-2.0/Final Attributions/Individual Assets/!!!Individual PNGS/Shadowless Veggies - by Caeless.png",
+        "merged-2.0/Final Attributions/Individual Assets/!!!Individual PNGS/Snow Water Alternate by Cemkalyoncu based on Nushio.png",
+        "merged-2.0/Final Attributions/Individual Assets/!!!Individual PNGS/castle-contest.png",
+        "merged-2.0/Final Attributions/Individual Assets/!!!Individual PNGS/castle2 by the idiotmachine.png",
+        "merged-2.0/Final Attributions/Individual Assets/!!!Individual PNGS/cave-opening by Sharm and Mikest.png",
+        "merged-2.0/Final Attributions/Individual Assets/!!!Individual PNGS/crpyt by Skyler Robert Collady.png",
+        "merged-2.0/Final Attributions/Individual Assets/!!!Individual PNGS/desert_house_exterior by Roots.png",
+        "merged-2.0/Final Attributions/Individual Assets/!!!Individual PNGS/sand and grey dirt by William Thompsonj based on Daniel Eddelands sand.png",
+        "merged-2.0/Final Attributions/Individual Assets/!!!Individual PNGS/signpost by Nemisys.png",
+        "merged-2.0/Final Attributions/Individual Assets/!!!Individual PNGS/toilets by Matthew Nash .png",
+        "merged-2.0/Final Attributions/Individual Assets/!!!Individual PNGS/whitheredtree by Barbara Rivera.png",
+        "merged-2.0/Final Attributions/Individual Assets/!!!Individual PNGS/windows_with_flowerboxes by Sharm, bluecarrot, and Casper Nilsson.png",
+        "merged-2.0/Final Attributions/Individual Assets/Bluecarrot16/Attribution.txt",
+        "merged-2.0/Final Attributions/Individual Assets/Bluecarrot16/colonial.png",
+        "merged-2.0/Final Attributions/Individual Assets/Bluecarrot16/conifers.png",
+        "merged-2.0/Final Attributions/Individual Assets/Bluecarrot16/cottage.png",
+        "merged-2.0/Final Attributions/Individual Assets/Bluecarrot16/doors.png",
+        "merged-2.0/Final Attributions/Individual Assets/Bluecarrot16/thatched-roof.png",
+        "merged-2.0/Final Attributions/Individual Assets/Bluecarrot16/windows.png",
+        "merged-2.0/Final Attributions/Individual Assets/Casper Nilsson/Sampan_boat.png",
+        "merged-2.0/Final Attributions/Individual Assets/Casper Nilsson/cherry_blossom_trees.png",
+        "merged-2.0/Final Attributions/Individual Assets/Casper Nilsson/fence.png",
+        "merged-2.0/Final Attributions/Individual Assets/Casper Nilsson/foodog_statue.png",
+        "merged-2.0/Final Attributions/Individual Assets/Casper Nilsson/harbor.png",
+        "merged-2.0/Final Attributions/Individual Assets/Casper Nilsson/shrine.png",
+        "merged-2.0/Final Attributions/Individual Assets/Casper Nilsson/stairs_red_carpet.png",
+        "merged-2.0/Final Attributions/Individual Assets/Casper Nilsson/torii.png",
+        "merged-2.0/Final Attributions/Individual Assets/Casper Nilsson/toro.png",
+        "merged-2.0/Final Attributions/Individual Assets/Casper Nilsson/victorian house.png",
+        "merged-2.0/Final Attributions/Individual Assets/Casper Nilsson/water_lilies.png",
+        "merged-2.0/Final Attributions/Individual Assets/Casper Nilsson/windmill.png",
+        "merged-2.0/Final Attributions/Individual Assets/Daniel Armstrong (Aka HughSpectrum)/castle_lightsources.png",
+        "merged-2.0/Final Attributions/Individual Assets/Daniel Armstrong (Aka HughSpectrum)/castle_outside.png",
+        "merged-2.0/Final Attributions/Individual Assets/Daniel Armstrong (Aka HughSpectrum)/castlefloors.png",
+        "merged-2.0/Final Attributions/Individual Assets/Daniel Armstrong (Aka HughSpectrum)/castlefloors_outside.png",
+        "merged-2.0/Final Attributions/Individual Assets/Daniel Armstrong (Aka HughSpectrum)/castlewalls.png",
+        "merged-2.0/Final Attributions/Individual Assets/Daniel Armstrong (Aka HughSpectrum)/lpc-doors-animated-2.png",
+        "merged-2.0/Final Attributions/Individual Assets/Daniel Eddeland (Daneeklu)/farming_fishing.png",
+        "merged-2.0/Final Attributions/Individual Assets/Daniel Eddeland (Daneeklu)/fence.png",
+        "merged-2.0/Final Attributions/Individual Assets/Daniel Eddeland (Daneeklu)/fence_alt.png",
+        "merged-2.0/Final Attributions/Individual Assets/Daniel Eddeland (Daneeklu)/plants.png",
+        "merged-2.0/Final Attributions/Individual Assets/Daniel Eddeland (Daneeklu)/plowed_soil.png",
+        "merged-2.0/Final Attributions/Individual Assets/Daniel Eddeland (Daneeklu)/reed.png",
+        "merged-2.0/Final Attributions/Individual Assets/Daniel Eddeland (Daneeklu)/sand.png",
+        "merged-2.0/Final Attributions/Individual Assets/Daniel Eddeland (Daneeklu)/sandwater.png",
+        "merged-2.0/Final Attributions/Individual Assets/Daniel Eddeland (Daneeklu)/tallgrass.png",
+        "merged-2.0/Final Attributions/Individual Assets/Daniel Eddeland (Daneeklu)/wheat.png",
+        "merged-2.0/Final Attributions/Individual Assets/Daniel Eddeland (Daneeklu)/youngwheat.png",
+        "merged-2.0/Final Attributions/Individual Assets/Nushio/coldwater.png",
+        "merged-2.0/Final Attributions/Individual Assets/Nushio/coldwatergrass.png",
+        "merged-2.0/Final Attributions/Individual Assets/Nushio/deepwater.png",
+        "merged-2.0/Final Attributions/Individual Assets/Nushio/deepwater2.png",
+        "merged-2.0/Final Attributions/Individual Assets/Nushio/ice.png",
+        "merged-2.0/Final Attributions/Individual Assets/Nushio/icegrass.png",
+        "merged-2.0/Final Attributions/Individual Assets/Nushio/redsand.png",
+        "merged-2.0/Final Attributions/Individual Assets/Nushio/redsandwater.png",
+        "merged-2.0/Final Attributions/Individual Assets/Nushio/snow.png",
+        "merged-2.0/Final Attributions/Individual Assets/Nushio/snowice.png",
+        "merged-2.0/Final Attributions/Individual Assets/Nushio/snowwater.png",
+        "merged-2.0/Final Attributions/Individual Assets/Nushio/snowwateralt.png",
+        "merged-2.0/Final Attributions/Individual Assets/Sharm/Animated clock.png",
+        "merged-2.0/Final Attributions/Individual Assets/Sharm/Animated door.png",
+        "merged-2.0/Final Attributions/Individual Assets/Sharm/Animated fire.png",
+        "merged-2.0/Final Attributions/Individual Assets/Sharm/Castle Interior.png",
+        "merged-2.0/Final Attributions/Individual Assets/Sharm/Castle Stairs.png",
+        "merged-2.0/Final Attributions/Individual Assets/Sharm/LPC Doors Animated.png",
+        "merged-2.0/Final Attributions/Individual Assets/Sharm/Sharm Edits/Inside_A2.png",
+        "merged-2.0/Final Attributions/Individual Assets/Sharm/Sharm Edits/Inside_A4.png",
+        "merged-2.0/Final Attributions/Individual Assets/Sharm/Sharm Edits/Inside_B.png",
+        "merged-2.0/Final Attributions/Individual Assets/Sharm/Sharm Edits/Inside_C.png",
+        "merged-2.0/Final Attributions/Individual Assets/Sharm/Sharm Edits/Outside_A1.png",
+        "merged-2.0/Final Attributions/Individual Assets/Sharm/Sharm Edits/Outside_A2.png",
+        "merged-2.0/Final Attributions/Individual Assets/Sharm/Sharm Edits/Outside_A3.png",
+        "merged-2.0/Final Attributions/Individual Assets/Sharm/Sharm Edits/Outside_A4.png",
+        "merged-2.0/Final Attributions/Individual Assets/Sharm/Sharm Edits/Outside_A5.png",
+        "merged-2.0/Final Attributions/Individual Assets/Sharm/Sharm Edits/Outside_B.png",
+        "merged-2.0/Final Attributions/Individual Assets/Sharm/adobe.png",
+        "merged-2.0/Final Attributions/Individual Assets/Sharm/arabic.png",
+        "merged-2.0/Final Attributions/Individual Assets/Sharm/barrel.png",
+        "merged-2.0/Final Attributions/Individual Assets/Sharm/boil.gif",
+        "merged-2.0/Final Attributions/Individual Assets/Sharm/boil.png",
+        "merged-2.0/Final Attributions/Individual Assets/Sharm/bridges.png",
+        "merged-2.0/Final Attributions/Individual Assets/Sharm/buckets.png",
+        "merged-2.0/Final Attributions/Individual Assets/Sharm/cabinets.png",
+        "merged-2.0/Final Attributions/Individual Assets/Sharm/castle_lightsources.png",
+        "merged-2.0/Final Attributions/Individual Assets/Sharm/cement.png",
+        "merged-2.0/Final Attributions/Individual Assets/Sharm/cementstair.png",
+        "merged-2.0/Final Attributions/Individual Assets/Sharm/chests.png",
+        "merged-2.0/Final Attributions/Individual Assets/Sharm/country.png",
+        "merged-2.0/Final Attributions/Individual Assets/Sharm/cup.png",
+        "merged-2.0/Final Attributions/Individual Assets/Sharm/darkish green water brackish.png",
+        "merged-2.0/Final Attributions/Individual Assets/Sharm/dirt.png",
+        "merged-2.0/Final Attributions/Individual Assets/Sharm/dirt2.png",
+        "merged-2.0/Final Attributions/Individual Assets/Sharm/dungeon.png",
+        "merged-2.0/Final Attributions/Individual Assets/Sharm/dungeonex.png",
+        "merged-2.0/Final Attributions/Individual Assets/Sharm/fire.gif",
+        "merged-2.0/Final Attributions/Individual Assets/Sharm/fire.png",
+        "merged-2.0/Final Attributions/Individual Assets/Sharm/grass.png",
+        "merged-2.0/Final Attributions/Individual Assets/Sharm/grassalt.png",
+        "merged-2.0/Final Attributions/Individual Assets/Sharm/hole.png",
+        "merged-2.0/Final Attributions/Individual Assets/Sharm/holek.png",
+        "merged-2.0/Final Attributions/Individual Assets/Sharm/holemid.png",
+        "merged-2.0/Final Attributions/Individual Assets/Sharm/house.png",
+        "merged-2.0/Final Attributions/Individual Assets/Sharm/inside.png",
+        "merged-2.0/Final Attributions/Individual Assets/Sharm/kitchen.png",
+        "merged-2.0/Final Attributions/Individual Assets/Sharm/lava.png",
+        "merged-2.0/Final Attributions/Individual Assets/Sharm/lavarock.png",
+        "merged-2.0/Final Attributions/Individual Assets/Sharm/mountains.png",
+        "merged-2.0/Final Attributions/Individual Assets/Sharm/rock.png",
+        "merged-2.0/Final Attributions/Individual Assets/Sharm/signs.png",
+        "merged-2.0/Final Attributions/Individual Assets/Sharm/treetop.png",
+        "merged-2.0/Final Attributions/Individual Assets/Sharm/trunk.png",
+        "merged-2.0/Final Attributions/Individual Assets/Sharm/victoria.png",
+        "merged-2.0/Final Attributions/Individual Assets/Sharm/water.png",
+        "merged-2.0/Final Attributions/Individual Assets/Sharm/waterfall.png",
+        "merged-2.0/Final Attributions/Individual Assets/Sharm/watergrass.png",
+        "merged-2.0/Final Attributions/Individual Assets/Steampun-a-fy/ReadMe.txt",
+        "merged-2.0/Final Attributions/Individual Assets/Steampun-a-fy/brickwalldark.png",
+        "merged-2.0/Final Attributions/Individual Assets/Steampun-a-fy/chimney.png",
+        "merged-2.0/Final Attributions/Individual Assets/Steampun-a-fy/environment_assets.png",
+        "merged-2.0/Final Attributions/Individual Assets/Steampun-a-fy/wood_and_bronze_house.png",
+        "merged-2.0/Final Attributions/Individual Assets/Steampun-a-fy/wooden_stairs.png",
+        "merged-2.0/Final Attributions/Individual Assets/Tuomo Untinen/effects.png",
+        "merged-2.0/Final Attributions/Individual Assets/Tuomo Untinen/items1.png",
+        "merged-2.0/Final Attributions/Individual Assets/Tuomo Untinen/lpc-hanging-signs.png",
+        "merged-2.0/Final Attributions/Individual Assets/Tuomo Untinen/ship.png",
+        "merged-2.0/Final Attributions/Individual Assets/Tuomo Untinen/signpost-outsidestuff modified from Nemisys.png",
+        "merged-2.0/Final Attributions/Individual Assets/Tuomo Untinen/stone-bridge by Tuomo Untinen.png",
+        "merged-2.0/Final Attributions/Individual Assets/Tuomo Untinen/stone-bridge2 by Tuomo Untinen.png",
+        "merged-2.0/Final Attributions/Individual Assets/Xenodora/bridge-wood-angled.png",
+        "merged-2.0/Final Attributions/Individual Assets/Xenodora/bridge-wood-square.png",
+        "merged-2.0/Final Attributions/Individual Assets/Xenodora/floor-steel.png",
+        "merged-2.0/Final Attributions/Individual Assets/Xenodora/lpc-well.png",
+        "merged-2.0/Final Attributions/Individual Assets/Xenodora/railing-steel-16x32.png",
+        "merged-2.0/Final Attributions/Individual Assets/Xenodora/railing-wood-16x32.png",
+        "merged-2.0/Interior 2.png",
+        "merged-2.0/Interior.png",
+        "merged-2.0/Outside Objects.png",
+        "merged-2.0/Terrain and Outside.png",
+        "submissions-1.0/Attributions/Attribution.txt",
+        "submissions-1.0/Attributions/Attribution2.txt",
+        "submissions-1.0/Attributions/Credits.txt",
+        "submissions-1.0/Attributions/Items&Effects credits.txt",
+        "submissions-1.0/Attributions/ReadMe-Attributions.txt",
+        "submissions-1.0/Attributions/Terrain2 Attri.txt",
+        "submissions-1.0/Extensions/LPC_Ancient_Greece_Architecture.png",
+        "submissions-1.0/Extensions/adobe.png",
+        "submissions-1.0/Extensions/arabic.png",
+        "submissions-1.0/Extensions/effects.png",
+        "submissions-1.0/Extensions/items1.png"
+      ],
+      "source": "Uploaded by the owner on 2026-10-29"
+    },
+    "lpc-base-assets": {
+      "title": "Liberated Pixel Cup (LPC) Base Assets (sprites & map tiles)",
+      "url": "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles",
+      "authors": [
+        "Lanea Zimmerman (Sharm)",
+        "Stephen Challener (Redshrike)",
+        "Charles Sanchez (CharlesGabriel)",
+        "Manuel Riecke (MrBeast)",
+        "Daniel Armstrong (HughSpectrum)"
+      ],
+      "licenses": [
+        "CC-BY-SA 3.0",
+        "GPL 3.0",
+        "OGA-BY 3.0 (the Sharm and Redshrike assets)"
+      ],
+      "creditFiles": [
+        "CREDITS.TXT"
+      ],
+      "files": [
+        "CREDITS.TXT",
+        "UI/frame.gif",
+        "UI/lpc_home_cup.gif",
+        "UI/shadow.png",
+        "sprites/monsters/bat.png",
+        "sprites/monsters/bee.png",
+        "sprites/monsters/big_worm.png",
+        "sprites/monsters/eyeball.png",
+        "sprites/monsters/ghost.png",
+        "sprites/monsters/man_eater_flower.png",
+        "sprites/monsters/pumpking.png",
+        "sprites/monsters/slime.png",
+        "sprites/monsters/small_worm.png",
+        "sprites/monsters/snake.png",
+        "sprites/people/female_hurt.png",
+        "sprites/people/female_slash.png",
+        "sprites/people/female_spellcast.png",
+        "sprites/people/female_walkcycle.png",
+        "sprites/people/hairfemale.png",
+        "sprites/people/hairmale.png",
+        "sprites/people/male_hurt.png",
+        "sprites/people/male_hurt_pants.png",
+        "sprites/people/male_pants.png",
+        "sprites/people/male_slash.png",
+        "sprites/people/male_slash_pants.png",
+        "sprites/people/male_spellcast.png",
+        "sprites/people/male_spellcast_pants.png",
+        "sprites/people/male_walkcycle.png",
+        "sprites/people/princess.png",
+        "sprites/people/soldier.png",
+        "sprites/people/soldier_altcolor.png",
+        "tiles/barrel.png",
+        "tiles/brackish.png",
+        "tiles/bridges.png",
+        "tiles/buckets.png",
+        "tiles/cabinets.png",
+        "tiles/castle_lightsources.png",
+        "tiles/castle_outside.png",
+        "tiles/castlefloors.png",
+        "tiles/castlefloors_outside.png",
+        "tiles/castlewalls.png",
+        "tiles/cement.png",
+        "tiles/cementstair.png",
+        "tiles/chests.png",
+        "tiles/country.png",
+        "tiles/cup.png",
+        "tiles/dirt.png",
+        "tiles/dirt2.png",
+        "tiles/dungeon.png",
+        "tiles/grass.png",
+        "tiles/grassalt.png",
+        "tiles/hole.png",
+        "tiles/holek.png",
+        "tiles/holemid.png",
+        "tiles/house.png",
+        "tiles/inside.png",
+        "tiles/kitchen.png",
+        "tiles/lava.png",
+        "tiles/lavarock.png",
+        "tiles/mountains.png",
+        "tiles/rock.png",
+        "tiles/signs.png",
+        "tiles/stairs.png",
+        "tiles/treetop.png",
+        "tiles/trunk.png",
+        "tiles/victoria.png",
+        "tiles/water.png",
+        "tiles/waterfall.png",
+        "tiles/watergrass.png"
+      ],
+      "source": "Uploaded by the owner on 2026-10-29"
+    }
+  }
+}

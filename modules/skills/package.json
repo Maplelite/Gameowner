@@ -1,0 +1,30 @@
+{
+  "name": "@mmorpg/module-skills",
+  "version": "0.1.0",
+  "private": true,
+  "description": "skills: skill definitions with per-level tables, learning, skill points per job tier, master levels, the cast pipeline (costs, cast times, cancels, cooldowns and shared groups, charges, toggles, hotbar) attacking through combat, and the skill kinds (passives, triggers, dashes, teleports, chains, charged and channelled skills, transformations, counters) (design 9, 2.10, 5.2.4).",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./client": "./src/client.ts",
+    "./columns": "./src/columns.ts"
+  },
+  "mmorpg": {
+    "entry": "./src/index.ts"
+  },
+  "dependencies": {
+    "@mmorpg/module-characters": "workspace:*",
+    "@mmorpg/module-classes": "workspace:*",
+    "@mmorpg/module-combat": "workspace:*",
+    "@mmorpg/module-core-world": "workspace:*",
+    "@mmorpg/sdk": "workspace:*"
+  },
+  "devDependencies": {
+    "@mmorpg/client-core": "workspace:*",
+    "@mmorpg/module-accounts": "workspace:*",
+    "@mmorpg/module-movement": "workspace:*",
+    "@mmorpg/module-p2d": "workspace:*",
+    "@mmorpg/module-sessions": "workspace:*",
+    "@mmorpg/module-status-effects": "workspace:*"
+  }
+}

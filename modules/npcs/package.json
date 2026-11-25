@@ -1,0 +1,27 @@
+{
+  "name": "@mmorpg/module-npcs",
+  "version": "0.1.0",
+  "private": true,
+  "description": "npcs: NPC definitions and where they stand on maps, idle walks inside an area, turning to the player who speaks to them, talking with a range check, role buttons other modules offer (storage, shops, quests), markers over their heads, fighting town guards, escorts for quests, and the npc.interacted event (design 2.12.2, Review D7).",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./client": "./src/client.ts"
+  },
+  "mmorpg": {
+    "entry": "./src/index.ts"
+  },
+  "dependencies": {
+    "@mmorpg/module-characters": "workspace:*",
+    "@mmorpg/module-combat": "workspace:*",
+    "@mmorpg/module-core-world": "workspace:*",
+    "@mmorpg/module-events": "workspace:*",
+    "@mmorpg/module-movement": "workspace:*",
+    "@mmorpg/sdk": "workspace:*"
+  },
+  "devDependencies": {
+    "@mmorpg/client-core": "workspace:*",
+    "@mmorpg/module-accounts": "workspace:*",
+    "@mmorpg/module-sessions": "workspace:*"
+  }
+}

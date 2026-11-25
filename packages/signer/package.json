@@ -1,0 +1,15 @@
+{
+  "name": "@mmorpg/signer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The hub's signer (H7s): signs commands, licences and ID tokens under its own rules, with its own chained log.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./testing": "./src/testing.ts"
+  },
+  "dependencies": {
+    "@mmorpg/licence": "workspace:*",
+    "zod": "^4.6.7"
+  }
+}

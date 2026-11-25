@@ -1,0 +1,116 @@
+name: Release check
+
+# A release candidate's whole test run on GitHub's machines, the end-to-end files split over ten
+# machines at once (owner, 13 November 2026: "put more builder resources into it"): about ten
+# minutes instead of an hour on the admin's machine, and none of the owner's allowance or the
+# builder's credit. Started by hand on the admin's branch: Actions, Release check, Run workflow.
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: 'Branch or commit to check'
+        required: true
+        default: claude/new-session-wqq51f
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: mmorpg_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 2s
+          --health-timeout 3s
+          --health-retries 30
+    env:
+      TEST_DATABASE_URL: postgres://postgres:postgres@localhost:5432/mmorpg_test
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # The layout tests were measured with Inter as system-ui and sans-serif, as on the machines
+      # the suite is written on (tools/ci/56-prefer-inter.conf); without it the runner falls back to
+      # DejaVu Sans, which is wider, and toolbars wrap.
+      - run: |
+          pnpm exec playwright install --with-deps chromium
+          sudo apt-get install -y fonts-inter
+          sudo cp tools/ci/56-prefer-inter.conf /etc/fonts/conf.d/ && fc-cache -f
+          fc-match system-ui | grep -q Inter
+      - name: Typecheck, lint, format
+        run: pnpm typecheck && pnpm lint && pnpm format:check
+      - name: Unit tests
+        run: TEST_SCOPE=unit TEST_PART=parallel pnpm vitest run && TEST_SCOPE=unit TEST_PART=serial pnpm vitest run
+      - name: Production builds, then the slow tests
+        run: |
+          NODE_ENV=production pnpm --filter @mmorpg/client-web build
+          NODE_ENV=production pnpm --filter @mmorpg/editor build
+          TEST_RELEASE_BUILT=1 TEST_SCOPE=slow pnpm vitest run
+
+  e2e:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: mmorpg_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 2s
+          --health-timeout 3s
+          --health-retries 30
+    env:
+      TEST_DATABASE_URL: postgres://postgres:postgres@localhost:5432/mmorpg_test
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # The layout tests were measured with Inter as system-ui and sans-serif, as on the machines
+      # the suite is written on (tools/ci/56-prefer-inter.conf); without it the runner falls back to
+      # DejaVu Sans, which is wider, and toolbars wrap.
+      - run: |
+          pnpm exec playwright install --with-deps chromium
+          sudo apt-get install -y fonts-inter
+          sudo cp tools/ci/56-prefer-inter.conf /etc/fonts/conf.d/ && fc-cache -f
+          fc-match system-ui | grep -q Inter
+      - name: Production builds
+        run: |
+          NODE_ENV=production pnpm --filter @mmorpg/client-web build
+          NODE_ENV=production pnpm --filter @mmorpg/editor build
+      # Each machine has its own database, so the serial files are safe beside the others here.
+      - name: End-to-end files, shard ${{ matrix.shard }} of 10
+        run: |
+          r=0
+          TEST_WORKERS=2 TEST_RELEASE_BUILT=1 TEST_SCOPE=e2e TEST_PART=parallel pnpm vitest run --shard=${{ matrix.shard }}/10 --passWithNoTests || r=1
+          TEST_RELEASE_BUILT=1 TEST_SCOPE=e2e TEST_PART=serial pnpm vitest run --shard=${{ matrix.shard }}/10 --passWithNoTests || r=1
+          exit $r

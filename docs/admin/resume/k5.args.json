@@ -1,0 +1,19 @@
+{
+  "id": "K5",
+  "title": "Each game's panel for its creator",
+  "wt": "/home/user/wt/k5",
+  "base": "ba555d6",
+  "db": "mmorpg_test_k5",
+  "read": "the numbered line 11 of 'Now' in docs/PLAN.md (grep -n 'Hub beta, live Saturday' docs/PLAN.md); packages/server-app/src/panel.ts (HUB_ROUTES, HUB_FRONT_ROUTES, the Server tab's routes), packages/server-app/src/games.ts (GamesController: games made by New game), packages/agent/src (install, backups, restore), packages/core/src/net/hub-games.ts, website-games.ts, website-server.ts (the website's Server tab for the owner's game), packages/website/src/pages (game.js, panel.js: My games and the Server tab), tests/e2e/server-tab.test.ts and tests/e2e/hub-licences.test.ts.",
+  "owner": "12 and 13 November 2026: the creator hub goes live as a soft-launch beta on the owner's one VPS on Saturday 14 November; each creator manages their own game; only the hub's owner and admins change other people's games (\"Only admins should be able to do anything like that\"); spend as little as the work allows.",
+  "spec": "Build on what exists (the website's Server tab already works for the owner's game; K2 made games; K4 gave them addresses). Keep it to the essentials.\n1. From My games, a creator opens their game's Server page: state, address, licence and limits; Start, Stop, Restart; Back up now and the list of backups; Restore a backup (asks for a fresh two-step code and says plainly that the game's current data is replaced and that a backup is taken first); the live log. It is the existing Server tab served per game, not a new design.\n2. Ownership on the server: every per-game route checks that the signed-in account owns that game (its licence holder) or is the hub team's owner or admin; anyone else gets 403 with a plain reason, including direct requests with another game's id; a suspended game cannot be started by its creator. Machine-wide controls (engine Update and Go back for the whole machine) stay with the hub's owner and admins only.\n3. tests/e2e/server-tab.test.ts fails on and off today (sign-in timeouts, an empty /api/me/work): find why and make it reliable without weakening what it checks.\n4. Docs: the READMEs changed, docs/vps.md if anything for the owner changes.",
+  "notIn": "Sign in with Kichi Account in each game (K6), kick, announcements, the closed or open switch and the game door H5i (after Saturday unless time allows), payments, several machines.",
+  "unit": "packages/core packages/server-app packages/agent packages/website",
+  "e2e": "a new tests/e2e/hub-game-panel.test.ts: a creator makes a game, opens its Server page, stops and starts it, backs up and restores (with the fresh code), sees the log; a second creator is refused the first creator's game in the page and by direct requests; a hub admin can act on it; at a phone size and a PC size. tests/e2e/server-tab.test.ts passes three runs in a row; hub-licences, hub-addresses, hub-admin still green.",
+  "lens": {
+    "engine": "Ownership checks on every per-game route (ids from another game, ended or suspended games, a team member without the right role), restore safety (backup first, fresh code, the right install), the machine-wide controls staying staff-only, races between Stop and Restore.",
+    "proof": "Direct requests prove the refusals; the e2e uses the real pages; the server-tab fix is shown by repeated runs; each new test fails on the base commit.",
+    "player": "A creator on a phone and a PC finds their game's Server page from My games, understands each button, and is warned before a restore."
+  },
+  "reviewModel": "opus"
+}

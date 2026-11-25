@@ -1,0 +1,57 @@
+{
+  "name": "KichiCreator Painter",
+  "short_name": "KC Painter",
+  "description": "Pixel art, animation and tiles. Opens and saves .aseprite files, and saves to GitHub.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "window-controls-overlay",
+    "standalone"
+  ],
+  "orientation": "any",
+  "background_color": "#17191e",
+  "theme_color": "#17191e",
+  "categories": [
+    "graphics",
+    "design",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "assets/app/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/app/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/app/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "file_handlers": [
+    {
+      "action": "./",
+      "accept": {
+        "application/octet-stream": [
+          ".aseprite",
+          ".ase"
+        ],
+        "image/png": [
+          ".png"
+        ],
+        "image/gif": [
+          ".gif"
+        ]
+      }
+    }
+  ]
+}

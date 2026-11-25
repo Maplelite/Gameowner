@@ -1,0 +1,9 @@
+{
+  "key": "mouse-white",
+  "file": "lpc-packs/lpc-animals-2022/lpc animals 2022 v1.1/individual creature spritesheets/mouse, white.png",
+  "pack": "lpc-packs/lpc-animals-2022",
+  "frame": [32, 32],
+  "rows": { "right": 1, "up": 2, "down": 3 },
+  "mirror": "right",
+  "walk": [0, 1, 2]
+}

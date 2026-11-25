@@ -1,0 +1,17 @@
+{
+  "name": "@mmorpg/module-themes",
+  "version": "0.1.0",
+  "private": true,
+  "description": "themes: the game's UI look as content: fonts and colours for windows, menus, buttons and bars, in 10 premade themes (light and dark) and the game's own (B4.10).",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./client": "./src/client.ts"
+  },
+  "mmorpg": {
+    "entry": "./src/index.ts"
+  },
+  "dependencies": {
+    "@mmorpg/sdk": "workspace:*"
+  }
+}

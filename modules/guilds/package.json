@@ -1,0 +1,31 @@
+{
+  "name": "@mmorpg/module-guilds",
+  "version": "0.1.0",
+  "private": true,
+  "description": "guilds: players found a guild, invite, join, leave, are removed and disband it; the guild group provider (chat's guild channel), the guild line on name tags, the guild state for the guild window, and slash commands (design 2.14.5, 16).",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./client": "./src/client.ts"
+  },
+  "mmorpg": {
+    "entry": "./src/index.ts"
+  },
+  "dependencies": {
+    "@mmorpg/module-characters": "workspace:*",
+    "@mmorpg/module-chat": "workspace:*",
+    "@mmorpg/module-classes": "workspace:*",
+    "@mmorpg/module-factions": "workspace:*",
+    "@mmorpg/module-npcs": "workspace:*",
+    "@mmorpg/module-players": "workspace:*",
+    "@mmorpg/sdk": "workspace:*"
+  },
+  "devDependencies": {
+    "@mmorpg/client-core": "workspace:*",
+    "@mmorpg/module-accounts": "workspace:*",
+    "@mmorpg/module-core-world": "workspace:*",
+    "@mmorpg/module-friends": "workspace:*",
+    "@mmorpg/module-movement": "workspace:*",
+    "@mmorpg/module-sessions": "workspace:*"
+  }
+}

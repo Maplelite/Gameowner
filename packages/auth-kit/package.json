@@ -1,0 +1,13 @@
+{
+  "name": "@mmorpg/auth-kit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The pure sign-in code of modules/accounts, moved out so the hub can use it too (H7a0).",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@node-rs/argon2": "^2.2.2"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "name": "@mmorpg/module-factions",
+  "version": "0.1.0",
+  "private": true,
+  "description": "factions: the sides a character belongs to (set once by an event command), maps and portals marked by side, the capital as the place to return to, side rules for chat, parties, mail and trade, side conditions for quests, shops and NPCs, and the name tag (design 2.13, 11).",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./client": "./src/client.ts"
+  },
+  "mmorpg": {
+    "entry": "./src/index.ts"
+  },
+  "dependencies": {
+    "@mmorpg/module-characters": "workspace:*",
+    "@mmorpg/module-core-world": "workspace:*",
+    "@mmorpg/sdk": "workspace:*"
+  },
+  "devDependencies": {
+    "@mmorpg/client-core": "workspace:*",
+    "@mmorpg/module-accounts": "workspace:*",
+    "@mmorpg/module-chat": "workspace:*",
+    "@mmorpg/module-classes": "workspace:*",
+    "@mmorpg/module-combat": "workspace:*",
+    "@mmorpg/module-events": "workspace:*",
+    "@mmorpg/module-inventory": "workspace:*",
+    "@mmorpg/module-items": "workspace:*",
+    "@mmorpg/module-mail": "workspace:*",
+    "@mmorpg/module-movement": "workspace:*",
+    "@mmorpg/module-npcs": "workspace:*",
+    "@mmorpg/module-parties": "workspace:*",
+    "@mmorpg/module-quests": "workspace:*",
+    "@mmorpg/module-sessions": "workspace:*",
+    "@mmorpg/module-shops": "workspace:*",
+    "@mmorpg/module-skills": "workspace:*",
+    "@mmorpg/module-status-effects": "workspace:*"
+  }
+}

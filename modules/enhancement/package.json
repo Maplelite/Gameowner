@@ -1,0 +1,33 @@
+{
+  "name": "@mmorpg/module-enhancement",
+  "version": "0.1.0",
+  "private": true,
+  "description": "enhancement: scroll upgrading of gear (design 2.17): scroll families, scroll slots by gear kind and tier, risk scrolls, support items, the server-side roll, scroll bonuses as equip modifiers and the attempt log.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./client": "./src/client.ts"
+  },
+  "mmorpg": {
+    "entry": "./src/index.ts"
+  },
+  "dependencies": {
+    "@mmorpg/module-characters": "workspace:*",
+    "@mmorpg/module-inventory": "workspace:*",
+    "@mmorpg/module-items": "workspace:*",
+    "@mmorpg/module-npcs": "workspace:*",
+    "@mmorpg/sdk": "workspace:*"
+  },
+  "devDependencies": {
+    "@mmorpg/client-core": "workspace:*",
+    "@mmorpg/module-accounts": "workspace:*",
+    "@mmorpg/module-classes": "workspace:*",
+    "@mmorpg/module-combat": "workspace:*",
+    "@mmorpg/module-core-world": "workspace:*",
+    "@mmorpg/module-movement": "workspace:*",
+    "@mmorpg/module-paperdoll": "workspace:*",
+    "@mmorpg/module-sessions": "workspace:*",
+    "@mmorpg/module-skills": "workspace:*",
+    "@mmorpg/module-status-effects": "workspace:*"
+  }
+}

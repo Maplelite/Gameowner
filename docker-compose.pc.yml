@@ -1,0 +1,57 @@
+# Host the game on your own computer for a while (owner, 5 November), with a public HTTPS link.
+# Steps in docs/host-on-pc.md. Needs a .env file next to this one with SECRETS_KEY=... (never commit it).
+#
+#   docker compose -f docker-compose.pc.yml up --build
+#
+# The link appears in the "tunnel" lines of the output: https://<random words>.trycloudflare.com
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: mmorpg
+    volumes:
+      - pcdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U postgres']
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+  game:
+    build: .
+    environment:
+      DATABASE_URL: postgres://postgres:postgres@postgres:5432/mmorpg
+      SECRETS_KEY: ${SECRETS_KEY:?put SECRETS_KEY=... in a .env file next to docker-compose.pc.yml}
+      PORT: '8080'
+      # The game a new database gets: the opening (levels 1 to 40). The demo world is off.
+      GAME_WORLD: ${GAME_WORLD:-opening}
+      DEMO_WORLD: '0'
+      STAFF_EMAIL: ${STAFF_EMAIL:-}
+      # The owner's own computer: the editor needs only the email and password, no authenticator
+      # code (owner, 6 November: "Turn it off"). Put TWO_STEP=on in .env to ask for the code again.
+      TWO_STEP: ${TWO_STEP:-off}
+      # The address in the game's links (the editor's Play from here, links in mails). The
+      # tunnel's address changes each start: put PUBLIC_URL=https://... in .env once it shows
+      # (docs/host-on-pc.md). Until then the links work on this computer only.
+      PUBLIC_URL: ${PUBLIC_URL:-http://localhost:8080}
+    ports:
+      - '8080:8080'
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+  tunnel:
+    # A Cloudflare quick tunnel: a free HTTPS link to the game, no account and no router setup.
+    # The link changes each time this starts.
+    image: cloudflare/cloudflared:2024.12.2
+    command: tunnel --no-autoupdate --url http://game:8080
+    depends_on:
+      - game
+    restart: unless-stopped
+
+volumes:
+  pcdata:

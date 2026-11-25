@@ -1,0 +1,106 @@
+# The Android apps (B11.1; owner, 20 November): KichiTale (the game, its client inside the APK)
+# and KichiTale Editor (the live editor and Painter). Run it by hand (Actions, "Android apps",
+# Run workflow) with a name such as android-2026.11.20. The APKs are sideloaded: they are put
+# on a release here and, when RELEASES_TOKEN is set, on the public releases repository, where a
+# phone can download them. Signed with a test key for now (owner, 20 November): each run's key
+# differs, so a phone uninstalls the old app before installing a new one.
+name: Android apps
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Release name, for example android-2026.11.20'
+        required: true
+
+permissions:
+  contents: read
+
+env:
+  RELEASES_REPO: maplelite/kichicreator-releases
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      # The runner image has the Android SDK (ANDROID_HOME); setup-android failed on it.
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+      - run: pnpm install --frozen-lockfile
+      - name: Build the game's client for the APK
+        # No service worker: the APK holds the files it would keep.
+        env:
+          NODE_ENV: production
+          VITE_SERVICE_WORKER: 'off'
+        run: pnpm --filter @mmorpg/client-web build
+      - name: Put the client and the icons in the apps
+        run: |
+          mkdir -p android/game/src/main/assets
+          cp -r packages/client-web/dist android/game/src/main/assets/play
+          # The icons are the game's and Painter's own (credited in their folders).
+          for d in game editor; do mkdir -p android/$d/src/main/res/mipmap; done
+          cp modules/editor/assets/default-app-icon.png android/game/src/main/res/mipmap/ic_launcher.png
+          cp packages/painter/assets/app/icon-512.png android/editor/src/main/res/mipmap/ic_launcher.png
+      - name: Build the APKs
+        working-directory: android
+        env:
+          APK_VERSION_NAME: ${{ inputs.version }}
+          APK_VERSION_CODE: ${{ github.run_number }}
+        run: gradle --no-daemon assembleRelease
+      - name: Name them
+        run: |
+          mkdir out
+          cp android/game/build/outputs/apk/release/game-release.apk out/KichiTale.apk
+          cp android/editor/build/outputs/apk/release/editor-release.apk out/KichiTale-Editor.apk
+          (cd out && sha256sum *.apk > SHA256SUMS-android.txt)
+          ls -la out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-apks
+          path: out/
+          retention-days: 14
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: releases
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: android-apks
+          path: out
+      - name: Release here
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.version }}
+        run: |
+          cd out
+          gh release create "$TAG" *.apk SHA256SUMS-android.txt --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" --title "KichiTale Android $TAG" \
+            --notes "KichiTale (the game) and KichiTale Editor (editor and Painter). Test-signed: uninstall the old app first." \
+            || gh release upload "$TAG" *.apk SHA256SUMS-android.txt --repo "$GITHUB_REPOSITORY" --clobber
+      - name: Release on the public releases repository
+        env:
+          GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}
+          TAG: ${{ inputs.version }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then echo "RELEASES_TOKEN is not set: here only."; exit 0; fi
+          cd out
+          gh release create "$TAG" *.apk SHA256SUMS-android.txt --repo "$RELEASES_REPO" \
+            --title "KichiTale Android $TAG" \
+            --notes "KichiTale (the game) and KichiTale Editor (editor and Painter). Test-signed: uninstall the old app first." \
+            || gh release upload "$TAG" *.apk SHA256SUMS-android.txt --repo "$RELEASES_REPO" --clobber

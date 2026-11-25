@@ -1,0 +1,21 @@
+{
+  "name": "@mmorpg/module-audio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "audio: sound definitions, music playlists chosen by map, region and condition, and play requests (design 2.25).",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./client": "./src/client.ts"
+  },
+  "mmorpg": {
+    "entry": "./src/index.ts"
+  },
+  "dependencies": {
+    "@mmorpg/sdk": "workspace:*"
+  },
+  "devDependencies": {
+    "@mmorpg/client-core": "workspace:*",
+    "@mmorpg/module-core-world": "workspace:*"
+  }
+}

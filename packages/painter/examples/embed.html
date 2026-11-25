@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KichiCreator Painter in a frame — example host page</title>
+  <style>
+    body { margin: 0; font: 14px system-ui, sans-serif; display: flex; flex-direction: column; height: 100vh; }
+    header { padding: 8px 12px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; border-bottom: 1px solid #ccc; }
+    iframe { flex: 1; border: 0; width: 100%; }
+    #log { max-height: 120px; overflow: auto; margin: 0; padding: 6px 12px; background: #f4f4f4; font: 12px ui-monospace, monospace; }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>Example host page</strong>
+    <label>Open a file in the editor: <input type="file" id="pick" accept=".aseprite,.ase,.png"></label>
+    <span id="status">Waiting for KichiCreator Painter…</span>
+  </header>
+  <iframe id="frame" src="../index.html" title="KichiCreator Painter"></iframe>
+  <pre id="log"></pre>
+  <script>
+    // What a site does to host KichiCreator Painter in a frame (see docs/embedding.md).
+    const frame = document.getElementById('frame');
+    const origin = location.origin; // where the frame's page is; check messages against it
+    const files = new Map(); // id -> { name, bytes }: the host's own store (a database, the game server, ...)
+    window.received = []; // for the browser test
+    let nextId = 1;
+    const log = (t) => { document.getElementById('log').textContent += t + '\n'; };
+    const send = (msg, transfer) => frame.contentWindow.postMessage({ pixelStudio: 1, ...msg }, origin, transfer || []);
+
+    window.addEventListener('message', (e) => {
+      const m = e.data;
+      if (e.origin !== origin || e.source !== frame.contentWindow || !m || m.pixelStudio !== 1) return;
+      window.received.push({ ...m, bytes: m.bytes ? new Uint8Array(m.bytes) : undefined });
+      if (m.type === 'ready') {
+        document.getElementById('status').textContent = 'KichiCreator Painter is ready';
+        if (!window.connected) { window.connected = true; send({ type: 'hello' }); }
+      } else if (m.type === 'opened') {
+        log(`opened ${m.id}: ${m.ok ? 'ok' : m.error}`);
+      } else if (m.type === 'save') {
+        const id = m.id ?? `file-${nextId++}`;
+        files.set(id, { name: m.name, bytes: new Uint8Array(m.bytes) });
+        log(`saved ${m.name} (${m.bytes.byteLength} bytes) as ${id}`);
+        send({ type: 'saved', requestId: m.requestId, ok: true, id });
+      }
+    });
+
+    // Send a file to the editor.
+    window.openInEditor = (name, bytes) => {
+      const id = `file-${nextId++}`;
+      files.set(id, { name, bytes });
+      const copy = bytes.slice();
+      send({ type: 'open', id, name, bytes: copy.buffer }, [copy.buffer]);
+      return id;
+    };
+    window.hostFiles = files;
+    document.getElementById('pick').addEventListener('change', async (e) => {
+      const f = e.target.files[0];
+      if (f) window.openInEditor(f.name, new Uint8Array(await f.arrayBuffer()));
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "@mmorpg/server-app",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The server app: the agent (packages/agent) with one install and the local control panel.",
+  "type": "module",
+  "scripts": {
+    "start": "tsx src/main.ts"
+  },
+  "dependencies": {
+    "@mmorpg/agent": "workspace:*",
+    "tsx": "^4.23.15"
+  }
+}

@@ -1,0 +1,11 @@
+pnpm-lock.yaml
+docs/design/*.pdf
+**/migrations/*.sql
+# Written by tools/lpc/import.ts
+packages/client-web/public/assets/
+assets/lpc-packs/
+assets/lpc-inbox/
+assets/monster-packs/
+# The website and Painter: plain JavaScript in their own style (W0k)
+packages/website/
+packages/painter/

@@ -1,0 +1,11 @@
+{
+  "name": "Black Tuxedo Cat Sprites with Animations (free version)",
+  "url": "https://carysaurus.itch.io/black-tuxedo-cat-sprites",
+  "artist": "Carysaurus",
+  "licence": "Carysaurus's asset licence: use in free and commercial projects; credit must be given; the assets may not be redistributed or resold (as stated on the artist's other cat packs, https://carysaurus.itch.io/white-cat-sprites and https://carysaurus.itch.io/black-cat-sprites; the tuxedo page's own licence text still to be read and confirmed)",
+  "role": "Kichi, the KichiCreator mascot (owner, 11 November 2026): the website's logo and loading animation",
+  "files": {
+    "Tuxedo-Idle.png": "576 x 48: 12 frames of 48 x 48, standing, facing right",
+    "Tuxedo-Run.png": "288 x 48: 6 frames of 48 x 48, running, facing right"
+  }
+}

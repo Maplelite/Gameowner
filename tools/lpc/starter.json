@@ -1,0 +1,145 @@
+{
+  "bodyTypes": ["male", "female", "muscular"],
+  "variants": 3,
+  "items": [
+    "body/body.json",
+    "head/heads/human/heads_human_male.json",
+    "head/heads/human/heads_human_female.json",
+    "hair/short/hair_plain.json",
+    "hair/long/hair_long.json",
+    "hair/bob/hair_bob.json",
+    "hair/spiky/hair_spiked.json",
+    "hair/pigtails/hair_pigtails.json",
+    "hair/curly/hair_curly_short.json",
+    "torso/shirts/longsleeve/torso_clothes_longsleeve.json",
+    "torso/shirts/torso_clothes_tunic.json",
+    "torso/shirts/torso_clothes_robe.json",
+    "torso/armour/torso_armour_leather.json",
+    "torso/armour/torso_armour_plate.json",
+    "torso/torso_chainmail.json",
+    "legs/pants/legs_pants.json",
+    "feet/shoes/feet_shoes_basic.json",
+    "feet/boots/feet_boots_basic.json",
+    "torso/waist/belt_leather.json",
+    "torso/cape/cape_solid.json",
+    "weapons/sword/weapon_sword_dagger.json",
+    "weapons/magic/weapon_magic_simple.json",
+    {
+      "def": "weapons/ranged/bow/weapon_ranged_bow_normal.json",
+      "bodyTypes": ["male", "female"]
+    },
+    "weapons/sword/weapon_sword_longsword.json",
+    "weapons/blunt/weapon_blunt_mace.json",
+    "weapons/blunt/weapon_blunt_waraxe.json",
+    "weapons/polearm/weapon_polearm_spear.json",
+    "weapons/shields/shield_round.json",
+    "weapons/shields/shield_kite.json",
+    "headwear/coverings/hoods/hat_hood_cloth.json",
+    "headwear/helmets/helmets/hat_helmet_nasal.json",
+    "headwear/hats/magic/hat_magic_wizard.json",
+    "head/heads/beast/heads_boarman.json",
+    "head/heads/beast/heads_minotaur.json",
+    "head/heads/beast/heads_minotaur_female.json",
+    "head/heads/beast/heads_wartotaur.json",
+    "head/heads/beast/heads_wolf_male.json",
+    "head/heads/beast/heads_wolf_female.json",
+    "head/heads/fantasy/heads_goblin.json",
+    "head/heads/fantasy/heads_orc_male.json",
+    "head/heads/fantasy/heads_orc_female.json",
+    "head/heads/fantasy/heads_troll.json",
+    "head/heads/farm/heads_mouse.json",
+    "head/heads/farm/heads_pig.json",
+    "head/heads/farm/heads_rabbit.json",
+    "head/heads/farm/heads_rat.json",
+    "head/heads/farm/heads_sheep.json",
+    "head/heads/reptile/heads_alien.json",
+    "head/heads/reptile/heads_lizard_male.json",
+    "head/heads/reptile/heads_lizard_female.json",
+    "head/heads/undead/heads_frankenstein.json",
+    "head/heads/undead/heads_jack.json",
+    "head/heads/undead/heads_skeleton.json",
+    "head/heads/undead/heads_vampire.json",
+    "head/heads/undead/heads_zombie.json",
+    "body/special/body_skeleton.json",
+    "body/special/body_zombie.json",
+    "body/lizard/tail_lizard.json",
+    "body/lizard/wings_lizard.json",
+    "body/lizard/wings_lizard_bat.json",
+    {
+      "def": "body/tails/tail_cat.json",
+      "variants": ["fur_tan", "fur_black", "fur_white"]
+    },
+    {
+      "def": "body/tails/tail_lizard_alt.json",
+      "variants": ["green", "red", "blue"]
+    },
+    {
+      "def": "body/tails/tail_wolf.json",
+      "variants": ["fur_brown", "fur_grey", "fur_black"]
+    },
+    {
+      "def": "body/tails/tail_wolf_fluffy.json",
+      "variants": ["fur_brown", "fur_grey", "fur_white"]
+    },
+    {
+      "def": "body/wings/wings_bat.json",
+      "variants": ["black", "fur_brown", "red"]
+    },
+    {
+      "def": "body/wings/wings_feathered.json",
+      "variants": ["white", "black", "gold"]
+    },
+    {
+      "def": "body/wings/wings_lizard_alt.json",
+      "variants": ["green", "red", "black"]
+    },
+    {
+      "def": "body/wings/wings_lunar.json",
+      "variants": ["lunar", "black", "white"]
+    },
+    {
+      "def": "body/wings/dragonfly/wings_dragonfly.json",
+      "variants": ["dragonfly"]
+    },
+    {
+      "def": "body/wings/pixie/wings_pixie.json",
+      "variants": ["pixie"]
+    },
+    "head/appendages/head_horns_backwards.json",
+    "head/appendages/head_horns_curled.json",
+    "head/appendages/head_fins_fin.json",
+    "head/appendages/head_fins_fin_short.json",
+    "head/furry_ears/top/head_ears_cat.json",
+    "head/furry_ears/top/head_ears_cat_skin.json",
+    "head/furry_ears/top/head_ears_wolf.json",
+    "head/furry_ears/top/head_ears_wolf_skin.json",
+    "head/furry_ears/side/head_ears_avyon.json",
+    "head/furry_ears/side/head_ears_avyon_skin.json",
+    "head/furry_ears/side/head_ears_lykon.json",
+    "head/furry_ears/side/head_ears_lykon_skin.json",
+    "head/furry_ears/side/head_ears_zabos.json",
+    "head/furry_ears/side/head_ears_zabos_skin.json",
+    "weapons/magic/weapon_magic_wand.json",
+    "weapons/sword/weapon_sword_rapier.json",
+    "weapons/sword/weapon_sword_katana.json",
+    "weapons/sword/weapon_sword_saber.json",
+    "weapons/ranged/weapon_ranged_crossbow.json",
+    {
+      "def": "weapons/ranged/weapon_ranged_slingshot.json",
+      "bodyTypes": ["male", "female"]
+    },
+    "weapons/blunt/weapon_blunt_flail.json",
+    "weapons/polearm/weapon_polearm_halberd.json",
+    "weapons/polearm/weapon_polearm_scythe.json",
+    "weapons/polearm/weapon_polearm_trident.json",
+    "weapons/polearm/weapon_polearm_cane.json",
+    "arms/arms_gloves.json",
+    "headwear/helmets/helmets/hat_helmet_morion.json",
+    "headwear/helmets/helmets/hat_helmet_kettle.json",
+    "headwear/helmets/helmets/hat_helmet_bascinet.json",
+    "headwear/helmets/helmets/hat_helmet_armet.json",
+    "headwear/helmets/helmets/hat_helmet_norman.json",
+    "headwear/helmets/helmets/hat_helmet_barbarian_viking.json",
+    "headwear/helmets/helmets/hat_helmet_spangenhelm.json"
+  ]
+}

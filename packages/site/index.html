@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#1a1712" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <!-- The game's name comes from /api/site/info once it answers. -->
+    <title>Play</title>
+    <link rel="icon" href="/api/editor/app/icon/192.png" />
+    <link rel="apple-touch-icon" href="/api/editor/app/icon/apple-touch-icon.png" />
+    <link
+      rel="preload"
+      href="/site/web/assets/font/press-start-2p-latin-400-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/site/web/site.css" />
+    <script type="module" src="/site/web/site.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the page</a>
+    <div class="frame">
+      <header class="site-head">
+        <a class="brand" href="#/" data-brand>
+          <span class="brand-name" data-game-name></span>
+        </a>
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          data-menu
+        >
+          Menu
+        </button>
+      </header>
+      <div class="drawer-shade" data-shade hidden></div>
+      <div class="frame-body">
+        <nav id="site-nav" class="site-nav" aria-label="Main">
+          <div class="drawer-head">
+            <span class="drawer-title">Menu</span>
+            <button class="drawer-close" type="button" data-menu-close>Close</button>
+          </div>
+          <ul data-nav></ul>
+        </nav>
+        <main id="main" class="site-main" tabindex="-1" aria-busy="true">
+          <noscript>
+            <div class="page narrow">
+              <div class="card">
+                <h1>Turn on JavaScript</h1>
+                <p>
+                  This website and the game need JavaScript. Turn it on, then load the page again.
+                </p>
+              </div>
+            </div>
+          </noscript>
+        </main>
+      </div>
+      <footer class="site-foot">
+        <div class="foot-inner">
+          <ul class="foot-banners" data-foot-social aria-label="Community"></ul>
+          <ul class="foot-links" aria-label="Legal">
+            <li><a href="/api/accounts/legal/terms" target="_blank" rel="noopener">Terms</a></li>
+            <li>
+              <a href="/api/accounts/legal/privacy" target="_blank" rel="noopener">Privacy</a>
+            </li>
+          </ul>
+          <p class="foot-note" data-foot-note></p>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

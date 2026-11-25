@@ -1,0 +1,24 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2023"]
+  },
+  "include": [
+    "packages/*/src",
+    "packages/*/test",
+    "modules/*/src",
+    "modules/*/test",
+    "tools",
+    "tests",
+    "site"
+  ],
+  "exclude": [
+    "**/node_modules",
+    "**/dist",
+    "site/preview",
+    "tests/fixtures/lint-modules",
+    "packages/client-web",
+    "packages/editor",
+    "packages/render-core"
+  ]
+}

@@ -1,0 +1,1065 @@
+{
+  "name": "isle-objects",
+  "width": 1024,
+  "objects": {
+    "signpost": {
+      "label": "Signpost",
+      "kind": "prop",
+      "pack": "lpc-medieval-village-decorations",
+      "file": "decorations-medieval.png",
+      "x": 193,
+      "y": 128,
+      "w": 30,
+      "h": 64
+    },
+    "signpost-board": {
+      "label": "Notice board",
+      "kind": "prop",
+      "pack": "lpc-medieval-village-decorations",
+      "file": "decorations-medieval.png",
+      "x": 225,
+      "y": 128,
+      "w": 30,
+      "h": 64
+    },
+    "scarecrow": {
+      "label": "Scarecrow",
+      "kind": "prop",
+      "pack": "lpc-medieval-village-decorations",
+      "file": "decorations-medieval.png",
+      "x": 320,
+      "y": 130,
+      "w": 32,
+      "h": 62
+    },
+    "laundry-line": {
+      "label": "Laundry line",
+      "kind": "prop",
+      "pack": "lpc-medieval-village-decorations",
+      "file": "decorations-medieval.png",
+      "x": 288,
+      "y": 198,
+      "w": 64,
+      "h": 26
+    },
+    "rope-fence": {
+      "label": "Rope fence",
+      "kind": "fence",
+      "pack": "lpc-medieval-village-decorations",
+      "file": "decorations-medieval.png",
+      "x": 0,
+      "y": 355,
+      "w": 128,
+      "h": 12
+    },
+    "haystack": {
+      "label": "Haystack",
+      "kind": "prop",
+      "pack": "lpc-medieval-village-decorations",
+      "file": "decorations-medieval.png",
+      "x": 5,
+      "y": 649,
+      "w": 51,
+      "h": 55
+    },
+    "hay-round": {
+      "label": "Round hay",
+      "kind": "prop",
+      "pack": "lpc-medieval-village-decorations",
+      "file": "decorations-medieval.png",
+      "x": 70,
+      "y": 646,
+      "w": 51,
+      "h": 45
+    },
+    "hay-bales": {
+      "label": "Hay bales",
+      "kind": "prop",
+      "pack": "lpc-medieval-village-decorations",
+      "file": "decorations-medieval.png",
+      "x": 128,
+      "y": 704,
+      "w": 96,
+      "h": 32
+    },
+    "wheelbarrow": {
+      "label": "Wheelbarrow",
+      "kind": "prop",
+      "pack": "lpc-medieval-village-decorations",
+      "file": "decorations-medieval.png",
+      "x": 196,
+      "y": 519,
+      "w": 60,
+      "h": 57
+    },
+    "hand-cart": {
+      "label": "Hand cart",
+      "kind": "prop",
+      "pack": "lpc-medieval-village-decorations",
+      "file": "decorations-medieval.png",
+      "x": 224,
+      "y": 647,
+      "w": 64,
+      "h": 45
+    },
+    "well-roofed": {
+      "label": "Roofed well",
+      "kind": "prop",
+      "pack": "lpc-medieval-village-decorations",
+      "file": "decorations-medieval.png",
+      "x": 416,
+      "y": 416,
+      "w": 96,
+      "h": 96
+    },
+    "well-stone": {
+      "label": "Stone well",
+      "kind": "prop",
+      "pack": "lpc-medieval-village-decorations",
+      "file": "decorations-medieval.png",
+      "x": 0,
+      "y": 432,
+      "w": 64,
+      "h": 80
+    },
+    "bucket": {
+      "label": "Bucket",
+      "kind": "prop",
+      "pack": "lpc-medieval-village-decorations",
+      "file": "decorations-medieval.png",
+      "x": 70,
+      "y": 448,
+      "w": 22,
+      "h": 32
+    },
+    "woodpile": {
+      "label": "Woodpile",
+      "kind": "prop",
+      "pack": "lpc-medieval-village-decorations",
+      "file": "decorations-medieval.png",
+      "x": 354,
+      "y": 641,
+      "w": 62,
+      "h": 63
+    },
+    "woodpile-big": {
+      "label": "Big woodpile",
+      "kind": "prop",
+      "pack": "lpc-medieval-village-decorations",
+      "file": "decorations-medieval.png",
+      "x": 455,
+      "y": 646,
+      "w": 52,
+      "h": 55
+    },
+    "stone-fountain": {
+      "label": "Stone fountain",
+      "kind": "prop",
+      "pack": "lpc-medieval-village-decorations",
+      "file": "decorations-medieval.png",
+      "x": 2,
+      "y": 516,
+      "w": 62,
+      "h": 60
+    },
+    "altar-steps": {
+      "label": "Old altar",
+      "kind": "prop",
+      "pack": "lpc-medieval-village-decorations",
+      "file": "decorations-medieval.png",
+      "x": 172,
+      "y": 320,
+      "w": 77,
+      "h": 75
+    },
+    "statue-cat": {
+      "label": "Cat statue",
+      "kind": "prop",
+      "pack": "lpc-medieval-village-decorations",
+      "file": "decorations-medieval.png",
+      "x": 65,
+      "y": 288,
+      "w": 27,
+      "h": 64
+    },
+    "statue-maiden": {
+      "label": "Maiden statue",
+      "kind": "prop",
+      "pack": "lpc-medieval-village-decorations",
+      "file": "decorations-medieval.png",
+      "x": 4,
+      "y": 294,
+      "w": 24,
+      "h": 58
+    },
+    "grave-cross": {
+      "label": "Stone cross",
+      "kind": "prop",
+      "pack": "lpc-medieval-village-decorations",
+      "file": "decorations-medieval.png",
+      "x": 0,
+      "y": 193,
+      "w": 32,
+      "h": 95
+    },
+    "hay-trough": {
+      "label": "Hay trough",
+      "kind": "prop",
+      "pack": "lpc-medieval-village-decorations",
+      "file": "decorations-medieval.png",
+      "x": 426,
+      "y": 544,
+      "w": 74,
+      "h": 32
+    },
+    "water-trough": {
+      "label": "Water trough",
+      "kind": "prop",
+      "pack": "lpc-medieval-village-decorations",
+      "file": "decorations-medieval.png",
+      "x": 426,
+      "y": 577,
+      "w": 74,
+      "h": 31
+    },
+    "torch-post": {
+      "label": "Torch post",
+      "kind": "prop",
+      "pack": "lpc-medieval-village-decorations",
+      "file": "decorations-medieval.png",
+      "x": 384,
+      "y": 171,
+      "w": 24,
+      "h": 52,
+      "light": {
+        "color": "#ffb060",
+        "radius": 96,
+        "intensity": 0.9
+      }
+    },
+    "twisted-tree": {
+      "label": "Twisted tree",
+      "kind": "tree",
+      "pack": "lpc-medieval-village-decorations",
+      "file": "decorations-medieval.png",
+      "x": 416,
+      "y": 299,
+      "w": 32,
+      "h": 85
+    },
+    "butter-churn": {
+      "label": "Butter churn",
+      "kind": "prop",
+      "pack": "lpc-medieval-village-decorations",
+      "file": "decorations-medieval.png",
+      "x": 67,
+      "y": 710,
+      "w": 25,
+      "h": 53
+    },
+    "chopping-block": {
+      "label": "Chopping block",
+      "kind": "prop",
+      "pack": "lpc-medieval-village-decorations",
+      "file": "decorations-medieval.png",
+      "x": 483,
+      "y": 704,
+      "w": 28,
+      "h": 63
+    },
+    "anvil": {
+      "label": "Anvil",
+      "kind": "prop",
+      "pack": "lpc-medieval-village-decorations",
+      "file": "decorations-medieval.png",
+      "x": 417,
+      "y": 737,
+      "w": 29,
+      "h": 30
+    },
+    "bench": {
+      "label": "Bench",
+      "kind": "prop",
+      "pack": "lpc-medieval-village-decorations",
+      "file": "decorations-medieval.png",
+      "x": 193,
+      "y": 1091,
+      "w": 63,
+      "h": 28
+    },
+    "table": {
+      "label": "Plank table",
+      "kind": "prop",
+      "pack": "lpc-medieval-village-decorations",
+      "file": "decorations-medieval.png",
+      "x": 257,
+      "y": 1088,
+      "w": 63,
+      "h": 64
+    },
+    "stool": {
+      "label": "Stool",
+      "kind": "prop",
+      "pack": "lpc-medieval-village-decorations",
+      "file": "decorations-medieval.png",
+      "x": 132,
+      "y": 960,
+      "w": 25,
+      "h": 32
+    },
+    "banner-white": {
+      "label": "White banner",
+      "kind": "prop",
+      "pack": "lpc-medieval-village-decorations",
+      "file": "decorations-medieval.png",
+      "x": 0,
+      "y": 1218,
+      "w": 32,
+      "h": 71
+    },
+    "banner-blue": {
+      "label": "Blue banner",
+      "kind": "prop",
+      "pack": "lpc-medieval-village-decorations",
+      "file": "decorations-medieval.png",
+      "x": 32,
+      "y": 1218,
+      "w": 32,
+      "h": 71
+    },
+    "banner-green": {
+      "label": "Green banner",
+      "kind": "prop",
+      "pack": "lpc-medieval-village-decorations",
+      "file": "decorations-medieval.png",
+      "x": 64,
+      "y": 1218,
+      "w": 32,
+      "h": 71
+    },
+    "covered-wagon": {
+      "label": "Covered wagon",
+      "kind": "prop",
+      "pack": "lpc-medieval-village-decorations",
+      "file": "decorations-medieval.png",
+      "x": 199,
+      "y": 1280,
+      "w": 116,
+      "h": 103
+    },
+    "plough": {
+      "label": "Plough",
+      "kind": "prop",
+      "pack": "lpc-medieval-village-decorations",
+      "file": "decorations-medieval.png",
+      "x": 20,
+      "y": 768,
+      "w": 105,
+      "h": 32
+    },
+    "hay-cart": {
+      "label": "Hay cart",
+      "kind": "prop",
+      "pack": "lpc-medieval-village-decorations",
+      "file": "decorations-medieval.png",
+      "x": 136,
+      "y": 739,
+      "w": 56,
+      "h": 55
+    },
+    "rowboat": {
+      "label": "Rowboat",
+      "kind": "prop",
+      "pack": "lpc-tile-atlas2",
+      "file": "obj_misk_atlas.png",
+      "x": 256,
+      "y": 800,
+      "w": 92,
+      "h": 63
+    },
+    "rowboat-long": {
+      "label": "Long rowboat",
+      "kind": "prop",
+      "pack": "lpc-tile-atlas2",
+      "file": "obj_misk_atlas.png",
+      "x": 357,
+      "y": 802,
+      "w": 123,
+      "h": 62
+    },
+    "sacks": {
+      "label": "Grain sacks",
+      "kind": "prop",
+      "pack": "lpc-tile-atlas2",
+      "file": "obj_misk_atlas.png",
+      "x": 0,
+      "y": 417,
+      "w": 64,
+      "h": 63
+    },
+    "firewood": {
+      "label": "Firewood",
+      "kind": "prop",
+      "pack": "lpc-tile-atlas2",
+      "file": "obj_misk_atlas.png",
+      "x": 2,
+      "y": 352,
+      "w": 62,
+      "h": 64
+    },
+    "dead-tree": {
+      "label": "Dead tree",
+      "kind": "tree",
+      "pack": "lpc-tile-atlas2",
+      "file": "obj_misk_atlas.png",
+      "x": 522,
+      "y": 2,
+      "w": 54,
+      "h": 92
+    },
+    "starfish": {
+      "label": "Starfish",
+      "kind": "flat",
+      "pack": "lpc-beach-desert",
+      "file": "beach-desert.png",
+      "x": 35,
+      "y": 2,
+      "w": 28,
+      "h": 29,
+      "flat": true
+    },
+    "shell": {
+      "label": "Shell",
+      "kind": "flat",
+      "pack": "lpc-beach-desert",
+      "file": "beach-desert.png",
+      "x": 72,
+      "y": 6,
+      "w": 21,
+      "h": 22,
+      "flat": true
+    },
+    "conch": {
+      "label": "Conch",
+      "kind": "flat",
+      "pack": "lpc-beach-desert",
+      "file": "beach-desert.png",
+      "x": 196,
+      "y": 33,
+      "w": 26,
+      "h": 28,
+      "flat": true
+    },
+    "sand-dollar": {
+      "label": "Sand dollar",
+      "kind": "flat",
+      "pack": "lpc-beach-desert",
+      "file": "beach-desert.png",
+      "x": 131,
+      "y": 69,
+      "w": 25,
+      "h": 23,
+      "flat": true
+    },
+    "driftwood": {
+      "label": "Driftwood",
+      "kind": "flat",
+      "pack": "lpc-beach-desert",
+      "file": "beach-desert.png",
+      "x": 968,
+      "y": 7,
+      "w": 50,
+      "h": 22,
+      "flat": true
+    },
+    "driftwood-small": {
+      "label": "Driftwood piece",
+      "kind": "flat",
+      "pack": "lpc-beach-desert",
+      "file": "beach-desert.png",
+      "x": 896,
+      "y": 8,
+      "w": 32,
+      "h": 18,
+      "flat": true
+    },
+    "driftwood-bent": {
+      "label": "Bent driftwood",
+      "kind": "flat",
+      "pack": "lpc-beach-desert",
+      "file": "beach-desert.png",
+      "x": 930,
+      "y": 15,
+      "w": 27,
+      "h": 35,
+      "flat": true
+    },
+    "fern": {
+      "label": "Fern",
+      "kind": "bush",
+      "pack": "lpc-beach-desert",
+      "file": "beach-desert.png",
+      "x": 963,
+      "y": 145,
+      "w": 59,
+      "h": 45
+    },
+    "fern-low": {
+      "label": "Low fern",
+      "kind": "bush",
+      "pack": "lpc-beach-desert",
+      "file": "beach-desert.png",
+      "x": 965,
+      "y": 199,
+      "w": 56,
+      "h": 44
+    },
+    "slab": {
+      "label": "Rock slab",
+      "kind": "rock",
+      "pack": "lpc-rocks",
+      "file": "rocks.png",
+      "x": 128,
+      "y": 264,
+      "w": 32,
+      "h": 49
+    },
+    "standing-rock": {
+      "label": "Standing rock",
+      "kind": "rock",
+      "pack": "lpc-rocks",
+      "file": "rocks.png",
+      "x": 164,
+      "y": 259,
+      "w": 26,
+      "h": 61
+    },
+    "rock-stack": {
+      "label": "Rock stack",
+      "kind": "rock",
+      "pack": "lpc-rocks",
+      "file": "rocks.png",
+      "x": 515,
+      "y": 258,
+      "w": 61,
+      "h": 79
+    },
+    "rock-pile-grey": {
+      "label": "Grey rock pile",
+      "kind": "rock",
+      "pack": "lpc-rocks",
+      "file": "rocks.png",
+      "x": 132,
+      "y": 326,
+      "w": 58,
+      "h": 57
+    },
+    "pebbles": {
+      "label": "Pebbles",
+      "kind": "flat",
+      "pack": "lpc-rocks",
+      "file": "rocks.png",
+      "x": 414,
+      "y": 350,
+      "w": 98,
+      "h": 34,
+      "flat": true
+    },
+    "stalagmite": {
+      "label": "Stalagmite",
+      "kind": "rock",
+      "pack": "lpc-rocks",
+      "file": "rocks.png",
+      "x": 519,
+      "y": 359,
+      "w": 20,
+      "h": 55
+    },
+    "stalagmite-2": {
+      "label": "Stalagmite",
+      "kind": "rock",
+      "pack": "lpc-rocks",
+      "file": "rocks.png",
+      "x": 548,
+      "y": 362,
+      "w": 23,
+      "h": 52
+    },
+    "stalagmite-small": {
+      "label": "Small stalagmite",
+      "kind": "rock",
+      "pack": "lpc-rocks",
+      "file": "rocks.png",
+      "x": 585,
+      "y": 367,
+      "w": 19,
+      "h": 38
+    },
+    "mossy-boulder": {
+      "label": "Mossy boulder",
+      "kind": "rock",
+      "pack": "lpc-rocks",
+      "file": "rocks.png",
+      "x": 391,
+      "y": 388,
+      "w": 48,
+      "h": 55
+    },
+    "mossy-boulder-2": {
+      "label": "Mossy boulder",
+      "kind": "rock",
+      "pack": "lpc-rocks",
+      "file": "rocks.png",
+      "x": 457,
+      "y": 388,
+      "w": 48,
+      "h": 55
+    },
+    "flat-rock": {
+      "label": "Flat rock",
+      "kind": "rock",
+      "pack": "lpc-rocks",
+      "file": "rocks.png",
+      "x": 511,
+      "y": 418,
+      "w": 65,
+      "h": 61
+    },
+    "round-rock": {
+      "label": "Round rock",
+      "kind": "rock",
+      "pack": "lpc-rocks",
+      "file": "rocks.png",
+      "x": 292,
+      "y": 453,
+      "w": 60,
+      "h": 58
+    },
+    "dark-stack": {
+      "label": "Dark rock stack",
+      "kind": "rock",
+      "pack": "lpc-rocks",
+      "file": "rocks.png",
+      "x": 515,
+      "y": 514,
+      "w": 61,
+      "h": 79
+    },
+    "dark-rocks": {
+      "label": "Dark rocks",
+      "kind": "rock",
+      "pack": "lpc-rocks",
+      "file": "rocks.png",
+      "x": 3,
+      "y": 585,
+      "w": 56,
+      "h": 53
+    },
+    "dark-rocks-2": {
+      "label": "Dark rocks",
+      "kind": "rock",
+      "pack": "lpc-rocks",
+      "file": "rocks.png",
+      "x": 67,
+      "y": 582,
+      "w": 56,
+      "h": 56
+    },
+    "dark-rocks-3": {
+      "label": "Dark rocks",
+      "kind": "rock",
+      "pack": "lpc-rocks",
+      "file": "rocks.png",
+      "x": 132,
+      "y": 582,
+      "w": 58,
+      "h": 57
+    },
+    "dark-stalagmite": {
+      "label": "Dark stalagmite",
+      "kind": "rock",
+      "pack": "lpc-rocks",
+      "file": "rocks.png",
+      "x": 519,
+      "y": 615,
+      "w": 20,
+      "h": 55
+    },
+    "dark-stalagmite-2": {
+      "label": "Dark stalagmite",
+      "kind": "rock",
+      "pack": "lpc-rocks",
+      "file": "rocks.png",
+      "x": 548,
+      "y": 618,
+      "w": 23,
+      "h": 52
+    },
+    "sand-rocks": {
+      "label": "Sand rocks",
+      "kind": "rock",
+      "pack": "lpc-rocks",
+      "file": "rocks.png",
+      "x": 67,
+      "y": 838,
+      "w": 56,
+      "h": 56
+    },
+    "sand-boulder": {
+      "label": "Sand boulder",
+      "kind": "rock",
+      "pack": "lpc-rocks",
+      "file": "rocks.png",
+      "x": 391,
+      "y": 900,
+      "w": 48,
+      "h": 55
+    },
+    "sand-boulder-2": {
+      "label": "Sand boulder",
+      "kind": "rock",
+      "pack": "lpc-rocks",
+      "file": "rocks.png",
+      "x": 457,
+      "y": 900,
+      "w": 48,
+      "h": 55
+    },
+    "lantern": {
+      "label": "Lantern",
+      "kind": "prop",
+      "pack": "lpc-mine",
+      "file": "mine.png",
+      "x": 261,
+      "y": 252,
+      "w": 20,
+      "h": 32,
+      "light": {
+        "color": "#ffd27a",
+        "radius": 110,
+        "intensity": 1
+      }
+    },
+    "mine-crate": {
+      "label": "Mine crate",
+      "kind": "prop",
+      "pack": "lpc-mine",
+      "file": "mine.png",
+      "x": 64,
+      "y": 352,
+      "w": 64,
+      "h": 62
+    },
+    "mine-entrance": {
+      "label": "Mine entrance",
+      "kind": "prop",
+      "pack": "lpc-mine",
+      "file": "mine.png",
+      "x": 64,
+      "y": 420,
+      "w": 98,
+      "h": 92
+    },
+    "ore-copper": {
+      "label": "Copper ore",
+      "kind": "rock",
+      "pack": "lpc-mine",
+      "file": "mine.png",
+      "x": 73,
+      "y": 528,
+      "w": 51,
+      "h": 36
+    },
+    "ore-silver": {
+      "label": "Silver ore",
+      "kind": "rock",
+      "pack": "lpc-mine",
+      "file": "mine.png",
+      "x": 137,
+      "y": 528,
+      "w": 51,
+      "h": 36
+    },
+    "ore-iron": {
+      "label": "Iron ore",
+      "kind": "rock",
+      "pack": "lpc-mine",
+      "file": "mine.png",
+      "x": 201,
+      "y": 528,
+      "w": 51,
+      "h": 36
+    },
+    "ore-gold": {
+      "label": "Gold ore",
+      "kind": "rock",
+      "pack": "lpc-mine",
+      "file": "mine.png",
+      "x": 265,
+      "y": 528,
+      "w": 51,
+      "h": 36
+    },
+    "dig-pit": {
+      "label": "Dig pit",
+      "kind": "flat",
+      "pack": "lpc-mine",
+      "file": "mine.png",
+      "x": 9,
+      "y": 934,
+      "w": 81,
+      "h": 79,
+      "flat": true
+    },
+    "barrel": {
+      "label": "Barrel",
+      "kind": "prop",
+      "pack": "lpc-containers",
+      "file": "container.png",
+      "x": 35,
+      "y": 23,
+      "w": 28,
+      "h": 38
+    },
+    "barrel-2": {
+      "label": "Barrel",
+      "kind": "prop",
+      "pack": "lpc-containers",
+      "file": "container.png",
+      "x": 258,
+      "y": 1,
+      "w": 28,
+      "h": 38
+    },
+    "barrel-tall": {
+      "label": "Tall barrel",
+      "kind": "prop",
+      "pack": "lpc-containers",
+      "file": "container.png",
+      "x": 322,
+      "y": 1,
+      "w": 25,
+      "h": 42
+    },
+    "barrels": {
+      "label": "Barrels",
+      "kind": "prop",
+      "pack": "lpc-containers",
+      "file": "container.png",
+      "x": 195,
+      "y": 69,
+      "w": 59,
+      "h": 57
+    },
+    "treasure-chest": {
+      "label": "Treasure chest",
+      "kind": "prop",
+      "pack": "lpc-containers",
+      "file": "container.png",
+      "x": 71,
+      "y": 426,
+      "w": 52,
+      "h": 52
+    },
+    "apple-tree": {
+      "label": "Apple tree",
+      "kind": "tree",
+      "pack": "lpc-fruit-trees",
+      "file": "fruit-trees.png",
+      "x": 4,
+      "y": 2054,
+      "w": 83,
+      "h": 122
+    },
+    "pear-tree": {
+      "label": "Green apple tree",
+      "kind": "tree",
+      "pack": "lpc-fruit-trees",
+      "file": "fruit-trees.png",
+      "x": 100,
+      "y": 2054,
+      "w": 83,
+      "h": 122
+    },
+    "orange-tree": {
+      "label": "Orange tree",
+      "kind": "tree",
+      "pack": "lpc-fruit-trees",
+      "file": "fruit-trees.png",
+      "x": 196,
+      "y": 2054,
+      "w": 83,
+      "h": 122
+    },
+    "plum-tree": {
+      "label": "Plum tree",
+      "kind": "tree",
+      "pack": "lpc-fruit-trees",
+      "file": "fruit-trees.png",
+      "x": 292,
+      "y": 2054,
+      "w": 83,
+      "h": 122
+    },
+    "lemon-tree": {
+      "label": "Lemon tree",
+      "kind": "tree",
+      "pack": "lpc-fruit-trees",
+      "file": "fruit-trees.png",
+      "x": 388,
+      "y": 2054,
+      "w": 83,
+      "h": 122
+    },
+    "white-blossom": {
+      "label": "White blossom tree",
+      "kind": "tree",
+      "pack": "lpc-fruit-trees",
+      "file": "fruit-trees.png",
+      "x": 486,
+      "y": 2068,
+      "w": 79,
+      "h": 107
+    },
+    "green-tree": {
+      "label": "Leafy tree",
+      "kind": "tree",
+      "pack": "lpc-fruit-trees",
+      "file": "fruit-trees.png",
+      "x": 582,
+      "y": 2068,
+      "w": 79,
+      "h": 107
+    },
+    "bare-tree-a": {
+      "label": "Bare tree",
+      "kind": "tree",
+      "pack": "lpc-fruit-trees",
+      "file": "fruit-trees.png",
+      "x": 11,
+      "y": 934,
+      "w": 71,
+      "h": 85
+    },
+    "bare-tree-b": {
+      "label": "Bare tree",
+      "kind": "tree",
+      "pack": "lpc-fruit-trees",
+      "file": "fruit-trees.png",
+      "x": 102,
+      "y": 926,
+      "w": 74,
+      "h": 85
+    },
+    "bare-tree-c": {
+      "label": "Bare sapling",
+      "kind": "tree",
+      "pack": "lpc-fruit-trees",
+      "file": "fruit-trees.png",
+      "x": 308,
+      "y": 937,
+      "w": 49,
+      "h": 71
+    },
+    "bare-tree-d": {
+      "label": "Bare tree",
+      "kind": "tree",
+      "pack": "lpc-fruit-trees",
+      "file": "fruit-trees.png",
+      "x": 689,
+      "y": 929,
+      "w": 59,
+      "h": 84
+    },
+    "green-bush-tree": {
+      "label": "Round tree",
+      "kind": "tree",
+      "pack": "lpc-fruit-trees",
+      "file": "fruit-trees.png",
+      "x": 4,
+      "y": 6,
+      "w": 83,
+      "h": 122
+    },
+    "corn": {
+      "label": "Corn",
+      "kind": "crop",
+      "pack": "lpc-crops",
+      "file": "crops.png",
+      "x": 964,
+      "y": 84,
+      "w": 25,
+      "h": 41
+    },
+    "tomatoes": {
+      "label": "Tomatoes",
+      "kind": "crop",
+      "pack": "lpc-crops",
+      "file": "crops.png",
+      "x": 545,
+      "y": 221,
+      "w": 31,
+      "h": 33
+    },
+    "peppers": {
+      "label": "Peppers",
+      "kind": "crop",
+      "pack": "lpc-crops",
+      "file": "crops.png",
+      "x": 609,
+      "y": 221,
+      "w": 31,
+      "h": 33
+    },
+    "melon": {
+      "label": "Melon",
+      "kind": "crop",
+      "pack": "lpc-crops",
+      "file": "crops.png",
+      "x": 800,
+      "y": 224,
+      "w": 29,
+      "h": 31
+    },
+    "pumpkin": {
+      "label": "Pumpkin",
+      "kind": "crop",
+      "pack": "lpc-crops",
+      "file": "crops.png",
+      "x": 899,
+      "y": 224,
+      "w": 28,
+      "h": 28
+    },
+    "cabbage": {
+      "label": "Cabbage",
+      "kind": "crop",
+      "pack": "lpc-crops",
+      "file": "crops.png",
+      "x": 66,
+      "y": 488,
+      "w": 29,
+      "h": 20
+    },
+    "cabbage-2": {
+      "label": "Cabbage",
+      "kind": "crop",
+      "pack": "lpc-crops",
+      "file": "crops.png",
+      "x": 98,
+      "y": 488,
+      "w": 29,
+      "h": 20
+    },
+    "lettuce": {
+      "label": "Lettuce",
+      "kind": "crop",
+      "pack": "lpc-crops",
+      "file": "crops.png",
+      "x": 67,
+      "y": 616,
+      "w": 26,
+      "h": 20
+    }
+  }
+}

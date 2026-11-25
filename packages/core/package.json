@@ -1,0 +1,29 @@
+{
+  "name": "@mmorpg/core",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The server kernel: no gameplay, every feature is a module (design 2.9).",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "dev": "tsx watch src/main.ts",
+    "start": "tsx src/main.ts"
+  },
+  "dependencies": {
+    "@mmorpg/sdk": "workspace:*",
+    "@mmorpg/shared": "workspace:*",
+    "drizzle-orm": "^0.45.4",
+    "fastify": "^5.12.7",
+    "pg": "^8.23.1",
+    "semver": "^7.8.5",
+    "ws": "^8.22.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.23.1",
+    "@types/semver": "^7.8.0",
+    "@types/ws": "^8.18.2"
+  }
+}

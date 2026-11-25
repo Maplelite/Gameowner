@@ -1,0 +1,1822 @@
+{
+  "version": 1,
+  "name": "demo-objects",
+  "width": 1024,
+  "height": 698,
+  "objects": {
+    "oak": {
+      "label": "Oak",
+      "kind": "tree",
+      "pack": "lpc-trees",
+      "foot": {
+        "x": 110,
+        "y": 187
+      },
+      "sprite": {
+        "x": 430,
+        "y": 0,
+        "w": 170,
+        "h": 187
+      },
+      "shadow": {
+        "x": 258,
+        "y": 0,
+        "w": 170,
+        "h": 189
+      }
+    },
+    "leafy-tree": {
+      "label": "Leafy tree",
+      "kind": "tree",
+      "pack": "lpc-trees",
+      "foot": {
+        "x": 73,
+        "y": 165
+      },
+      "sprite": {
+        "x": 602,
+        "y": 0,
+        "w": 127,
+        "h": 165
+      },
+      "shadow": {
+        "x": 731,
+        "y": 0,
+        "w": 127,
+        "h": 165
+      }
+    },
+    "round-tree": {
+      "label": "Round tree",
+      "kind": "tree",
+      "pack": "lpc-trees",
+      "foot": {
+        "x": 45,
+        "y": 117
+      },
+      "sprite": {
+        "x": 717,
+        "y": 217,
+        "w": 95,
+        "h": 117
+      },
+      "shadow": {
+        "x": 620,
+        "y": 217,
+        "w": 95,
+        "h": 118
+      }
+    },
+    "broadleaf": {
+      "label": "Broadleaf tree",
+      "kind": "tree",
+      "pack": "lpc-trees",
+      "foot": {
+        "x": 38,
+        "y": 115
+      },
+      "sprite": {
+        "x": 814,
+        "y": 217,
+        "w": 89,
+        "h": 115
+      },
+      "shadow": {
+        "x": 256,
+        "y": 217,
+        "w": 89,
+        "h": 128
+      }
+    },
+    "tall-tree": {
+      "label": "Tall tree",
+      "kind": "tree",
+      "pack": "lpc-trees",
+      "foot": {
+        "x": 46,
+        "y": 128
+      },
+      "sprite": {
+        "x": 347,
+        "y": 217,
+        "w": 94,
+        "h": 128
+      },
+      "shadow": {
+        "x": 160,
+        "y": 217,
+        "w": 94,
+        "h": 137
+      }
+    },
+    "bush-round": {
+      "label": "Round bush",
+      "kind": "bush",
+      "pack": "lpc-trees",
+      "foot": {
+        "x": 32,
+        "y": 58
+      },
+      "sprite": {
+        "x": 631,
+        "y": 487,
+        "w": 55,
+        "h": 58
+      }
+    },
+    "bush-small": {
+      "label": "Small bush",
+      "kind": "bush",
+      "pack": "lpc-trees",
+      "foot": {
+        "x": 24,
+        "y": 54
+      },
+      "sprite": {
+        "x": 772,
+        "y": 487,
+        "w": 48,
+        "h": 54
+      }
+    },
+    "shrub": {
+      "label": "Shrub",
+      "kind": "bush",
+      "pack": "lpc-trees",
+      "foot": {
+        "x": 46,
+        "y": 80
+      },
+      "sprite": {
+        "x": 878,
+        "y": 376,
+        "w": 94,
+        "h": 80
+      }
+    },
+    "fir": {
+      "label": "Fir",
+      "kind": "tree",
+      "pack": "lpc-conifers",
+      "foot": {
+        "x": 43,
+        "y": 146
+      },
+      "sprite": {
+        "x": 76,
+        "y": 217,
+        "w": 82,
+        "h": 146
+      },
+      "shadow": {
+        "x": 860,
+        "y": 0,
+        "w": 82,
+        "h": 158
+      }
+    },
+    "spruce": {
+      "label": "Spruce",
+      "kind": "tree",
+      "pack": "lpc-conifers",
+      "foot": {
+        "x": 34,
+        "y": 157
+      },
+      "sprite": {
+        "x": 0,
+        "y": 217,
+        "w": 74,
+        "h": 157
+      },
+      "shadow": {
+        "x": 944,
+        "y": 0,
+        "w": 74,
+        "h": 158
+      }
+    },
+    "fir-small": {
+      "label": "Small fir",
+      "kind": "tree",
+      "pack": "lpc-conifers",
+      "foot": {
+        "x": 27,
+        "y": 94
+      },
+      "sprite": {
+        "x": 315,
+        "y": 376,
+        "w": 60,
+        "h": 94
+      },
+      "shadow": {
+        "x": 253,
+        "y": 376,
+        "w": 60,
+        "h": 95
+      }
+    },
+    "fir-huge": {
+      "label": "Great fir",
+      "kind": "tree",
+      "pack": "lpc-conifers",
+      "foot": {
+        "x": 62,
+        "y": 192
+      },
+      "sprite": {
+        "x": 129,
+        "y": 0,
+        "w": 127,
+        "h": 192
+      },
+      "shadow": {
+        "x": 0,
+        "y": 0,
+        "w": 127,
+        "h": 215
+      }
+    },
+    "fir-young": {
+      "label": "Young fir",
+      "kind": "tree",
+      "pack": "lpc-conifers",
+      "foot": {
+        "x": 18,
+        "y": 76
+      },
+      "sprite": {
+        "x": 0,
+        "y": 487,
+        "w": 38,
+        "h": 76
+      },
+      "shadow": {
+        "x": 974,
+        "y": 376,
+        "w": 38,
+        "h": 80
+      }
+    },
+    "fruit-tree": {
+      "label": "Round fruit tree",
+      "kind": "tree",
+      "pack": "lpc-fruit-trees",
+      "foot": {
+        "x": 40,
+        "y": 110
+      },
+      "sprite": {
+        "x": 905,
+        "y": 217,
+        "w": 83,
+        "h": 110
+      },
+      "shadow": {
+        "x": 535,
+        "y": 217,
+        "w": 83,
+        "h": 122
+      }
+    },
+    "fruit-tree-tall": {
+      "label": "Tall fruit tree",
+      "kind": "tree",
+      "pack": "lpc-fruit-trees",
+      "foot": {
+        "x": 32,
+        "y": 102
+      },
+      "sprite": {
+        "x": 68,
+        "y": 376,
+        "w": 66,
+        "h": 102
+      },
+      "shadow": {
+        "x": 0,
+        "y": 376,
+        "w": 66,
+        "h": 109
+      }
+    },
+    "purple-tree": {
+      "label": "Purple-leaved tree",
+      "kind": "tree",
+      "pack": "lpc-fruit-trees",
+      "foot": {
+        "x": 33,
+        "y": 90
+      },
+      "sprite": {
+        "x": 688,
+        "y": 376,
+        "w": 65,
+        "h": 90
+      },
+      "shadow": {
+        "x": 136,
+        "y": 376,
+        "w": 65,
+        "h": 100
+      }
+    },
+    "blossom-tree": {
+      "label": "Blossom tree",
+      "kind": "tree",
+      "pack": "lpc-fruit-trees",
+      "foot": {
+        "x": 27,
+        "y": 76
+      },
+      "sprite": {
+        "x": 40,
+        "y": 487,
+        "w": 59,
+        "h": 76
+      },
+      "shadow": {
+        "x": 502,
+        "y": 376,
+        "w": 59,
+        "h": 92
+      }
+    },
+    "bare-tree": {
+      "label": "Bare tree",
+      "kind": "tree",
+      "pack": "lpc-fruit-trees",
+      "foot": {
+        "x": 31,
+        "y": 85
+      },
+      "sprite": {
+        "x": 775,
+        "y": 376,
+        "w": 71,
+        "h": 85
+      }
+    },
+    "rock-flat": {
+      "label": "Flat rock",
+      "kind": "rock",
+      "pack": "lpc-rocks",
+      "foot": {
+        "x": 32,
+        "y": 45
+      },
+      "sprite": {
+        "x": 876,
+        "y": 565,
+        "w": 62,
+        "h": 45
+      },
+      "shadow": {
+        "x": 530,
+        "y": 565,
+        "w": 62,
+        "h": 46
+      }
+    },
+    "boulder": {
+      "label": "Boulder",
+      "kind": "rock",
+      "pack": "lpc-rocks",
+      "foot": {
+        "x": 25,
+        "y": 54
+      },
+      "sprite": {
+        "x": 822,
+        "y": 487,
+        "w": 56,
+        "h": 54
+      },
+      "shadow": {
+        "x": 714,
+        "y": 487,
+        "w": 56,
+        "h": 56
+      }
+    },
+    "standing-stone": {
+      "label": "Standing stone",
+      "kind": "rock",
+      "pack": "lpc-rocks",
+      "foot": {
+        "x": 5,
+        "y": 48
+      },
+      "sprite": {
+        "x": 328,
+        "y": 565,
+        "w": 32,
+        "h": 48
+      },
+      "shadow": {
+        "x": 162,
+        "y": 565,
+        "w": 32,
+        "h": 49
+      }
+    },
+    "rock-pile": {
+      "label": "Rock pile",
+      "kind": "rock",
+      "pack": "lpc-rocks",
+      "foot": {
+        "x": 24,
+        "y": 51
+      },
+      "sprite": {
+        "x": 104,
+        "y": 565,
+        "w": 56,
+        "h": 51
+      },
+      "shadow": {
+        "x": 946,
+        "y": 487,
+        "w": 56,
+        "h": 53
+      }
+    },
+    "dolmen": {
+      "label": "Dolmen",
+      "kind": "rock",
+      "pack": "lpc-rocks",
+      "foot": {
+        "x": 28,
+        "y": 92
+      },
+      "sprite": {
+        "x": 563,
+        "y": 376,
+        "w": 123,
+        "h": 92
+      },
+      "shadow": {
+        "x": 377,
+        "y": 376,
+        "w": 123,
+        "h": 94
+      }
+    },
+    "headstone": {
+      "label": "Headstone",
+      "kind": "prop",
+      "pack": "lpc-grave-markers-rework",
+      "foot": {
+        "x": 15,
+        "y": 32
+      },
+      "sprite": {
+        "x": 484,
+        "y": 620,
+        "w": 31,
+        "h": 32
+      }
+    },
+    "headstone-dark": {
+      "label": "Dark headstone",
+      "kind": "prop",
+      "pack": "lpc-grave-markers-rework",
+      "foot": {
+        "x": 14,
+        "y": 27
+      },
+      "sprite": {
+        "x": 316,
+        "y": 667,
+        "w": 28,
+        "h": 27
+      }
+    },
+    "stone-cross": {
+      "label": "Stone cross",
+      "kind": "prop",
+      "pack": "lpc-grave-markers-rework",
+      "foot": {
+        "x": 12,
+        "y": 32
+      },
+      "sprite": {
+        "x": 517,
+        "y": 620,
+        "w": 24,
+        "h": 32
+      }
+    },
+    "wooden-cross": {
+      "label": "Wooden cross",
+      "kind": "prop",
+      "pack": "lpc-grave-markers-rework",
+      "foot": {
+        "x": 9,
+        "y": 29
+      },
+      "sprite": {
+        "x": 146,
+        "y": 667,
+        "w": 18,
+        "h": 29
+      }
+    },
+    "lamp-post": {
+      "label": "Lamp post",
+      "kind": "prop",
+      "pack": "lpc-lamp-posts-rework",
+      "foot": {
+        "x": 9,
+        "y": 88
+      },
+      "light": {
+        "radius": 80,
+        "color": "#ffd8b0",
+        "intensity": 1
+      },
+      "sprite": {
+        "x": 755,
+        "y": 376,
+        "w": 18,
+        "h": 88
+      },
+      "glow": {
+        "x": 756,
+        "y": 380,
+        "w": 16,
+        "h": 18,
+        "strength": 1.5
+      }
+    },
+    "lamp-post-twin": {
+      "label": "Twin lamp post",
+      "kind": "prop",
+      "pack": "lpc-lamp-posts-rework",
+      "foot": {
+        "x": 14,
+        "y": 84
+      },
+      "light": {
+        "radius": 96,
+        "color": "#ffd8b0",
+        "intensity": 1
+      },
+      "shaft": {
+        "length": 3,
+        "width": 20,
+        "intensity": 0.25
+      },
+      "sprite": {
+        "x": 848,
+        "y": 376,
+        "w": 28,
+        "h": 84
+      },
+      "glow": {
+        "x": 848,
+        "y": 376,
+        "w": 28,
+        "h": 20,
+        "strength": 1.5
+      }
+    },
+    "flower-stall": {
+      "label": "Flower stall",
+      "kind": "prop",
+      "pack": "lpc-bazaar-rework",
+      "foot": {
+        "x": 32,
+        "y": 64
+      },
+      "sprite": {
+        "x": 369,
+        "y": 487,
+        "w": 64,
+        "h": 64
+      }
+    },
+    "potion-stall": {
+      "label": "Potion stall",
+      "kind": "prop",
+      "pack": "lpc-bazaar-rework",
+      "foot": {
+        "x": 24,
+        "y": 96
+      },
+      "sprite": {
+        "x": 203,
+        "y": 376,
+        "w": 48,
+        "h": 96
+      }
+    },
+    "bridge": {
+      "label": "Plank bridge",
+      "kind": "bridge",
+      "pack": "lpc-base-assets",
+      "foot": {
+        "x": 32,
+        "y": 32
+      },
+      "flat": true,
+      "sprite": {
+        "x": 435,
+        "y": 487,
+        "w": 64,
+        "h": 64
+      }
+    },
+    "cypress-planter": {
+      "label": "Cypress in a planter",
+      "kind": "tree",
+      "pack": "lpc-victorian-decorations",
+      "foot": {
+        "x": 12,
+        "y": 64
+      },
+      "sprite": {
+        "x": 501,
+        "y": 487,
+        "w": 24,
+        "h": 64
+      },
+      "shadow": {
+        "x": 527,
+        "y": 487,
+        "w": 24,
+        "h": 64
+      }
+    },
+    "topiary-planter": {
+      "label": "Topiary tree in a planter",
+      "kind": "tree",
+      "pack": "lpc-victorian-decorations",
+      "foot": {
+        "x": 16,
+        "y": 62
+      },
+      "sprite": {
+        "x": 563,
+        "y": 487,
+        "w": 32,
+        "h": 62
+      },
+      "shadow": {
+        "x": 597,
+        "y": 487,
+        "w": 32,
+        "h": 62
+      }
+    },
+    "round-planter": {
+      "label": "Round bush in a planter",
+      "kind": "bush",
+      "pack": "lpc-victorian-decorations",
+      "foot": {
+        "x": 14,
+        "y": 53
+      },
+      "sprite": {
+        "x": 0,
+        "y": 565,
+        "w": 28,
+        "h": 53
+      },
+      "shadow": {
+        "x": 30,
+        "y": 565,
+        "w": 28,
+        "h": 53
+      }
+    },
+    "red-flower-pot": {
+      "label": "Red flowers in a pot",
+      "kind": "prop",
+      "pack": "lpc-victorian-decorations",
+      "foot": {
+        "x": 13,
+        "y": 36
+      },
+      "sprite": {
+        "x": 372,
+        "y": 620,
+        "w": 26,
+        "h": 36
+      },
+      "shadow": {
+        "x": 400,
+        "y": 620,
+        "w": 26,
+        "h": 36
+      }
+    },
+    "blue-flower-pot": {
+      "label": "Blue flowers in a pot",
+      "kind": "prop",
+      "pack": "lpc-victorian-decorations",
+      "foot": {
+        "x": 13,
+        "y": 36
+      },
+      "sprite": {
+        "x": 428,
+        "y": 620,
+        "w": 26,
+        "h": 36
+      },
+      "shadow": {
+        "x": 456,
+        "y": 620,
+        "w": 26,
+        "h": 36
+      }
+    },
+    "rose-planter": {
+      "label": "Roses and sunflowers",
+      "kind": "prop",
+      "pack": "lpc-victorian-decorations",
+      "foot": {
+        "x": 32,
+        "y": 49
+      },
+      "sprite": {
+        "x": 196,
+        "y": 565,
+        "w": 64,
+        "h": 49
+      },
+      "shadow": {
+        "x": 262,
+        "y": 565,
+        "w": 64,
+        "h": 49
+      }
+    },
+    "hedge-pot": {
+      "label": "Hedge in a pot",
+      "kind": "bush",
+      "pack": "lpc-victorian-decorations",
+      "foot": {
+        "x": 16,
+        "y": 48
+      },
+      "sprite": {
+        "x": 362,
+        "y": 565,
+        "w": 32,
+        "h": 48
+      },
+      "shadow": {
+        "x": 396,
+        "y": 565,
+        "w": 32,
+        "h": 48
+      }
+    },
+    "tall-hedge": {
+      "label": "Tall hedge",
+      "kind": "bush",
+      "pack": "lpc-victorian-decorations",
+      "foot": {
+        "x": 18,
+        "y": 75
+      },
+      "sprite": {
+        "x": 145,
+        "y": 487,
+        "w": 37,
+        "h": 75
+      },
+      "shadow": {
+        "x": 184,
+        "y": 487,
+        "w": 37,
+        "h": 75
+      }
+    },
+    "tall-hedge-flowers": {
+      "label": "Tall flowering hedge",
+      "kind": "bush",
+      "pack": "lpc-victorian-decorations",
+      "foot": {
+        "x": 18,
+        "y": 75
+      },
+      "sprite": {
+        "x": 223,
+        "y": 487,
+        "w": 37,
+        "h": 75
+      },
+      "shadow": {
+        "x": 262,
+        "y": 487,
+        "w": 37,
+        "h": 75
+      }
+    },
+    "hedge-bed": {
+      "label": "Hedge bed",
+      "kind": "bush",
+      "pack": "lpc-victorian-decorations",
+      "foot": {
+        "x": 43,
+        "y": 45
+      },
+      "sprite": {
+        "x": 0,
+        "y": 620,
+        "w": 86,
+        "h": 45
+      },
+      "shadow": {
+        "x": 88,
+        "y": 620,
+        "w": 86,
+        "h": 45
+      }
+    },
+    "flower-hedge-bed": {
+      "label": "Flowering hedge bed",
+      "kind": "bush",
+      "pack": "lpc-victorian-decorations",
+      "foot": {
+        "x": 47,
+        "y": 39
+      },
+      "sprite": {
+        "x": 176,
+        "y": 620,
+        "w": 96,
+        "h": 39
+      },
+      "shadow": {
+        "x": 274,
+        "y": 620,
+        "w": 96,
+        "h": 39
+      }
+    },
+    "round-flower-bed": {
+      "label": "Round flower bed",
+      "kind": "prop",
+      "pack": "lpc-victorian-decorations",
+      "foot": {
+        "x": 24,
+        "y": 46
+      },
+      "sprite": {
+        "x": 594,
+        "y": 565,
+        "w": 51,
+        "h": 46
+      },
+      "shadow": {
+        "x": 647,
+        "y": 565,
+        "w": 51,
+        "h": 46
+      }
+    },
+    "twin-hedge-bed": {
+      "label": "Twin hedge bed",
+      "kind": "bush",
+      "pack": "lpc-victorian-decorations",
+      "foot": {
+        "x": 43,
+        "y": 46
+      },
+      "sprite": {
+        "x": 700,
+        "y": 565,
+        "w": 86,
+        "h": 46
+      },
+      "shadow": {
+        "x": 788,
+        "y": 565,
+        "w": 86,
+        "h": 46
+      }
+    },
+    "tulips-red": {
+      "label": "Red tulips",
+      "kind": "prop",
+      "pack": "lpc-victorian-decorations",
+      "foot": {
+        "x": 33,
+        "y": 31
+      },
+      "sprite": {
+        "x": 793,
+        "y": 620,
+        "w": 69,
+        "h": 31
+      },
+      "shadow": {
+        "x": 543,
+        "y": 620,
+        "w": 69,
+        "h": 32
+      }
+    },
+    "flowers-roses": {
+      "label": "Roses",
+      "kind": "prop",
+      "pack": "lpc-victorian-decorations",
+      "foot": {
+        "x": 38,
+        "y": 30
+      },
+      "sprite": {
+        "x": 71,
+        "y": 667,
+        "w": 73,
+        "h": 30
+      },
+      "shadow": {
+        "x": 614,
+        "y": 620,
+        "w": 73,
+        "h": 32
+      }
+    },
+    "flowers-yellow": {
+      "label": "Yellow flowers",
+      "kind": "prop",
+      "pack": "lpc-victorian-decorations",
+      "foot": {
+        "x": 34,
+        "y": 28
+      },
+      "sprite": {
+        "x": 166,
+        "y": 667,
+        "w": 73,
+        "h": 28
+      }
+    },
+    "flowers-purple": {
+      "label": "Purple flowers",
+      "kind": "prop",
+      "pack": "lpc-victorian-decorations",
+      "foot": {
+        "x": 35,
+        "y": 31
+      },
+      "sprite": {
+        "x": 864,
+        "y": 620,
+        "w": 71,
+        "h": 31
+      },
+      "shadow": {
+        "x": 937,
+        "y": 620,
+        "w": 71,
+        "h": 31
+      }
+    },
+    "flowers-blue": {
+      "label": "Blue flowers",
+      "kind": "prop",
+      "pack": "lpc-victorian-decorations",
+      "foot": {
+        "x": 34,
+        "y": 28
+      },
+      "sprite": {
+        "x": 241,
+        "y": 667,
+        "w": 73,
+        "h": 28
+      }
+    },
+    "flowers-orange": {
+      "label": "Orange flowers",
+      "kind": "prop",
+      "pack": "lpc-victorian-decorations",
+      "foot": {
+        "x": 33,
+        "y": 31
+      },
+      "sprite": {
+        "x": 0,
+        "y": 667,
+        "w": 69,
+        "h": 31
+      },
+      "shadow": {
+        "x": 689,
+        "y": 620,
+        "w": 69,
+        "h": 32
+      }
+    },
+    "garden-fountain": {
+      "label": "Garden fountain",
+      "kind": "prop",
+      "pack": "lpc-victorian-decorations",
+      "foot": {
+        "x": 21,
+        "y": 52
+      },
+      "sprite": {
+        "x": 60,
+        "y": 565,
+        "w": 42,
+        "h": 52
+      }
+    },
+    "tall-fountain": {
+      "label": "Tall fountain",
+      "kind": "prop",
+      "pack": "lpc-victorian-decorations",
+      "foot": {
+        "x": 21,
+        "y": 76
+      },
+      "sprite": {
+        "x": 101,
+        "y": 487,
+        "w": 42,
+        "h": 76
+      }
+    },
+    "garden-bench": {
+      "label": "Garden bench",
+      "kind": "prop",
+      "pack": "lpc-victorian-decorations",
+      "foot": {
+        "x": 16,
+        "y": 32
+      },
+      "sprite": {
+        "x": 760,
+        "y": 620,
+        "w": 31,
+        "h": 32
+      }
+    },
+    "gazebo": {
+      "label": "Gazebo",
+      "kind": "prop",
+      "pack": "lpc-victorian-decorations",
+      "foot": {
+        "x": 45,
+        "y": 125
+      },
+      "sprite": {
+        "x": 443,
+        "y": 217,
+        "w": 90,
+        "h": 125
+      }
+    },
+    "statue": {
+      "label": "Statue",
+      "kind": "prop",
+      "pack": "lpc-medieval-village-decorations",
+      "foot": {
+        "x": 12,
+        "y": 58
+      },
+      "sprite": {
+        "x": 688,
+        "y": 487,
+        "w": 24,
+        "h": 58
+      }
+    },
+    "bookcase": {
+      "label": "Bookcase",
+      "kind": "furniture",
+      "pack": "lpc-base-assets",
+      "foot": {
+        "x": 16,
+        "y": 69
+      },
+      "sprite": {
+        "x": 301,
+        "y": 487,
+        "w": 32,
+        "h": 69
+      }
+    },
+    "cupboard": {
+      "label": "Cupboard",
+      "kind": "furniture",
+      "pack": "lpc-base-assets",
+      "foot": {
+        "x": 16,
+        "y": 69
+      },
+      "sprite": {
+        "x": 335,
+        "y": 487,
+        "w": 32,
+        "h": 69
+      }
+    },
+    "table": {
+      "label": "Table",
+      "kind": "furniture",
+      "pack": "lpc-base-assets",
+      "foot": {
+        "x": 32,
+        "y": 48
+      },
+      "sprite": {
+        "x": 430,
+        "y": 565,
+        "w": 64,
+        "h": 48
+      },
+      "shadow": {
+        "x": 880,
+        "y": 487,
+        "w": 64,
+        "h": 54
+      }
+    },
+    "leaf-green-1": {
+      "label": "Green leaf",
+      "kind": "leaf",
+      "pack": "lpc-submissions-merged",
+      "foot": {
+        "x": 6,
+        "y": 7
+      },
+      "sprite": {
+        "x": 535,
+        "y": 667,
+        "w": 11,
+        "h": 7
+      }
+    },
+    "leaf-green-2": {
+      "label": "Green leaf",
+      "kind": "leaf",
+      "pack": "lpc-submissions-merged",
+      "foot": {
+        "x": 6,
+        "y": 7
+      },
+      "sprite": {
+        "x": 548,
+        "y": 667,
+        "w": 12,
+        "h": 7
+      }
+    },
+    "leaf-green-3": {
+      "label": "Green leaf",
+      "kind": "leaf",
+      "pack": "lpc-submissions-merged",
+      "foot": {
+        "x": 3,
+        "y": 13
+      },
+      "sprite": {
+        "x": 410,
+        "y": 667,
+        "w": 8,
+        "h": 13
+      }
+    },
+    "leaf-green-4": {
+      "label": "Green leaf",
+      "kind": "leaf",
+      "pack": "lpc-submissions-merged",
+      "foot": {
+        "x": 2,
+        "y": 12
+      },
+      "sprite": {
+        "x": 460,
+        "y": 667,
+        "w": 8,
+        "h": 12
+      }
+    },
+    "leaf-orange-1": {
+      "label": "Orange leaf",
+      "kind": "leaf",
+      "pack": "lpc-submissions-merged",
+      "foot": {
+        "x": 6,
+        "y": 7
+      },
+      "sprite": {
+        "x": 562,
+        "y": 667,
+        "w": 11,
+        "h": 7
+      }
+    },
+    "leaf-orange-2": {
+      "label": "Orange leaf",
+      "kind": "leaf",
+      "pack": "lpc-submissions-merged",
+      "foot": {
+        "x": 6,
+        "y": 7
+      },
+      "sprite": {
+        "x": 575,
+        "y": 667,
+        "w": 12,
+        "h": 7
+      }
+    },
+    "leaf-orange-3": {
+      "label": "Orange leaf",
+      "kind": "leaf",
+      "pack": "lpc-submissions-merged",
+      "foot": {
+        "x": 3,
+        "y": 13
+      },
+      "sprite": {
+        "x": 420,
+        "y": 667,
+        "w": 8,
+        "h": 13
+      }
+    },
+    "leaf-orange-4": {
+      "label": "Orange leaf",
+      "kind": "leaf",
+      "pack": "lpc-submissions-merged",
+      "foot": {
+        "x": 2,
+        "y": 12
+      },
+      "sprite": {
+        "x": 470,
+        "y": 667,
+        "w": 8,
+        "h": 12
+      }
+    },
+    "leaf-red-1": {
+      "label": "Red leaf",
+      "kind": "leaf",
+      "pack": "lpc-submissions-merged",
+      "foot": {
+        "x": 6,
+        "y": 7
+      },
+      "sprite": {
+        "x": 589,
+        "y": 667,
+        "w": 11,
+        "h": 7
+      }
+    },
+    "leaf-red-2": {
+      "label": "Red leaf",
+      "kind": "leaf",
+      "pack": "lpc-submissions-merged",
+      "foot": {
+        "x": 6,
+        "y": 7
+      },
+      "sprite": {
+        "x": 602,
+        "y": 667,
+        "w": 12,
+        "h": 7
+      }
+    },
+    "leaf-red-3": {
+      "label": "Red leaf",
+      "kind": "leaf",
+      "pack": "lpc-submissions-merged",
+      "foot": {
+        "x": 3,
+        "y": 13
+      },
+      "sprite": {
+        "x": 430,
+        "y": 667,
+        "w": 8,
+        "h": 13
+      }
+    },
+    "leaf-red-4": {
+      "label": "Red leaf",
+      "kind": "leaf",
+      "pack": "lpc-submissions-merged",
+      "foot": {
+        "x": 2,
+        "y": 12
+      },
+      "sprite": {
+        "x": 480,
+        "y": 667,
+        "w": 8,
+        "h": 12
+      }
+    },
+    "leaf-brown-1": {
+      "label": "Brown leaf",
+      "kind": "leaf",
+      "pack": "lpc-submissions-merged",
+      "foot": {
+        "x": 6,
+        "y": 7
+      },
+      "sprite": {
+        "x": 616,
+        "y": 667,
+        "w": 11,
+        "h": 7
+      }
+    },
+    "leaf-brown-2": {
+      "label": "Brown leaf",
+      "kind": "leaf",
+      "pack": "lpc-submissions-merged",
+      "foot": {
+        "x": 6,
+        "y": 7
+      },
+      "sprite": {
+        "x": 629,
+        "y": 667,
+        "w": 12,
+        "h": 7
+      }
+    },
+    "leaf-brown-3": {
+      "label": "Brown leaf",
+      "kind": "leaf",
+      "pack": "lpc-submissions-merged",
+      "foot": {
+        "x": 3,
+        "y": 13
+      },
+      "sprite": {
+        "x": 440,
+        "y": 667,
+        "w": 8,
+        "h": 13
+      }
+    },
+    "leaf-brown-4": {
+      "label": "Brown leaf",
+      "kind": "leaf",
+      "pack": "lpc-submissions-merged",
+      "foot": {
+        "x": 2,
+        "y": 12
+      },
+      "sprite": {
+        "x": 490,
+        "y": 667,
+        "w": 8,
+        "h": 12
+      }
+    },
+    "petal-1": {
+      "label": "Pink petal",
+      "kind": "petal",
+      "pack": "lpc-submissions-merged",
+      "foot": {
+        "x": 6,
+        "y": 7
+      },
+      "sprite": {
+        "x": 643,
+        "y": 667,
+        "w": 11,
+        "h": 7
+      }
+    },
+    "petal-2": {
+      "label": "Pink petal",
+      "kind": "petal",
+      "pack": "lpc-submissions-merged",
+      "foot": {
+        "x": 6,
+        "y": 7
+      },
+      "sprite": {
+        "x": 656,
+        "y": 667,
+        "w": 12,
+        "h": 7
+      }
+    },
+    "petal-3": {
+      "label": "Pink petal",
+      "kind": "petal",
+      "pack": "lpc-submissions-merged",
+      "foot": {
+        "x": 3,
+        "y": 13
+      },
+      "sprite": {
+        "x": 450,
+        "y": 667,
+        "w": 8,
+        "h": 13
+      }
+    },
+    "petal-4": {
+      "label": "Pink petal",
+      "kind": "petal",
+      "pack": "lpc-submissions-merged",
+      "foot": {
+        "x": 2,
+        "y": 12
+      },
+      "sprite": {
+        "x": 500,
+        "y": 667,
+        "w": 8,
+        "h": 12
+      }
+    },
+    "petal-5": {
+      "label": "Pink petal",
+      "kind": "petal",
+      "pack": "lpc-submissions-merged",
+      "foot": {
+        "x": 6,
+        "y": 10
+      },
+      "sprite": {
+        "x": 510,
+        "y": 667,
+        "w": 10,
+        "h": 10
+      }
+    },
+    "petal-6": {
+      "label": "Pink petal",
+      "kind": "petal",
+      "pack": "lpc-submissions-merged",
+      "foot": {
+        "x": 7,
+        "y": 10
+      },
+      "sprite": {
+        "x": 522,
+        "y": 667,
+        "w": 11,
+        "h": 10
+      }
+    },
+    "chest": {
+      "label": "Chest",
+      "kind": "prop",
+      "pack": "lpc-containers",
+      "foot": {
+        "x": 15,
+        "y": 27
+      },
+      "sprite": {
+        "x": 346,
+        "y": 667,
+        "w": 30,
+        "h": 27
+      }
+    },
+    "chest-open": {
+      "label": "Open chest",
+      "kind": "prop",
+      "pack": "lpc-containers",
+      "foot": {
+        "x": 15,
+        "y": 24
+      },
+      "sprite": {
+        "x": 378,
+        "y": 667,
+        "w": 30,
+        "h": 24
+      }
+    },
+    "door": {
+      "label": "Door",
+      "kind": "prop",
+      "pack": "lpc-submissions-merged",
+      "foot": {
+        "x": 16,
+        "y": 48
+      },
+      "sprite": {
+        "x": 496,
+        "y": 565,
+        "w": 32,
+        "h": 48
+      }
+    },
+    "door-open": {
+      "label": "Open door",
+      "kind": "prop",
+      "pack": "lpc-submissions-merged",
+      "foot": {
+        "x": 4,
+        "y": 64
+      },
+      "sprite": {
+        "x": 553,
+        "y": 487,
+        "w": 8,
+        "h": 64
+      }
+    }
+  },
+  "packs": {
+    "lpc-trees": {
+      "title": "[LPC] Trees",
+      "url": "https://opengameart.org/content/lpc-trees",
+      "authors": [
+        "bluecarrot16",
+        "Jetrel",
+        "Zabin",
+        "Hyptosis",
+        "Surt",
+        "Buch",
+        "Johann Charlot",
+        "Stephen Challener (Redshrike)",
+        "the Open Surge team",
+        "Gaurav Munjal",
+        "Ivan Voirol (Silver IV)",
+        "Guido Bos",
+        "Yar",
+        "Paulina Riva (PauR)",
+        "William.Thompsonj",
+        "Casper Nilsson",
+        "ansimuz",
+        "qubodup",
+        "Bart K.",
+        "Blarumyrran",
+        "Lanea Zimmerman (Sharm)",
+        "Leonard Pabin",
+        "Chris Phillips",
+        "Barbara Rivera",
+        "Talosaurus"
+      ],
+      "licenses": [
+        "CC-BY-SA 3.0"
+      ]
+    },
+    "lpc-conifers": {
+      "title": "[LPC] Conifers",
+      "url": "https://opengameart.org/content/lpc-conifers",
+      "authors": [
+        "bluecarrot16",
+        "b_o",
+        "Lanea Zimmerman (Sharm)",
+        "Johann Charlot",
+        "Yar",
+        "Jetrel",
+        "Zabin",
+        "Hyptosis",
+        "Surt",
+        "KnoblePersona"
+      ],
+      "licenses": [
+        "CC-BY-SA 3.0",
+        "GPL 2.0",
+        "GPL 3.0"
+      ]
+    },
+    "lpc-fruit-trees": {
+      "title": "[LPC] Fruit Trees",
+      "url": "https://opengameart.org/content/lpc-fruit-trees",
+      "authors": [
+        "bluecarrot16",
+        "Joshua Taylor",
+        "cynicmusic"
+      ],
+      "licenses": [
+        "CC-BY-SA 4.0",
+        "CC-BY-SA 3.0",
+        "GPL 3.0"
+      ],
+      "attribution": "Commissioned by castelonia."
+    },
+    "lpc-rocks": {
+      "title": "[LPC] Rocks",
+      "url": "https://opengameart.org/content/lpc-rocks",
+      "authors": [
+        "bluecarrot16",
+        "Johann Charlot",
+        "Yar",
+        "Hyptosis",
+        "Evert",
+        "Lanea Zimmerman (Sharm)",
+        "Guillaume Lecollinet",
+        "Richard Kettering (Jetrel)",
+        "Zachariah Husiar (Zabin)",
+        "Stephen Challener (Redshrike)",
+        "Rayane Félix (RayaneFLX)",
+        "Michele Bucelli (Buch)"
+      ],
+      "licenses": [
+        "CC-BY-SA 4.0",
+        "CC-BY-SA 3.0"
+      ]
+    },
+    "lpc-grave-markers-rework": {
+      "title": "LPC Grave Markers (remix)",
+      "url": "https://opengameart.org/node/81422",
+      "authors": [
+        "Barbara Rivera",
+        "Casper Nilsson",
+        "Carlo Enrico Victoria (Nemisys)",
+        "Tuomo Untinen (Reemax)",
+        "ak-blanc",
+        "Johann Charlot",
+        "Jordan Irwin (AntumDeluge)"
+      ],
+      "licenses": [
+        "CC-BY-SA 3.0",
+        "GPL 3.0"
+      ],
+      "attribution": "Sources in sources.md."
+    },
+    "lpc-lamp-posts-rework": {
+      "title": "LPC Lamp Posts Rework",
+      "url": "https://opengameart.org/node/81455",
+      "authors": [
+        "Curt",
+        "Lanea Zimmerman (Sharm)",
+        "William.Thompsonj",
+        "mold",
+        "Jordan Irwin (AntumDeluge)"
+      ],
+      "licenses": [
+        "OGA-BY 3.0",
+        "CC-BY 3.0",
+        "GPL 2.0"
+      ],
+      "attribution": "Sources in sources.md."
+    },
+    "lpc-bazaar-rework": {
+      "title": "LPC Bazaar Rework",
+      "url": "https://opengameart.org/node/81369",
+      "authors": [
+        "Daniel Eddeland (daneeklu)",
+        "Zachariah Husiar (Zabin)",
+        "Tuomo Untinen (Reemax)",
+        "Hyptosis",
+        "Jetrel",
+        "Jordan Irwin (AntumDeluge)"
+      ],
+      "licenses": [
+        "CC-BY-SA 3.0",
+        "GPL 3.0"
+      ]
+    },
+    "lpc-base-assets": {
+      "title": "Liberated Pixel Cup (LPC) Base Assets (sprites & map tiles)",
+      "url": "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles",
+      "authors": [
+        "Lanea Zimmerman (Sharm)",
+        "Stephen Challener (Redshrike)",
+        "Charles Sanchez (CharlesGabriel)",
+        "Manuel Riecke (MrBeast)",
+        "Daniel Armstrong (HughSpectrum)"
+      ],
+      "licenses": [
+        "CC-BY-SA 3.0",
+        "GPL 3.0",
+        "OGA-BY 3.0 (the Sharm and Redshrike assets)"
+      ]
+    },
+    "lpc-victorian-decorations": {
+      "title": "[LPC] Victorian Town Decorations",
+      "url": "https://opengameart.org/content/lpc-victorian-town-decorations",
+      "authors": [
+        "bluecarrot16",
+        "Casper Nilsson",
+        "Lanea Zimmerman (Sharm)",
+        "William Thompson",
+        "mold",
+        "AntumDeluge",
+        "Curt",
+        "Daniel Eddeland (daneeklu)",
+        "caeles",
+        "George Bailey",
+        "Jetrel",
+        "Yar",
+        "Guido Bos",
+        "Ivan Voirol (Silver IV)",
+        "Stephen Challener (Redshrike)",
+        "the Open Surge team",
+        "Arthur Carvalho",
+        "Guilherme Vieira (n2liquid)",
+        "NaRNeRZz",
+        "Diarandor",
+        "Armando Montero (ArMM1998)",
+        "Tuomo Untinen (Reemax)",
+        "Buch"
+      ],
+      "licenses": [
+        "CC-BY-SA 4.0"
+      ]
+    },
+    "lpc-medieval-village-decorations": {
+      "title": "[LPC] Medieval Village Decorations",
+      "url": "https://opengameart.org/content/lpc-medieval-village-decorations",
+      "authors": [
+        "bluecarrot16",
+        "Lanea Zimmerman (Sharm)",
+        "Reemax (Tuomo Untinen)",
+        "Xenodora",
+        "Johann C",
+        "Johannes Sjölund",
+        "Casper Nilsson",
+        "Daniel Cook",
+        "Rayane Félix (RayaneFLX)",
+        "Wolthera van Hövell tot Westerflier (TheraHedwig)",
+        "Hyptosis",
+        "mold",
+        "Zachariah Husiar (Zabin)",
+        "Clint Bellanger",
+        "Jetrel",
+        "Nemisys",
+        "Guido Bos",
+        "Curt",
+        "Bertram",
+        "Daniel Eddeland (daneeklu)"
+      ],
+      "licenses": [
+        "CC-BY-SA 4.0",
+        "CC-BY-SA 3.0"
+      ],
+      "attribution": "\"[LPC] Medieval Village Decorations\" by bluecarrot16, Lanea Zimmerman (Sharm), Reemax (Tuomo Untinen), Xenodora, Johann C, Johannes Sjölund, Casper Nilsson, Daniel Cook, Rayane Félix (RayaneFLX), Wolthera van Hövell tot Westerflier (TheraHedwig), Hyptosis, mold, Zachariah Husiar (Zabin), Clint Bellanger, Jetrel, Nemisys, Guido Bos, Curt, Bertram, and Daniel Eddeland (daneeklu). License: CC-BY-SA 3.0+. See CREDITS-decorations-medieval.txt. All information in this file must be included."
+    },
+    "lpc-submissions-merged": {
+      "title": "LPC Submissions Merged",
+      "url": "https://opengameart.org/content/lpc-submissions-merged",
+      "authors": [
+        "DeadlyEssence01 (merge)",
+        "Lanea Zimmerman (Sharm)",
+        "Daniel Eddeland",
+        "William.Thompsonj",
+        "Casper Nilsson",
+        "Barbara Rivera",
+        "Chris Phillips",
+        "Daniel Armstrong (HughSpectrum)",
+        "Janna",
+        "Matthew Krohn (Makrohn)",
+        "Matthew Nash",
+        "Nushio",
+        "Skorpio",
+        "Skyler Robert Colladay",
+        "Amaris",
+        "Krusimira",
+        "Tuomo Untinen",
+        "Xenodora",
+        "Leo Villeveygoux",
+        "caeles",
+        "bagzie",
+        "Curt",
+        "Johann Charlot",
+        "Guido Bos",
+        "Buch"
+      ],
+      "licenses": [
+        "CC-BY-SA 3.0",
+        "GPL 3.0",
+        "GPL 2.0"
+      ]
+    },
+    "lpc-containers": {
+      "title": "[LPC] Containers",
+      "url": "https://opengameart.org/content/lpc-containers",
+      "authors": [
+        "bluecarrot16",
+        "Lanea Zimmerman (Sharm)",
+        "William Thompson",
+        "Tuomo Untinen (Reemax)",
+        "Evert",
+        "Buch",
+        "Blarumyrran",
+        "n2liquid",
+        "Jetrel",
+        "Guido Bos",
+        "Hyptosis",
+        "Bonsaiheldin",
+        "NaRNeRZz",
+        "PriorBlue",
+        "Jerom",
+        "7Soul",
+        "Wolthera van Hövell tot Westerflier (TheraHedwig)"
+      ],
+      "licenses": [
+        "CC-BY-SA 4.0"
+      ],
+      "attribution": "[LPC] Containers by bluecarrot16, Lanea Zimmerman (Sharm), William Thompson, Tuomo Untinen (Reemax), Evert, Buch, Blarumyrran, n2liquid, Jetrel, Guido Bos, Hyptosis, Bonsaiheldin, NaRNeRZz, PriorBlue, Jerom, 7Soul, and Wolthera van Hövell tot Westerflier (TheraHedwig). See CREDITS-container.txt. You MUST include all information in this file."
+    }
+  }
+}

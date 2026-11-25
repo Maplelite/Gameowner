@@ -1,0 +1,8 @@
+{
+  "name": "@mmorpg/module-alpha",
+  "private": true,
+  "type": "module",
+  "mmorpg": {
+    "entry": "./src/index.ts"
+  }
+}

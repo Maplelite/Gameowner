@@ -1,0 +1,16 @@
+{
+  "name": "@mmorpg/module-accounts",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Login, sessions, email verification, password reset, two-factor, sign-in with Google, Discord and others (design 2.7, 2.26.7, B3.1c).",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "mmorpg": {
+    "entry": "./src/index.ts"
+  },
+  "dependencies": {
+    "@mmorpg/sdk": "workspace:*"
+  }
+}

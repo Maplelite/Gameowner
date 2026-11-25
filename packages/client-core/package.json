@@ -1,0 +1,14 @@
+{
+  "name": "@mmorpg/client-core",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Protocol, state and module registry for every client. Zero DOM or React imports (design 2.8).",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@mmorpg/sdk": "workspace:*",
+    "@mmorpg/shared": "workspace:*"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "name": "@mmorpg/module-crafting",
+  "version": "0.1.0",
+  "private": true,
+  "description": "crafting: professions with levels, recipes, gathering nodes on maps and disassembly tables as content; a craft, a gather and a disassembly are one transaction each with request ids; the crafting role for NPCs and the crafting window's messages (design 2.14).",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./client": "./src/client.ts"
+  },
+  "mmorpg": {
+    "entry": "./src/index.ts"
+  },
+  "dependencies": {
+    "@mmorpg/module-characters": "workspace:*",
+    "@mmorpg/module-core-world": "workspace:*",
+    "@mmorpg/module-inventory": "workspace:*",
+    "@mmorpg/module-items": "workspace:*",
+    "@mmorpg/module-loot": "workspace:*",
+    "@mmorpg/module-npcs": "workspace:*",
+    "@mmorpg/sdk": "workspace:*"
+  },
+  "devDependencies": {
+    "@mmorpg/client-core": "workspace:*",
+    "@mmorpg/module-accounts": "workspace:*",
+    "@mmorpg/module-classes": "workspace:*",
+    "@mmorpg/module-combat": "workspace:*",
+    "@mmorpg/module-movement": "workspace:*",
+    "@mmorpg/module-paperdoll": "workspace:*",
+    "@mmorpg/module-sessions": "workspace:*",
+    "@mmorpg/module-skills": "workspace:*",
+    "@mmorpg/module-status-effects": "workspace:*"
+  }
+}

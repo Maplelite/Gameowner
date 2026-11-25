@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta charset="utf-8" />
+    <title>Mobile menu open</title>
+  </head>
+  <body>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&amp;display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        margin: 0;
+        background: #15161d;
+      }
+      .plank {
+        border: 6px solid transparent;
+        border-image: url(art/plank.png) 6 fill / 6px stretch;
+      }
+      .px {
+        font-family: 'Press Start 2P', monospace;
+      }
+      .item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: #f5ead2;
+        text-decoration: none;
+        font-size: 12px;
+        padding: 16px 16px;
+        min-height: 24px;
+      }
+      .soon {
+        font-size: 8px;
+        color: #1a120a;
+        background: #c9b98f;
+        padding: 4px 6px;
+      }
+      .glow-dark {
+        text-shadow:
+          0 0 6px #f2cf63,
+          0 0 14px #f2cf63,
+          0 0 26px #f2cf63;
+      }
+    </style>
+
+    <div
+      style="
+        width: 390px;
+        height: 844px;
+        position: relative;
+        overflow: hidden;
+        font-family: Georgia, serif;
+        background: #3d5a2a url(art/town.webp) center top/auto 2150px no-repeat;
+      "
+    >
+      <!-- the page behind, dimmed -->
+      <div
+        aria-hidden="true"
+        style="position: absolute; inset: 0; background: rgb(10 8 6 / 0.62)"
+      ></div>
+
+      <!-- the page's top bar stays behind the dim -->
+      <header
+        aria-hidden="true"
+        style="
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: 0;
+          display: flex;
+          align-items: center;
+          padding: 0 4px;
+          height: 44px;
+          border-style: solid;
+          border-width: 12px;
+          border-image: url(art/topbar.png) 12 fill / 12px stretch;
+          image-rendering: pixelated;
+          filter: brightness(0.38);
+        "
+      >
+        <span class="px" style="font-size: 12px; color: #f2cf63">KichiTale</span>
+      </header>
+
+      <!-- side drawer from the right, where the Menu button is -->
+      <aside
+        style="
+          position: absolute;
+          top: 0;
+          right: 0;
+          bottom: 0;
+          width: 300px;
+          background: #3a2414;
+          border-left: 6px solid #2a1a0e;
+          box-shadow: -8px 0 0 rgb(0 0 0 / 0.35);
+          display: flex;
+          flex-direction: column;
+        "
+      >
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 4px;
+            border-style: solid;
+            border-width: 12px;
+            border-image: url(art/topbar.png) 12 fill / 12px stretch;
+            image-rendering: pixelated;
+          "
+        >
+          <span class="px" style="font-size: 12px; color: #f2cf63; text-shadow: 2px 2px 0 #000"
+            >KichiTale</span
+          >
+          <button
+            type="button"
+            class="plank px"
+            aria-expanded="true"
+            aria-label="Close menu"
+            style="
+              font-size: 9px;
+              color: #f2cf63;
+              background: none;
+              padding: 10px 12px;
+              min-height: 44px;
+            "
+          >
+            Close
+          </button>
+        </div>
+        <nav aria-label="Main" style="padding: 16px 14px 0; flex: 1">
+          <ul
+            style="
+              list-style: none;
+              margin: 0;
+              padding: 0;
+              display: flex;
+              flex-direction: column;
+              gap: 6px;
+            "
+          >
+            <li>
+              <a class="plank px item" href="#" aria-current="page" style="color: #f2cf63"
+                >Home<span aria-hidden="true">◆</span></a
+              >
+            </li>
+            <li><a class="plank px item" href="#">News</a></li>
+            <li>
+              <a class="plank px item" href="#">Events<span class="soon">SOON</span></a>
+            </li>
+            <li>
+              <a class="plank px item" href="#">Rankings<span class="soon">SOON</span></a>
+            </li>
+            <li>
+              <a class="plank px item" href="#">Guide<span class="soon">SOON</span></a>
+            </li>
+            <li>
+              <a class="plank px item" href="#">Forums<span class="soon">SOON</span></a>
+            </li>
+          </ul>
+          <!-- only shown to the owner (signed in with server tools), as on the current site -->
+          <a class="plank px item" href="#" style="margin-top: 12px; color: #f2cf63"
+            >Admin panel<span
+              style="font-size: 8px; color: #1a120a; background: #f2cf63; padding: 4px 6px"
+              >OWNER</span
+            ></a
+          >
+          <div style="margin-top: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px">
+            <a
+              class="plank px item"
+              href="#"
+              style="justify-content: center; font-size: 9px; padding: 16px 6px"
+              >Sign in</a
+            >
+            <a
+              class="plank px item"
+              href="#"
+              style="justify-content: center; font-size: 9px; padding: 16px 6px"
+              >Sign up</a
+            >
+          </div>
+        </nav>
+      </aside>
+    </div>
+  </body>
+</html>

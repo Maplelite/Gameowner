@@ -1,0 +1,1014 @@
+{
+  "counted": "8 November 2026",
+  "tagline": "Make your own MMORPG: the engine, the editor and the server.",
+  "summary": "KichiCreator is an engine, a web editor and a server for making online role-playing games that play in a browser on PCs and phones. You paint maps, make monsters, items, skills and quests in a studio like RPG Maker, try them in a private test copy, publish them, and host the game from one Windows app or one Docker image.",
+  "hero": {
+    "game": {
+      "file": "game-town.jpg",
+      "caption": "The game in a PC browser: the town square of the test game, with other players, NPCs, the quest tracker, chat and the skill bar."
+    },
+    "editor": {
+      "file": "editor-map.jpg",
+      "caption": "The editor: the map list, the 20 map tools, the tile palette, the 2D map and the live 3D view beside it."
+    }
+  },
+  "numbers": [
+    {
+      "label": "Modules",
+      "value": "35",
+      "how": "Module folders in modules/, all 35 enabled in modules.json. 33 are engine modules; 2 (demo-world and opening) hold game content."
+    },
+    {
+      "label": "Database tabs",
+      "value": "15",
+      "how": "The tabs of the editor's Database window."
+    },
+    {
+      "label": "Content types",
+      "value": "64",
+      "how": "Distinct content types the modules define: each is a kind of game data the editor can edit."
+    },
+    {
+      "label": "Tests",
+      "value": "2,492",
+      "how": "Tests the test runner lists: 2,492 in 323 files, 167 of them browser tests in 76 files."
+    },
+    {
+      "label": "LPC parts",
+      "value": "386",
+      "how": "Character parts the game ships: 131 for the male body, 137 female, 118 muscular, in 80 colour palettes."
+    },
+    {
+      "label": "Credited LPC packs",
+      "value": "59",
+      "how": "Pack folders in assets/lpc-packs, each with a pack.json naming its page, artists and licences, checked by a test. The monster sheets come from 115 more packs credited the same way."
+    },
+    {
+      "label": "Map tools",
+      "value": "20",
+      "how": "The tools of the editor's map toolbar."
+    },
+    {
+      "label": "Standard events",
+      "value": "51",
+      "how": "Events the SDK defines for modules to share."
+    }
+  ],
+  "sections": [
+    {
+      "id": "world",
+      "title": "The world",
+      "lead": "Maps painted tile by tile, seen through a tilted 3D camera, each with its own light and air.",
+      "shots": [
+        {
+          "file": "atmosphere.jpg",
+          "caption": "One map's atmosphere: fog, light shafts, glowing lamps, sun shadows and drifting leaves."
+        },
+        {
+          "file": "buildings.jpg",
+          "caption": "Houses with sloped roofs, walls, doors and windows."
+        }
+      ],
+      "features": [
+        {
+          "text": "Maps have three ground layers, objects, an overhead layer, height, ramps, cliffs, collision and painted regions.",
+          "evidence": "packages/shared/src/map/map.ts",
+          "doc": "modules/core-world/README.md"
+        },
+        {
+          "text": "A map can use up to 16 tilesets, with tile flags for solid, height, ramp, walls, animation, autotile and glow.",
+          "evidence": "packages/shared/src/map/map.ts (MAX_MAP_TILESETS = 16), modules/core-world/src/content.ts",
+          "doc": "modules/core-world/README.md"
+        },
+        {
+          "text": "Houses get sloped roofs, walls, doors and windows, and cut away when the player walks behind or under them.",
+          "evidence": "packages/shared/src/map/roof.ts, packages/render-core/src/map-view.ts",
+          "doc": "packages/render-core/README.md"
+        },
+        {
+          "text": "Each map sets its own atmosphere: fog, depth of field, light shafts, glow with bloom, drifting particles and sun shadows.",
+          "evidence": "packages/render-core/src/atmosphere/atmosphere.ts, packages/render-core/src/atmosphere/settings.ts",
+          "doc": "modules/core-world/README.md"
+        },
+        {
+          "text": "Lamps, windows and other objects can glow, light a pool of ground and send a beam along the sun.",
+          "evidence": "modules/core-world/src/content.ts (object glow, light, shaft)",
+          "doc": "modules/core-world/README.md"
+        },
+        {
+          "text": "Portals link maps, can ask for a requirement, and load the next map in place.",
+          "evidence": "modules/core-world/src/world.ts (usePortal), tests/e2e/portals.test.ts",
+          "doc": "modules/core-world/README.md"
+        },
+        {
+          "text": "Field maps are shared by everyone; instance maps open a fresh copy for each run.",
+          "evidence": "modules/core-world/src/world.ts (field, createInstance)",
+          "doc": "modules/core-world/README.md"
+        },
+        {
+          "text": "The camera is a tilted perspective view that follows the player, with a small zoom.",
+          "evidence": "packages/render-core/src/camera.ts",
+          "doc": "packages/render-core/README.md"
+        },
+        {
+          "text": "Walking is checked on the server for walls, cliffs, ramps and speed, while the player's own client predicts it so it feels instant.",
+          "evidence": "modules/movement/src/movement.ts, modules/movement/src/client.ts",
+          "doc": "modules/movement/README.md"
+        },
+        {
+          "text": "Music follows playlists by map, region and condition with crossfades, and sounds fade with distance.",
+          "evidence": "modules/audio/src/service.ts, modules/audio/src/client.ts",
+          "doc": "modules/audio/README.md"
+        },
+        {
+          "text": "Each map can have its own loading tips, and any map can stand behind the login screen.",
+          "evidence": "modules/core-world/src/content.ts (core-world.loading-tip), modules/core-world/src/settings.ts (titleMap)",
+          "doc": "modules/core-world/README.md"
+        }
+      ]
+    },
+    {
+      "id": "characters",
+      "title": "Characters and art",
+      "lead": "Players are LPC paper dolls: every hairstyle and piece of gear is a layer from credited community art, and every stat is yours to define.",
+      "shots": [
+        {
+          "file": "editor-sprites.jpg",
+          "caption": "The editor's Sprites tab: the animations, and a live paper doll with a part and a palette on each layer."
+        }
+      ],
+      "features": [
+        {
+          "text": "Characters are paper dolls with 24 layers, from capes and hair to two weapons, tails, wings and horns.",
+          "evidence": "packages/shared/src/art/sprite-def.ts (PAPERDOLL_LAYERS)",
+          "doc": "modules/paperdoll/README.md"
+        },
+        {
+          "text": "386 LPC parts come with the game for male, female and muscular bodies, in 80 colour palettes.",
+          "evidence": "packages/client-web/public/assets/lpc/manifest.json",
+          "doc": "docs/art/README.md"
+        },
+        {
+          "text": "Monster and NPC looks mix gear with orc, goblin, wolf, skeleton and other non-human heads, bodies, tails and wings.",
+          "evidence": "packages/shared/src/art/mob-look.ts",
+          "doc": "docs/art/README.md"
+        },
+        {
+          "text": "Gear and costumes show on the character, and everyone nearby sees a change within one tick.",
+          "evidence": "modules/paperdoll/src/looks.ts",
+          "doc": "modules/paperdoll/README.md"
+        },
+        {
+          "text": "Weapons appear only while attacking and for a second after.",
+          "evidence": "packages/render-core/src/paperdoll/characters.ts (weaponLingerMs 1000)",
+          "doc": "packages/render-core/README.md"
+        },
+        {
+          "text": "Character creation offers the game's own choices, with starting stats rolled by dice that the player can re-roll.",
+          "evidence": "modules/characters/src/service.ts (rolled stats), modules/paperdoll/src/creation.ts",
+          "doc": "modules/characters/README.md"
+        },
+        {
+          "text": "Stats are rows you define, with formulas and three modifier stages, and need no code.",
+          "evidence": "modules/characters/src/stat-engine.ts, modules/characters/src/stat-content.ts",
+          "doc": "modules/characters/README.md"
+        },
+        {
+          "text": "Jobs branch in tiers, with advancement conditions, stat minimums, growth and AP tables and an EXP table.",
+          "evidence": "modules/classes/src/content.ts",
+          "doc": "modules/classes/README.md"
+        },
+        {
+          "text": "Each job can have its own class bar that fills, drains and is spent by your rules.",
+          "evidence": "modules/skills/src/bars.ts",
+          "doc": "modules/skills/README.md"
+        },
+        {
+          "text": "Players get a hair and face salon, renaming, AP resets, extra character slots and 7 days to restore a deleted character.",
+          "evidence": "modules/characters/src/service.ts, modules/characters/src/stats.ts",
+          "doc": "modules/characters/README.md"
+        },
+        {
+          "text": "Art comes only from credited packs: 59 LPC packs, each with a pack.json that a test checks, and 115 monster packs, each with its page, artist and licence.",
+          "evidence": "assets/lpc-packs/*/pack.json, tools/lpc/packs.test.ts, assets/monster-packs/*/pack.json",
+          "doc": "docs/art/packs.md"
+        }
+      ]
+    },
+    {
+      "id": "combat",
+      "title": "Combat and skills",
+      "lead": "Real-time combat checked on the server, with MapleStory-style damage rules and skills built from parts.",
+      "shots": [
+        {
+          "file": "game-combat.jpg",
+          "caption": "Hunting in a field: monsters with their levels, the quest tracker, chat and the skill bar."
+        },
+        {
+          "file": "editor-skills.jpg",
+          "caption": "The Skills tab: every skill with its kind, job, levels, cost and cooldown."
+        }
+      ],
+      "features": [
+        {
+          "text": "Each weapon type has its own damage formula, with critical hits, accuracy and a level gap.",
+          "evidence": "modules/combat/src/combat.ts, modules/combat/src/content.ts (combat.weapon-type)",
+          "doc": "modules/combat/README.md"
+        },
+        {
+          "text": "Damage rules include elements and resistances, defence ignore, boss damage, a damage cap, block, reflect, lifesteal and mana shield.",
+          "evidence": "modules/combat/src/combat.ts, modules/combat/src/settings.ts",
+          "doc": "modules/combat/README.md"
+        },
+        {
+          "text": "Hits are checked against where targets stood a moment ago, so lag does not cost the player.",
+          "evidence": "modules/movement/src/movement.ts (rewind), modules/combat/src/combat.ts",
+          "doc": "modules/movement/README.md"
+        },
+        {
+          "text": "Hits make targets flinch and push them back, and walls stop the push, with knockback resistance and a short blink of safety.",
+          "evidence": "modules/combat/src/settings.ts (knockback, flinch, blink), modules/combat/src/combat.ts",
+          "doc": "modules/combat/README.md"
+        },
+        {
+          "text": "Projectiles and ground zones show a warning shape on the floor before they land.",
+          "evidence": "modules/combat/src/missiles.ts, packages/render-core/src/effects/telegraphs.ts",
+          "doc": "modules/combat/README.md"
+        },
+        {
+          "text": "Tap a monster to target it and the character keeps hitting it, with auto-target and cycling too.",
+          "evidence": "modules/targeting/src/targeting.ts",
+          "doc": "modules/targeting/README.md"
+        },
+        {
+          "text": "Skills have level tables, cast times, costs, cooldown groups, charges, toggles and a hotbar.",
+          "evidence": "modules/skills/src/casting.ts, modules/skills/src/content.ts",
+          "doc": "modules/skills/README.md"
+        },
+        {
+          "text": "Skill kinds cover passives, triggers on hit or kill, dashes, teleports, pulls, taunts, chain hits, charged and channelled skills, transformations and counters.",
+          "evidence": "modules/skills/src/content.ts (passive, trigger, movement, chain, charge, channel, transform), modules/skills/src/triggers.ts",
+          "doc": "modules/skills/README.md"
+        },
+        {
+          "text": "Heals, shields, heals over time and revives grow with a caster stat.",
+          "evidence": "modules/skills/src/content.ts (revive), modules/combat/src/combat.ts (heal power)",
+          "doc": "modules/skills/README.md"
+        },
+        {
+          "text": "Skill books raise how high a skill can go, the classic MapleStory way.",
+          "evidence": "modules/skills/src/skills.ts (master_level)",
+          "doc": "modules/skills/README.md"
+        },
+        {
+          "text": "Status effects have stacking rules, cleanse and dispel, auras, party buffs, stuns, roots, stealth and invincibility.",
+          "evidence": "modules/status-effects/src/content.ts, modules/status-effects/src/statuses.ts",
+          "doc": "modules/status-effects/README.md"
+        },
+        {
+          "text": "Summons can be turrets, followers or decoys, with caps per owner.",
+          "evidence": "modules/summons/src/content.ts (KINDS)",
+          "doc": "modules/summons/README.md"
+        },
+        {
+          "text": "Death costs a share of EXP and wakes the player in the nearest town, and a player who logs out mid-fight stays 10 seconds.",
+          "evidence": "modules/characters/src/progress.ts, modules/characters/src/deaths.ts, modules/sessions/src/sessions.ts",
+          "doc": "modules/characters/README.md"
+        }
+      ]
+    },
+    {
+      "id": "monsters",
+      "title": "Monsters, NPCs and events",
+      "lead": "Monsters that think, people who talk, and events modelled on RPG Maker MZ.",
+      "shots": [
+        {
+          "file": "editor-monsters.jpg",
+          "caption": "The Monsters tab: each monster's level, HP, EXP, speed, drops and spawns, and its art."
+        },
+        {
+          "file": "editor-events.jpg",
+          "caption": "The Events screen: common events such as tips and class picks, with switches and variables."
+        }
+      ],
+      "features": [
+        {
+          "text": "Monsters idle, wander, chase, attack, flee, walk home and heal, and modules can add new behaviours.",
+          "evidence": "modules/mobs/src/behaviours.ts",
+          "doc": "modules/mobs/README.md"
+        },
+        {
+          "text": "Spawners fill an area or a region with counts, respawn times, caps and spawn conditions.",
+          "evidence": "modules/mobs/src/content.ts (mobs.spawner, mobs.map-rule)",
+          "doc": "modules/mobs/README.md"
+        },
+        {
+          "text": "A monster chases within its own range, around its home spot or inside a map region.",
+          "evidence": "modules/mobs/src/content.ts (aggro_area)",
+          "doc": "modules/mobs/README.md"
+        },
+        {
+          "text": "Monsters steer round walls and cliffs, and a map with no players uses no AI time.",
+          "evidence": "modules/mobs/src/steer.ts, modules/mobs/src/mobs.ts",
+          "doc": "modules/mobs/README.md"
+        },
+        {
+          "text": "Bosses have up to 8 phases with shouts, adds, waves and enrage, and an HP bar for everyone nearby.",
+          "evidence": "modules/mobs/src/boss.ts, modules/mobs/src/boss-content.ts, packages/client-web/src/ui/BossBar.tsx",
+          "doc": "modules/mobs/README.md"
+        },
+        {
+          "text": "Field bosses appear at set times or after a respawn window, announced to the whole server.",
+          "evidence": "modules/mobs/src/field-boss.ts",
+          "doc": "modules/mobs/README.md"
+        },
+        {
+          "text": "NPCs stand, wander or walk a path, turn to the player and show markers over their heads.",
+          "evidence": "modules/npcs/src/content.ts (MOVEMENTS), modules/npcs/src/walking.ts, modules/npcs/src/markers.ts",
+          "doc": "modules/npcs/README.md"
+        },
+        {
+          "text": "NPC roles open windows: shopkeeper, storage keeper, mailbox, quest giver, crafter and scroll enhancer.",
+          "evidence": "modules/npcs/src/roles.ts; roles registered in modules/shops, inventory, mail, quests, crafting and enhancement",
+          "doc": "modules/npcs/README.md"
+        },
+        {
+          "text": "Town guards fight monsters or enemies, and escort NPCs walk with the player.",
+          "evidence": "modules/npcs/src/fighting.ts, modules/npcs/src/escorts.ts",
+          "doc": "modules/npcs/README.md"
+        },
+        {
+          "text": "An NPC can show only to players at a quest step, a time, a switch or a level.",
+          "evidence": "modules/npcs/src/content.ts (show_if)",
+          "doc": "modules/npcs/README.md"
+        },
+        {
+          "text": "Events work like RPG Maker MZ: pages, conditions, triggers, switches, variables and self switches, per player or for the whole server.",
+          "evidence": "modules/events/src/pages.ts, modules/events/src/state.ts, modules/events/src/interpreter.ts",
+          "doc": "modules/events/README.md"
+        },
+        {
+          "text": "Dialogue has choices and branches, and a script command runs JavaScript in a sandbox with time and memory caps.",
+          "evidence": "modules/events/src/commands-message.ts, modules/events/src/script.ts (QuickJS)",
+          "doc": "modules/events/README.md"
+        }
+      ]
+    },
+    {
+      "id": "items",
+      "title": "Items and economy",
+      "lead": "MapleStory-style gear with rolled stats, scrolls, crafting, shops, drops and mail.",
+      "shots": [
+        {
+          "file": "game-bag.jpg",
+          "caption": "The equipment and bag windows, with an item card compared with the piece worn now."
+        },
+        {
+          "file": "editor-items.jpg",
+          "caption": "The Items tab: every item with its stats, and a form to change one."
+        }
+      ],
+      "features": [
+        {
+          "text": "Items have grades from Normal to Legendary, and each stat is a base plus a variance rolled per item.",
+          "evidence": "modules/items/src/roll.ts, modules/items/src/content.ts (items.grade)",
+          "doc": "modules/items/README.md"
+        },
+        {
+          "text": "Items carry weapon types, ammo types, level and job requirements, set bonuses and a collection list.",
+          "evidence": "modules/items/src/content.ts, modules/items/src/collection.ts",
+          "doc": "modules/items/README.md"
+        },
+        {
+          "text": "Costumes go to an account-wide wardrobe that every character of the account can wear.",
+          "evidence": "modules/items/src/collection.ts (wardrobe)",
+          "doc": "modules/items/README.md"
+        },
+        {
+          "text": "Bags have tabs, gear slots are content, storage sits with a keeper NPC, and every item change is written to a ledger.",
+          "evidence": "modules/inventory/src/service.ts, modules/inventory/src/content.ts",
+          "doc": "modules/inventory/README.md"
+        },
+        {
+          "text": "Potions, scrolls, skill books, gift boxes and return scrolls are used from the bag or quick slots, and a protection charm in the bag saves the EXP a death costs.",
+          "evidence": "modules/inventory/src/service.ts (item use), modules/movement/src/movement.ts (return to town)",
+          "doc": "modules/inventory/README.md"
+        },
+        {
+          "text": "Items can expire, be one of a kind, or be bound to a character or an account.",
+          "evidence": "modules/items/src/content.ts (expires_after_s, one_of_a_kind, bind_to)",
+          "doc": "modules/items/README.md"
+        },
+        {
+          "text": "Token currencies other than gold, each with its own cap.",
+          "evidence": "modules/items/src/content.ts (items.token), packages/editor/src/tokens/TokensTab.tsx",
+          "doc": "modules/items/README.md"
+        },
+        {
+          "text": "Shops buy, sell and buy back, in gold or token items, with conditions, stock and restocks.",
+          "evidence": "modules/shops/src/content.ts, modules/shops/src/stock.ts",
+          "doc": "modules/shops/README.md"
+        },
+        {
+          "text": "Scrolls upgrade gear with success and destroy chances, slots and support items, and every roll is made on the server.",
+          "evidence": "modules/enhancement/src/content.ts, modules/enhancement/src/odds.ts",
+          "doc": "modules/enhancement/README.md"
+        },
+        {
+          "text": "Crafting has professions, recipes with success and loss chances, gathering spots on maps and breaking gear down.",
+          "evidence": "modules/crafting/src/content.ts, modules/crafting/src/service.ts",
+          "doc": "modules/crafting/README.md"
+        },
+        {
+          "text": "Drops lie on the ground for the top damage dealer, then for anyone; EXP is split by damage, with a level-gap setting and rate coupons.",
+          "evidence": "modules/loot/src/rolls.ts, modules/loot/src/rates.ts, modules/loot/src/settings.ts",
+          "doc": "modules/loot/README.md"
+        },
+        {
+          "text": "Mail carries gold and items between characters, and system mail delivers rewards that did not fit.",
+          "evidence": "modules/mail/src/service.ts",
+          "doc": "modules/mail/README.md"
+        }
+      ]
+    },
+    {
+      "id": "quests",
+      "title": "Quests and dungeons",
+      "lead": "Quests built as steps, and dungeons that open a private copy for each party.",
+      "shots": [
+        {
+          "file": "editor-quests.jpg",
+          "caption": "The quest builder: who gives a quest, its steps, who takes it back and the rewards."
+        }
+      ],
+      "features": [
+        {
+          "text": "Quest steps can be talk to, kill, collect, reach a region, use an item, an event or an escort.",
+          "evidence": "modules/quests/src/content.ts (OBJECTIVE_KINDS)",
+          "doc": "modules/quests/README.md"
+        },
+        {
+          "text": "Quests have prerequisites, rewards, and repeat once, at will, daily or weekly.",
+          "evidence": "modules/quests/src/content.ts (REPEATS)",
+          "doc": "modules/quests/README.md"
+        },
+        {
+          "text": "Rewards that do not fit in the bag arrive by mail.",
+          "evidence": "modules/quests/src/index.ts, modules/inventory/src/rewards.ts",
+          "doc": "modules/quests/README.md"
+        },
+        {
+          "text": "Players get a quest log, a tracker, markers over NPC heads and an arrow to the next target.",
+          "evidence": "modules/quests/src/index.ts, packages/client-web/src/ui/QuestWindow.tsx",
+          "doc": "modules/quests/README.md"
+        },
+        {
+          "text": "Quest state is a condition, so NPCs and event pages can appear at a quest step.",
+          "evidence": "modules/quests/src/index.ts, modules/npcs/src/content.ts (show_if)",
+          "doc": "modules/quests/README.md"
+        },
+        {
+          "text": "First-time hints show a new player each tip once, when it is needed.",
+          "evidence": "modules/hints/src/service.ts",
+          "doc": "modules/hints/README.md"
+        },
+        {
+          "text": "Dungeons open a copy of a map for a party or one player, with daily or weekly entry limits, a timer and a reward chest each.",
+          "evidence": "modules/dungeons/src/content.ts, modules/dungeons/src/service.ts",
+          "doc": "modules/dungeons/README.md"
+        },
+        {
+          "text": "A player who drops out of a dungeon comes back inside it within a grace time.",
+          "evidence": "modules/dungeons/src/content.ts (grace_s), modules/core-world/src/world.ts (addEntryRoute)",
+          "doc": "modules/dungeons/README.md"
+        }
+      ]
+    },
+    {
+      "id": "social",
+      "title": "Social",
+      "lead": "Chat, parties, friends and two sides to choose from.",
+      "shots": [],
+      "features": [
+        {
+          "text": "Chat has map, world, whisper, party and faction channels, slash commands and bubbles over the speaker's head.",
+          "evidence": "modules/chat/src/service.ts, modules/chat/src/commands.ts",
+          "doc": "modules/chat/README.md"
+        },
+        {
+          "text": "A word filter masks or blocks words, flood checks slow spammers, and GMs can mute.",
+          "evidence": "modules/chat/src/text.ts, modules/chat/src/content.ts (chat.word), modules/chat/src/commands.ts",
+          "doc": "modules/chat/README.md"
+        },
+        {
+          "text": "Parties share EXP within a level range, with a loot rule (shared, free, round-robin or leader) and a gold split.",
+          "evidence": "modules/parties/src/settings.ts, modules/parties/src/loot-rules.ts",
+          "doc": "modules/parties/README.md"
+        },
+        {
+          "text": "Friends lists have requests, groups, notes, online status and a block list.",
+          "evidence": "modules/friends/src/service.ts",
+          "doc": "modules/friends/README.md"
+        },
+        {
+          "text": "Players pick a side; each side has its own kingdom maps, its name on the name tag, and chat that stays within the side outside shared land.",
+          "evidence": "modules/factions/src/service.ts, modules/factions/src/content.ts",
+          "doc": "modules/factions/README.md"
+        }
+      ]
+    },
+    {
+      "id": "accounts",
+      "title": "Accounts and security",
+      "lead": "Sign-in that is ready for the internet, and a server that trusts nothing the client says.",
+      "shots": [],
+      "features": [
+        {
+          "text": "Email and password accounts with hashed passwords, email confirmation and password reset.",
+          "evidence": "packages/auth-kit/src/password.ts (argon2), modules/accounts/src/service.ts",
+          "doc": "modules/accounts/README.md"
+        },
+        {
+          "text": "Players can play first and confirm their email later, and confirmation is only asked once mail is set up.",
+          "evidence": "modules/accounts/src/settings.ts (emailConfirmation auto)",
+          "doc": "modules/accounts/README.md"
+        },
+        {
+          "text": "Sign in with Google, Discord, Apple, Twitch, Facebook or any OpenID Connect service, with several linked to one account.",
+          "evidence": "modules/accounts/src/providers.ts (PROVIDERS), modules/accounts/src/oauth.ts",
+          "doc": "modules/accounts/README.md"
+        },
+        {
+          "text": "Staff use two-step sign-in with an authenticator app.",
+          "evidence": "modules/accounts/src/service.ts (totp), packages/editor/src/settings/TwoStep.tsx",
+          "doc": "modules/accounts/README.md"
+        },
+        {
+          "text": "A second password at character select, like MapleStory's PIC.",
+          "evidence": "modules/accounts/src/service.ts",
+          "doc": "modules/accounts/README.md"
+        },
+        {
+          "text": "Rate and flood limits at the gateway give each connection a score that flags it and then closes it.",
+          "evidence": "packages/core/src/net/transport.ts",
+          "doc": "docs/protocol.md"
+        },
+        {
+          "text": "The server checks every speed, cooldown and range, so a changed client cannot move or attack faster.",
+          "evidence": "modules/movement/src/movement.ts (speed check), modules/combat/src/combat.ts",
+          "doc": "modules/security/README.md"
+        },
+        {
+          "text": "Staff get flags for floods, early casts, long sessions and accounts that share a device or network.",
+          "evidence": "modules/security/src/service.ts",
+          "doc": "modules/security/README.md"
+        },
+        {
+          "text": "Privacy, terms and deletion pages, an age check with country ages, and consent asked again when the terms change.",
+          "evidence": "modules/accounts/src/legal.ts, modules/accounts/src/countries.ts",
+          "doc": "modules/accounts/README.md"
+        },
+        {
+          "text": "Players can delete their account in the game, with a recovery window before it is purged.",
+          "evidence": "modules/accounts/src/service.ts",
+          "doc": "modules/accounts/README.md"
+        },
+        {
+          "text": "Secret settings such as sign-in keys are stored encrypted and never shown again.",
+          "evidence": "packages/core/src/platform/secrets.ts (AES-256-GCM)",
+          "doc": "docs/architecture.md"
+        }
+      ]
+    },
+    {
+      "id": "editor",
+      "title": "The editor studio",
+      "lead": "A map-first studio in the browser, like RPG Maker and Punkland, where every part of the game is made and published.",
+      "shots": [
+        {
+          "file": "editor-publish.jpg",
+          "caption": "Publish: the checks passed, version 2 is live, and version 1 is one click away."
+        }
+      ],
+      "features": [
+        {
+          "text": "The editor opens on the maps, with a menu bar, a toolbar and the map list beside the open map.",
+          "evidence": "packages/editor/src/App.tsx, packages/editor/src/map/Studio.tsx",
+          "doc": "packages/editor/README.md"
+        },
+        {
+          "text": "Maps sit inside maps in a tree, with drag to nest, a right-click menu and a plain-words properties dialog.",
+          "evidence": "packages/editor/src/map/mapTree.ts, packages/editor/src/map/MapProperties.tsx, tests/e2e/map-tree.test.ts",
+          "doc": "packages/editor/README.md"
+        },
+        {
+          "text": "20 map tools: brush, rectangle, fill, autotile, eraser, picker, height, ramp, collision, region, select, portal, object, event, NPC, path, spawner, roof, wall and start.",
+          "evidence": "packages/editor/src/map/tools.ts (TOOLS)",
+          "doc": "packages/editor/README.md"
+        },
+        {
+          "text": "Undo and redo, copy and paste, a minimap, and a live 3D view of the map in the game's own light.",
+          "evidence": "packages/editor/src/map/document.ts, packages/editor/src/map/Minimap.tsx, packages/editor/src/map/Preview3D.tsx",
+          "doc": "packages/editor/README.md"
+        },
+        {
+          "text": "The Database window has 15 tabs: Items, Enhancement, Monsters, Skills, NPCs, Shops, Tokens, Crafting, Quests, Classes, Stats, Audio, Text, Sheets and Content.",
+          "evidence": "packages/editor/src/App.tsx (DATABASE)",
+          "doc": "packages/editor/README.md"
+        },
+        {
+          "text": "Monster and item creators, NPC and shop editors, and a quest builder with a flow view.",
+          "evidence": "packages/editor/src/monsters/MonstersTab.tsx, packages/editor/src/items/ItemsTab.tsx, packages/editor/src/people/NpcsShopsTab.tsx, packages/editor/src/quests/QuestsTab.tsx",
+          "doc": "packages/editor/README.md"
+        },
+        {
+          "text": "The event editor works like RPG Maker's, with pages, conditions, a command list, choices, a dialogue preview and a test run.",
+          "evidence": "packages/editor/src/events/EventEditor.tsx, packages/editor/src/events/CommandsEditor.tsx",
+          "doc": "modules/events/README.md"
+        },
+        {
+          "text": "Formula fields are checked as you type, complete names for you and run in a test panel.",
+          "evidence": "packages/editor/src/FormulaInput.tsx, modules/editor/src/formulas.ts",
+          "doc": "modules/editor/README.md"
+        },
+        {
+          "text": "Every kind of game data gets a form from its schema, so new content needs no new screens.",
+          "evidence": "packages/editor/src/SchemaForm.tsx, modules/editor/src/schema.ts",
+          "doc": "modules/editor/README.md"
+        },
+        {
+          "text": "Sheets edit many rows in a grid, with CSV import and export, templates and where-used.",
+          "evidence": "packages/editor/src/sheet/SheetTab.tsx, modules/editor/src/csv.ts, modules/editor/src/templates.ts, modules/editor/src/usage.ts",
+          "doc": "modules/editor/README.md"
+        },
+        {
+          "text": "Upload images, slice them into tilesets and object sets, and build objects from 32-pixel blocks.",
+          "evidence": "packages/editor/src/assets/TilesetEditor.tsx, packages/editor/src/objects/ObjectCreator.tsx",
+          "doc": "packages/editor/README.md"
+        },
+        {
+          "text": "Text, Stats, Classes, Audio and Sprites tabs: every line per language, stats and jobs previewed level by level, sound playback, and a live sprite previewer.",
+          "evidence": "packages/editor/src/text/TextTab.tsx, packages/editor/src/stats/StatsTab.tsx, packages/editor/src/classes/ClassesTab.tsx, packages/editor/src/audio/AudioTab.tsx, packages/editor/src/sprites/Previewer.tsx",
+          "doc": "modules/editor/README.md"
+        },
+        {
+          "text": "A warnings panel lists what would break the game, such as quests with no turn-in or items with no icon, each with a link.",
+          "evidence": "packages/editor/src/warnings/WarningsTab.tsx",
+          "doc": "packages/editor/README.md"
+        },
+        {
+          "text": "Play from here runs your unpublished changes in a private copy that you can invite others into with a code.",
+          "evidence": "modules/sessions/src/test-play.ts, packages/editor/src/events/testPlay.ts",
+          "doc": "modules/sessions/README.md"
+        },
+        {
+          "text": "Publish shows the diff, runs every check, keeps the last 20 versions and rolls back in one click.",
+          "evidence": "packages/editor/src/PublishPanel.tsx, packages/core/src/content/registry.ts (KEEP_VERSIONS = 20)",
+          "doc": "modules/editor/README.md"
+        },
+        {
+          "text": "Several people can edit at once, with map edit locks, row conflicts shown side by side, and designer, publisher and admin roles.",
+          "evidence": "modules/editor/src/leases.ts, modules/editor/src/service.ts",
+          "doc": "modules/editor/README.md"
+        },
+        {
+          "text": "One settings screen covers every module and the server; most changes apply at once, and the few that need a restart say so.",
+          "evidence": "packages/editor/src/settings/SettingsTab.tsx, packages/core/src/platform/config-admin.ts",
+          "doc": "modules/editor/README.md"
+        },
+        {
+          "text": "Transfer moves the whole game between a test server and a live one as one checked file.",
+          "evidence": "packages/editor/src/transfer/TransferTab.tsx, modules/editor/src/transfer.ts",
+          "doc": "modules/editor/README.md"
+        }
+      ]
+    },
+    {
+      "id": "client",
+      "title": "The game client",
+      "lead": "The game runs in a browser on PCs and phones, with no install.",
+      "shots": [
+        {
+          "file": "game-phone.jpg",
+          "caption": "On a phone held sideways: the stick, the attack button with its ring of skills, chat and party."
+        },
+        {
+          "file": "game-skills.jpg",
+          "caption": "The skills window: each skill's level, what it needs, and a button to raise it."
+        }
+      ],
+      "features": [
+        {
+          "text": "The game draws with WebGL in any modern browser, on PCs and phones.",
+          "evidence": "packages/client-web/src/render/stage.ts",
+          "doc": "packages/client-web/README.md"
+        },
+        {
+          "text": "Sign-in, character select and character creation with a live preview.",
+          "evidence": "packages/client-web/src/ui/GameScreens.tsx, packages/client-web/src/ui/CreationPreview.tsx",
+          "doc": "packages/client-web/README.md"
+        },
+        {
+          "text": "Phones get touch controls: a stick, an attack button with a ring of skills, potion slots and press-and-hold tips.",
+          "evidence": "packages/client-web/src/ui/TouchControls.tsx, packages/client-web/src/game/touch.ts",
+          "doc": "packages/client-web/README.md"
+        },
+        {
+          "text": "A settings window for frame rate (30, 60 or 120), volumes, two keys per action, language, interface size and comfort switches, kept per device.",
+          "evidence": "packages/client-web/src/ui/Settings.tsx, packages/client-web/src/settings.ts",
+          "doc": "packages/client-web/README.md"
+        },
+        {
+          "text": "Loading screens show progress and tips, and maps are kept on the device so only new ones download.",
+          "evidence": "packages/client-web/src/platform/device-store.ts, modules/core-world/src/payload.ts",
+          "doc": "packages/client-web/README.md"
+        },
+        {
+          "text": "A player who switches apps or loses signal comes back in place within 30 seconds, and an update brings a refresh prompt.",
+          "evidence": "packages/client-web/src/game/world.ts, modules/sessions/src/sessions.ts",
+          "doc": "modules/sessions/README.md"
+        },
+        {
+          "text": "The HUD has HP, MP and EXP bars, damage numbers, a skill bar and a boss bar.",
+          "evidence": "packages/client-web/src/ui/Hud.tsx, packages/client-web/src/ui/BossBar.tsx",
+          "doc": "packages/client-web/README.md"
+        },
+        {
+          "text": "Windows for the bag, equipment, stats, skills, quests, shops, crafting, scrolls, storage, mail, party and friends, sized for phones and desktops.",
+          "evidence": "packages/client-web/src/ui/InventoryWindows.tsx, StatsWindow.tsx, SkillsWindow.tsx, QuestWindow.tsx, ShopWindow.tsx, CraftingWindow.tsx, ScrollWindow.tsx, MailWindow.tsx, PartyWindow.tsx, FriendsWindow.tsx",
+          "doc": "packages/client-web/README.md"
+        },
+        {
+          "text": "Frames are paced steadily at the chosen rate, and every effect draws on every device.",
+          "evidence": "packages/client-web/src/render/pacing.ts, packages/client-web/src/render/probe.ts",
+          "doc": "packages/client-web/README.md"
+        },
+        {
+          "text": "Other players move smoothly, drawn 100 ms behind the server between snapshots.",
+          "evidence": "modules/movement/src/client.ts, modules/movement/src/replication.ts",
+          "doc": "modules/movement/README.md"
+        }
+      ]
+    },
+    {
+      "id": "server",
+      "title": "The server app and hosting",
+      "lead": "Host the game from one Windows app, a Docker image or your own PC.",
+      "shots": [],
+      "features": [
+        {
+          "text": "KichiCreator Server for Windows (and Linux) carries its own Node and Postgres, so nothing else needs installing.",
+          "evidence": "packages/agent/src/postgres.ts, tools/server-app/build.mjs",
+          "doc": "docs/server-app.md"
+        },
+        {
+          "text": "A control panel has Launch, Restart, Shutdown, the status, players online, the addresses and a live log.",
+          "evidence": "packages/server-app/src/panel.ts, packages/agent/src/install.ts",
+          "doc": "docs/server-app.md"
+        },
+        {
+          "text": "If the game stops by itself, the app starts it again, up to three times in ten minutes.",
+          "evidence": "packages/agent/src/state.ts",
+          "doc": "docs/server-app.md"
+        },
+        {
+          "text": "Backups every 15 minutes, thinned out over time and kept up to 30 days, with Back up now and Restore that saves the current state first.",
+          "evidence": "packages/agent/src/dump.ts, packages/agent/src/rotation.ts",
+          "doc": "docs/server-app.md"
+        },
+        {
+          "text": "Send an announcement to everyone online from the panel.",
+          "evidence": "packages/core/src/local-admin.ts, packages/agent/src/install.ts",
+          "doc": "docs/server-app.md"
+        },
+        {
+          "text": "The Update button lists released versions, checks the download, backs up, and goes back by itself if the new version will not start.",
+          "evidence": "packages/agent/src/releases.ts, packages/agent/src/update.ts, tools/server-app/launcher-core.cjs",
+          "doc": "packages/server-app/README.md"
+        },
+        {
+          "text": "One Docker image holds the server, the game and the editor; the database updates at start and an empty one gets a starter world.",
+          "evidence": "Dockerfile, packages/core/src/deploy.ts, packages/core/src/server.ts (seedIfEmpty)",
+          "doc": "docs/deploy.md"
+        },
+        {
+          "text": "Host on your own PC with Docker and a free Cloudflare tunnel for a public HTTPS link.",
+          "evidence": "docker-compose.pc.yml",
+          "doc": "docs/host-on-pc.md"
+        },
+        {
+          "text": "Run separate test and live servers, with maintenance mode for updates.",
+          "evidence": "packages/core/src/config.ts (SERVER_ROLE, maintenance)",
+          "doc": "docs/architecture.md"
+        }
+      ]
+    },
+    {
+      "id": "modules",
+      "title": "Modules and the SDK",
+      "lead": "Everything in the game is a module, and you can write your own the same way.",
+      "shots": [],
+      "features": [
+        {
+          "text": "The game is made of 35 modules, and modules.json picks which ones load.",
+          "evidence": "modules.json, modules/*/",
+          "doc": "modules/README.md"
+        },
+        {
+          "text": "A module uses only the SDK: defineModule, content types, settings, messages and events.",
+          "evidence": "packages/sdk/src/module.ts (defineModule), packages/sdk/src/content.ts (defineContentType)",
+          "doc": "docs/writing-a-module.md"
+        },
+        {
+          "text": "Game data lives in the database as drafts and published versions, and a new content type is editable in the editor at once.",
+          "evidence": "packages/core/src/content/registry.ts",
+          "doc": "docs/architecture.md"
+        },
+        {
+          "text": "Shared registries for formulas, conditions, effects, costs, commands and schedule triggers let modules plug into each other.",
+          "evidence": "packages/core/src/registries/",
+          "doc": "docs/architecture.md"
+        },
+        {
+          "text": "51 standard events let modules work together without depending on each other.",
+          "evidence": "packages/sdk/src/standard-events.ts",
+          "doc": "docs/writing-a-module.md"
+        },
+        {
+          "text": "The module lint checks layers, cycles, declared dependencies and table ownership.",
+          "evidence": "tools/module-lint/lint.ts (pnpm lint:modules)",
+          "doc": "docs/architecture.md"
+        },
+        {
+          "text": "The disable test turns each module off in turn and checks that the server still starts or names what is missing.",
+          "evidence": "tools/disable-test/run.ts (pnpm test:disable)",
+          "doc": "docs/architecture.md"
+        },
+        {
+          "text": "A module can be hot-reloaded on a running server, keeping its state.",
+          "evidence": "packages/core/src/server.ts (reload command)",
+          "doc": "docs/writing-a-module.md"
+        },
+        {
+          "text": "The kernel runs a 20-tick-a-second world with entities, map spaces, interest areas and a compact binary protocol.",
+          "evidence": "packages/core/src/config.ts (tickRate default 20), packages/core/src/scheduler.ts, packages/core/src/interest.ts, packages/core/src/net/",
+          "doc": "docs/protocol.md"
+        },
+        {
+          "text": "A sample game is built as a content module: the island, levels 1 to 10, with five base jobs, a story and an instance boss.",
+          "evidence": "modules/opening/src/, tests/e2e/opening-run.test.ts",
+          "doc": "modules/opening/README.md"
+        }
+      ]
+    }
+  ],
+  "planned": {
+    "highlights": [
+      { "block": "B7.6", "text": "Trading between players" },
+      {
+        "block": "B7.7, B7.8, B7.8b",
+        "text": "Guilds with a 16x16 symbol editor, guild halls, alliances and guild wars"
+      },
+      {
+        "block": "B7.9, B7.9b",
+        "text": "Pets that follow and pick up loot, with pet gear and commands"
+      },
+      { "block": "B7.10", "text": "An auction house with escrow, search and price history" },
+      {
+        "block": "B8.2, B8.2b, B8.2c",
+        "text": "PvP zones, player-killing rules and duels, and a wanted board"
+      },
+      {
+        "block": "B8.4b",
+        "text": "Dungeon tiers, raids of about 30, boss lockouts and a party finder"
+      },
+      { "block": "B8.8", "text": "A minimap and a world map with markers" },
+      {
+        "block": "B4.6b",
+        "text": "A look builder in the editor, like a character creator, for NPCs and monsters"
+      },
+      {
+        "block": "B8.9",
+        "text": "An admin console: kick, ban, broadcast, the audit and item ledger viewers"
+      },
+      { "block": "B10.1, B11.1", "text": "A PC app and an Android app" }
+    ],
+    "groups": [
+      {
+        "title": "In the game",
+        "items": [
+          {
+            "block": "B2.16b",
+            "text": "The whole LPC character generator: every item, colour and body type"
+          },
+          { "block": "B6.14", "text": "Faces and eye colours" },
+          {
+            "block": "B5.4e",
+            "text": "A skill window like MapleStory classic, with a tab per job"
+          },
+          { "block": "B5.9d", "text": "A phone HUD like TWOM, with chat at the bottom" },
+          { "block": "B5.9e", "text": "Draggable windows and a quest tracker that can be closed" },
+          { "block": "B6.5b", "text": "Bonus stat lines on gear, with reveal and reroll scrolls" },
+          {
+            "block": "B6.10b",
+            "text": "Recipes learned from items, and a grade floor on crafted gear"
+          },
+          { "block": "B6.13", "text": "Costumes in play, with label and chat rings" },
+          {
+            "block": "B7.6b",
+            "text": "Name tags and a player menu: whisper, invite, trade, add a friend, inspect, block"
+          },
+          { "block": "B7.6e", "text": "Sitting, chairs and emotes" },
+          {
+            "block": "B7.4b",
+            "text": "Report and block buttons, a moderator queue and moderator powers"
+          },
+          { "block": "B7.6c", "text": "A global gold tax on trades, the auction house and mail" },
+          {
+            "block": "B7.11",
+            "text": "A cash shop like MapleStory classic, with try-on and gifts"
+          },
+          { "block": "B7.12", "text": "Player windows II: trade, guild, auction and cash shop" },
+          { "block": "B7.13", "text": "Achievements, titles and rankings" },
+          { "block": "B8.1b", "text": "Honor and honor ranks, with a badge by the name" },
+          {
+            "block": "B8.3, B8.3b",
+            "text": "Guild sieges as a season ranking, and faction battlefields"
+          },
+          {
+            "block": "B8.5, B8.6, B8.7",
+            "text": "Weather and effects, a calendar with seasons, and live events"
+          },
+          {
+            "block": "B8.19",
+            "text": "A full tutorial (a slim one, the arrow to the next quest target, is in)"
+          },
+          { "block": "B5.8b", "text": "Soul capture and soul summons" },
+          {
+            "block": "G8 to G19, J2 to J6",
+            "text": "The sample game's levels 10 to 40 and the branch jobs at 30"
+          }
+        ]
+      },
+      {
+        "title": "In the editor",
+        "items": [
+          { "block": "B4.9", "text": "Editor panels for every module the sample game adds" },
+          {
+            "block": "B4.10",
+            "text": "A game UI theme editor with 10 ready themes in light and dark"
+          },
+          {
+            "block": "B4.11, B4.11b",
+            "text": "A layout editor like Punkland's, and custom windows built from controls"
+          },
+          {
+            "block": "P4, P5, P6",
+            "text": "Event mode with quick events, Database polish, and help on every field"
+          },
+          {
+            "block": "E1, E5, E6, E7, E9, E10, E11, E12",
+            "text": "Undo everywhere, where-used and test buttons on every screen, duplicate and bulk edit, search across everything, autosaved drafts, resizable panels"
+          },
+          { "block": "A1", "text": "A pixel art suite in the editor, like Aseprite" },
+          {
+            "block": "GF, H4b",
+            "text": "The game kept as files in git, and a Save to GitHub button"
+          },
+          { "block": "H3", "text": "The editor as its own Windows app, with game builds" }
+        ]
+      },
+      {
+        "title": "Running a game",
+        "items": [
+          { "block": "B8.10", "text": "A load test with 300 bots and a performance pass" },
+          {
+            "block": "B8.11",
+            "text": "Daily backups kept off the server, and updates with an in-game countdown"
+          },
+          { "block": "B8.12", "text": "A health page, crash reports and alerts" },
+          {
+            "block": "B8.16",
+            "text": "Balance tools: hit areas on a test dummy, expected drops, the gold view"
+          },
+          { "block": "B8.20, B8.20b", "text": "A player website and a Discord bot for each game" },
+          { "block": "B8.21", "text": "Opt-in push notifications" },
+          {
+            "block": "B3.1d",
+            "text": "More sign-in providers: Microsoft (Xbox), Steam and Epic Games"
+          },
+          { "block": "B3.1e", "text": "Trusted devices that skip the authenticator code" },
+          { "block": "B3.1g", "text": "Mail sending set up for the game" },
+          {
+            "block": "H2, H2b",
+            "text": "More server app controls (player list and kick, maintenance, backups to another drive) and a staff list with roles"
+          },
+          {
+            "block": "B9.2",
+            "text": "Full documentation: content schema reference, database guide, editor guide"
+          }
+        ]
+      }
+    ]
+  }
+}

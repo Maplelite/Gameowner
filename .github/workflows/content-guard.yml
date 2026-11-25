@@ -1,0 +1,34 @@
+name: Content guard
+
+# The content creator's branches (content/...) may change only the game's files (owner,
+# 7 November: "make sure they never edit the server files and only edit game"), and a worker's
+# branch (worker/<block>, owner, 11 November) only the files its block lists in
+# docs/admin/worker-blocks.json. Anything else on such a branch fails this check. The rules and
+# the list are read from the admin's branch, and the files are those merging the branch would
+# really change (tools/check-branch.mjs). This check is an early signal only: GitHub runs this
+# file as the pushed branch has it, so a branch could change it. The admin runs
+# tools/check-branch.mjs from its own checkout before every merge; that run decides.
+on:
+  push:
+    branches: ['content/**', 'worker/**']
+  pull_request:
+
+jobs:
+  guard:
+    if: >-
+      github.event_name == 'push' || startsWith(github.head_ref, 'content/') ||
+      startsWith(github.head_ref, 'worker/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Only the allowed files change
+        env:
+          BRANCH: ${{ github.head_ref || github.ref_name }}
+        run: |
+          admin=origin/claude/new-session-wqq51f
+          mkdir -p "$RUNNER_TEMP/guard"
+          git show "$admin:tools/content-guard.mjs" > "$RUNNER_TEMP/guard/content-guard.mjs"
+          git show "$admin:tools/check-branch.mjs" > "$RUNNER_TEMP/guard/check-branch.mjs"
+          node "$RUNNER_TEMP/guard/check-branch.mjs" --branch "$BRANCH" --head HEAD --admin "$admin" --collaborator

@@ -1,0 +1,29 @@
+{
+  "name": "@mmorpg/module-items",
+  "version": "0.1.0",
+  "private": true,
+  "description": "items: item definitions, grades by colour, stats rolled per item, weapon types and the equipped weapon, flags, ammo types, use definitions, set bonuses, the collection list, costumes and the shared wardrobe (design 12, 2.16, 2.20.4).",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "mmorpg": {
+    "entry": "./src/index.ts"
+  },
+  "dependencies": {
+    "@mmorpg/module-characters": "workspace:*",
+    "@mmorpg/module-classes": "workspace:*",
+    "@mmorpg/module-combat": "workspace:*",
+    "@mmorpg/module-paperdoll": "workspace:*",
+    "@mmorpg/sdk": "workspace:*"
+  },
+  "devDependencies": {
+    "@mmorpg/client-core": "workspace:*",
+    "@mmorpg/module-accounts": "workspace:*",
+    "@mmorpg/module-core-world": "workspace:*",
+    "@mmorpg/module-movement": "workspace:*",
+    "@mmorpg/module-sessions": "workspace:*",
+    "@mmorpg/module-skills": "workspace:*",
+    "@mmorpg/module-status-effects": "workspace:*"
+  }
+}

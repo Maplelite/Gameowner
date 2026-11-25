@@ -1,0 +1,23 @@
+/** Player-visible text of dungeons (string keys with their English). */
+export const DUNGEON_STRINGS: Record<string, string> = {
+  'dungeons.refused.level': 'Your level does not fit this dungeon.',
+  'dungeons.refused.condition': 'You cannot enter this dungeon yet.',
+  'dungeons.refused.party_required': 'You need a party to enter this dungeon.',
+  'dungeons.refused.too_small': 'Your party is too small for this dungeon.',
+  'dungeons.refused.too_big': 'Your party is too big for this dungeon.',
+  'dungeons.refused.full': 'This run is full.',
+  'dungeons.refused.limit': 'You have no entries left for this dungeon.',
+  'dungeons.refused.removed': 'You were away too long and lost your place in this run.',
+  'dungeons.refused.closed': 'This run is over.',
+  'dungeons.refused.failed': 'The dungeon could not be opened. Try again.',
+  'dungeons.state.running': 'In progress',
+  'dungeons.state.cleared': 'Cleared',
+  'dungeons.state.failed': 'Failed',
+  'dungeons.state.timed_out': 'Time is up',
+  'dungeons.state.abandoned': 'Abandoned',
+  'dungeons.hud.time': 'Time left {time}',
+  'dungeons.hud.leaving': 'Leaving in {time}',
+  'dungeons.chest.title': 'Reward chest',
+  'dungeons.chest.gold': '{gold} gold',
+  'dungeons.chest.exp': '{exp} EXP',
+};

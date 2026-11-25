@@ -1,0 +1,34 @@
+{
+  "name": "@mmorpg/module-dungeons",
+  "version": "0.1.0",
+  "private": true,
+  "description": "dungeons: instanced dungeon maps made on entry for a party or one player, entry limits on the reset clock, a timer, one reward chest per player, instance counters and counting monsters for events, and the HUD status (design 2.23, B7.2).",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./client": "./src/client.ts"
+  },
+  "mmorpg": {
+    "entry": "./src/index.ts"
+  },
+  "dependencies": {
+    "@mmorpg/module-characters": "workspace:*",
+    "@mmorpg/module-core-world": "workspace:*",
+    "@mmorpg/module-inventory": "workspace:*",
+    "@mmorpg/module-items": "workspace:*",
+    "@mmorpg/module-mobs": "workspace:*",
+    "@mmorpg/sdk": "workspace:*"
+  },
+  "devDependencies": {
+    "@mmorpg/client-core": "workspace:*",
+    "@mmorpg/module-accounts": "workspace:*",
+    "@mmorpg/module-combat": "workspace:*",
+    "@mmorpg/module-events": "workspace:*",
+    "@mmorpg/module-mail": "workspace:*",
+    "@mmorpg/module-movement": "workspace:*",
+    "@mmorpg/module-parties": "workspace:*",
+    "@mmorpg/module-sessions": "workspace:*",
+    "@mmorpg/module-skills": "workspace:*",
+    "@mmorpg/module-status-effects": "workspace:*"
+  }
+}

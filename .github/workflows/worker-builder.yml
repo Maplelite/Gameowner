@@ -1,0 +1,261 @@
+name: Worker builder
+
+# The owner's builder (docs/builder.md): one worker block (docs/worker.md) built by the Claude
+# Agent SDK, paid by the Max plan's monthly API credit (the credit pays for the Agent SDK with an
+# API key of the linked Console organization, not for Claude Code). Run it from the Actions tab
+# ("Run workflow") with a block id from docs/admin/worker-blocks.json.
+#
+# Safety, as in the release workflow:
+#  - the build job holds the API key (the secret ANTHROPIC_API_KEY of the GitHub environment
+#    "builder") but has read-only rights and keeps no git credentials: the agent can commit, never
+#    push. It runs under the same guard as the partner (tools/content-guard.mjs through the
+#    project settings, MMORPG_ROLE=content) and stops at the budget given;
+#  - the push job has no key: it takes the commits, runs tools/check-branch.mjs (every file the
+#    merge would change must be in the block's list on the admin's branch, no rules files) and only
+#    then pushes worker/<block>. Nothing is ever merged here: the admin reviews and merges.
+#  - only the repository's owner can start it (the first job checks who did), and two starters
+#    the owner set up: the daily timer below and the builder's own chain (see "Working on by itself").
+#
+# Working on by itself (owner, 13 November: "Have the builder work continuously"): with block "next"
+# (or from the timer) the first job takes the next ready block of docs/admin/builder-queue.json
+# (tools/builder/pick-next.mjs); after a block is pushed, the last job starts the next run with the
+# workflow's own token, which can only start this workflow on the admin's branch. One run at a time.
+# A block the builder built or tried waits for the admin; nothing ready ends the chain, and the timer
+# looks again once a day.
+run-name: Worker builder ${{ inputs.block || 'next' }}
+on:
+  schedule:
+    - cron: '43 9 * * *'
+  workflow_dispatch:
+    inputs:
+      block:
+        description: 'Block id from docs/admin/worker-blocks.json, or next for the next one in docs/admin/builder-queue.json'
+        required: true
+        default: next
+      task:
+        description: 'What to do this run (optional, for example "steps 1 to 5"); the whole brief if empty'
+        required: false
+      model:
+        description: 'Model'
+        type: choice
+        options: [claude-sonnet-5-5, claude-opus-5-5, claude-haiku-5-5]
+        default: claude-sonnet-5-5
+      budget:
+        description: 'Most this run may spend, in US dollars (at most 40)'
+        required: true
+        default: '15'
+      turns:
+        description: 'Most turns'
+        required: true
+        default: '250'
+
+permissions:
+  contents: read
+
+# The chain (block next, the daily timer) runs one block at a time; a block named by the owner
+# runs at once beside it, each in its own group, so several blocks build in parallel (owner,
+# 13 November: "Utilize the worker to its FULL POTENTIAL").
+concurrency:
+  group: worker-builder-${{ (github.event_name == 'schedule' || inputs.block == '' || inputs.block == 'next') && 'chain' || inputs.block }}
+  cancel-in-progress: false
+
+env:
+  ADMIN_BRANCH: claude/new-session-wqq51f
+  # Pinned, and installed beside the runner rather than in the workspace (no lockfile change).
+  AGENT_SDK: '@anthropic-ai/claude-agent-sdk@0.3.315'
+
+jobs:
+  pick:
+    if: >-
+      github.actor == github.repository_owner || github.event_name == 'schedule' ||
+      (github.actor == 'github-actions[bot]' && inputs.block == 'next')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      block: ${{ steps.pick.outputs.block }}
+      task: ${{ steps.pick.outputs.task }}
+      model: ${{ steps.pick.outputs.model }}
+      budget: ${{ steps.pick.outputs.budget }}
+      turns: ${{ steps.pick.outputs.turns }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.ADMIN_BRANCH }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Which block (the one named, or the next ready one in the queue)
+        id: pick
+        env:
+          GH_TOKEN: ${{ github.token }}
+          IN_BLOCK: ${{ inputs.block }}
+          IN_TASK: ${{ inputs.task }}
+          IN_MODEL: ${{ inputs.model }}
+          IN_BUDGET: ${{ inputs.budget }}
+          IN_TURNS: ${{ inputs.turns }}
+        run: |
+          if [ -n "$IN_BLOCK" ] && [ "$IN_BLOCK" != next ]; then
+            node tools/builder/pick-next.mjs --given "$IN_BLOCK" --task "$IN_TASK" --model "$IN_MODEL" \
+              --budget "$IN_BUDGET" --turns "$IN_TURNS"
+          else
+            git fetch -q --no-tags origin '+refs/heads/worker/*:refs/remotes/origin/worker/*'
+            node tools/builder/pick-next.mjs --repo "$GITHUB_REPOSITORY"
+          fi
+
+  build:
+    needs: pick
+    if: needs.pick.outputs.block != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    environment: builder
+    permissions:
+      contents: read
+    outputs:
+      commits: ${{ steps.bundle.outputs.commits }}
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: mmorpg_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 2s
+          --health-timeout 3s
+          --health-retries 30
+    env:
+      DATABASE_URL: postgres://postgres:postgres@localhost:5432/mmorpg_test
+      TEST_DATABASE_URL: postgres://postgres:postgres@localhost:5432/mmorpg_test
+      BLOCK: ${{ needs.pick.outputs.block }}
+    steps:
+      - name: Check the block's name
+        run: |
+          printf '%s' "$BLOCK" | grep -Eqx '[a-z0-9][a-z0-9.-]*' || { echo "Bad block id."; exit 1; }
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.ADMIN_BRANCH }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Start on worker/<block> (its own branch when it exists, else the admin's)
+        run: |
+          # tools/builder/pick-next.mjs knows the builder's commits by this name.
+          git config user.name "KichiCreator builder"
+          git config user.email "builder@users.noreply.github.com"
+          if git rev-parse -q --verify "refs/remotes/origin/worker/$BLOCK" >/dev/null; then
+            git checkout -B "worker/$BLOCK" "origin/worker/$BLOCK"
+            # Bring the admin's branch in, as a worker does at the start of each task; on a
+            # conflict, go on from the branch as it is (the report shows what it was built on).
+            git merge --no-edit "origin/$ADMIN_BRANCH" || git merge --abort
+          else
+            git checkout -B "worker/$BLOCK" "origin/$ADMIN_BRANCH"
+          fi
+          # The push job's bundle starts after the remote's own commits, so a merge made here is pushed too.
+          git rev-parse -q --verify "origin/worker/$BLOCK" > "$RUNNER_TEMP/start" ||
+            git rev-parse HEAD > "$RUNNER_TEMP/start"
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Install Chromium for browser tests
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Install the Agent SDK
+        run: |
+          mkdir -p "$RUNNER_TEMP/sdk" && cd "$RUNNER_TEMP/sdk"
+          npm init -y >/dev/null
+          npm install --no-audit --no-fund "$AGENT_SDK"
+      - name: Build the block
+        id: run
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          TASK: ${{ needs.pick.outputs.task }}
+          MODEL: ${{ needs.pick.outputs.model }}
+          BUDGET: ${{ needs.pick.outputs.budget }}
+          TURNS: ${{ needs.pick.outputs.turns }}
+        run: |
+          set +e
+          node tools/builder/run-block.mjs --block "$BLOCK" --task "$TASK" --model "$MODEL" \
+            --budget "$BUDGET" --turns "$TURNS" --report "$RUNNER_TEMP/report.md" --sdk "$RUNNER_TEMP/sdk"
+          code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          [ -f "$RUNNER_TEMP/report.md" ] && cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
+          exit 0
+      - name: Keep the commits for the push job
+        id: bundle
+        if: always()
+        run: |
+          {
+            echo ''
+            echo "Exit code of the run: ${{ steps.run.outputs.code }}"
+            echo ''
+            echo 'Left uncommitted (not pushed):'
+            echo '```'
+            git status --short | head -50
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          mkdir -p "$RUNNER_TEMP/out"
+          cp "$RUNNER_TEMP/report.md" "$RUNNER_TEMP/out/" 2>/dev/null || true
+          if [ "$(git rev-list --count "$(cat "$RUNNER_TEMP/start")..worker/$BLOCK")" = 0 ]; then
+            echo "commits=no" >> "$GITHUB_OUTPUT"
+            echo 'No new commits: nothing to push.' >> "$GITHUB_STEP_SUMMARY"
+          else
+            git bundle create "$RUNNER_TEMP/out/worker.bundle" "worker/$BLOCK" "^$(cat "$RUNNER_TEMP/start")"
+            echo "commits=yes" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: worker-builder-${{ needs.pick.outputs.block }}
+          path: ${{ runner.temp }}/out
+          if-no-files-found: ignore
+          retention-days: 14
+
+  push:
+    needs: [pick, build]
+    if: always() && needs.build.outputs.commits == 'yes'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      BLOCK: ${{ needs.pick.outputs.block }}
+    steps:
+      - name: Check the block's name
+        run: |
+          printf '%s' "$BLOCK" | grep -Eqx '[a-z0-9][a-z0-9.-]*' || { echo "Bad block id."; exit 1; }
+      # The admin's branch: the check below and the block list come from it, never from the worker's.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.ADMIN_BRANCH }}
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: worker-builder-${{ needs.pick.outputs.block }}
+          path: ${{ runner.temp }}/out
+      - name: Take the commits
+        run: git fetch "$RUNNER_TEMP/out/worker.bundle" "worker/$BLOCK:refs/builder/worker"
+      - name: Only the block's files (tools/check-branch.mjs, as before every merge)
+        run: |
+          node tools/check-branch.mjs --branch "worker/$BLOCK" --head refs/builder/worker \
+            --admin "origin/$ADMIN_BRANCH" --collaborator
+      - name: Push worker/<block> (never forced)
+        run: git push origin "refs/builder/worker:refs/heads/worker/$BLOCK"
+
+  next:
+    # A block was pushed: start the next run, which takes the next ready block of the queue (or
+    # ends at once when none is ready). A run that pushed nothing ends the chain: the admin looks.
+    needs: [pick, build, push]
+    if: always() && needs.push.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Start the next block in the queue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run worker-builder.yml --repo "$GITHUB_REPOSITORY" --ref "$ADMIN_BRANCH" -f block=next

@@ -1,0 +1,11 @@
+// KichiTale's Android apps (B11.1; owner, 20 November): the game, with the client inside the
+// APK, and the editor with Painter, which opens the live site. Built by
+// .github/workflows/android-release.yml; sideloaded, not on a store yet.
+pluginManagement {
+  repositories { google(); mavenCentral(); gradlePluginPortal() }
+}
+dependencyResolutionManagement {
+  repositories { google(); mavenCentral() }
+}
+rootProject.name = 'kichicreator-android'
+include ':game', ':editor'

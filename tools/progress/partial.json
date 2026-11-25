@@ -1,0 +1,20 @@
+{
+  "E13": [0.85, "review in progress"],
+  "B6.13": [0.8, "built, waiting for review"],
+  "B5.11b": [0.45, "8 of 18 groups done; partner on the rest"],
+  "B8.2": [0.12, "part 1 of 7 in fix round"],
+  "B7.7": [0.08, "part 1 of 11 in fix round"],
+  "P5": [0.05, "part 1 of 19 merged"],
+  "B5.9l": [0.85, "partner fix round"],
+  "B8.10": [0.75, "built, waiting for review"],
+  "B8.9": [0.75, "built, waiting for review"],
+  "H5i": [0.75, "built, waiting for review"],
+  "H7a": [0.75, "built, waiting for review"],
+  "W1a": [0.75, "built, waiting for review"],
+  "B2.19d": [0.5, "small-screen part merged; frame-rate test left"],
+  "E22": [0.5, "first half merged"],
+  "E21": [0.3, "menu bar and Sections toolbar merged"],
+  "B5.9j": [0.9, "merged; one follow-up queued"],
+  "B5.9k": [1.0, "merged (row not yet ticked)"],
+  "W0s": [0.7, "Server tab and Launch/Stop released"]
+}

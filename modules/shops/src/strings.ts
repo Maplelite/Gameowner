@@ -1,0 +1,36 @@
+import { ERROR_STRINGS } from './errors.js';
+
+/** The English of what the shop window shows, registered by the server so a game can translate it. */
+export const SHOPS_STRINGS: Record<string, string> = {
+  ...ERROR_STRINGS,
+  // The shopkeeper's button in an NPC's dialogue box.
+  'shops.role.shop': 'Shop',
+  'shops.ui.title': 'Shop',
+  'shops.ui.close': 'Close',
+  'shops.ui.tab_buy': 'Buy',
+  'shops.ui.tab_sell': 'Sell',
+  'shops.ui.tab_buyback': 'Buy back',
+  'shops.ui.gold': 'Gold: {gold}',
+  'shops.ui.price': '{price} gold',
+  'shops.ui.price_tokens': '{price} x {item}',
+  'shops.ui.bundle': 'Pack of {count}',
+  'shops.ui.left': '{left} left',
+  'shops.ui.left_player': '{left} left today',
+  'shops.ui.quantity': 'How many?',
+  'shops.ui.buy': 'Buy',
+  'shops.ui.sell': 'Sell',
+  'shops.ui.buy_back': 'Buy back',
+  'shops.ui.pick_buy': 'Choose something to buy.',
+  'shops.ui.pick_sell': 'Choose something from your bag to sell.',
+  'shops.ui.nothing_sell': 'You have nothing this shop will buy.',
+  'shops.ui.nothing_buyback': 'Nothing to buy back.',
+  'shops.ui.no_sales': 'This shop does not buy things.',
+  'shops.ui.total': 'Total: {total} gold',
+  'shops.ui.sells_for': '{price} gold each',
+  'shops.ui.not_wanted': 'Not wanted',
+  'shops.ui.locked': 'Locked',
+  'shops.ui.level': 'Level {level}',
+  'shops.done.bought': 'Bought {quantity} x {item} for {amount}.',
+  'shops.done.sold': 'Sold {quantity} x {item} for {amount} gold.',
+  'shops.done.bought_back': 'Bought back {quantity} x {item} for {amount} gold.',
+};

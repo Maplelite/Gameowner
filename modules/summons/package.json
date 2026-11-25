@@ -1,0 +1,29 @@
+{
+  "name": "@mmorpg/module-summons",
+  "version": "0.1.0",
+  "private": true,
+  "description": "summons: turrets, followers and decoys that fight for their owner, with lifespans, inherited stats, caps per owner and per kind, and cleanup on logout, map change and owner death (design 2.10.3, 9.7).",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./client": "./src/client.ts"
+  },
+  "mmorpg": {
+    "entry": "./src/index.ts"
+  },
+  "dependencies": {
+    "@mmorpg/module-characters": "workspace:*",
+    "@mmorpg/module-combat": "workspace:*",
+    "@mmorpg/module-core-world": "workspace:*",
+    "@mmorpg/module-movement": "workspace:*",
+    "@mmorpg/module-skills": "workspace:*",
+    "@mmorpg/module-status-effects": "workspace:*",
+    "@mmorpg/sdk": "workspace:*"
+  },
+  "devDependencies": {
+    "@mmorpg/client-core": "workspace:*",
+    "@mmorpg/module-accounts": "workspace:*",
+    "@mmorpg/module-mobs": "workspace:*",
+    "@mmorpg/module-sessions": "workspace:*"
+  }
+}

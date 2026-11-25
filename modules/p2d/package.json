@@ -1,0 +1,16 @@
+{
+  "name": "@mmorpg/module-p2d",
+  "version": "0.1.0",
+  "private": true,
+  "description": "P2D: height, cliff and ramp rules and projection helpers shared with the client (design 3.2).",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "mmorpg": {
+    "entry": "./src/index.ts"
+  },
+  "dependencies": {
+    "@mmorpg/sdk": "workspace:*"
+  }
+}

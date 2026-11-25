@@ -1,0 +1,6 @@
+build/
+.gradle/
+local.properties
+# Filled by the workflow.
+game/src/main/assets/
+*/src/main/res/mipmap/

@@ -1,0 +1,8 @@
+{
+  "key": "bird-2-white",
+  "file": "lpc-packs/lpc-birds/bird_2_white.png",
+  "pack": "lpc-packs/lpc-birds",
+  "frame": [32, 32],
+  "rows": { "left": 4, "up": 5, "down": 6, "right": 7 },
+  "walk": { "from": 0, "count": 3 }
+}

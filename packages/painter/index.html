@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KichiCreator Painter</title>
+  <meta name="description" content="A pixel-art and animation editor in the browser. Opens and saves .aseprite files and saves to GitHub.">
+  <meta name="theme-color" content="#17191e">
+  <script>try { document.documentElement.dataset.theme = JSON.parse(localStorage.getItem("pixel-studio.settings") || "{}").view?.theme || "dark"; } catch (e) { document.documentElement.dataset.theme = "dark"; }</script>
+  <style>
+    /* The loading screen, here so it shows before anything else loads. */
+    @font-face { font-family: KCPixel; src: url(assets/app/font/press-start-2p-latin-400-normal.woff2) format('woff2'); font-display: swap; }
+    #splash { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; background: #1b1f2a; color: #e8e8ee; transition: opacity .35s; }
+    :root[data-theme="light"] #splash { background: #e6e7ec; color: #1d1e26; }
+    #splash.gone { opacity: 0; pointer-events: none; }
+    .splash-box { display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 24px; }
+    .splash-logo { width: 112px; height: 112px; image-rendering: pixelated; border-radius: 24px; box-shadow: 0 0 0 2px #e7c35a33, 0 8px 30px #0006; }
+    .splash-name { font: 14px/1.6 KCPixel, monospace; letter-spacing: 1px; text-align: center; }
+    .splash-track { position: relative; width: min(320px, 80vw); height: 92px; }
+    .splash-slime { position: absolute; left: 0; bottom: 4px; width: 64px; height: 64px; image-rendering: pixelated;
+      background: url(assets/app/slime.png) 0 -192px / 512px 256px no-repeat; animation: kcp-walk .52s steps(4) infinite, kcp-cross 3.2s ease-in-out infinite alternate; }
+    @keyframes kcp-walk { to { background-position-x: -256px; } }
+    @keyframes kcp-cross { from { left: 0; } to { left: calc(100% - 64px); } }
+    .splash-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 14px; border: 3px solid currentColor; image-rendering: pixelated; padding: 2px; }
+    .splash-fill { height: 100%; width: 8%; background: repeating-linear-gradient(90deg, #5fd38d 0 8px, transparent 8px 10px); transition: width .3s steps(8); }
+    .splash-status { font: 10px/1.6 KCPixel, monospace; opacity: .8; min-height: 1.6em; text-align: center; }
+    .splash-version { font: 11px system-ui, sans-serif; opacity: .45; }
+    @media (prefers-reduced-motion: reduce) { .splash-slime { animation: kcp-walk 1s steps(4) infinite; left: calc(50% - 32px); } }
+  </style>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/app/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/app/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+</head>
+<body>
+  <div id="splash" role="status" aria-live="polite" aria-label="Loading KichiCreator Painter">
+    <div class="splash-box">
+      <img class="splash-logo" src="assets/app/icon-192.png" alt="">
+      <div class="splash-name">KichiCreator<br>Painter</div>
+      <div class="splash-track" aria-hidden="true"><div class="splash-slime"></div><div class="splash-bar"><div class="splash-fill"></div></div></div>
+      <div class="splash-status">Loading…</div>
+      <div class="splash-version"></div>
+    </div>
+  </div>
+  <header id="top">
+    <nav id="menubar" aria-label="Menu"></nav>
+    <div id="tabs" role="tablist" aria-label="Open sprites"></div>
+    <div id="contextbar" aria-label="Tool options"></div>
+  </header>
+  <main id="workspace">
+    <div class="dock-zone" data-zone="left" aria-label="Left dock"></div>
+    <div class="dock-split v" data-split="left" role="separator" aria-orientation="vertical"></div>
+    <section id="center">
+      <div id="viewport">
+        <canvas id="canvas" aria-label="Sprite canvas"></canvas>
+        <div id="empty"></div>
+      </div>
+      <div class="dock-split h" data-split="bottom" role="separator" aria-orientation="horizontal"></div>
+      <div class="dock-zone" data-zone="bottom" aria-label="Bottom dock"></div>
+    </section>
+    <div class="dock-split v" data-split="right" role="separator" aria-orientation="vertical"></div>
+    <div class="dock-zone" data-zone="right" aria-label="Right dock"></div>
+  </main>
+  <div id="dock-park" hidden>
+    <div id="toolbar"></div>
+    <div id="color-panel"></div>
+    <div id="palette-panel"></div>
+    <div id="preview-panel"></div>
+    <div id="timeline"></div>
+    <div id="forge-panel"></div>
+    <div id="tileset-panel"></div>
+    <div id="tileprops-panel"></div>
+  </div>
+  <footer id="statusbar">
+    <span id="status-pos"></span>
+    <span id="status-text"></span>
+    <span id="status-doc"></span>
+  </footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <noscript>KichiCreator Painter needs JavaScript.</noscript>
+  <script type="module" src="src/app/main.js"></script>
+</body>
+</html>

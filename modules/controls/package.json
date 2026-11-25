@@ -1,0 +1,16 @@
+{
+  "name": "@mmorpg/module-controls",
+  "version": "0.1.0",
+  "private": true,
+  "description": "controls: the game's default controller layout, set in the editor's Settings and read by the browser client (B5.9g).",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "mmorpg": {
+    "entry": "./src/index.ts"
+  },
+  "dependencies": {
+    "@mmorpg/sdk": "workspace:*"
+  }
+}

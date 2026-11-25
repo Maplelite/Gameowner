@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- The game's name comes from the server's settings once it answers (owner, game-name). -->
+    <title></title>
+    <!-- The game as an app a phone installs (B9.3): the server makes the manifest and the icons
+         from its settings; the page's own copy of the colour is the Classic dark one. -->
+    <link rel="manifest" href="/api/editor/app/game.webmanifest" />
+    <meta name="theme-color" content="#1b1f2a" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="apple-touch-icon" href="/api/editor/app/icon/apple-touch-icon.png" />
+    <style>
+      /* The fonts are declared by game/theme.ts, for the ones the game's theme uses. */
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #0e1016;
+        overflow: hidden;
+      }
+      #stage {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+        /* Fingers on the game tap, steer and pinch it, never scroll or zoom the page. */
+        touch-action: none;
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-touch-callout: none;
+      }
+      /*
+       * The HTML overlay (HUD, screens, windows) at the player's interface size (B2.19b):
+       * --ui-scale on the root, 1 = 100%. The game picture is the canvas, outside it. Inside,
+       * sizes use % of #ui rather than vw/vh (zoom scales those too), and the safe-area
+       * insets below, which keep their true size at every scale.
+       */
+      #ui {
+        position: fixed;
+        inset: 0;
+        /* Above the world's own overlays placed before it (names, bubbles, damage numbers, the
+         * quest arrow at z-index 2), so a window always covers them (owner, 8 November). */
+        z-index: 3;
+        pointer-events: none;
+        zoom: var(--ui-scale, 1);
+        --safe-top: calc(env(safe-area-inset-top, 0px) / var(--ui-scale, 1));
+        --safe-right: calc(env(safe-area-inset-right, 0px) / var(--ui-scale, 1));
+        --safe-bottom: calc(env(safe-area-inset-bottom, 0px) / var(--ui-scale, 1));
+        --safe-left: calc(env(safe-area-inset-left, 0px) / var(--ui-scale, 1));
+        /*
+         * The look of the windows, in one place until the artist's skin replaces it (owner,
+         * ui-skin): plain shapes, a pixel font for titles and numbers, a clear one to read.
+         */
+        --ui-text: #e8ebf2;
+        --ui-muted: #aab1c2;
+        --ui-panel: #0e1016;
+        --ui-field: #1b1f2a;
+        --ui-line: #2f3545;
+        --ui-edge: #4a5266;
+        --ui-accent: #e7c35a;
+        --ui-accent-edge: #8a6d1f;
+        --ui-on-accent: #0e1016;
+        --ui-notice: #ffd38a;
+        --ui-font-title: 'Pixelify Sans', system-ui, sans-serif;
+        --ui-font-read: system-ui, sans-serif;
+      }
+      #ui * {
+        pointer-events: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="stage"></canvas>
+    <div id="ui"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

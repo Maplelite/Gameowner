@@ -1,0 +1,809 @@
+{
+  "about": "The blocks the admin hands to workers (docs/worker.md). A worker on the branch worker/<id> may change only the paths of block <id>: a path ending in / is a folder, any other is one file. Read by tools/content-guard.mjs and the GitHub check from the admin's branch only; only the admin edits this file.",
+  "blocks": {
+    "h4e": {
+      "title": "H4e No local links on the server app's screen",
+      "brief": "docs/admin/worker/h4e.md",
+      "paths": [
+        "packages/server-app/src/page.ts",
+        "packages/server-app/test/",
+        "packages/server-app/README.md",
+        "docs/server-app.md"
+      ]
+    },
+    "h4g": {
+      "title": "H4g Backups: optional, with their times set",
+      "brief": "docs/admin/worker/h4g.md",
+      "paths": [
+        "packages/agent/src/install.ts",
+        "packages/agent/src/rotation.ts",
+        "packages/agent/src/settings.ts",
+        "packages/agent/test/",
+        "packages/server-app/src/page.ts",
+        "packages/server-app/src/panel.ts",
+        "packages/server-app/test/",
+        "packages/server-app/README.md",
+        "docs/server-app.md"
+      ]
+    },
+    "flaky1": {
+      "title": "Two flaky server app tests made reliable",
+      "brief": "docs/admin/worker/flaky1.md",
+      "paths": [
+        "packages/server-app/test/releases.test.ts",
+        "packages/server-app/test/update-flow.test.ts",
+        "packages/server-app/test/support/",
+        "packages/agent/src/releases.ts",
+        "packages/agent/src/update.ts"
+      ]
+    },
+    "e21a": {
+      "title": "The editor's menu bar fits a phone",
+      "brief": "docs/admin/worker/e21a.md",
+      "paths": [
+        "packages/editor/src/App.tsx",
+        "packages/editor/src/styles.css",
+        "packages/editor/test/",
+        "tests/e2e/editor-panels.test.ts",
+        "tests/e2e/editor-layout.test.ts",
+        "packages/editor/README.md"
+      ]
+    },
+    "b219d": {
+      "title": "The Settings window fits very small screens",
+      "brief": "docs/admin/worker/b219d.md",
+      "paths": [
+        "packages/client-web/src/ui/Settings.tsx",
+        "packages/client-web/src/ui/window-arrange.ts",
+        "tests/e2e/settings-small-screens.test.ts",
+        "tests/e2e/hud-layout-sweep.test.ts",
+        "tests/e2e/settings-tabs.test.ts",
+        "tests/e2e/settings-window.test.ts",
+        "tests/e2e/window-places.test.ts",
+        "packages/client-web/README.md"
+      ]
+    },
+    "e22a": {
+      "title": "The editor says when an item edit does not reach copies already made",
+      "brief": "docs/admin/worker/e22a.md",
+      "paths": [
+        "modules/inventory/src/copies.ts",
+        "modules/inventory/src/index.ts",
+        "modules/inventory/src/migrations.ts",
+        "modules/inventory/test/copies.test.ts",
+        "modules/inventory/README.md",
+        "packages/editor/src/items/ItemsTab.tsx",
+        "packages/editor/src/items/copies.ts",
+        "packages/editor/src/items/KeptCopies.tsx",
+        "packages/editor/src/TopPublish.tsx",
+        "packages/editor/src/PublishPanel.tsx",
+        "packages/editor/test/item-copies.test.ts",
+        "tests/e2e/items-editor.test.ts"
+      ]
+    },
+    "s1": {
+      "title": "Monster sheet fixes the partner found",
+      "brief": "docs/admin/worker/s1.md",
+      "paths": [
+        "tools/monsters/specs.ts",
+        "tools/monsters/recipe.ts",
+        "tools/monsters/README.md",
+        "tools/monsters/specs.test.ts",
+        "packages/client-web/public/assets/lpc-monsters/mouse.png",
+        "packages/client-web/public/assets/lpc-monsters/eagle.png",
+        "packages/client-web/public/assets/lpc-monsters/cat-white.png",
+        "packages/client-web/public/assets/lpc-monsters/cat-black.png",
+        "packages/client-web/public/assets/lpc-monsters/kichi-tuxedo.png",
+        "packages/client-web/public/assets/lpc-monsters/monsters.json",
+        "packages/client-web/public/assets/lpc-monsters/giant-rat.png",
+        "packages/client-web/public/assets/lpc-monsters/mushroom-walker.png",
+        "packages/client-web/public/assets/lpc-monsters/mushroom-walker-grey.png"
+      ]
+    },
+    "p34": {
+      "title": "Edit in Painter buttons, and the editor shows what Painter saved",
+      "brief": "docs/admin/worker/p34.md",
+      "paths": [
+        "packages/editor/src/painter.ts",
+        "packages/editor/src/App.tsx",
+        "packages/editor/src/assets/AssetsTab.tsx",
+        "packages/editor/src/assets/TilesetEditor.tsx",
+        "packages/editor/src/assets/ObjectSets.tsx",
+        "packages/editor/src/assets/AssetsPanel.tsx",
+        "packages/editor/src/map/MapEditor.tsx",
+        "packages/editor/src/items/ItemsTab.tsx",
+        "packages/editor/src/objects/ObjectCreator.tsx",
+        "packages/editor/src/ContentBrowser.tsx",
+        "packages/editor/src/styles.css",
+        "packages/editor/test/painter-button.test.ts",
+        "tests/e2e/edit-in-painter.test.ts",
+        "packages/editor/README.md",
+        "packages/painter/docs/kichicreator-integration.md"
+      ]
+    },
+    "b59k": {
+      "title": "Putting things on the touch skill bar: a picker with three bars and five buttons",
+      "brief": "docs/admin/worker/b59k.md",
+      "paths": [
+        "packages/client-web/src/ui/BarMenu.tsx",
+        "packages/client-web/src/game/bar-menu.ts",
+        "packages/client-web/src/ui/App.tsx",
+        "packages/client-web/src/ui/SkillsWindow.tsx",
+        "packages/client-web/src/game/player-windows.ts",
+        "packages/client-web/src/ui/InventoryWindows.tsx",
+        "packages/client-web/src/game/hud.ts",
+        "packages/client-web/src/game/touch.ts",
+        "packages/shared/src/settings-strings.ts",
+        "modules/skills/src/settings.ts",
+        "modules/skills/src/strings.ts",
+        "modules/skills/test/cast.test.ts",
+        "modules/skills/README.md",
+        "packages/client-web/test/bar-menu.test.ts",
+        "packages/client-web/test/touch.test.ts",
+        "packages/client-web/test/hud.test.ts",
+        "tests/e2e/bar-menu.test.ts",
+        "tests/e2e/hud-layout-sweep.test.ts",
+        "tests/e2e/phone-hud.test.ts",
+        "tests/e2e/skill-window.test.ts",
+        "tests/e2e/player-windows.test.ts",
+        "tests/e2e/m5.test.ts",
+        "docs/art/b5.9k-bar-menu-phone.png",
+        "docs/art/b5.9k-bar-menu-tablet.png",
+        "docs/art/b5.4e-skills-pc-card.png",
+        "docs/art/b5.4e-skills-phone-card.png",
+        "packages/client-web/README.md"
+      ]
+    },
+    "b59l": {
+      "title": "Buying and selling in shops on touch screens",
+      "brief": "docs/admin/worker/b59l.md",
+      "paths": [
+        "packages/client-web/src/ui/ShopWindow.tsx",
+        "packages/client-web/src/ui/ItemInfo.tsx",
+        "packages/client-web/src/ui/GameWindow.tsx",
+        "packages/client-web/src/game/shop-trade.ts",
+        "packages/client-web/test/shop-trade.test.ts",
+        "modules/shops/src/strings.ts",
+        "tests/e2e/shops.test.ts",
+        "tests/e2e/hud-layout-sweep.test.ts",
+        "packages/client-web/README.md"
+      ]
+    },
+    "b59j": {
+      "title": "The touch layout on tablets",
+      "brief": "docs/admin/worker/b59j.md",
+      "paths": [
+        "tests/e2e/hud-layout-sweep.test.ts",
+        "tests/e2e/tablet-skill-bar.test.ts",
+        "packages/shared/src/ui/layout.ts",
+        "packages/shared/test/layout.test.ts",
+        "packages/client-web/src/ui/layout.ts",
+        "packages/client-web/test/layout.test.ts",
+        "packages/client-web/src/ui/TouchControls.tsx",
+        "packages/client-web/src/game/touch.ts",
+        "packages/client-web/test/touch.test.ts",
+        "modules/opening/src/index.ts",
+        "modules/opening/test/opening.test.ts",
+        "modules/opening/README.md",
+        "packages/client-web/README.md"
+      ]
+    },
+    "s1b": {
+      "title": "The giant rat faces the way it walks",
+      "brief": "docs/admin/worker/s1b.md",
+      "paths": [
+        "tools/monsters/specs.ts",
+        "tools/monsters/specs.test.ts",
+        "packages/client-web/public/assets/lpc-monsters/giant-rat.png"
+      ]
+    },
+    "s1c": {
+      "title": "The other monster sheets face the way they walk",
+      "brief": "docs/admin/worker/s1c.md",
+      "paths": [
+        "tools/monsters/specs.ts",
+        "tools/monsters/specs.test.ts",
+        "tools/monsters/README.md",
+        "packages/client-web/public/assets/lpc-monsters/",
+        "docs/game/requests.md"
+      ]
+    },
+    "e21b": {
+      "title": "The editor's Sections toolbar fits a phone",
+      "brief": "docs/admin/worker/e21b.md",
+      "paths": [
+        "packages/editor/src/App.tsx",
+        "packages/editor/src/styles.css",
+        "packages/editor/src/toolbar.ts",
+        "packages/editor/test/toolbar.test.ts",
+        "packages/editor/README.md",
+        "tests/e2e/editor-layout.test.ts"
+      ]
+    },
+    "flakyws": {
+      "title": "The quest tracker test on a phone, and a HUD part that shows up under a window",
+      "brief": "docs/admin/worker/flakyws.md",
+      "paths": [
+        "packages/client-web/src/ui/window-arrange.ts",
+        "tests/e2e/window-sizes.test.ts",
+        "packages/client-web/README.md"
+      ]
+    },
+    "issue37": {
+      "title": "One rule for the \"this computer\" addresses, in the agent",
+      "brief": "docs/admin/worker/issue37.md",
+      "paths": [
+        "packages/agent/src/install.ts",
+        "packages/agent/test/addresses.test.ts",
+        "packages/agent/README.md",
+        "packages/server-app/src/page.ts",
+        "packages/server-app/test/addresses-browser.test.ts",
+        "packages/server-app/README.md"
+      ]
+    },
+    "b82a": {
+      "title": "Players of different sides can fight where a map allows it",
+      "brief": "docs/admin/worker/b82a.md",
+      "paths": [
+        "modules/pvp/package.json",
+        "modules/pvp/README.md",
+        "modules/pvp/src/index.ts",
+        "modules/pvp/src/content.ts",
+        "modules/pvp/src/settings.ts",
+        "modules/pvp/src/migrations.ts",
+        "modules/pvp/src/zones.ts",
+        "modules/pvp/test/zones.test.ts",
+        "modules/pvp/test/support.ts",
+        "modules/pvp/test/pvp.test.ts",
+        "modules.json",
+        "pnpm-lock.yaml"
+      ]
+    },
+    "b82b": {
+      "title": "A map's PvP rule is set in Map properties",
+      "brief": "docs/admin/worker/b82b.md",
+      "paths": [
+        "packages/editor/src/map/MapProperties.tsx",
+        "packages/editor/src/map/pvpZone.ts",
+        "packages/editor/src/map/mapTree.ts",
+        "packages/editor/src/styles.css",
+        "packages/editor/test/pvp-zone.test.ts",
+        "tests/e2e/map-pvp.test.ts",
+        "packages/editor/README.md",
+        "modules/pvp/README.md"
+      ]
+    },
+    "b77a": {
+      "title": "Players found and join guilds (the server, used from chat)",
+      "brief": "docs/admin/worker/b77a.md",
+      "paths": [
+        "modules/guilds/package.json",
+        "modules/guilds/README.md",
+        "modules/guilds/src/index.ts",
+        "modules/guilds/src/service.ts",
+        "modules/guilds/src/migrations.ts",
+        "modules/guilds/src/settings.ts",
+        "modules/guilds/src/strings.ts",
+        "modules/guilds/src/errors.ts",
+        "modules/guilds/src/messages.ts",
+        "modules/guilds/src/commands.ts",
+        "modules/guilds/src/client.ts",
+        "modules/guilds/test/support.ts",
+        "modules/guilds/test/guilds.test.ts",
+        "modules.json",
+        "pnpm-lock.yaml",
+        "tools/module-lint/design-graph.ts",
+        "docs/design/REVIEW.md",
+        "tests/integration/security-audit.test.ts",
+        "modules/security/README.md",
+        "tests/integration/privacy.test.ts",
+        "docs/legal/play-data-safety.md"
+      ]
+    },
+    "b77b": {
+      "title": "The guild window, the invite prompt and Guild invite in the player menu",
+      "brief": "docs/admin/worker/b77b.md",
+      "paths": [
+        "modules/guilds/src/client.ts",
+        "modules/guilds/src/strings.ts",
+        "modules/guilds/test/client.test.ts",
+        "modules/guilds/README.md",
+        "packages/client-web/package.json",
+        "pnpm-lock.yaml",
+        "packages/client-web/src/game/guild.ts",
+        "packages/client-web/src/ui/GuildWindow.tsx",
+        "packages/client-web/src/ui/App.tsx",
+        "packages/client-web/src/ui/MenuBar.tsx",
+        "packages/client-web/src/game/world.ts",
+        "packages/client-web/src/game/api.ts",
+        "packages/client-web/README.md",
+        "tests/e2e/guilds.test.ts",
+        "tests/e2e/hud-layout-sweep.test.ts"
+      ]
+    },
+    "p5a": {
+      "title": "One form for every kind of row, with OK, Apply and Cancel",
+      "brief": "docs/admin/worker/p5a.md",
+      "paths": [
+        "packages/editor/src/database/RecordForm.tsx",
+        "packages/editor/src/database/record.ts",
+        "packages/editor/src/crafting/CraftingTab.tsx",
+        "packages/editor/src/enhancement/EnhancementTab.tsx",
+        "packages/editor/src/styles.css",
+        "packages/editor/test/record-form.test.ts",
+        "tests/e2e/database-form.test.ts",
+        "tests/e2e/crafting-editor.test.ts",
+        "tests/e2e/enhancement-editor.test.ts",
+        "packages/editor/README.md"
+      ]
+    },
+    "p5b": {
+      "title": "One list for every kind of row, beside the form",
+      "brief": "docs/admin/worker/p5b.md",
+      "paths": [
+        "packages/editor/src/database/RecordList.tsx",
+        "packages/editor/src/database/records.ts",
+        "packages/editor/src/database/record.ts",
+        "packages/editor/src/database/RecordForm.tsx",
+        "packages/editor/src/crafting/CraftingTab.tsx",
+        "packages/editor/src/styles.css",
+        "packages/editor/test/record-list.test.ts",
+        "tests/e2e/database-list.test.ts",
+        "tests/e2e/crafting-editor.test.ts",
+        "packages/editor/README.md"
+      ]
+    },
+    "w0s1t": {
+      "title": "The Server tab's Go back with no list or no earlier version, tested in the browser (the accounts unit cases stay with the admin)",
+      "brief": "docs/admin/worker/w0s1t.md",
+      "paths": [
+        "tests/e2e/server-tab.test.ts",
+        "packages/website/src/pages/game.js",
+        "packages/website/hub.css"
+      ]
+    },
+    "b59j2": {
+      "title": "The HUD stats row never meets the gold, whatever the numbers",
+      "brief": "docs/partner-jobs.md (job 25)",
+      "paths": [
+        "packages/client-web/src/ui/layout.ts",
+        "packages/client-web/src/ui/Hud.tsx",
+        "packages/client-web/test/layout.test.ts",
+        "tests/e2e/hud-layout-sweep.test.ts",
+        "tests/e2e/tablet-skill-bar.test.ts",
+        "packages/client-web/README.md"
+      ]
+    },
+    "b511a": {
+      "title": "A dodge that resets every wait, and a \"next skill is free\" state (B5.11b part 1)",
+      "brief": "docs/admin/worker/b511a.md",
+      "paths": [
+        "modules/skills/src/index.ts",
+        "modules/skills/src/casting.ts",
+        "modules/skills/src/strings.ts",
+        "modules/skills/README.md",
+        "modules/skills/test/classkit2.test.ts",
+        "modules/status-effects/src/content.ts",
+        "modules/status-effects/src/statuses.ts",
+        "modules/status-effects/src/index.ts",
+        "modules/status-effects/README.md",
+        "modules/status-effects/test/status.test.ts"
+      ]
+    },
+    "drop1": {
+      "title": "A dropped item lies on the ground, or is thrown away as the game says (the cause found first)",
+      "brief": "docs/admin/worker/drop1.md",
+      "paths": [
+        "modules/inventory/src/settings.ts",
+        "modules/inventory/src/service.ts",
+        "modules/inventory/src/index.ts",
+        "modules/inventory/src/messages.ts",
+        "modules/inventory/src/client.ts",
+        "modules/inventory/src/errors.ts",
+        "modules/inventory/src/strings.ts",
+        "modules/inventory/README.md",
+        "modules/inventory/test/drop.test.ts",
+        "modules/inventory/test/support.ts",
+        "modules/items/src/content.ts",
+        "modules/items/src/migrations.ts",
+        "modules/items/README.md",
+        "modules/items/test/content.test.ts",
+        "modules/loot/src/service.ts",
+        "modules/loot/src/settings.ts",
+        "modules/loot/README.md",
+        "modules/loot/test/loot.test.ts",
+        "modules/loot/test/client.test.ts",
+        "packages/client-web/src/ui/InventoryWindows.tsx",
+        "packages/client-web/src/game/inventory.ts",
+        "packages/client-web/src/game/loot.ts",
+        "packages/client-web/src/ui/ItemInfo.tsx",
+        "packages/client-web/test/drop.test.ts",
+        "packages/client-web/test/item-tooltip.test.ts",
+        "packages/editor/src/items/ItemsTab.tsx",
+        "tests/e2e/items-editor.test.ts",
+        "tests/e2e/drop-items.test.ts",
+        "packages/client-web/README.md"
+      ]
+    },
+    "land1": {
+      "title": "The game is always drawn landscape: no turn-your-phone notice, the picture turned on a device held upright",
+      "brief": "docs/admin/worker/land1.md",
+      "paths": [
+        "packages/client-web/index.html",
+        "packages/client-web/src/main.tsx",
+        "packages/client-web/src/ui/turn.ts",
+        "packages/client-web/src/ui/App.tsx",
+        "modules/core-world/src/messages.ts",
+        "packages/client-web/src/ui/layout.ts",
+        "packages/client-web/src/ui/touch-layout.ts",
+        "packages/client-web/src/ui/TouchControls.tsx",
+        "packages/client-web/src/ui/window-drag.ts",
+        "packages/client-web/src/ui/window-arrange.ts",
+        "packages/client-web/src/ui/windows.ts",
+        "packages/client-web/src/ui/HoldTips.tsx",
+        "packages/client-web/src/ui/PlayerMenu.tsx",
+        "packages/client-web/src/ui/ChatBox.tsx",
+        "packages/client-web/src/ui/SkillsWindow.tsx",
+        "packages/client-web/src/ui/GameScreens.tsx",
+        "packages/client-web/src/ui/InstallOffer.tsx",
+        "packages/client-web/src/ui/focus.ts",
+        "packages/client-web/src/game/targeting.ts",
+        "packages/client-web/src/game/players.ts",
+        "packages/client-web/src/game/world.ts",
+        "packages/client-web/README.md",
+        "packages/client-web/test/turn.test.ts",
+        "tests/e2e/landscape.test.ts",
+        "tests/e2e/hud-layout-sweep.test.ts",
+        "tests/e2e/touch.test.ts",
+        "tests/e2e/rejoin.test.ts"
+      ]
+    },
+    "e20": {
+      "title": "Fonts uploaded in the editor and chosen for a theme (E20 part 1)",
+      "brief": "docs/admin/worker/e20.md",
+      "paths": [
+        "modules/editor/src/assets.ts",
+        "modules/editor/src/index.ts",
+        "modules/editor/src/transfer.ts",
+        "modules/editor/src/gamefiles.ts",
+        "modules/editor/README.md",
+        "modules/editor/test/fonts.test.ts",
+        "modules/themes/src/fonts.ts",
+        "modules/themes/src/content.ts",
+        "modules/themes/src/index.ts",
+        "modules/themes/src/service.ts",
+        "modules/themes/src/vars.ts",
+        "modules/themes/src/migrations.ts",
+        "modules/themes/src/client.ts",
+        "modules/themes/README.md",
+        "modules/themes/test/fonts.test.ts",
+        "packages/editor/src/themes/ThemesTab.tsx",
+        "packages/editor/src/themes/ThemePreview.tsx",
+        "packages/editor/src/themes/fonts.ts",
+        "packages/editor/src/themes/GameFonts.tsx",
+        "packages/editor/src/assets/AssetsPanel.tsx",
+        "packages/editor/src/styles.css",
+        "packages/client-web/src/game/theme.ts",
+        "packages/client-web/README.md",
+        "tests/e2e/ui-fonts.test.ts"
+      ]
+    },
+    "plan1": {
+      "title": "Briefs of the next blocks: B5.4f, B6.10b, E5, E7, E9 (the builder plans)",
+      "brief": "docs/admin/worker/plan1.md",
+      "paths": [
+        "docs/admin/worker/b54f.md",
+        "docs/admin/worker/b610b.md",
+        "docs/admin/worker/e5a.md",
+        "docs/admin/worker/e7a.md",
+        "docs/admin/worker/e9a.md",
+        "docs/admin/proposed/plan1.json"
+      ]
+    },
+    "plan2": {
+      "title": "Briefs of the next blocks: E6, B5.1d, E1, B5.9i (the builder plans)",
+      "brief": "docs/admin/worker/plan2.md",
+      "paths": [
+        "docs/admin/worker/e6a.md",
+        "docs/admin/worker/b51d.md",
+        "docs/admin/worker/e1a.md",
+        "docs/admin/worker/b59i.md",
+        "docs/admin/proposed/plan2.json"
+      ]
+    },
+    "gap1": {
+      "title": "Gap audit of combat and characters: what exists, what does nothing, what is missing (owner)",
+      "brief": "docs/admin/worker/gap1.md",
+      "paths": ["docs/admin/audit/gap1.md"]
+    },
+    "gap2": {
+      "title": "Gap audit of items and the economy: what exists, what does nothing, what is missing (owner)",
+      "brief": "docs/admin/worker/gap2.md",
+      "paths": ["docs/admin/audit/gap2.md"]
+    },
+    "gap3": {
+      "title": "Gap audit of NPCs, quests and the social side: what exists, what does nothing, what is missing (owner)",
+      "brief": "docs/admin/worker/gap3.md",
+      "paths": ["docs/admin/audit/gap3.md"]
+    },
+    "gap4": {
+      "title": "Gap audit of the world, the look and the editor tools: what exists, what does nothing, what is missing (owner)",
+      "brief": "docs/admin/worker/gap4.md",
+      "paths": ["docs/admin/audit/gap4.md"]
+    },
+    "w0t": {
+      "title": "The website theme picker: any premade theme, readable in light and dark (W0t, part 1)",
+      "brief": "docs/admin/worker/w0t.md",
+      "paths": [
+        "packages/website/src/themes.js",
+        "packages/website/src/theme-boot.js",
+        "packages/website/src/main.js",
+        "packages/website/index.html",
+        "packages/website/hub.css",
+        "packages/website/README.md",
+        "packages/website/test/themes.test.js",
+        "modules/themes/src/index.ts",
+        "modules/themes/README.md",
+        "modules/themes/test/themes.test.ts",
+        "tests/e2e/website-themes.test.ts"
+      ]
+    },
+    "rv-b59j2": {
+      "title": "Review and finish b59j2: The HUD stats row never meets the gold, whatever the numbers",
+      "brief": "docs/admin/worker/rv-b59j2.md",
+      "paths": [
+        "packages/client-web/src/ui/layout.ts",
+        "packages/client-web/src/ui/Hud.tsx",
+        "packages/client-web/test/layout.test.ts",
+        "tests/e2e/hud-layout-sweep.test.ts",
+        "tests/e2e/tablet-skill-bar.test.ts",
+        "packages/client-web/README.md"
+      ]
+    },
+    "rv-land1": {
+      "title": "Review and finish land1: The game is always drawn landscape: no turn-your-phone notice, the picture turned on a device held upright",
+      "brief": "docs/admin/worker/rv-land1.md",
+      "paths": [
+        "packages/client-web/index.html",
+        "packages/client-web/src/main.tsx",
+        "packages/client-web/src/ui/turn.ts",
+        "packages/client-web/src/ui/App.tsx",
+        "modules/core-world/src/messages.ts",
+        "packages/client-web/src/ui/layout.ts",
+        "packages/client-web/src/ui/touch-layout.ts",
+        "packages/client-web/src/ui/TouchControls.tsx",
+        "packages/client-web/src/ui/window-drag.ts",
+        "packages/client-web/src/ui/window-arrange.ts",
+        "packages/client-web/src/ui/windows.ts",
+        "packages/client-web/src/ui/HoldTips.tsx",
+        "packages/client-web/src/ui/PlayerMenu.tsx",
+        "packages/client-web/src/ui/ChatBox.tsx",
+        "packages/client-web/src/ui/SkillsWindow.tsx",
+        "packages/client-web/src/ui/GameScreens.tsx",
+        "packages/client-web/src/ui/InstallOffer.tsx",
+        "packages/client-web/src/ui/focus.ts",
+        "packages/client-web/src/game/targeting.ts",
+        "packages/client-web/src/game/players.ts",
+        "packages/client-web/src/game/world.ts",
+        "packages/client-web/README.md",
+        "packages/client-web/test/turn.test.ts",
+        "tests/e2e/landscape.test.ts",
+        "tests/e2e/hud-layout-sweep.test.ts",
+        "tests/e2e/touch.test.ts",
+        "tests/e2e/rejoin.test.ts"
+      ]
+    },
+    "rv-p5b": {
+      "title": "Review and finish p5b: One list for every kind of row, beside the form",
+      "brief": "docs/admin/worker/rv-p5b.md",
+      "paths": [
+        "packages/editor/src/database/RecordList.tsx",
+        "packages/editor/src/database/records.ts",
+        "packages/editor/src/database/record.ts",
+        "packages/editor/src/database/RecordForm.tsx",
+        "packages/editor/src/crafting/CraftingTab.tsx",
+        "packages/editor/src/styles.css",
+        "packages/editor/test/record-list.test.ts",
+        "tests/e2e/database-list.test.ts",
+        "tests/e2e/crafting-editor.test.ts",
+        "packages/editor/README.md"
+      ]
+    },
+    "rv-w0s1t": {
+      "title": "Review and finish w0s1t: The Server tab's Go back with no list or no earlier version, tested in the browser (the accounts unit cases stay with the admin)",
+      "brief": "docs/admin/worker/rv-w0s1t.md",
+      "paths": [
+        "tests/e2e/server-tab.test.ts",
+        "packages/website/src/pages/game.js",
+        "packages/website/hub.css"
+      ]
+    },
+    "rv-b59l": {
+      "title": "Review and finish b59l: Buying and selling in shops on touch screens",
+      "brief": "docs/admin/worker/rv-b59l.md",
+      "paths": [
+        "packages/client-web/src/ui/ShopWindow.tsx",
+        "packages/client-web/src/ui/ItemInfo.tsx",
+        "packages/client-web/src/ui/GameWindow.tsx",
+        "packages/client-web/src/game/shop-trade.ts",
+        "packages/client-web/test/shop-trade.test.ts",
+        "modules/shops/src/strings.ts",
+        "tests/e2e/shops.test.ts",
+        "tests/e2e/hud-layout-sweep.test.ts",
+        "packages/client-web/README.md"
+      ]
+    },
+    "rv-b77a": {
+      "title": "Review and finish b77a: Players found and join guilds (the server, used from chat)",
+      "brief": "docs/admin/worker/rv-b77a.md",
+      "paths": [
+        "modules/guilds/package.json",
+        "modules/guilds/README.md",
+        "modules/guilds/src/index.ts",
+        "modules/guilds/src/service.ts",
+        "modules/guilds/src/migrations.ts",
+        "modules/guilds/src/settings.ts",
+        "modules/guilds/src/strings.ts",
+        "modules/guilds/src/errors.ts",
+        "modules/guilds/src/messages.ts",
+        "modules/guilds/src/commands.ts",
+        "modules/guilds/src/client.ts",
+        "modules/guilds/test/support.ts",
+        "modules/guilds/test/guilds.test.ts",
+        "modules.json",
+        "pnpm-lock.yaml",
+        "tools/module-lint/design-graph.ts",
+        "docs/design/REVIEW.md",
+        "tests/integration/security-audit.test.ts",
+        "modules/security/README.md",
+        "tests/integration/privacy.test.ts",
+        "docs/legal/play-data-safety.md"
+      ]
+    },
+    "rv-b511a": {
+      "title": "Review and finish b511a: A dodge that resets every wait, and a \"next skill is free\" state (B5.11b part 1)",
+      "brief": "docs/admin/worker/rv-b511a.md",
+      "paths": [
+        "modules/skills/src/index.ts",
+        "modules/skills/src/casting.ts",
+        "modules/skills/src/strings.ts",
+        "modules/skills/README.md",
+        "modules/skills/test/classkit2.test.ts",
+        "modules/status-effects/src/content.ts",
+        "modules/status-effects/src/statuses.ts",
+        "modules/status-effects/src/index.ts",
+        "modules/status-effects/README.md",
+        "modules/status-effects/test/status.test.ts"
+      ]
+    },
+    "rv-b82a": {
+      "title": "Review and finish b82a: Players of different sides can fight where a map allows it",
+      "brief": "docs/admin/worker/rv-b82a.md",
+      "paths": [
+        "modules/pvp/package.json",
+        "modules/pvp/README.md",
+        "modules/pvp/src/index.ts",
+        "modules/pvp/src/content.ts",
+        "modules/pvp/src/settings.ts",
+        "modules/pvp/src/migrations.ts",
+        "modules/pvp/src/zones.ts",
+        "modules/pvp/test/zones.test.ts",
+        "modules/pvp/test/support.ts",
+        "modules/pvp/test/pvp.test.ts",
+        "modules.json",
+        "pnpm-lock.yaml"
+      ]
+    },
+    "kacc": {
+      "title": "KACC One Kichi account for the hub and every hosted game (accounts and security: strongest review)",
+      "brief": "docs/admin/worker/kacc.md",
+      "paths": [
+        "packages/core/src/",
+        "packages/core/test/",
+        "packages/core/README.md",
+        "modules/accounts/",
+        "packages/auth-kit/",
+        "packages/website/",
+        "packages/client-web/src/",
+        "packages/client-web/test/",
+        "packages/client-core/src/",
+        "packages/editor/src/",
+        "packages/editor/test/",
+        "packages/server-app/src/",
+        "packages/server-app/test/",
+        "packages/agent/src/",
+        "packages/agent/test/",
+        "packages/sdk/src/",
+        "modules/characters/",
+        "tests/e2e/",
+        "tests/integration/",
+        "tests/support/",
+        "vitest.config.ts",
+        "docs/legal/play-data-safety.md",
+        "docs/design/hub-plans.md",
+        "docs/design/accounts.md",
+        "packages/painter/"
+      ]
+    },
+    "rv-kacc": {
+      "title": "Security review and finish kacc: one Kichi account (ships at 6 am PST)",
+      "brief": "docs/admin/worker/rv-kacc.md",
+      "paths": [
+        "packages/core/src/",
+        "packages/core/test/",
+        "packages/core/README.md",
+        "modules/accounts/",
+        "packages/auth-kit/",
+        "packages/website/",
+        "packages/client-web/src/",
+        "packages/client-web/test/",
+        "packages/client-core/src/",
+        "packages/editor/src/",
+        "packages/editor/test/",
+        "packages/server-app/src/",
+        "packages/server-app/test/",
+        "packages/agent/src/",
+        "packages/agent/test/",
+        "packages/sdk/src/",
+        "modules/characters/",
+        "tests/e2e/",
+        "tests/integration/",
+        "tests/support/",
+        "vitest.config.ts",
+        "docs/legal/play-data-safety.md",
+        "docs/design/hub-plans.md",
+        "docs/design/accounts.md",
+        "packages/painter/"
+      ]
+    },
+    "b59t": {
+      "title": "B59t Touch controls readable in the light theme; no big target panel (owner, 14 November)",
+      "brief": "docs/admin/worker/b59t.md",
+      "paths": [
+        "packages/client-web/",
+        "packages/shared/src/ui/",
+        "packages/editor/src/",
+        "modules/",
+        "tests/e2e/",
+        "tests/support/"
+      ]
+    },
+    "gsite": {
+      "title": "gsite A game's website is the game's own site, never a copy of the hub",
+      "brief": "docs/admin/worker/gsite.md",
+      "paths": [
+        "packages/website/",
+        "packages/core/src/net/website.ts",
+        "packages/core/src/net/website-hosted.ts",
+        "packages/core/src/net/website-accounts.ts",
+        "packages/core/test/",
+        "tests/e2e/",
+        "tests/support/",
+        "docs/website.md",
+        "packages/website/README.md",
+        "modules/",
+        "packages/core/src/net/",
+        "packages/editor/src/"
+      ]
+    },
+    "h4f": {
+      "title": "h4f Games come back after an engine update; Launch, Stop, Restart on the hub; the rules walked end to end",
+      "brief": "docs/admin/worker/h4f.md",
+      "paths": [
+        "packages/agent/",
+        "packages/core/src/net/",
+        "packages/core/src/server.ts",
+        "packages/core/src/config.ts",
+        "packages/core/test/",
+        "packages/server-app/",
+        "packages/website/src/",
+        "packages/website/test/",
+        "tests/e2e/",
+        "tests/support/",
+        "tests/integration/",
+        "docs/server-app.md",
+        "docs/vps.md"
+      ]
+    }
+  }
+}

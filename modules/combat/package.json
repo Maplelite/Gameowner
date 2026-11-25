@@ -1,0 +1,27 @@
+{
+  "name": "@mmorpg/module-combat",
+  "version": "0.1.0",
+  "private": true,
+  "description": "combat: hit detection with lag compensation, weapon types and damage formulas, crits, accuracy, elements, block, damage taken rules (reduction, reflect, lifesteal, mana shield), attack speed, hit reactions (knockback, flinch, the blink), HP, death, threat and the in-combat condition (design 2.10, 9.4, 9.5, 9.9).",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./client": "./src/client.ts"
+  },
+  "mmorpg": {
+    "entry": "./src/index.ts"
+  },
+  "dependencies": {
+    "@mmorpg/module-characters": "workspace:*",
+    "@mmorpg/module-classes": "workspace:*",
+    "@mmorpg/module-core-world": "workspace:*",
+    "@mmorpg/module-movement": "workspace:*",
+    "@mmorpg/sdk": "workspace:*"
+  },
+  "devDependencies": {
+    "@mmorpg/client-core": "workspace:*",
+    "@mmorpg/module-accounts": "workspace:*",
+    "@mmorpg/module-p2d": "workspace:*",
+    "@mmorpg/module-sessions": "workspace:*"
+  }
+}

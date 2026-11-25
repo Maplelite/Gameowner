@@ -1,0 +1,142 @@
+# The website's own release (owner, 16 November: the website and the game update apart).
+# Builds packages/site into kichicreator-site.zip with its checksum file and publishes it
+# as site-YYYY.MM.DD, here and in the public releases repository. It is never marked the
+# latest release, so the installer's address (releases/latest/download/install.sh) keeps
+# giving the newest server release. Each install's Admin page, Website, Website version,
+# lists these and puts one in place without touching the game.
+name: KichiCreator Website build
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Website release name, for example site-2026.11.17'
+        required: true
+      notes:
+        description: 'A line or two for the release notes (optional)'
+        required: false
+
+permissions:
+  contents: read
+
+env:
+  RELEASES_REPO: maplelite/kichicreator-releases
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Check the release name
+        env:
+          NAME: ${{ inputs.version }}
+        run: |
+          if ! printf '%s' "$NAME" | grep -Eqx 'site-[A-Za-z0-9._-]+'; then
+            echo "The website release name must look like site-2026.11.17 (letters, digits, . _ -)."
+            exit 1
+          fi
+          echo "TAG=$NAME" >> "$GITHUB_ENV"
+      - run: pnpm install --frozen-lockfile
+      - name: Build the website zip
+        run: node tools/site/build.mjs --version "$TAG"
+      - name: Write the release notes
+        env:
+          NOTES: ${{ inputs.notes }}
+        run: |
+          {
+            printf 'KichiCreator website %s, built from %s.\n\n' "$TAG" "$GITHUB_SHA"
+            printf '%s\n' "${NOTES:-The website only: the game is not touched.}"
+          } > dist/site/release-notes.md
+          printf '%s' "$TAG" > dist/site/TAG
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site-release
+          path: dist/site
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: releases
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: site-release
+          path: release-files
+      - name: Check the files and the name
+        run: |
+          cd release-files
+          TAG=$(cat TAG)
+          printf '%s' "$TAG" | grep -Eqx 'site-[A-Za-z0-9._-]+' || { echo "Bad release name."; exit 1; }
+          sha256sum -c SHA256SUMS.txt
+          echo "TAG=$TAG" >> "$GITHUB_ENV"
+      # Signed releases (H5f): the checksum file is signed with the owner's Ed25519 key, the
+      # RELEASE_SIGNING_KEY secret of this environment (a PEM private key, made by the owner;
+      # its public half is packages/agent/src/release-key.ts and tools/vps/install.sh). With no
+      # key set, the release goes out unsigned, as before.
+      - name: Sign the checksum file
+        env:
+          SIGNING_KEY: ${{ secrets.RELEASE_SIGNING_KEY }}
+        run: |
+          cd release-files
+          if [ -z "$SIGNING_KEY" ]; then
+            echo "RELEASE_SIGNING_KEY is not set: the release is not signed."
+            exit 0
+          fi
+          umask 077
+          printf '%s\n' "$SIGNING_KEY" > "$RUNNER_TEMP/release.pem"
+          openssl pkeyutl -sign -inkey "$RUNNER_TEMP/release.pem" -rawin -in SHA256SUMS.txt \
+            | base64 -w0 > SHA256SUMS.txt.sig
+          rm -f "$RUNNER_TEMP/release.pem"
+          echo "Signed SHA256SUMS.txt."
+      - name: Publish the release here
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd release-files
+          FILES=(kichicreator-site.zip SHA256SUMS.txt)
+          if [ -f SHA256SUMS.txt.sig ]; then FILES+=(SHA256SUMS.txt.sig); fi
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" "${FILES[@]}" --repo "$GITHUB_REPOSITORY" --clobber
+            gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --notes-file release-notes.md --latest=false
+          else
+            gh release create "$TAG" "${FILES[@]}" \
+              --repo "$GITHUB_REPOSITORY" \
+              --target "$GITHUB_SHA" \
+              --title "KichiCreator Website $TAG" \
+              --notes-file release-notes.md \
+              --latest=false
+          fi
+      - name: Publish the same release to the public releases repository
+        env:
+          GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "RELEASES_TOKEN is not set: the release is on this repository only."
+            exit 0
+          fi
+          cd release-files
+          FILES=(kichicreator-site.zip SHA256SUMS.txt)
+          if [ -f SHA256SUMS.txt.sig ]; then FILES+=(SHA256SUMS.txt.sig); fi
+          if gh release view "$TAG" --repo "$RELEASES_REPO" >/dev/null 2>&1; then
+            gh release upload "$TAG" "${FILES[@]}" --repo "$RELEASES_REPO" --clobber
+            gh release edit "$TAG" --repo "$RELEASES_REPO" --notes-file release-notes.md --latest=false
+          else
+            gh release create "$TAG" "${FILES[@]}" \
+              --repo "$RELEASES_REPO" \
+              --title "KichiCreator Website $TAG" \
+              --notes-file release-notes.md \
+              --latest=false
+          fi

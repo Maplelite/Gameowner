@@ -1,0 +1,33 @@
+{
+  "name": "@mmorpg/module-friends",
+  "version": "0.1.0",
+  "private": true,
+  "description": "friends: friend requests, groups and notes, the block list as a guard other modules ask, online state and map shown to friends only, and the capacity with its expansion (design 2.14.3).",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./client": "./src/client.ts"
+  },
+  "mmorpg": {
+    "entry": "./src/index.ts"
+  },
+  "dependencies": {
+    "@mmorpg/module-characters": "workspace:*",
+    "@mmorpg/module-chat": "workspace:*",
+    "@mmorpg/module-core-world": "workspace:*",
+    "@mmorpg/module-players": "workspace:*",
+    "@mmorpg/sdk": "workspace:*"
+  },
+  "devDependencies": {
+    "@mmorpg/client-core": "workspace:*",
+    "@mmorpg/module-accounts": "workspace:*",
+    "@mmorpg/module-factions": "workspace:*",
+    "@mmorpg/module-mail": "workspace:*",
+    "@mmorpg/module-inventory": "workspace:*",
+    "@mmorpg/module-items": "workspace:*",
+    "@mmorpg/module-classes": "workspace:*",
+    "@mmorpg/module-movement": "workspace:*",
+    "@mmorpg/module-parties": "workspace:*",
+    "@mmorpg/module-sessions": "workspace:*"
+  }
+}

@@ -1,0 +1,886 @@
+{
+  "name": "demo-objects",
+  "width": 1024,
+  "objects": {
+    "oak": {
+      "label": "Oak",
+      "kind": "tree",
+      "pack": "lpc-trees",
+      "file": "trees-green.png",
+      "x": 491,
+      "y": 515,
+      "w": 170,
+      "h": 189
+    },
+    "leafy-tree": {
+      "label": "Leafy tree",
+      "kind": "tree",
+      "pack": "lpc-trees",
+      "file": "trees-green.png",
+      "x": 161,
+      "y": 530,
+      "w": 127,
+      "h": 165
+    },
+    "round-tree": {
+      "label": "Round tree",
+      "kind": "tree",
+      "pack": "lpc-trees",
+      "file": "trees-green.png",
+      "x": 128,
+      "y": 104,
+      "w": 95,
+      "h": 118
+    },
+    "broadleaf": {
+      "label": "Broadleaf tree",
+      "kind": "tree",
+      "pack": "lpc-trees",
+      "file": "trees-green.png",
+      "x": 164,
+      "y": 224,
+      "w": 89,
+      "h": 128
+    },
+    "tall-tree": {
+      "label": "Tall tree",
+      "kind": "tree",
+      "pack": "lpc-trees",
+      "file": "trees-green.png",
+      "x": 129,
+      "y": 352,
+      "w": 94,
+      "h": 137
+    },
+    "bush-round": {
+      "label": "Round bush",
+      "kind": "bush",
+      "pack": "lpc-trees",
+      "file": "trees-green.png",
+      "x": 131,
+      "y": 2,
+      "w": 55,
+      "h": 58
+    },
+    "bush-small": {
+      "label": "Small bush",
+      "kind": "bush",
+      "pack": "lpc-trees",
+      "file": "trees-green.png",
+      "x": 200,
+      "y": 7,
+      "w": 48,
+      "h": 54
+    },
+    "shrub": {
+      "label": "Shrub",
+      "kind": "bush",
+      "pack": "lpc-trees",
+      "file": "trees-green.png",
+      "x": 224,
+      "y": 368,
+      "w": 94,
+      "h": 80
+    },
+    "fir": {
+      "label": "Fir",
+      "kind": "tree",
+      "pack": "lpc-conifers",
+      "file": "conifers.png",
+      "x": 391,
+      "y": 1,
+      "w": 82,
+      "h": 158
+    },
+    "spruce": {
+      "label": "Spruce",
+      "kind": "tree",
+      "pack": "lpc-conifers",
+      "file": "conifers.png",
+      "x": 487,
+      "y": 2,
+      "w": 74,
+      "h": 158
+    },
+    "fir-small": {
+      "label": "Small fir",
+      "kind": "tree",
+      "pack": "lpc-conifers",
+      "file": "conifers.png",
+      "x": 162,
+      "y": 96,
+      "w": 60,
+      "h": 95
+    },
+    "fir-huge": {
+      "label": "Great fir",
+      "kind": "tree",
+      "pack": "lpc-conifers",
+      "file": "conifers.png",
+      "x": 641,
+      "y": 2,
+      "w": 127,
+      "h": 215
+    },
+    "fir-young": {
+      "label": "Young fir",
+      "kind": "tree",
+      "pack": "lpc-conifers",
+      "file": "conifers.png",
+      "x": 590,
+      "y": 101,
+      "w": 38,
+      "h": 80
+    },
+    "fruit-tree": {
+      "label": "Round fruit tree",
+      "kind": "tree",
+      "pack": "lpc-fruit-trees",
+      "file": "fruit-trees.png",
+      "x": 4,
+      "y": 6,
+      "w": 83,
+      "h": 122
+    },
+    "fruit-tree-tall": {
+      "label": "Tall fruit tree",
+      "kind": "tree",
+      "pack": "lpc-fruit-trees",
+      "file": "fruit-trees.png",
+      "x": 399,
+      "y": 18,
+      "w": 66,
+      "h": 109
+    },
+    "purple-tree": {
+      "label": "Purple-leaved tree",
+      "kind": "tree",
+      "pack": "lpc-fruit-trees",
+      "file": "fruit-trees.png",
+      "x": 686,
+      "y": 27,
+      "w": 65,
+      "h": 100
+    },
+    "blossom-tree": {
+      "label": "Blossom tree",
+      "kind": "tree",
+      "pack": "lpc-fruit-trees",
+      "file": "fruit-trees.png",
+      "x": 302,
+      "y": 548,
+      "w": 59,
+      "h": 92
+    },
+    "bare-tree": {
+      "label": "Bare tree",
+      "kind": "tree",
+      "pack": "lpc-fruit-trees",
+      "file": "fruit-trees.png",
+      "x": 11,
+      "y": 934,
+      "w": 71,
+      "h": 85
+    },
+    "rock-flat": {
+      "label": "Flat rock",
+      "kind": "rock",
+      "pack": "lpc-rocks",
+      "file": "rocks.png",
+      "x": 0,
+      "y": 267,
+      "w": 62,
+      "h": 46
+    },
+    "boulder": {
+      "label": "Boulder",
+      "kind": "rock",
+      "pack": "lpc-rocks",
+      "file": "rocks.png",
+      "x": 67,
+      "y": 326,
+      "w": 56,
+      "h": 56
+    },
+    "standing-stone": {
+      "label": "Standing stone",
+      "kind": "rock",
+      "pack": "lpc-rocks",
+      "file": "rocks.png",
+      "x": 128,
+      "y": 264,
+      "w": 32,
+      "h": 49
+    },
+    "rock-pile": {
+      "label": "Rock pile",
+      "kind": "rock",
+      "pack": "lpc-rocks",
+      "file": "rocks.png",
+      "x": 3,
+      "y": 329,
+      "w": 56,
+      "h": 53
+    },
+    "dolmen": {
+      "label": "Dolmen",
+      "kind": "rock",
+      "pack": "lpc-rocks",
+      "file": "rocks.png",
+      "x": 387,
+      "y": 257,
+      "w": 123,
+      "h": 94
+    },
+    "headstone": {
+      "label": "Headstone",
+      "kind": "prop",
+      "pack": "lpc-grave-markers-rework",
+      "file": "PNG/32x32/grave_markers.png",
+      "x": 64,
+      "y": 0,
+      "w": 32,
+      "h": 32
+    },
+    "headstone-dark": {
+      "label": "Dark headstone",
+      "kind": "prop",
+      "pack": "lpc-grave-markers-rework",
+      "file": "PNG/32x32/grave_markers.png",
+      "x": 96,
+      "y": 0,
+      "w": 32,
+      "h": 32
+    },
+    "stone-cross": {
+      "label": "Stone cross",
+      "kind": "prop",
+      "pack": "lpc-grave-markers-rework",
+      "file": "PNG/32x32/grave_markers.png",
+      "x": 128,
+      "y": 0,
+      "w": 32,
+      "h": 32
+    },
+    "wooden-cross": {
+      "label": "Wooden cross",
+      "kind": "prop",
+      "pack": "lpc-grave-markers-rework",
+      "file": "PNG/32x32/grave_markers.png",
+      "x": 160,
+      "y": 0,
+      "w": 32,
+      "h": 32
+    },
+    "lamp-post": {
+      "label": "Lamp post",
+      "kind": "prop",
+      "pack": "lpc-lamp-posts-rework",
+      "file": "PNG/32x32/lamp-1-post-1/lamp-1-post-1-tall-single.png",
+      "x": 0,
+      "y": 0,
+      "w": 32,
+      "h": 96,
+      "glow": {
+        "x": 8,
+        "y": 4,
+        "w": 16,
+        "h": 18,
+        "strength": 1.5
+      },
+      "light": {
+        "radius": 80,
+        "color": "#ffd8b0",
+        "intensity": 1
+      }
+    },
+    "lamp-post-twin": {
+      "label": "Twin lamp post",
+      "kind": "prop",
+      "pack": "lpc-lamp-posts-rework",
+      "file": "PNG/32x32/lamp-2-post-1/lamp-2-post-1-tall-twin-T.png",
+      "x": 0,
+      "y": 0,
+      "w": 32,
+      "h": 96,
+      "glow": {
+        "x": 2,
+        "y": 4,
+        "w": 28,
+        "h": 20,
+        "strength": 1.5
+      },
+      "light": {
+        "radius": 96,
+        "color": "#ffd8b0",
+        "intensity": 1
+      },
+      "shaft": {
+        "length": 3,
+        "width": 20,
+        "intensity": 0.25
+      }
+    },
+    "flower-stall": {
+      "label": "Flower stall",
+      "kind": "prop",
+      "pack": "lpc-bazaar-rework",
+      "file": "PNG/32x32/bazaar_table-ns-red.png",
+      "x": 0,
+      "y": 0,
+      "w": 64,
+      "h": 64
+    },
+    "potion-stall": {
+      "label": "Potion stall",
+      "kind": "prop",
+      "pack": "lpc-bazaar-rework",
+      "file": "PNG/32x32/bazaar_table-ew-red.png",
+      "x": 8,
+      "y": 0,
+      "w": 48,
+      "h": 96
+    },
+    "bridge": {
+      "label": "Plank bridge",
+      "kind": "bridge",
+      "pack": "lpc-base-assets",
+      "file": "tiles/bridges.png",
+      "x": 0,
+      "y": 80,
+      "w": 64,
+      "h": 64,
+      "flat": true
+    },
+    "cypress-planter": {
+      "label": "Cypress in a planter",
+      "kind": "tree",
+      "pack": "lpc-victorian-decorations",
+      "file": "victorian-garden.png",
+      "x": 35,
+      "y": 320,
+      "w": 24,
+      "h": 64
+    },
+    "topiary-planter": {
+      "label": "Topiary tree in a planter",
+      "kind": "tree",
+      "pack": "lpc-victorian-decorations",
+      "file": "victorian-garden.png",
+      "x": 64,
+      "y": 322,
+      "w": 32,
+      "h": 62
+    },
+    "round-planter": {
+      "label": "Round bush in a planter",
+      "kind": "bush",
+      "pack": "lpc-victorian-decorations",
+      "file": "victorian-garden.png",
+      "x": 98,
+      "y": 331,
+      "w": 28,
+      "h": 53
+    },
+    "red-flower-pot": {
+      "label": "Red flowers in a pot",
+      "kind": "prop",
+      "pack": "lpc-victorian-decorations",
+      "file": "victorian-garden.png",
+      "x": 163,
+      "y": 348,
+      "w": 26,
+      "h": 36
+    },
+    "blue-flower-pot": {
+      "label": "Blue flowers in a pot",
+      "kind": "prop",
+      "pack": "lpc-victorian-decorations",
+      "file": "victorian-garden.png",
+      "x": 195,
+      "y": 348,
+      "w": 26,
+      "h": 36
+    },
+    "rose-planter": {
+      "label": "Roses and sunflowers",
+      "kind": "prop",
+      "pack": "lpc-victorian-decorations",
+      "file": "victorian-garden.png",
+      "x": 224,
+      "y": 335,
+      "w": 64,
+      "h": 49
+    },
+    "hedge-pot": {
+      "label": "Hedge in a pot",
+      "kind": "bush",
+      "pack": "lpc-victorian-decorations",
+      "file": "victorian-garden.png",
+      "x": 288,
+      "y": 336,
+      "w": 32,
+      "h": 48
+    },
+    "tall-hedge": {
+      "label": "Tall hedge",
+      "kind": "bush",
+      "pack": "lpc-victorian-decorations",
+      "file": "victorian-garden.png",
+      "x": 398,
+      "y": 457,
+      "w": 37,
+      "h": 75
+    },
+    "tall-hedge-flowers": {
+      "label": "Tall flowering hedge",
+      "kind": "bush",
+      "pack": "lpc-victorian-decorations",
+      "file": "victorian-garden.png",
+      "x": 462,
+      "y": 457,
+      "w": 37,
+      "h": 75
+    },
+    "hedge-bed": {
+      "label": "Hedge bed",
+      "kind": "bush",
+      "pack": "lpc-victorian-decorations",
+      "file": "victorian-garden.png",
+      "x": 229,
+      "y": 455,
+      "w": 86,
+      "h": 45
+    },
+    "flower-hedge-bed": {
+      "label": "Flowering hedge bed",
+      "kind": "bush",
+      "pack": "lpc-victorian-decorations",
+      "file": "victorian-garden.png",
+      "x": 64,
+      "y": 409,
+      "w": 96,
+      "h": 39
+    },
+    "round-flower-bed": {
+      "label": "Round flower bed",
+      "kind": "prop",
+      "pack": "lpc-victorian-decorations",
+      "file": "victorian-garden.png",
+      "x": 168,
+      "y": 455,
+      "w": 51,
+      "h": 46
+    },
+    "twin-hedge-bed": {
+      "label": "Twin hedge bed",
+      "kind": "bush",
+      "pack": "lpc-victorian-decorations",
+      "file": "victorian-garden.png",
+      "x": 229,
+      "y": 518,
+      "w": 86,
+      "h": 46
+    },
+    "tulips-red": {
+      "label": "Red tulips",
+      "kind": "prop",
+      "pack": "lpc-victorian-decorations",
+      "file": "victorian-garden.png",
+      "x": 334,
+      "y": 745,
+      "w": 69,
+      "h": 32
+    },
+    "flowers-roses": {
+      "label": "Roses",
+      "kind": "prop",
+      "pack": "lpc-victorian-decorations",
+      "file": "victorian-garden.png",
+      "x": 331,
+      "y": 684,
+      "w": 73,
+      "h": 32
+    },
+    "flowers-yellow": {
+      "label": "Yellow flowers",
+      "kind": "prop",
+      "pack": "lpc-victorian-decorations",
+      "file": "victorian-garden.png",
+      "x": 237,
+      "y": 812,
+      "w": 73,
+      "h": 28
+    },
+    "flowers-purple": {
+      "label": "Purple flowers",
+      "kind": "prop",
+      "pack": "lpc-victorian-decorations",
+      "file": "victorian-garden.png",
+      "x": 236,
+      "y": 682,
+      "w": 71,
+      "h": 31
+    },
+    "flowers-blue": {
+      "label": "Blue flowers",
+      "kind": "prop",
+      "pack": "lpc-victorian-decorations",
+      "file": "victorian-garden.png",
+      "x": 429,
+      "y": 684,
+      "w": 73,
+      "h": 28
+    },
+    "flowers-orange": {
+      "label": "Orange flowers",
+      "kind": "prop",
+      "pack": "lpc-victorian-decorations",
+      "file": "victorian-garden.png",
+      "x": 334,
+      "y": 809,
+      "w": 69,
+      "h": 32
+    },
+    "garden-fountain": {
+      "label": "Garden fountain",
+      "kind": "prop",
+      "pack": "lpc-victorian-decorations",
+      "file": "victorian-garden.png",
+      "x": 219,
+      "y": 1504,
+      "w": 42,
+      "h": 52
+    },
+    "tall-fountain": {
+      "label": "Tall fountain",
+      "kind": "prop",
+      "pack": "lpc-victorian-decorations",
+      "file": "victorian-garden.png",
+      "x": 123,
+      "y": 1480,
+      "w": 42,
+      "h": 76
+    },
+    "garden-bench": {
+      "label": "Garden bench",
+      "kind": "prop",
+      "pack": "lpc-victorian-decorations",
+      "file": "victorian-garden.png",
+      "x": 32,
+      "y": 1056,
+      "w": 31,
+      "h": 32
+    },
+    "gazebo": {
+      "label": "Gazebo",
+      "kind": "prop",
+      "pack": "lpc-victorian-decorations",
+      "file": "victorian-garden.png",
+      "x": 323,
+      "y": 0,
+      "w": 90,
+      "h": 125
+    },
+    "statue": {
+      "label": "Statue",
+      "kind": "prop",
+      "pack": "lpc-medieval-village-decorations",
+      "file": "decorations-medieval.png",
+      "x": 0,
+      "y": 288,
+      "w": 32,
+      "h": 64
+    },
+    "bookcase": {
+      "label": "Bookcase",
+      "kind": "furniture",
+      "pack": "lpc-base-assets",
+      "file": "tiles/cabinets.png",
+      "x": 32,
+      "y": 5,
+      "w": 32,
+      "h": 69
+    },
+    "cupboard": {
+      "label": "Cupboard",
+      "kind": "furniture",
+      "pack": "lpc-base-assets",
+      "file": "tiles/cabinets.png",
+      "x": 32,
+      "y": 101,
+      "w": 32,
+      "h": 69
+    },
+    "table": {
+      "label": "Table",
+      "kind": "furniture",
+      "pack": "lpc-base-assets",
+      "file": "tiles/cabinets.png",
+      "x": 96,
+      "y": 260,
+      "w": 64,
+      "h": 54
+    },
+    "leaf-green-1": {
+      "label": "Green leaf",
+      "kind": "leaf",
+      "pack": "lpc-submissions-merged",
+      "file": "animations/lpc leaf recolors.png",
+      "x": 3,
+      "y": 5,
+      "w": 11,
+      "h": 7
+    },
+    "leaf-green-2": {
+      "label": "Green leaf",
+      "kind": "leaf",
+      "pack": "lpc-submissions-merged",
+      "file": "animations/lpc leaf recolors.png",
+      "x": 20,
+      "y": 9,
+      "w": 12,
+      "h": 7
+    },
+    "leaf-green-3": {
+      "label": "Green leaf",
+      "kind": "leaf",
+      "pack": "lpc-submissions-merged",
+      "file": "animations/lpc leaf recolors.png",
+      "x": 8,
+      "y": 17,
+      "w": 8,
+      "h": 13
+    },
+    "leaf-green-4": {
+      "label": "Green leaf",
+      "kind": "leaf",
+      "pack": "lpc-submissions-merged",
+      "file": "animations/lpc leaf recolors.png",
+      "x": 67,
+      "y": 17,
+      "w": 8,
+      "h": 12
+    },
+    "leaf-orange-1": {
+      "label": "Orange leaf",
+      "kind": "leaf",
+      "pack": "lpc-submissions-merged",
+      "file": "animations/lpc leaf recolors.png",
+      "x": 3,
+      "y": 37,
+      "w": 11,
+      "h": 7
+    },
+    "leaf-orange-2": {
+      "label": "Orange leaf",
+      "kind": "leaf",
+      "pack": "lpc-submissions-merged",
+      "file": "animations/lpc leaf recolors.png",
+      "x": 20,
+      "y": 41,
+      "w": 12,
+      "h": 7
+    },
+    "leaf-orange-3": {
+      "label": "Orange leaf",
+      "kind": "leaf",
+      "pack": "lpc-submissions-merged",
+      "file": "animations/lpc leaf recolors.png",
+      "x": 8,
+      "y": 49,
+      "w": 8,
+      "h": 13
+    },
+    "leaf-orange-4": {
+      "label": "Orange leaf",
+      "kind": "leaf",
+      "pack": "lpc-submissions-merged",
+      "file": "animations/lpc leaf recolors.png",
+      "x": 67,
+      "y": 49,
+      "w": 8,
+      "h": 12
+    },
+    "leaf-red-1": {
+      "label": "Red leaf",
+      "kind": "leaf",
+      "pack": "lpc-submissions-merged",
+      "file": "animations/lpc leaf recolors.png",
+      "x": 3,
+      "y": 69,
+      "w": 11,
+      "h": 7
+    },
+    "leaf-red-2": {
+      "label": "Red leaf",
+      "kind": "leaf",
+      "pack": "lpc-submissions-merged",
+      "file": "animations/lpc leaf recolors.png",
+      "x": 20,
+      "y": 73,
+      "w": 12,
+      "h": 7
+    },
+    "leaf-red-3": {
+      "label": "Red leaf",
+      "kind": "leaf",
+      "pack": "lpc-submissions-merged",
+      "file": "animations/lpc leaf recolors.png",
+      "x": 8,
+      "y": 81,
+      "w": 8,
+      "h": 13
+    },
+    "leaf-red-4": {
+      "label": "Red leaf",
+      "kind": "leaf",
+      "pack": "lpc-submissions-merged",
+      "file": "animations/lpc leaf recolors.png",
+      "x": 67,
+      "y": 81,
+      "w": 8,
+      "h": 12
+    },
+    "leaf-brown-1": {
+      "label": "Brown leaf",
+      "kind": "leaf",
+      "pack": "lpc-submissions-merged",
+      "file": "animations/lpc leaf recolors.png",
+      "x": 3,
+      "y": 101,
+      "w": 11,
+      "h": 7
+    },
+    "leaf-brown-2": {
+      "label": "Brown leaf",
+      "kind": "leaf",
+      "pack": "lpc-submissions-merged",
+      "file": "animations/lpc leaf recolors.png",
+      "x": 20,
+      "y": 105,
+      "w": 12,
+      "h": 7
+    },
+    "leaf-brown-3": {
+      "label": "Brown leaf",
+      "kind": "leaf",
+      "pack": "lpc-submissions-merged",
+      "file": "animations/lpc leaf recolors.png",
+      "x": 8,
+      "y": 113,
+      "w": 8,
+      "h": 13
+    },
+    "leaf-brown-4": {
+      "label": "Brown leaf",
+      "kind": "leaf",
+      "pack": "lpc-submissions-merged",
+      "file": "animations/lpc leaf recolors.png",
+      "x": 67,
+      "y": 113,
+      "w": 8,
+      "h": 12
+    },
+    "petal-1": {
+      "label": "Pink petal",
+      "kind": "petal",
+      "pack": "lpc-submissions-merged",
+      "file": "animations/lpc leaf recolors.png",
+      "x": 3,
+      "y": 133,
+      "w": 11,
+      "h": 7
+    },
+    "petal-2": {
+      "label": "Pink petal",
+      "kind": "petal",
+      "pack": "lpc-submissions-merged",
+      "file": "animations/lpc leaf recolors.png",
+      "x": 20,
+      "y": 137,
+      "w": 12,
+      "h": 7
+    },
+    "petal-3": {
+      "label": "Pink petal",
+      "kind": "petal",
+      "pack": "lpc-submissions-merged",
+      "file": "animations/lpc leaf recolors.png",
+      "x": 8,
+      "y": 145,
+      "w": 8,
+      "h": 13
+    },
+    "petal-4": {
+      "label": "Pink petal",
+      "kind": "petal",
+      "pack": "lpc-submissions-merged",
+      "file": "animations/lpc leaf recolors.png",
+      "x": 67,
+      "y": 145,
+      "w": 8,
+      "h": 12
+    },
+    "petal-5": {
+      "label": "Pink petal",
+      "kind": "petal",
+      "pack": "lpc-submissions-merged",
+      "file": "animations/lpc leaf recolors.png",
+      "x": 113,
+      "y": 145,
+      "w": 10,
+      "h": 10
+    },
+    "petal-6": {
+      "label": "Pink petal",
+      "kind": "petal",
+      "pack": "lpc-submissions-merged",
+      "file": "animations/lpc leaf recolors.png",
+      "x": 48,
+      "y": 146,
+      "w": 11,
+      "h": 10
+    },
+    "chest": {
+      "label": "Chest",
+      "kind": "prop",
+      "pack": "lpc-containers",
+      "file": "container.png",
+      "x": 256,
+      "y": 256,
+      "w": 31,
+      "h": 31
+    },
+    "chest-open": {
+      "label": "Open chest",
+      "kind": "prop",
+      "pack": "lpc-containers",
+      "file": "container.png",
+      "x": 256,
+      "y": 322,
+      "w": 31,
+      "h": 30
+    },
+    "door": {
+      "label": "Door",
+      "kind": "prop",
+      "pack": "lpc-submissions-merged",
+      "file": "animations/lpc-doors-animated-1.png",
+      "x": 28,
+      "y": 284,
+      "w": 40,
+      "h": 56
+    },
+    "door-open": {
+      "label": "Open door",
+      "kind": "prop",
+      "pack": "lpc-submissions-merged",
+      "file": "animations/lpc-doors-animated-1.png",
+      "x": 24,
+      "y": 12,
+      "w": 16,
+      "h": 72
+    }
+  }
+}

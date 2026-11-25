@@ -1,0 +1,8 @@
+{
+  "key": "dog-shiba",
+  "file": "lpc-packs/lpc-animals-2022/lpc animals 2022 v1.1/individual creature spritesheets/dog, shiba (Sevarihk).png",
+  "pack": "lpc-packs/lpc-animals-2022",
+  "frame": [48, 48],
+  "rows": { "down": 0, "left": 1, "right": 2, "up": 3 },
+  "walk": { "from": 0, "count": 4 }
+}

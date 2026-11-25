@@ -1,0 +1,17 @@
+node_modules/
+dist/
+*.tsbuildinfo
+coverage/
+.env
+backups/
+tests/.tmp/
+# A full LPC import (pnpm lpc:import --all --out assets/lpc-full) stays local
+assets/lpc-full/
+# A checkout's own test database (tests/support/db.ts), for two test runs side by side
+.test-database-url
+.server-app/
+# The website's build (pnpm site:build) and the screenshot script's run report
+site/dist/
+site/preview/
+site/shots/report.json
+test-results/

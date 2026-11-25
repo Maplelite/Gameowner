@@ -1,0 +1,8248 @@
+{
+  "slime": {
+    "image": "slime.png",
+    "width": 512,
+    "height": 256,
+    "frame": 64,
+    "foot": 17,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 3,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 0,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 3,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 3,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    },
+    "death": {
+      "image": "slime-death.png",
+      "width": 96,
+      "height": 192,
+      "frame": 32,
+      "columns": 3,
+      "frames": 18,
+      "frameMs": 55
+    }
+  },
+  "bat": {
+    "image": "bat.png",
+    "width": 448,
+    "height": 256,
+    "frame": 64,
+    "foot": 17,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 110,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 90,
+        "loop": true
+      },
+      "attack": {
+        "start": 5,
+        "frames": 2,
+        "frameMs": 140,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    },
+    "death": {
+      "image": "bat-death.png",
+      "width": 96,
+      "height": 192,
+      "frame": 32,
+      "columns": 3,
+      "frames": 18,
+      "frameMs": 55
+    }
+  },
+  "eyeball": {
+    "image": "eyeball.png",
+    "width": 448,
+    "height": 256,
+    "frame": 64,
+    "foot": 13,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 4,
+        "frameMs": 180,
+        "loop": true
+      },
+      "walk": {
+        "start": 0,
+        "frames": 4,
+        "frameMs": 120,
+        "loop": true
+      },
+      "attack": {
+        "start": 4,
+        "frames": 2,
+        "frameMs": 160,
+        "loop": false
+      },
+      "hurt": {
+        "start": 3,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "snail": {
+    "image": "snail.png",
+    "width": 128,
+    "height": 128,
+    "frame": 32,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "hen": {
+    "image": "hen.png",
+    "width": 160,
+    "height": 128,
+    "frame": 32,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "slime-blue": {
+    "image": "slime-blue.png",
+    "width": 512,
+    "height": 128,
+    "frame": 32,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 4,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 4,
+        "frames": 6,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 10,
+        "frames": 6,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    },
+    "death": {
+      "image": "slime-blue-death.png",
+      "width": 320,
+      "height": 32,
+      "frame": 32,
+      "columns": 10,
+      "frames": 10,
+      "frameMs": 70,
+      "foot": 0
+    }
+  },
+  "slime-green": {
+    "image": "slime-green.png",
+    "width": 512,
+    "height": 128,
+    "frame": 32,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 4,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 4,
+        "frames": 6,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 10,
+        "frames": 6,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    },
+    "death": {
+      "image": "slime-green-death.png",
+      "width": 320,
+      "height": 32,
+      "frame": 32,
+      "columns": 10,
+      "frames": 10,
+      "frameMs": 70,
+      "foot": 0
+    }
+  },
+  "rabbit": {
+    "image": "rabbit.png",
+    "width": 320,
+    "height": 256,
+    "frame": 64,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "beetle": {
+    "image": "beetle.png",
+    "width": 190,
+    "height": 152,
+    "frame": 38,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "mouse": {
+    "image": "mouse.png",
+    "width": 128,
+    "height": 128,
+    "frame": 32,
+    "foot": 4,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "bee": {
+    "image": "bee.png",
+    "width": 224,
+    "height": 128,
+    "frame": 32,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 6,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "capling": {
+    "image": "capling.png",
+    "width": 192,
+    "height": 256,
+    "frame": 64,
+    "foot": 1,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 2,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 2,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "rat": {
+    "image": "rat.png",
+    "width": 160,
+    "height": 128,
+    "frame": 32,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "giant-rat": {
+    "image": "giant-rat.png",
+    "width": 560,
+    "height": 320,
+    "frame": 80,
+    "foot": 4,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 6,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "mushroom-walker": {
+    "image": "mushroom-walker.png",
+    "width": 160,
+    "height": 128,
+    "frame": 32,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "treant": {
+    "image": "treant.png",
+    "width": 256,
+    "height": 256,
+    "frame": 64,
+    "foot": 2,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    },
+    "death": {
+      "image": "treant-death.png",
+      "width": 192,
+      "height": 64,
+      "frame": 64,
+      "columns": 3,
+      "frames": 3,
+      "frameMs": 300,
+      "foot": 2
+    }
+  },
+  "fox": {
+    "image": "fox.png",
+    "width": 320,
+    "height": 256,
+    "frame": 64,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "fox-bright": {
+    "image": "fox-bright.png",
+    "width": 320,
+    "height": 256,
+    "frame": 64,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "raven": {
+    "image": "raven.png",
+    "width": 256,
+    "height": 256,
+    "frame": 64,
+    "foot": 32,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "gull": {
+    "image": "gull.png",
+    "width": 256,
+    "height": 256,
+    "frame": 64,
+    "foot": 33,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "goat": {
+    "image": "goat.png",
+    "width": 640,
+    "height": 512,
+    "frame": 128,
+    "foot": 34,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "ram": {
+    "image": "ram.png",
+    "width": 640,
+    "height": 512,
+    "frame": 128,
+    "foot": 39,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "deer": {
+    "image": "deer.png",
+    "width": 480,
+    "height": 384,
+    "frame": 96,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "boar": {
+    "image": "boar.png",
+    "width": 320,
+    "height": 256,
+    "frame": 64,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "beaver": {
+    "image": "beaver.png",
+    "width": 320,
+    "height": 256,
+    "frame": 64,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "wolf-brown": {
+    "image": "wolf-brown.png",
+    "width": 704,
+    "height": 256,
+    "frame": 64,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 5,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    },
+    "death": {
+      "image": "wolf-brown-death.png",
+      "width": 256,
+      "height": 64,
+      "frame": 64,
+      "columns": 4,
+      "frames": 4,
+      "frameMs": 150,
+      "foot": 0
+    }
+  },
+  "wolf-dark": {
+    "image": "wolf-dark.png",
+    "width": 704,
+    "height": 256,
+    "frame": 64,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 5,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    },
+    "death": {
+      "image": "wolf-dark-death.png",
+      "width": 256,
+      "height": 64,
+      "frame": 64,
+      "columns": 4,
+      "frames": 4,
+      "frameMs": 150,
+      "foot": 0
+    }
+  },
+  "goblin": {
+    "image": "goblin.png",
+    "width": 768,
+    "height": 256,
+    "frame": 64,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 8,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 9,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "goblin-slinger": {
+    "image": "goblin-slinger.png",
+    "width": 768,
+    "height": 256,
+    "frame": 64,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 8,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 9,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "bear-black": {
+    "image": "bear-black.png",
+    "width": 320,
+    "height": 256,
+    "frame": 64,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "bear-grizzly": {
+    "image": "bear-grizzly.png",
+    "width": 320,
+    "height": 256,
+    "frame": 64,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "bear-polar": {
+    "image": "bear-polar.png",
+    "width": 320,
+    "height": 256,
+    "frame": 64,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "ent-plant": {
+    "image": "ent-plant.png",
+    "width": 448,
+    "height": 448,
+    "frame": 112,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "ent-tree": {
+    "image": "ent-tree.png",
+    "width": 512,
+    "height": 512,
+    "frame": 128,
+    "foot": 1,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "faun": {
+    "image": "faun.png",
+    "width": 1088,
+    "height": 256,
+    "frame": 64,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 8,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 9,
+        "frames": 7,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 16,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    },
+    "death": {
+      "image": "faun-death.png",
+      "width": 384,
+      "height": 64,
+      "frame": 64,
+      "columns": 6,
+      "frames": 6,
+      "frameMs": 120,
+      "foot": 0
+    }
+  },
+  "minotaur": {
+    "image": "minotaur.png",
+    "width": 1024,
+    "height": 256,
+    "frame": 64,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 8,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 9,
+        "frames": 6,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 15,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    },
+    "death": {
+      "image": "minotaur-death.png",
+      "width": 384,
+      "height": 64,
+      "frame": 64,
+      "columns": 6,
+      "frames": 6,
+      "frameMs": 120,
+      "foot": 0
+    }
+  },
+  "minotaur-muscular": {
+    "image": "minotaur-muscular.png",
+    "width": 1024,
+    "height": 256,
+    "frame": 64,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 8,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 9,
+        "frames": 6,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 15,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    },
+    "death": {
+      "image": "minotaur-muscular-death.png",
+      "width": 384,
+      "height": 64,
+      "frame": 64,
+      "columns": 6,
+      "frames": 6,
+      "frameMs": 120,
+      "foot": 0
+    }
+  },
+  "wolfman-gray": {
+    "image": "wolfman-gray.png",
+    "width": 1024,
+    "height": 256,
+    "frame": 64,
+    "foot": 1,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 8,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 9,
+        "frames": 6,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 15,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "wolfman-white": {
+    "image": "wolfman-white.png",
+    "width": 1024,
+    "height": 256,
+    "frame": 64,
+    "foot": 1,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 8,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 9,
+        "frames": 6,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 15,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "wolfman-black": {
+    "image": "wolfman-black.png",
+    "width": 1024,
+    "height": 256,
+    "frame": 64,
+    "foot": 1,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 8,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 9,
+        "frames": 6,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 15,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "centaur": {
+    "image": "centaur.png",
+    "width": 1024,
+    "height": 512,
+    "frame": 128,
+    "foot": 20,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 7,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "observer-young": {
+    "image": "observer-young.png",
+    "width": 320,
+    "height": 256,
+    "frame": 64,
+    "foot": 5,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "observer-elder": {
+    "image": "observer-elder.png",
+    "width": 320,
+    "height": 256,
+    "frame": 64,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "minotaur-frost": {
+    "image": "minotaur-frost.png",
+    "width": 1056,
+    "height": 384,
+    "frame": 96,
+    "foot": 23,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 2,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 2,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 6,
+        "frames": 5,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "minotaur-lava": {
+    "image": "minotaur-lava.png",
+    "width": 1056,
+    "height": 384,
+    "frame": 96,
+    "foot": 23,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 2,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 2,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 6,
+        "frames": 5,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "snake": {
+    "image": "snake.png",
+    "width": 320,
+    "height": 256,
+    "frame": 64,
+    "foot": 16,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "ray": {
+    "image": "ray.png",
+    "width": 490,
+    "height": 392,
+    "frame": 98,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "monkey": {
+    "image": "monkey.png",
+    "width": 320,
+    "height": 256,
+    "frame": 64,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "worm": {
+    "image": "worm.png",
+    "width": 448,
+    "height": 256,
+    "frame": 64,
+    "foot": 7,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 6,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "eagle": {
+    "image": "eagle.png",
+    "width": 128,
+    "height": 128,
+    "frame": 32,
+    "foot": 3,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "cobra-red": {
+    "image": "cobra-red.png",
+    "width": 480,
+    "height": 384,
+    "frame": 96,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "cobra-blue": {
+    "image": "cobra-blue.png",
+    "width": 480,
+    "height": 384,
+    "frame": 96,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "centipede": {
+    "image": "centipede.png",
+    "width": 896,
+    "height": 512,
+    "frame": 128,
+    "foot": 10,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 6,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "bull": {
+    "image": "bull.png",
+    "width": 640,
+    "height": 512,
+    "frame": 128,
+    "foot": 16,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "lion": {
+    "image": "lion.png",
+    "width": 320,
+    "height": 256,
+    "frame": 64,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "lioness": {
+    "image": "lioness.png",
+    "width": 320,
+    "height": 256,
+    "frame": 64,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "boarman": {
+    "image": "boarman.png",
+    "width": 1024,
+    "height": 256,
+    "frame": 64,
+    "foot": 1,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 8,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 9,
+        "frames": 6,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 15,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "wild-boar": {
+    "image": "wild-boar.png",
+    "width": 320,
+    "height": 256,
+    "frame": 64,
+    "foot": 4,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    },
+    "death": {
+      "image": "wild-boar-death.png",
+      "width": 256,
+      "height": 64,
+      "frame": 64,
+      "columns": 4,
+      "frames": 4,
+      "frameMs": 150,
+      "foot": 12
+    }
+  },
+  "flower": {
+    "image": "flower.png",
+    "width": 896,
+    "height": 512,
+    "frame": 128,
+    "foot": 26,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 6,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "naga-high": {
+    "image": "naga-high.png",
+    "width": 320,
+    "height": 256,
+    "frame": 64,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "naga-armed": {
+    "image": "naga-armed.png",
+    "width": 320,
+    "height": 256,
+    "frame": 64,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "tiger": {
+    "image": "tiger.png",
+    "width": 320,
+    "height": 256,
+    "frame": 64,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "crocodile": {
+    "image": "crocodile.png",
+    "width": 640,
+    "height": 512,
+    "frame": 128,
+    "foot": 4,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "elephant": {
+    "image": "elephant.png",
+    "width": 480,
+    "height": 384,
+    "frame": 96,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "viking": {
+    "image": "viking.png",
+    "width": 320,
+    "height": 256,
+    "frame": 64,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "hulk": {
+    "image": "hulk.png",
+    "width": 320,
+    "height": 256,
+    "frame": 64,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "ogre": {
+    "image": "ogre.png",
+    "width": 320,
+    "height": 256,
+    "frame": 64,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "imp-red": {
+    "image": "imp-red.png",
+    "width": 576,
+    "height": 256,
+    "frame": 64,
+    "foot": 3,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 5,
+        "frames": 4,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    },
+    "death": {
+      "image": "imp-red-death.png",
+      "width": 448,
+      "height": 64,
+      "frame": 64,
+      "columns": 7,
+      "frames": 7,
+      "frameMs": 90,
+      "foot": 15
+    }
+  },
+  "imp-blue": {
+    "image": "imp-blue.png",
+    "width": 576,
+    "height": 256,
+    "frame": 64,
+    "foot": 3,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 5,
+        "frames": 4,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    },
+    "death": {
+      "image": "imp-blue-death.png",
+      "width": 448,
+      "height": 64,
+      "frame": 64,
+      "columns": 7,
+      "frames": 7,
+      "frameMs": 90,
+      "foot": 15
+    }
+  },
+  "imp-green": {
+    "image": "imp-green.png",
+    "width": 576,
+    "height": 256,
+    "frame": 64,
+    "foot": 3,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 5,
+        "frames": 4,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    },
+    "death": {
+      "image": "imp-green-death.png",
+      "width": 448,
+      "height": 64,
+      "frame": 64,
+      "columns": 7,
+      "frames": 7,
+      "frameMs": 90,
+      "foot": 15
+    }
+  },
+  "skeleton-blade": {
+    "image": "skeleton-blade.png",
+    "width": 1024,
+    "height": 256,
+    "frame": 64,
+    "foot": 1,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 8,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 9,
+        "frames": 6,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 15,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    },
+    "death": {
+      "image": "skeleton-blade-death.png",
+      "width": 384,
+      "height": 64,
+      "frame": 64,
+      "columns": 6,
+      "frames": 6,
+      "frameMs": 120,
+      "foot": 1
+    }
+  },
+  "skeleton-bow": {
+    "image": "skeleton-bow.png",
+    "width": 1216,
+    "height": 256,
+    "frame": 64,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 8,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 9,
+        "frames": 9,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 18,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    },
+    "death": {
+      "image": "skeleton-bow-death.png",
+      "width": 384,
+      "height": 64,
+      "frame": 64,
+      "columns": 6,
+      "frames": 6,
+      "frameMs": 120,
+      "foot": 1
+    }
+  },
+  "skeleton-mage": {
+    "image": "skeleton-mage.png",
+    "width": 1088,
+    "height": 256,
+    "frame": 64,
+    "foot": 2,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 8,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 9,
+        "frames": 7,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 16,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    },
+    "death": {
+      "image": "skeleton-mage-death.png",
+      "width": 384,
+      "height": 64,
+      "frame": 64,
+      "columns": 6,
+      "frames": 6,
+      "frameMs": 120,
+      "foot": 1
+    }
+  },
+  "ectoplasm": {
+    "image": "ectoplasm.png",
+    "width": 320,
+    "height": 256,
+    "frame": 64,
+    "foot": 4,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "zombie-old": {
+    "image": "zombie-old.png",
+    "width": 256,
+    "height": 256,
+    "frame": 64,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "skeleton-warrior": {
+    "image": "skeleton-warrior.png",
+    "width": 160,
+    "height": 128,
+    "frame": 32,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    },
+    "size": 64
+  },
+  "skeleton-horned": {
+    "image": "skeleton-horned.png",
+    "width": 160,
+    "height": 128,
+    "frame": 32,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    },
+    "size": 64
+  },
+  "ghost": {
+    "image": "ghost.png",
+    "width": 918,
+    "height": 408,
+    "frame": 102,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 5,
+        "frames": 4,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "necromancer": {
+    "image": "necromancer.png",
+    "width": 1088,
+    "height": 256,
+    "frame": 64,
+    "foot": 1,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 8,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 9,
+        "frames": 7,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 16,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    },
+    "death": {
+      "image": "necromancer-death.png",
+      "width": 384,
+      "height": 64,
+      "frame": 64,
+      "columns": 6,
+      "frames": 6,
+      "frameMs": 120,
+      "foot": 1
+    }
+  },
+  "fallen-warrior": {
+    "image": "fallen-warrior.png",
+    "width": 320,
+    "height": 256,
+    "frame": 64,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "lich": {
+    "image": "lich.png",
+    "width": 320,
+    "height": 256,
+    "frame": 64,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "death-knight": {
+    "image": "death-knight.png",
+    "width": 320,
+    "height": 256,
+    "frame": 64,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "grue": {
+    "image": "grue.png",
+    "width": 144,
+    "height": 288,
+    "frame": 72,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 1,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 1,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "grue-grin": {
+    "image": "grue-grin.png",
+    "width": 144,
+    "height": 288,
+    "frame": 72,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 1,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 1,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "grue-bloody": {
+    "image": "grue-bloody.png",
+    "width": 144,
+    "height": 288,
+    "frame": 72,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 1,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 1,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "bat-red": {
+    "image": "bat-red.png",
+    "width": 320,
+    "height": 256,
+    "frame": 64,
+    "foot": 21,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "bat-blue": {
+    "image": "bat-blue.png",
+    "width": 320,
+    "height": 256,
+    "frame": 64,
+    "foot": 21,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "bandit": {
+    "image": "bandit.png",
+    "width": 1024,
+    "height": 256,
+    "frame": 64,
+    "foot": 1,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 8,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 9,
+        "frames": 6,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 15,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    },
+    "death": {
+      "image": "bandit-death.png",
+      "width": 384,
+      "height": 64,
+      "frame": 64,
+      "columns": 6,
+      "frames": 6,
+      "frameMs": 120,
+      "foot": 0
+    }
+  },
+  "golem": {
+    "image": "golem.png",
+    "width": 512,
+    "height": 256,
+    "frame": 64,
+    "foot": 1,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 7,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    },
+    "death": {
+      "image": "golem-death.png",
+      "width": 448,
+      "height": 64,
+      "frame": 64,
+      "columns": 7,
+      "frames": 7,
+      "frameMs": 120,
+      "foot": 5
+    }
+  },
+  "jellyfish": {
+    "image": "jellyfish.png",
+    "width": 320,
+    "height": 256,
+    "frame": 64,
+    "foot": 10,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "frogman": {
+    "image": "frogman.png",
+    "width": 672,
+    "height": 384,
+    "frame": 96,
+    "foot": 15,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 6,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "frogman-crown": {
+    "image": "frogman-crown.png",
+    "width": 672,
+    "height": 384,
+    "frame": 96,
+    "foot": 18,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 6,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "mimic": {
+    "image": "mimic.png",
+    "width": 160,
+    "height": 128,
+    "frame": 32,
+    "foot": 2,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "ice-elemental": {
+    "image": "ice-elemental.png",
+    "width": 128,
+    "height": 128,
+    "frame": 32,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "statue": {
+    "image": "statue.png",
+    "width": 1088,
+    "height": 256,
+    "frame": 64,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 4,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 4,
+        "frames": 8,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 12,
+        "frames": 5,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "statue-mossy": {
+    "image": "statue-mossy.png",
+    "width": 1088,
+    "height": 256,
+    "frame": 64,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 4,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 4,
+        "frames": 8,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 12,
+        "frames": 5,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "zombie": {
+    "image": "zombie.png",
+    "width": 1024,
+    "height": 256,
+    "frame": 64,
+    "foot": 1,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 8,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 9,
+        "frames": 6,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 15,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    },
+    "death": {
+      "image": "zombie-death.png",
+      "width": 384,
+      "height": 64,
+      "frame": 64,
+      "columns": 6,
+      "frames": 6,
+      "frameMs": 120,
+      "foot": 1
+    }
+  },
+  "mummy": {
+    "image": "mummy.png",
+    "width": 320,
+    "height": 256,
+    "frame": 64,
+    "foot": 1,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "mummy-queen": {
+    "image": "mummy-queen.png",
+    "width": 320,
+    "height": 256,
+    "frame": 64,
+    "foot": 1,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "spider": {
+    "image": "spider.png",
+    "width": 576,
+    "height": 256,
+    "frame": 64,
+    "foot": 8,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 8,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "spiderling": {
+    "image": "spiderling.png",
+    "width": 224,
+    "height": 128,
+    "frame": 32,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 6,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "djinn": {
+    "image": "djinn.png",
+    "width": 320,
+    "height": 256,
+    "frame": 64,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "golem-white": {
+    "image": "golem-white.png",
+    "width": 608,
+    "height": 304,
+    "frame": 76,
+    "foot": 6,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 7,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "wartotaur": {
+    "image": "wartotaur.png",
+    "width": 640,
+    "height": 512,
+    "frame": 128,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "dragon-twin": {
+    "image": "dragon-twin.png",
+    "width": 720,
+    "height": 576,
+    "frame": 144,
+    "foot": 12,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "cat-white": {
+    "image": "cat-white.png",
+    "width": 128,
+    "height": 128,
+    "frame": 32,
+    "foot": 3,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "cat-black": {
+    "image": "cat-black.png",
+    "width": 128,
+    "height": 128,
+    "frame": 32,
+    "foot": 3,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "bird-1-bluejay-flying": {
+    "image": "bird-1-bluejay-flying.png",
+    "width": 128,
+    "height": 128,
+    "frame": 32,
+    "foot": 4,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "bird-1-bluejay": {
+    "image": "bird-1-bluejay.png",
+    "width": 128,
+    "height": 128,
+    "frame": 32,
+    "foot": 2,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "bird-1-brown-flying": {
+    "image": "bird-1-brown-flying.png",
+    "width": 128,
+    "height": 128,
+    "frame": 32,
+    "foot": 4,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "bird-1-brown": {
+    "image": "bird-1-brown.png",
+    "width": 128,
+    "height": 128,
+    "frame": 32,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "bird-1-red-flying": {
+    "image": "bird-1-red-flying.png",
+    "width": 128,
+    "height": 128,
+    "frame": 32,
+    "foot": 4,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "bird-1-red": {
+    "image": "bird-1-red.png",
+    "width": 128,
+    "height": 128,
+    "frame": 32,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "bird-1-white-crest-flying": {
+    "image": "bird-1-white-crest-flying.png",
+    "width": 128,
+    "height": 128,
+    "frame": 32,
+    "foot": 4,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "bird-1-white-crest": {
+    "image": "bird-1-white-crest.png",
+    "width": 128,
+    "height": 128,
+    "frame": 32,
+    "foot": 3,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "bird-1-white-flying": {
+    "image": "bird-1-white-flying.png",
+    "width": 128,
+    "height": 128,
+    "frame": 32,
+    "foot": 4,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "bird-1-white": {
+    "image": "bird-1-white.png",
+    "width": 128,
+    "height": 128,
+    "frame": 32,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "bird-2-black-flying": {
+    "image": "bird-2-black-flying.png",
+    "width": 128,
+    "height": 128,
+    "frame": 32,
+    "foot": 3,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "bird-2-black": {
+    "image": "bird-2-black.png",
+    "width": 128,
+    "height": 128,
+    "frame": 32,
+    "foot": 3,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "bird-2-blue-flying": {
+    "image": "bird-2-blue-flying.png",
+    "width": 128,
+    "height": 128,
+    "frame": 32,
+    "foot": 3,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "bird-2-blue": {
+    "image": "bird-2-blue.png",
+    "width": 128,
+    "height": 128,
+    "frame": 32,
+    "foot": 3,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "bird-2-brown-1-flying": {
+    "image": "bird-2-brown-1-flying.png",
+    "width": 128,
+    "height": 128,
+    "frame": 32,
+    "foot": 3,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "bird-2-brown-1": {
+    "image": "bird-2-brown-1.png",
+    "width": 128,
+    "height": 128,
+    "frame": 32,
+    "foot": 3,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "bird-2-brown-2-flying": {
+    "image": "bird-2-brown-2-flying.png",
+    "width": 128,
+    "height": 128,
+    "frame": 32,
+    "foot": 3,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "bird-2-brown-2": {
+    "image": "bird-2-brown-2.png",
+    "width": 128,
+    "height": 128,
+    "frame": 32,
+    "foot": 3,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "bird-2-cardinal-flying": {
+    "image": "bird-2-cardinal-flying.png",
+    "width": 128,
+    "height": 128,
+    "frame": 32,
+    "foot": 3,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "bird-2-cardinal": {
+    "image": "bird-2-cardinal.png",
+    "width": 128,
+    "height": 128,
+    "frame": 32,
+    "foot": 3,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "bird-2-red-flying": {
+    "image": "bird-2-red-flying.png",
+    "width": 128,
+    "height": 128,
+    "frame": 32,
+    "foot": 3,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "bird-2-red": {
+    "image": "bird-2-red.png",
+    "width": 128,
+    "height": 128,
+    "frame": 32,
+    "foot": 3,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "bird-2-white-flying": {
+    "image": "bird-2-white-flying.png",
+    "width": 128,
+    "height": 128,
+    "frame": 32,
+    "foot": 3,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "bird-2-white": {
+    "image": "bird-2-white.png",
+    "width": 128,
+    "height": 128,
+    "frame": 32,
+    "foot": 3,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "bird-3-robin-flying": {
+    "image": "bird-3-robin-flying.png",
+    "width": 128,
+    "height": 128,
+    "frame": 32,
+    "foot": 3,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "bird-3-robin": {
+    "image": "bird-3-robin.png",
+    "width": 128,
+    "height": 128,
+    "frame": 32,
+    "foot": 3,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "bird-3-sparrow-flying": {
+    "image": "bird-3-sparrow-flying.png",
+    "width": 128,
+    "height": 128,
+    "frame": 32,
+    "foot": 3,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "bird-3-sparrow": {
+    "image": "bird-3-sparrow.png",
+    "width": 128,
+    "height": 128,
+    "frame": 32,
+    "foot": 3,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "cat-brown": {
+    "image": "cat-brown.png",
+    "width": 128,
+    "height": 128,
+    "frame": 32,
+    "foot": 3,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "cat-ginger": {
+    "image": "cat-ginger.png",
+    "width": 128,
+    "height": 128,
+    "frame": 32,
+    "foot": 3,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "deer-dark-doe": {
+    "image": "deer-dark-doe.png",
+    "width": 480,
+    "height": 384,
+    "frame": 96,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "deer-light-buck": {
+    "image": "deer-light-buck.png",
+    "width": 480,
+    "height": 384,
+    "frame": 96,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "deer-light-doe": {
+    "image": "deer-light-doe.png",
+    "width": 480,
+    "height": 384,
+    "frame": 96,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "dog-black": {
+    "image": "dog-black.png",
+    "width": 128,
+    "height": 128,
+    "frame": 32,
+    "foot": 1,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "dog-brown": {
+    "image": "dog-brown.png",
+    "width": 128,
+    "height": 128,
+    "frame": 32,
+    "foot": 1,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "dog-golden": {
+    "image": "dog-golden.png",
+    "width": 128,
+    "height": 128,
+    "frame": 32,
+    "foot": 1,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "dog-shiba": {
+    "image": "dog-shiba.png",
+    "width": 240,
+    "height": 192,
+    "frame": 48,
+    "foot": 5,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "dog-white": {
+    "image": "dog-white.png",
+    "width": 128,
+    "height": 128,
+    "frame": 32,
+    "foot": 1,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "fox-arctic": {
+    "image": "fox-arctic.png",
+    "width": 320,
+    "height": 256,
+    "frame": 64,
+    "foot": 2,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "fox-woods": {
+    "image": "fox-woods.png",
+    "width": 320,
+    "height": 256,
+    "frame": 64,
+    "foot": 2,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "horse-brown": {
+    "image": "horse-brown.png",
+    "width": 344,
+    "height": 344,
+    "frame": 86,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "horse-white": {
+    "image": "horse-white.png",
+    "width": 344,
+    "height": 344,
+    "frame": 86,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "mouse-white": {
+    "image": "mouse-white.png",
+    "width": 128,
+    "height": 128,
+    "frame": 32,
+    "foot": 4,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "pig": {
+    "image": "pig.png",
+    "width": 256,
+    "height": 256,
+    "frame": 64,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "piglet": {
+    "image": "piglet.png",
+    "width": 256,
+    "height": 256,
+    "frame": 64,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "unicorn": {
+    "image": "unicorn.png",
+    "width": 344,
+    "height": 344,
+    "frame": 86,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "slime-grey": {
+    "image": "slime-grey.png",
+    "width": 512,
+    "height": 128,
+    "frame": 32,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 4,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 4,
+        "frames": 6,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 10,
+        "frames": 6,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    },
+    "death": {
+      "image": "slime-grey-death.png",
+      "width": 320,
+      "height": 32,
+      "frame": 32,
+      "columns": 10,
+      "frames": 10,
+      "frameMs": 70,
+      "foot": 0
+    }
+  },
+  "mushroom-walker-grey": {
+    "image": "mushroom-walker-grey.png",
+    "width": 160,
+    "height": 128,
+    "frame": 32,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "rabbit-big": {
+    "image": "rabbit.png",
+    "width": 320,
+    "height": 256,
+    "frame": 64,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    },
+    "size": 128
+  },
+  "capling-old": {
+    "image": "capling.png",
+    "width": 192,
+    "height": 256,
+    "frame": 64,
+    "foot": 1,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 2,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 2,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    },
+    "size": 115.2
+  },
+  "giant-rat-old": {
+    "image": "giant-rat.png",
+    "width": 560,
+    "height": 320,
+    "frame": 80,
+    "foot": 4,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 6,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    },
+    "size": 120
+  },
+  "treant-hollowbough": {
+    "image": "treant.png",
+    "width": 256,
+    "height": 256,
+    "frame": 64,
+    "foot": 2,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    },
+    "death": {
+      "image": "treant-death.png",
+      "width": 192,
+      "height": 64,
+      "frame": 64,
+      "columns": 3,
+      "frames": 3,
+      "frameMs": 300,
+      "foot": 2,
+      "size": 128
+    },
+    "size": 128
+  },
+  "treant-withered": {
+    "image": "treant-withered.png",
+    "width": 256,
+    "height": 256,
+    "frame": 64,
+    "foot": 2,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    },
+    "death": {
+      "image": "treant-withered-death.png",
+      "width": 192,
+      "height": 64,
+      "frame": 64,
+      "columns": 3,
+      "frames": 3,
+      "frameMs": 300,
+      "foot": 2,
+      "size": 128
+    },
+    "size": 128
+  },
+  "goat-old": {
+    "image": "goat.png",
+    "width": 640,
+    "height": 512,
+    "frame": 128,
+    "foot": 34,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    },
+    "size": 192
+  },
+  "ram-old": {
+    "image": "ram.png",
+    "width": 640,
+    "height": 512,
+    "frame": 128,
+    "foot": 39,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    },
+    "size": 192
+  },
+  "wolf-grey": {
+    "image": "wolf-grey.png",
+    "width": 704,
+    "height": 256,
+    "frame": 64,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 5,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    },
+    "death": {
+      "image": "wolf-grey-death.png",
+      "width": 256,
+      "height": 64,
+      "frame": 64,
+      "columns": 4,
+      "frames": 4,
+      "frameMs": 150,
+      "foot": 0
+    }
+  },
+  "wolf-white": {
+    "image": "wolf-white.png",
+    "width": 704,
+    "height": 256,
+    "frame": 64,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 5,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    },
+    "death": {
+      "image": "wolf-white-death.png",
+      "width": 256,
+      "height": 64,
+      "frame": 64,
+      "columns": 4,
+      "frames": 4,
+      "frameMs": 150,
+      "foot": 0
+    }
+  },
+  "wolf-packmother": {
+    "image": "wolf-white.png",
+    "width": 704,
+    "height": 256,
+    "frame": 64,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 5,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    },
+    "death": {
+      "image": "wolf-white-death.png",
+      "width": 256,
+      "height": 64,
+      "frame": 64,
+      "columns": 4,
+      "frames": 4,
+      "frameMs": 150,
+      "foot": 0,
+      "size": 89.6
+    },
+    "size": 89.6
+  },
+  "goblin-foreman": {
+    "image": "goblin-foreman.png",
+    "width": 768,
+    "height": 256,
+    "frame": 64,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 8,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 9,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    },
+    "size": 83.2
+  },
+  "ent-tree-elder": {
+    "image": "ent-tree.png",
+    "width": 512,
+    "height": 512,
+    "frame": 128,
+    "foot": 1,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    },
+    "size": 179.2
+  },
+  "minotaur-muscular-elder": {
+    "image": "minotaur-muscular.png",
+    "width": 1024,
+    "height": 256,
+    "frame": 64,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 8,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 9,
+        "frames": 6,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 15,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    },
+    "death": {
+      "image": "minotaur-muscular-death.png",
+      "width": 384,
+      "height": 64,
+      "frame": 64,
+      "columns": 6,
+      "frames": 6,
+      "frameMs": 120,
+      "foot": 0,
+      "size": 83.2
+    },
+    "size": 83.2
+  },
+  "wolfman-white-fenhowl": {
+    "image": "wolfman-white.png",
+    "width": 1024,
+    "height": 256,
+    "frame": 64,
+    "foot": 1,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 8,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 9,
+        "frames": 6,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 15,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    },
+    "size": 83.2
+  },
+  "minotaur-frost-cairnbreaker": {
+    "image": "minotaur-frost.png",
+    "width": 1056,
+    "height": 384,
+    "frame": 96,
+    "foot": 23,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 2,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 2,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 6,
+        "frames": 5,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    },
+    "size": 134.39999999999998
+  },
+  "grizzly-ironhide": {
+    "image": "bear-grizzly.png",
+    "width": 320,
+    "height": 256,
+    "frame": 64,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    },
+    "size": 140.8
+  },
+  "ray-flatback": {
+    "image": "ray.png",
+    "width": 490,
+    "height": 392,
+    "frame": 98,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    },
+    "size": 147
+  },
+  "monkey-old": {
+    "image": "monkey.png",
+    "width": 320,
+    "height": 256,
+    "frame": 64,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    },
+    "size": 102.4
+  },
+  "lioness-queen": {
+    "image": "lioness.png",
+    "width": 320,
+    "height": 256,
+    "frame": 64,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    },
+    "size": 89.6
+  },
+  "wild-boar-ironback": {
+    "image": "wild-boar-ironback.png",
+    "width": 320,
+    "height": 256,
+    "frame": 64,
+    "foot": 4,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    },
+    "death": {
+      "image": "wild-boar-ironback-death.png",
+      "width": 256,
+      "height": 64,
+      "frame": 64,
+      "columns": 4,
+      "frames": 4,
+      "frameMs": 150,
+      "foot": 12,
+      "size": 83.2
+    },
+    "size": 83.2
+  },
+  "naga-matron": {
+    "image": "naga-high.png",
+    "width": 320,
+    "height": 256,
+    "frame": 64,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    },
+    "size": 96
+  },
+  "crocodile-scute": {
+    "image": "crocodile.png",
+    "width": 640,
+    "height": 512,
+    "frame": 128,
+    "foot": 4,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    },
+    "size": 281.6
+  },
+  "elephant-grey": {
+    "image": "elephant-grey.png",
+    "width": 480,
+    "height": 384,
+    "frame": 96,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    },
+    "size": 124.80000000000001
+  },
+  "viking-warlord": {
+    "image": "viking.png",
+    "width": 320,
+    "height": 256,
+    "frame": 64,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    },
+    "size": 89.6
+  },
+  "minotaur-lava-cinderhorn": {
+    "image": "minotaur-lava.png",
+    "width": 1056,
+    "height": 384,
+    "frame": 96,
+    "foot": 23,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 2,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 2,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 6,
+        "frames": 5,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    },
+    "size": 134.39999999999998
+  },
+  "zombie-miner": {
+    "image": "zombie-miner.png",
+    "width": 1024,
+    "height": 256,
+    "frame": 64,
+    "foot": 1,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 8,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 9,
+        "frames": 6,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 15,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    },
+    "death": {
+      "image": "zombie-miner-death.png",
+      "width": 384,
+      "height": 64,
+      "frame": 64,
+      "columns": 6,
+      "frames": 6,
+      "frameMs": 120,
+      "foot": 1
+    }
+  },
+  "skeleton-gravewarden": {
+    "image": "skeleton-warrior.png",
+    "width": 160,
+    "height": 128,
+    "frame": 32,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    },
+    "size": 179.2
+  },
+  "skeleton-revenant": {
+    "image": "skeleton-warrior.png",
+    "width": 160,
+    "height": 128,
+    "frame": 32,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    },
+    "size": 192
+  },
+  "ghost-courier": {
+    "image": "ghost-courier.png",
+    "width": 918,
+    "height": 408,
+    "frame": 102,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 5,
+        "frames": 4,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "hulk-cinder": {
+    "image": "hulk-cinder.png",
+    "width": 320,
+    "height": 256,
+    "frame": 64,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  },
+  "bandit-maddoc": {
+    "image": "bandit.png",
+    "width": 1024,
+    "height": 256,
+    "frame": 64,
+    "foot": 1,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 8,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 9,
+        "frames": 6,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 15,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    },
+    "death": {
+      "image": "bandit-death.png",
+      "width": 384,
+      "height": 64,
+      "frame": 64,
+      "columns": 6,
+      "frames": 6,
+      "frameMs": 120,
+      "foot": 0,
+      "size": 80
+    },
+    "size": 80
+  },
+  "golem-seam": {
+    "image": "golem.png",
+    "width": 512,
+    "height": 256,
+    "frame": 64,
+    "foot": 1,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 7,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    },
+    "death": {
+      "image": "golem-death.png",
+      "width": 448,
+      "height": 64,
+      "frame": 64,
+      "columns": 7,
+      "frames": 7,
+      "frameMs": 120,
+      "foot": 5,
+      "size": 96
+    },
+    "size": 96
+  },
+  "mummy-queen-veiled": {
+    "image": "mummy-queen.png",
+    "width": 320,
+    "height": 256,
+    "frame": 64,
+    "foot": 1,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    },
+    "size": 89.6
+  },
+  "mimic-pearlmaw": {
+    "image": "mimic.png",
+    "width": 160,
+    "height": 128,
+    "frame": 32,
+    "foot": 2,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    },
+    "size": 51.2
+  },
+  "bear-polar-whitecoat": {
+    "image": "bear-polar.png",
+    "width": 320,
+    "height": 256,
+    "frame": 64,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    },
+    "size": 96
+  },
+  "ice-elemental-warden": {
+    "image": "ice-elemental.png",
+    "width": 128,
+    "height": 128,
+    "frame": 32,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    },
+    "size": 80
+  },
+  "statue-sunstone": {
+    "image": "statue-mossy.png",
+    "width": 1088,
+    "height": 256,
+    "frame": 64,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 4,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 4,
+        "frames": 8,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 12,
+        "frames": 5,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    },
+    "size": 96
+  },
+  "death-knight-herald": {
+    "image": "death-knight.png",
+    "width": 320,
+    "height": 256,
+    "frame": 64,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    },
+    "size": 96
+  },
+  "grue-old-grin": {
+    "image": "grue.png",
+    "width": 144,
+    "height": 288,
+    "frame": 72,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 1,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 1,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    },
+    "size": 100.8
+  },
+  "spider-webmother": {
+    "image": "spider.png",
+    "width": 576,
+    "height": 256,
+    "frame": 64,
+    "foot": 8,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 8,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    },
+    "size": 128
+  },
+  "frogman-king": {
+    "image": "frogman-crown.png",
+    "width": 672,
+    "height": 384,
+    "frame": 96,
+    "foot": 18,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 6,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    },
+    "size": 153.60000000000002
+  },
+  "golem-colossus": {
+    "image": "golem-white.png",
+    "width": 608,
+    "height": 304,
+    "frame": 76,
+    "foot": 6,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 7,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    },
+    "size": 152
+  },
+  "golem-colossus-half": {
+    "image": "golem-white.png",
+    "width": 608,
+    "height": 304,
+    "frame": 76,
+    "foot": 6,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 7,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    },
+    "size": 98.8
+  },
+  "djinn-sand": {
+    "image": "djinn.png",
+    "width": 320,
+    "height": 256,
+    "frame": 64,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    },
+    "size": 140.8
+  },
+  "wartotaur-boss": {
+    "image": "wartotaur.png",
+    "width": 640,
+    "height": 512,
+    "frame": 128,
+    "foot": 0,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    },
+    "size": 160
+  },
+  "dragon-twinhead": {
+    "image": "dragon-twin.png",
+    "width": 720,
+    "height": 576,
+    "frame": 144,
+    "foot": 12,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 4,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    },
+    "size": 216
+  },
+  "kichi-tuxedo": {
+    "image": "kichi-tuxedo.png",
+    "width": 128,
+    "height": 128,
+    "frame": 32,
+    "foot": 3,
+    "rows": {
+      "up": 0,
+      "left": 1,
+      "down": 2,
+      "right": 3
+    },
+    "animations": {
+      "idle": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 220,
+        "loop": true
+      },
+      "walk": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 130,
+        "loop": true
+      },
+      "attack": {
+        "start": 1,
+        "frames": 3,
+        "frameMs": 110,
+        "loop": false
+      },
+      "hurt": {
+        "start": 0,
+        "frames": 1,
+        "frameMs": 300,
+        "loop": false
+      }
+    }
+  }
+}

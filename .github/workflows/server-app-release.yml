@@ -1,0 +1,198 @@
+name: KichiCreator Server build
+
+# Builds KichiCreator Server for Linux (docs/vps.md; H1, and H4; no Windows build since the server
+# runs on the VPS, owner, 12 November, about 10 pm PST) and attaches
+# the zips, a checksum file (SHA256SUMS.txt) and short release notes to a GitHub Release. The
+# server app's Update button lists these releases and installs one after checking its zip
+# against the checksum file.
+#
+# Two places get the release:
+#  1. this repository's Releases page (always);
+#  2. a second, public repository that holds only the built zips (RELEASES_REPO below), if the
+#     secret RELEASES_TOKEN is set. That repository is the server app's default release
+#     source, so a customer's app needs no token to update. No secret is in this file.
+#
+# Safety (the app installs what it finds in the release source on the owner's PC):
+#  - the build job has read-only rights, keeps no credentials and sees no secret, because it
+#    runs the repository's code and its dependencies;
+#  - the publish job runs only in the GitHub environment "releases", which the owner sets up to
+#    need their approval and to allow only server-* tags and the main branch; RELEASES_TOKEN is
+#    a secret of that environment, not of the repository (docs/server-app.md, "Releasing a version").
+#
+# Run it from the Actions tab ("Run workflow") with a release name, or push a tag named
+# server-v<something>.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Release name, for example server-2026.11.07'
+        required: true
+      notes:
+        description: 'A line or two for the release notes (optional)'
+        required: false
+  push:
+    tags: ['server-v*']
+
+permissions:
+  contents: read
+
+env:
+  # The public releases-only repository (owner/name). Change the name here if yours differs;
+  # the same name is the default of the app's "Release source" (packages/server-app/src/settings.ts).
+  RELEASES_REPO: maplelite/kichicreator-releases
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Work out the release name
+        env:
+          NAME: ${{ github.event_name == 'push' && github.ref_name || inputs.version }}
+        run: |
+          # Only a plain name; anything with a new line or odd letters is refused.
+          if ! printf '%s' "$NAME" | grep -Eqx 'server-[A-Za-z0-9._-]+'; then
+            echo "The release name must look like server-2026.11.07 (letters, digits, . _ -)."
+            exit 1
+          fi
+          echo "TAG=$NAME" >> "$GITHUB_ENV"
+      - run: pnpm install --frozen-lockfile
+      - name: Build the Linux app
+        run: pnpm server-app:build -- --version "$TAG" --target linux-x64
+      - name: Write the release notes
+        env:
+          NOTES: ${{ inputs.notes }}
+        run: node tools/server-app/release-notes.mjs --tag "$TAG" --sha "$GITHUB_SHA" --out dist/server-app/release-notes.md --extra "$NOTES"
+      - name: Keep the files for the publish job
+        run: |
+          mkdir -p release-files
+          cp dist/server-app/kichicreator-server-linux-x64.zip \
+             dist/server-app/SHA256SUMS.txt dist/server-app/release-notes.md release-files/
+          # The one-command VPS install (tools/vps/install.sh, docs/vps.md) is a release file too, so
+          # its address (releases/latest/download/install.sh) always gives the newest.
+          cp tools/vps/install.sh release-files/install.sh
+          printf '%s' "$TAG" > release-files/TAG
+      - uses: actions/upload-artifact@v4
+        with:
+          name: server-app-release
+          path: release-files
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    # The owner's approval is asked here (Settings, Environments, "releases").
+    environment: releases
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: server-app-release
+          path: release-files
+      - name: Check the files and the name
+        run: |
+          cd release-files
+          TAG=$(cat TAG)
+          printf '%s' "$TAG" | grep -Eqx 'server-[A-Za-z0-9._-]+' || { echo "Bad release name."; exit 1; }
+          sha256sum -c SHA256SUMS.txt
+          echo "TAG=$TAG" >> "$GITHUB_ENV"
+      # Signed releases (H5f): the checksum file is signed with the owner's Ed25519 key, the
+      # RELEASE_SIGNING_KEY secret of this environment (a PEM private key, made by the owner;
+      # its public half is packages/agent/src/release-key.ts and tools/vps/install.sh). With no
+      # key set, the release goes out unsigned, as before.
+      - name: Sign the checksum file
+        env:
+          SIGNING_KEY: ${{ secrets.RELEASE_SIGNING_KEY }}
+        run: |
+          cd release-files
+          if [ -z "$SIGNING_KEY" ]; then
+            echo "RELEASE_SIGNING_KEY is not set: the release is not signed."
+            exit 0
+          fi
+          umask 077
+          printf '%s\n' "$SIGNING_KEY" > "$RUNNER_TEMP/release.pem"
+          openssl pkeyutl -sign -inkey "$RUNNER_TEMP/release.pem" -rawin -in SHA256SUMS.txt \
+            | base64 -w0 > SHA256SUMS.txt.sig
+          rm -f "$RUNNER_TEMP/release.pem"
+          echo "Signed SHA256SUMS.txt."
+      # Both publish steps can run again under the same name (after a run that failed part way,
+      # such as server-2026.11.13, whose public step met an empty repository): a release that is
+      # already there gets this run's files and notes instead of failing. Code changes still need
+      # a new name, since an app that has a name already does not fetch it again.
+      - name: Publish the release here
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd release-files
+          FILES=(
+            kichicreator-server-linux-x64.zip
+            SHA256SUMS.txt
+            install.sh
+          )
+          if [ -f SHA256SUMS.txt.sig ]; then FILES+=(SHA256SUMS.txt.sig); fi
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "$TAG is already released here: replacing its files and notes."
+            gh release upload "$TAG" "${FILES[@]}" --repo "$GITHUB_REPOSITORY" --clobber
+            gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --notes-file release-notes.md
+          else
+            gh release create "$TAG" "${FILES[@]}" \
+              --repo "$GITHUB_REPOSITORY" \
+              --target "$GITHUB_SHA" \
+              --title "KichiCreator Server $TAG" \
+              --notes-file release-notes.md
+          fi
+      - name: Publish the same release to the public releases repository
+        env:
+          # The owner adds this secret later, to the "releases" environment: a token that may
+          # create releases in RELEASES_REPO and nothing else.
+          GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "RELEASES_TOKEN is not set: the release is on this repository only."
+            exit 0
+          fi
+          cd release-files
+          FILES=(
+            kichicreator-server-linux-x64.zip
+            SHA256SUMS.txt
+            install.sh
+          )
+          if [ -f SHA256SUMS.txt.sig ]; then FILES+=(SHA256SUMS.txt.sig); fi
+          # A repository with no commit cannot hold a release's tag ("Repository is empty"):
+          # give it a first commit, a README, the same as ticking "Add a README" when making it.
+          if ! gh api "repos/$RELEASES_REPO/commits?per_page=1" --silent 2>/dev/null; then
+            echo "$RELEASES_REPO has no commit yet: adding a README first."
+            printf '%s\n' '# KichiCreator Server releases' '' \
+              'Built KichiCreator Server files only, published by the release workflow.' \
+              'Download them from Releases.' > README.md
+            gh api -X PUT "repos/$RELEASES_REPO/contents/README.md" --silent \
+              -f message='Add a README so releases can be made here' \
+              -f content="$(base64 -w0 README.md)"
+          fi
+          # A failed run can leave a draft (its files uploaded, never published): remove it.
+          if [ "$(gh release view "$TAG" --repo "$RELEASES_REPO" --json isDraft --jq .isDraft 2>/dev/null)" = true ]; then
+            echo "Removing the draft $TAG left by an earlier run."
+            gh release delete "$TAG" --repo "$RELEASES_REPO" --yes
+          fi
+          if gh release view "$TAG" --repo "$RELEASES_REPO" >/dev/null 2>&1; then
+            echo "$TAG is already released in $RELEASES_REPO: replacing its files and notes."
+            gh release upload "$TAG" "${FILES[@]}" --repo "$RELEASES_REPO" --clobber
+            gh release edit "$TAG" --repo "$RELEASES_REPO" --notes-file release-notes.md
+          else
+            gh release create "$TAG" "${FILES[@]}" \
+              --repo "$RELEASES_REPO" \
+              --title "KichiCreator Server $TAG" \
+              --notes-file release-notes.md
+          fi

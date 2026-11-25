@@ -1,0 +1,8 @@
+{
+  "key": "deer-light-doe",
+  "file": "lpc-packs/lpc-animals-2022/lpc animals 2022 v1.1/individual creature spritesheets/deer, light doe.png",
+  "pack": "lpc-packs/lpc-animals-2022",
+  "frame": [64, 96],
+  "rows": { "up": 0, "left": 1, "right": 2, "down": 3 },
+  "walk": { "from": 0, "count": 4 }
+}

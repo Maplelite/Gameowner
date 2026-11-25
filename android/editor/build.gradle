@@ -1,0 +1,28 @@
+plugins { id 'com.android.application' }
+
+android {
+  namespace 'com.kichicreator.editor'
+  compileSdk 35
+  defaultConfig {
+    applicationId 'com.kichicreator.editor'
+    minSdk 24
+    targetSdk 35
+    versionCode Integer.parseInt(System.getenv('APK_VERSION_CODE') ?: '1')
+    versionName System.getenv('APK_VERSION_NAME') ?: 'dev'
+    // The site both apps belong to; the game's client files are served as if from it.
+    buildConfigField 'String', 'SITE', '"' + (System.getenv('KICHI_SITE') ?: 'https://kichicreator.com') + '"'
+  }
+  buildFeatures { buildConfig true }
+  compileOptions {
+    sourceCompatibility JavaVersion.VERSION_17
+    targetCompatibility JavaVersion.VERSION_17
+  }
+  // No real key yet (owner, 20 November: "Test key for now"): release builds use the debug key.
+  buildTypes { release { signingConfig signingConfigs.debug; minifyEnabled false } }
+  // The client's art is already compressed.
+  androidResources { noCompress += ['png', 'webp', 'ogg', 'mp3', 'json', 'js', 'woff2'] }
+}
+
+dependencies {
+  implementation 'androidx.webkit:webkit:1.12.1'
+}

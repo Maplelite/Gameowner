@@ -1,0 +1,8 @@
+{
+  "key": "pig",
+  "file": "lpc-packs/lpc-pig-rework/PNG/64x64/pig.png",
+  "pack": "lpc-packs/lpc-pig-rework",
+  "frame": [64, 64],
+  "rows": { "up": 0, "right": 1, "down": 2, "left": 3 },
+  "walk": { "from": 0, "count": 3 }
+}

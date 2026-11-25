@@ -1,0 +1,164 @@
+{
+  "male": {
+    "torso": [
+      ["lpc.male.torso_armour_leather", "cloth"],
+      ["lpc.male.torso_armour_plate", "metal"],
+      ["lpc.male.torso_chainmail", "metal"],
+      ["lpc.male.torso_clothes_longsleeve", "cloth"]
+    ],
+    "legs": [["lpc.male.legs_pants", "cloth"]],
+    "feet": [
+      ["lpc.male.feet_boots_basic", "cloth"],
+      ["lpc.male.feet_shoes_basic", "cloth"]
+    ],
+    "belt": [
+      ["lpc.male.belt_leather.brown", null],
+      ["lpc.male.belt_leather.charcoal", null],
+      ["lpc.male.belt_leather.leather", null]
+    ],
+    "hair_front": [
+      ["lpc.male.hair_bob", "hair"],
+      ["lpc.male.hair_curly_short", "hair"],
+      ["lpc.male.hair_long", "hair"],
+      ["lpc.male.hair_pigtails", "hair"],
+      ["lpc.male.hair_plain", "hair"],
+      ["lpc.male.hair_spiked", "hair"]
+    ],
+    "hat": [
+      ["lpc.male.hat_helmet_armet", "metal"],
+      ["lpc.male.hat_helmet_barbarian_viking", "metal"],
+      ["lpc.male.hat_helmet_bascinet", "metal"],
+      ["lpc.male.hat_helmet_kettle", "metal"],
+      ["lpc.male.hat_helmet_morion", "metal"],
+      ["lpc.male.hat_helmet_nasal", "metal"],
+      ["lpc.male.hat_helmet_norman", "metal"],
+      ["lpc.male.hat_helmet_spangenhelm", "metal"],
+      ["lpc.male.hat_hood_cloth", "cloth"],
+      ["lpc.male.hat_magic_wizard.base_black", null],
+      ["lpc.male.hat_magic_wizard.base_brown", null],
+      ["lpc.male.hat_magic_wizard.base_gray", null]
+    ],
+    "cape_back": [["lpc.male.cape_solid", "cloth"]],
+    "shield": [
+      ["lpc.male.shield_kite.kite_blue_blue", null],
+      ["lpc.male.shield_kite.kite_blue_gray", null],
+      ["lpc.male.shield_kite.kite_gray_blue", null],
+      ["lpc.male.shield_round.black", null],
+      ["lpc.male.shield_round.brown", null],
+      ["lpc.male.shield_round.gold", null]
+    ],
+    "weapon_main": [
+      ["lpc.male.weapon_blunt_mace.mace", null],
+      ["lpc.male.weapon_blunt_waraxe.waraxe", null],
+      ["lpc.male.weapon_magic_simple.simple", null],
+      ["lpc.male.weapon_polearm_spear.light", null],
+      ["lpc.male.weapon_polearm_spear.medium", null],
+      ["lpc.male.weapon_polearm_spear.red", null],
+      ["lpc.male.weapon_ranged_bow_normal.light", null],
+      ["lpc.male.weapon_ranged_bow_normal.medium", null],
+      ["lpc.male.weapon_ranged_bow_normal.red", null],
+      ["lpc.male.weapon_sword_dagger.dagger", null],
+      ["lpc.male.weapon_sword_longsword.longsword", null]
+    ]
+  },
+  "female": {
+    "torso": [
+      ["lpc.female.torso_armour_leather", "cloth"],
+      ["lpc.female.torso_armour_plate", "metal"],
+      ["lpc.female.torso_chainmail", "metal"],
+      ["lpc.female.torso_clothes_longsleeve", "cloth"],
+      ["lpc.female.torso_clothes_robe.black", null],
+      ["lpc.female.torso_clothes_robe.blue", null],
+      ["lpc.female.torso_clothes_robe.brown", null],
+      ["lpc.female.torso_clothes_tunic.black", null],
+      ["lpc.female.torso_clothes_tunic.blue", null],
+      ["lpc.female.torso_clothes_tunic.bluegray", null]
+    ],
+    "legs": [["lpc.female.legs_pants", "cloth"]],
+    "feet": [
+      ["lpc.female.feet_boots_basic", "cloth"],
+      ["lpc.female.feet_shoes_basic", "cloth"]
+    ],
+    "belt": [
+      ["lpc.female.belt_leather.brown", null],
+      ["lpc.female.belt_leather.charcoal", null],
+      ["lpc.female.belt_leather.leather", null]
+    ],
+    "hair_front": [
+      ["lpc.female.hair_bob", "hair"],
+      ["lpc.female.hair_curly_short", "hair"],
+      ["lpc.female.hair_long", "hair"],
+      ["lpc.female.hair_pigtails", "hair"],
+      ["lpc.female.hair_plain", "hair"],
+      ["lpc.female.hair_spiked", "hair"]
+    ],
+    "hat": [
+      ["lpc.female.hat_helmet_armet", "metal"],
+      ["lpc.female.hat_helmet_barbarian_viking", "metal"],
+      ["lpc.female.hat_helmet_bascinet", "metal"],
+      ["lpc.female.hat_helmet_kettle", "metal"],
+      ["lpc.female.hat_helmet_morion", "metal"],
+      ["lpc.female.hat_helmet_nasal", "metal"],
+      ["lpc.female.hat_helmet_norman", "metal"],
+      ["lpc.female.hat_helmet_spangenhelm", "metal"],
+      ["lpc.female.hat_hood_cloth", "cloth"],
+      ["lpc.female.hat_magic_wizard.base_black", null],
+      ["lpc.female.hat_magic_wizard.base_brown", null],
+      ["lpc.female.hat_magic_wizard.base_gray", null]
+    ],
+    "cape_back": [["lpc.female.cape_solid", "cloth"]],
+    "shield": [
+      ["lpc.female.shield_kite.kite_blue_blue", null],
+      ["lpc.female.shield_kite.kite_blue_gray", null],
+      ["lpc.female.shield_kite.kite_gray_blue", null],
+      ["lpc.female.shield_round.black", null],
+      ["lpc.female.shield_round.brown", null],
+      ["lpc.female.shield_round.gold", null]
+    ],
+    "weapon_main": [
+      ["lpc.female.weapon_blunt_mace.mace", null],
+      ["lpc.female.weapon_blunt_waraxe.waraxe", null],
+      ["lpc.female.weapon_magic_simple.simple", null],
+      ["lpc.female.weapon_polearm_spear.light", null],
+      ["lpc.female.weapon_polearm_spear.medium", null],
+      ["lpc.female.weapon_polearm_spear.red", null],
+      ["lpc.female.weapon_ranged_bow_normal.light", null],
+      ["lpc.female.weapon_ranged_bow_normal.medium", null],
+      ["lpc.female.weapon_ranged_bow_normal.red", null],
+      ["lpc.female.weapon_sword_dagger.dagger", null],
+      ["lpc.female.weapon_sword_longsword.longsword", null]
+    ]
+  },
+  "attacks": {
+    "lpc.male.weapon_sword_dagger.dagger": "slash",
+    "lpc.female.weapon_sword_dagger.dagger": "slash",
+    "lpc.muscular.weapon_sword_dagger.dagger": "slash",
+    "lpc.male.weapon_magic_simple.simple": "spellcast",
+    "lpc.female.weapon_magic_simple.simple": "spellcast",
+    "lpc.muscular.weapon_magic_simple.simple": "spellcast",
+    "lpc.male.weapon_ranged_bow_normal.light": "shoot",
+    "lpc.male.weapon_ranged_bow_normal.medium": "shoot",
+    "lpc.male.weapon_ranged_bow_normal.red": "shoot",
+    "lpc.female.weapon_ranged_bow_normal.light": "shoot",
+    "lpc.female.weapon_ranged_bow_normal.medium": "shoot",
+    "lpc.female.weapon_ranged_bow_normal.red": "shoot",
+    "lpc.male.weapon_sword_longsword.longsword": "slash",
+    "lpc.female.weapon_sword_longsword.longsword": "slash",
+    "lpc.muscular.weapon_sword_longsword.longsword": "slash",
+    "lpc.male.weapon_blunt_mace.mace": "slash",
+    "lpc.female.weapon_blunt_mace.mace": "slash",
+    "lpc.muscular.weapon_blunt_mace.mace": "slash",
+    "lpc.male.weapon_blunt_waraxe.waraxe": "slash",
+    "lpc.female.weapon_blunt_waraxe.waraxe": "slash",
+    "lpc.muscular.weapon_blunt_waraxe.waraxe": "slash",
+    "lpc.male.weapon_polearm_spear.medium": "thrust",
+    "lpc.male.weapon_polearm_spear.light": "thrust",
+    "lpc.male.weapon_polearm_spear.red": "thrust",
+    "lpc.female.weapon_polearm_spear.medium": "thrust",
+    "lpc.female.weapon_polearm_spear.light": "thrust",
+    "lpc.female.weapon_polearm_spear.red": "thrust",
+    "lpc.muscular.weapon_polearm_spear.medium": "thrust",
+    "lpc.muscular.weapon_polearm_spear.light": "thrust",
+    "lpc.muscular.weapon_polearm_spear.red": "thrust"
+  }
+}

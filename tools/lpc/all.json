@@ -1,0 +1,5 @@
+{
+  "bodyTypes": ["male", "female", "muscular", "teen", "pregnant", "child"],
+  "variants": 9999,
+  "items": "all"
+}

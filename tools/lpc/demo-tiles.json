@@ -1,0 +1,366 @@
+{
+  "name": "demo",
+  "columns": 8,
+  "rows": 8,
+  "cellPx": 32,
+  "tiles": {
+    "1": {
+      "label": "grass",
+      "pack": "lpc-tile-atlas",
+      "file": "Atlas_0/terrain_atlas.png",
+      "x": 704,
+      "y": 160
+    },
+    "2": {
+      "label": "grass with tufts",
+      "pack": "lpc-tile-atlas",
+      "file": "Atlas_0/terrain_atlas.png",
+      "x": 736,
+      "y": 160
+    },
+    "3": {
+      "label": "dirt path",
+      "pack": "lpc-tile-atlas",
+      "file": "Atlas_0/terrain_atlas.png",
+      "x": 512,
+      "y": 160
+    },
+    "4": {
+      "label": "sand",
+      "pack": "lpc-tile-atlas",
+      "file": "Atlas_0/terrain_atlas.png",
+      "x": 32,
+      "y": 448
+    },
+    "5": {
+      "label": "water, frame 1",
+      "pack": "lpc-animated-water-and-waterfalls",
+      "file": "wateranimate2.png",
+      "x": 384,
+      "y": 226
+    },
+    "6": {
+      "label": "water, frame 2",
+      "pack": "lpc-animated-water-and-waterfalls",
+      "file": "wateranimate2.png",
+      "x": 416,
+      "y": 226
+    },
+    "7": {
+      "label": "water, frame 3",
+      "pack": "lpc-animated-water-and-waterfalls",
+      "file": "wateranimate2.png",
+      "x": 448,
+      "y": 226
+    },
+    "8": {
+      "label": "water, frame 4",
+      "pack": "lpc-animated-water-and-waterfalls",
+      "file": "wateranimate2.png",
+      "x": 480,
+      "y": 226
+    },
+    "9": {
+      "label": "cliff face",
+      "pack": "lpc-cliffsmountains-with-grass-top-and-more",
+      "file": "LPC_cliffs_grass.png",
+      "x": 192,
+      "y": 96
+    },
+    "10": {
+      "label": "roof",
+      "pack": "lpc-tile-atlas",
+      "file": "Atlas_0/base_out_atlas.png",
+      "x": 32,
+      "y": 320
+    },
+    "11": {
+      "label": "flowers",
+      "pack": "lpc-tile-atlas",
+      "file": "Atlas_0/terrain_atlas.png",
+      "x": 704,
+      "y": 352
+    },
+    "12": {
+      "label": "stone floor",
+      "pack": "lpc-tile-atlas",
+      "file": "Atlas_0/base_out_atlas.png",
+      "x": 800,
+      "y": 288
+    },
+    "13": {
+      "label": "rock face",
+      "pack": "lpc-cliffsmountains-with-grass-top-and-more",
+      "file": "LPC_cliffs_grass.png",
+      "x": 192,
+      "y": 96
+    },
+    "14": {
+      "label": "stone wall",
+      "pack": "lpc-tile-atlas",
+      "file": "Atlas_0/base_out_atlas.png",
+      "x": 128,
+      "y": 448
+    },
+    "15": {
+      "label": "stone stairs",
+      "pack": "lpc-tile-atlas",
+      "file": "Atlas_0/base_out_atlas.png",
+      "x": 864,
+      "y": 256
+    },
+    "16": {
+      "label": "grey paving",
+      "pack": "lpc-tile-atlas",
+      "file": "Atlas_0/terrain_atlas.png",
+      "x": 64,
+      "y": 544
+    },
+    "17": {
+      "label": "blue cobbles",
+      "pack": "lpc-tile-atlas",
+      "file": "Atlas_0/terrain_atlas.png",
+      "x": 960,
+      "y": 512
+    },
+    "18": {
+      "label": "gold cobbles",
+      "pack": "lpc-tile-atlas",
+      "file": "Atlas_0/terrain_atlas.png",
+      "x": 288,
+      "y": 640
+    },
+    "19": {
+      "label": "hedge top",
+      "pack": "lpc-tile-atlas",
+      "file": "Atlas_0/terrain_atlas.png",
+      "x": 32,
+      "y": 736
+    },
+    "20": {
+      "label": "hedge side",
+      "pack": "lpc-tile-atlas",
+      "file": "Atlas_0/terrain_atlas.png",
+      "x": 32,
+      "y": 768
+    },
+    "21": {
+      "label": "mansion wall",
+      "pack": "lpc-tile-atlas",
+      "file": "Atlas_0/base_out_atlas.png",
+      "x": 64,
+      "y": 800
+    },
+    "22": {
+      "label": "lit window",
+      "pack": "lpc-tile-atlas",
+      "file": "Atlas_0/base_out_atlas.png",
+      "x": 416,
+      "y": 944
+    },
+    "23": {
+      "label": "mansion roof",
+      "pack": "lpc-tile-atlas",
+      "file": "Atlas_0/base_out_atlas.png",
+      "x": 32,
+      "y": 320
+    },
+    "24": {
+      "label": "red roof",
+      "pack": "lpc-revised-4-seasons-tilesets",
+      "file": "lpc-tileset-buildings.png",
+      "x": 640,
+      "y": 544
+    },
+    "25": {
+      "label": "slate roof",
+      "pack": "lpc-revised-4-seasons-tilesets",
+      "file": "lpc-tileset-buildings.png",
+      "x": 64,
+      "y": 288
+    },
+    "26": {
+      "label": "slate roof eave",
+      "pack": "lpc-revised-4-seasons-tilesets",
+      "file": "lpc-tileset-buildings.png",
+      "x": 64,
+      "y": 328
+    },
+    "27": {
+      "label": "brown roof",
+      "pack": "lpc-revised-4-seasons-tilesets",
+      "file": "lpc-tileset-buildings.png",
+      "x": 640,
+      "y": 32
+    },
+    "28": {
+      "label": "brick wall",
+      "pack": "lpc-revised-4-seasons-tilesets",
+      "file": "lpc-tileset-buildings.png",
+      "x": 640,
+      "y": 192
+    },
+    "29": {
+      "label": "cream stone wall",
+      "pack": "lpc-revised-4-seasons-tilesets",
+      "file": "lpc-tileset-buildings.png",
+      "x": 32,
+      "y": 800
+    },
+    "30": {
+      "label": "door",
+      "pack": "lpc-submissions-merged",
+      "file": "merged-2.0/Final Attributions/Individual Assets/Bluecarrot16/doors.png",
+      "x": 16,
+      "y": 16,
+      "under": {
+        "pack": "lpc-revised-4-seasons-tilesets",
+        "file": "lpc-tileset-buildings.png",
+        "x": 640,
+        "y": 192
+      }
+    },
+    "31": {
+      "label": "door top",
+      "pack": "lpc-submissions-merged",
+      "file": "merged-2.0/Final Attributions/Individual Assets/Bluecarrot16/doors.png",
+      "x": 16,
+      "y": -16,
+      "under": {
+        "pack": "lpc-revised-4-seasons-tilesets",
+        "file": "lpc-tileset-buildings.png",
+        "x": 640,
+        "y": 192
+      }
+    },
+    "32": {
+      "label": "flower window",
+      "pack": "lpc-submissions-merged",
+      "file": "merged-2.0/Final Attributions/Individual Assets/!!!Individual PNGS/windows_with_flowerboxes by Sharm, bluecarrot, and Casper Nilsson.png",
+      "x": 0,
+      "y": 64,
+      "under": {
+        "pack": "lpc-revised-4-seasons-tilesets",
+        "file": "lpc-tileset-buildings.png",
+        "x": 640,
+        "y": 192
+      }
+    },
+    "33": {
+      "label": "flower window top",
+      "pack": "lpc-submissions-merged",
+      "file": "merged-2.0/Final Attributions/Individual Assets/!!!Individual PNGS/windows_with_flowerboxes by Sharm, bluecarrot, and Casper Nilsson.png",
+      "x": 0,
+      "y": 32,
+      "under": {
+        "pack": "lpc-revised-4-seasons-tilesets",
+        "file": "lpc-tileset-buildings.png",
+        "x": 640,
+        "y": 192
+      }
+    },
+    "34": {
+      "label": "lattice window",
+      "pack": "lpc-revised-4-seasons-tilesets",
+      "file": "lpc-tileset-buildings.png",
+      "x": 1152,
+      "y": 672
+    },
+    "35": {
+      "label": "lattice window top",
+      "pack": "lpc-revised-4-seasons-tilesets",
+      "file": "lpc-tileset-buildings.png",
+      "x": 1152,
+      "y": 640
+    },
+    "36": {
+      "label": "lit window",
+      "pack": "lpc-revised-4-seasons-tilesets",
+      "file": "lpc-tileset-buildings.png",
+      "x": 1216,
+      "y": 672
+    },
+    "37": {
+      "label": "lit window top",
+      "pack": "lpc-revised-4-seasons-tilesets",
+      "file": "lpc-tileset-buildings.png",
+      "x": 1216,
+      "y": 640
+    },
+    "38": {
+      "label": "stone door",
+      "pack": "lpc-submissions-merged",
+      "file": "merged-2.0/Final Attributions/Individual Assets/Bluecarrot16/doors.png",
+      "x": 16,
+      "y": 16,
+      "under": {
+        "pack": "lpc-revised-4-seasons-tilesets",
+        "file": "lpc-tileset-buildings.png",
+        "x": 32,
+        "y": 800
+      }
+    },
+    "39": {
+      "label": "stone door top",
+      "pack": "lpc-submissions-merged",
+      "file": "merged-2.0/Final Attributions/Individual Assets/Bluecarrot16/doors.png",
+      "x": 16,
+      "y": -16,
+      "under": {
+        "pack": "lpc-revised-4-seasons-tilesets",
+        "file": "lpc-tileset-buildings.png",
+        "x": 32,
+        "y": 800
+      }
+    },
+    "40": {
+      "label": "dark wall top",
+      "pack": "lpc-tile-atlas",
+      "file": "Atlas_0/base_out_atlas.png",
+      "x": 320,
+      "y": 256
+    },
+    "41": {
+      "label": "interior wall",
+      "pack": "lpc-base-assets",
+      "file": "tiles/inside.png",
+      "x": 32,
+      "y": 32
+    },
+    "42": {
+      "label": "wood floor",
+      "pack": "lpc-base-assets",
+      "file": "tiles/inside.png",
+      "x": 0,
+      "y": 128
+    },
+    "43": {
+      "label": "roof cap",
+      "pack": "lpc-revised-4-seasons-tilesets",
+      "file": "lpc-tileset-buildings.png",
+      "x": 64,
+      "y": 32
+    },
+    "44": {
+      "label": "timber wall",
+      "pack": "lpc-revised-4-seasons-tilesets",
+      "file": "lpc-tileset-buildings.png",
+      "x": 1600,
+      "y": 32
+    },
+    "45": {
+      "label": "interior wall foot",
+      "pack": "lpc-base-assets",
+      "file": "tiles/inside.png",
+      "x": 32,
+      "y": 72
+    },
+    "46": {
+      "label": "interior wall top",
+      "pack": "lpc-base-assets",
+      "file": "tiles/inside.png",
+      "x": 32,
+      "y": 0
+    }
+  }
+}

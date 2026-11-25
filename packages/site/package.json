@@ -1,0 +1,8 @@
+{
+  "name": "@mmorpg/site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The game's own website: one page, one stylesheet and one script, no build step and no dependencies. The game server serves it at the front of the game's address (packages/core/src/net/site.ts).",
+  "type": "module",
+  "license": "MIT"
+}

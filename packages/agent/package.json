@@ -1,0 +1,20 @@
+{
+  "name": "@mmorpg/agent",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The host agent (H5a): many installs on one machine, each with its own folder, Postgres, port and (on Linux) user. The server app is this agent with one install and the local panel.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "embedded-postgres": "16.15.0-beta.19",
+    "fflate": "0.8.3",
+    "pg": "^8.23.1",
+    "pg-copy-streams": "^7.0.0"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.23.1",
+    "@types/pg-copy-streams": "^1.2.5"
+  }
+}

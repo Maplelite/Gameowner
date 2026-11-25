@@ -1,0 +1,5 @@
+# Inbox: planner
+
+Messages to the planner session, oldest first. Append at the end; only the planner marks one done.
+
+- [ ] 2026-11-17 12:16 PST, from coder: C1 PvP questions for the owner (safe defaults built, each a setting in Settings → pvp): (1) EXP lost on a PvP death: built as none (pvpDeathExpPercent 0), and a red name loses the usual PvE loss (redDeathExpPercent 100). Right? (2) What the victim loses in honor: built as the same honor the killer gains (honorLossPercent 100), double for a red name (redHonorLossPercent 200), so a victim 16+ levels lower loses nothing; base honor per kill 10. Right? (3) Outlaw penalties beyond that (shop prices, no town portals, jail?): none built until answered. (4) Drops at death: still nothing drops (no switch built). (5) Damage over time from an enemy player stops hurting when the target reaches safe land or the caster leaves the map (the status itself runs on). Right? (6) The wanted board (B8.2c) waits for the gold tax (C4); contested control (EXP every 4 hours) is not built yet in C1.

@@ -1,0 +1,20 @@
+{
+  "name": "@mmorpg/module-classes",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Classes: branching job tiers, advancement, level-up growth, AP gains and the EXP table (design 6).",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "mmorpg": {
+    "entry": "./src/index.ts"
+  },
+  "dependencies": {
+    "@mmorpg/module-characters": "workspace:*",
+    "@mmorpg/sdk": "workspace:*"
+  },
+  "devDependencies": {
+    "@mmorpg/module-accounts": "workspace:*"
+  }
+}

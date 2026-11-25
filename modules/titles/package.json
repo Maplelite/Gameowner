@@ -1,0 +1,26 @@
+{
+  "name": "@mmorpg/module-titles",
+  "version": "0.1.0",
+  "private": true,
+  "description": "titles: titles a character earns (the top of a board, updated daily; achievements, kept; or given) and the one it chooses to show under its name.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./client": "./src/client.ts"
+  },
+  "mmorpg": {
+    "entry": "./src/index.ts"
+  },
+  "dependencies": {
+    "@mmorpg/module-characters": "workspace:*",
+    "@mmorpg/module-crafting": "workspace:*",
+    "@mmorpg/module-mobs": "workspace:*",
+    "@mmorpg/module-pvp": "workspace:*",
+    "@mmorpg/module-quests": "workspace:*",
+    "@mmorpg/sdk": "workspace:*"
+  },
+  "devDependencies": {
+    "@mmorpg/client-core": "workspace:*",
+    "@mmorpg/module-chat": "workspace:*"
+  }
+}

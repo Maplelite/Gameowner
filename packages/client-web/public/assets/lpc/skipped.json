@@ -1,0 +1,1944 @@
+{
+ "items": [
+  {
+   "def": "body/wheelchair.json",
+   "bodyType": "male",
+   "reason": "its art is only for animations the preset does not play (wheelchair)"
+  },
+  {
+   "def": "body/wheelchair.json",
+   "bodyType": "female",
+   "reason": "its art is only for animations the preset does not play (wheelchair)"
+  },
+  {
+   "def": "body/wheelchair.json",
+   "bodyType": "muscular",
+   "reason": "its art is only for animations the preset does not play (wheelchair)"
+  },
+  {
+   "def": "body/wheelchair.json",
+   "bodyType": "teen",
+   "reason": "its art is only for animations the preset does not play (wheelchair)"
+  },
+  {
+   "def": "body/wheelchair.json",
+   "bodyType": "pregnant",
+   "reason": "its art is only for animations the preset does not play (wheelchair)"
+  },
+  {
+   "def": "hair/braids/hair_relm_ponytail.json",
+   "bodyType": "child",
+   "reason": "the generator names sheets for it (hair/relm_ponytail/child/mg/) but the checkout has none"
+  },
+  {
+   "def": "hair/short/hair_messy.json",
+   "bodyType": "child",
+   "reason": "the generator names sheets for it (hair/messy/child/) but the checkout has none"
+  },
+  {
+   "def": "hair/short/hair_parted_side_bangs.json",
+   "bodyType": "pregnant",
+   "reason": "the generator names sheets for it (hair/parted_side_bangs/adult) but the checkout has none"
+  },
+  {
+   "def": "hair/short/hair_parted_side_bangs2.json",
+   "bodyType": "pregnant",
+   "reason": "the generator names sheets for it (hair/parted_side_bangs2/adult) but the checkout has none"
+  },
+  {
+   "def": "tools/tool_rod.json",
+   "bodyType": "male",
+   "reason": "its art is only for animations the preset does not play (tool_rod)"
+  },
+  {
+   "def": "tools/tool_rod.json",
+   "bodyType": "female",
+   "reason": "its art is only for animations the preset does not play (tool_rod)"
+  },
+  {
+   "def": "tools/tool_rod.json",
+   "bodyType": "muscular",
+   "reason": "its art is only for animations the preset does not play (tool_rod)"
+  },
+  {
+   "def": "tools/tool_rod.json",
+   "bodyType": "teen",
+   "reason": "its art is only for animations the preset does not play (tool_rod)"
+  },
+  {
+   "def": "tools/tool_rod.json",
+   "bodyType": "pregnant",
+   "reason": "its art is only for animations the preset does not play (tool_rod)"
+  },
+  {
+   "def": "tools/tool_whip.json",
+   "bodyType": "male",
+   "reason": "its art is only for animations the preset does not play (tool_whip)"
+  },
+  {
+   "def": "tools/tool_whip.json",
+   "bodyType": "female",
+   "reason": "its art is only for animations the preset does not play (tool_whip)"
+  },
+  {
+   "def": "tools/tool_whip.json",
+   "bodyType": "muscular",
+   "reason": "its art is only for animations the preset does not play (tool_whip)"
+  },
+  {
+   "def": "tools/tool_whip.json",
+   "bodyType": "teen",
+   "reason": "its art is only for animations the preset does not play (tool_whip)"
+  },
+  {
+   "def": "tools/tool_whip.json",
+   "bodyType": "pregnant",
+   "reason": "its art is only for animations the preset does not play (tool_whip)"
+  },
+  {
+   "def": "torso/shirts/longsleeve/torso_clothes_longsleeve.json",
+   "bodyType": "pregnant",
+   "reason": "the generator names sheets for it (torso/clothes/longsleeve/longsleeve/pregnant/) but the checkout has none"
+  },
+  {
+   "def": "torso/shirts/longsleeve/torso_clothes_longsleeve_scoop.json",
+   "bodyType": "pregnant",
+   "reason": "the generator names sheets for it (torso/clothes/longsleeve/scoop/pregnant/) but the checkout has none"
+  },
+  {
+   "def": "torso/shirts/shortsleeve/torso_clothes_shortsleeve.json",
+   "bodyType": "pregnant",
+   "reason": "the generator names sheets for it (torso/clothes/shortsleeve/shortsleeve/pregnant/) but the checkout has none"
+  },
+  {
+   "def": "weapons/blunt/weapon_blunt_club.json",
+   "bodyType": "male",
+   "reason": "its art is only for animations the preset does not play (slash_reverse_oversize)"
+  },
+  {
+   "def": "weapons/blunt/weapon_blunt_club.json",
+   "bodyType": "female",
+   "reason": "its art is only for animations the preset does not play (slash_reverse_oversize)"
+  },
+  {
+   "def": "weapons/blunt/weapon_blunt_club.json",
+   "bodyType": "muscular",
+   "reason": "its art is only for animations the preset does not play (slash_reverse_oversize)"
+  },
+  {
+   "def": "weapons/blunt/weapon_blunt_club.json",
+   "bodyType": "pregnant",
+   "reason": "its art is only for animations the preset does not play (slash_reverse_oversize)"
+  },
+  {
+   "def": "weapons/ranged/weapon_ranged_boomerang.json",
+   "bodyType": "male",
+   "reason": "its art is only for animations the preset does not play (slash_reverse_oversize)"
+  },
+  {
+   "def": "weapons/ranged/weapon_ranged_boomerang.json",
+   "bodyType": "female",
+   "reason": "its art is only for animations the preset does not play (slash_reverse_oversize)"
+  },
+  {
+   "def": "weapons/ranged/weapon_ranged_boomerang.json",
+   "bodyType": "muscular",
+   "reason": "its art is only for animations the preset does not play (slash_reverse_oversize)"
+  },
+  {
+   "def": "weapons/ranged/weapon_ranged_boomerang.json",
+   "bodyType": "pregnant",
+   "reason": "its art is only for animations the preset does not play (slash_reverse_oversize)"
+  },
+  {
+   "def": "weapons/ranged/bow/weapon_ranged_bow_great.json",
+   "bodyType": "muscular",
+   "reason": "the muscular body has no shoot art, so a character holding it would vanish while attacking"
+  },
+  {
+   "def": "weapons/ranged/bow/weapon_ranged_bow_normal.json",
+   "bodyType": "muscular",
+   "reason": "the muscular body has no shoot art, so a character holding it would vanish while attacking"
+  },
+  {
+   "def": "weapons/ranged/bow/weapon_ranged_bow_recurve.json",
+   "bodyType": "muscular",
+   "reason": "the muscular body has no shoot art, so a character holding it would vanish while attacking"
+  },
+  {
+   "def": "weapons/ranged/weapon_ranged_slingshot.json",
+   "bodyType": "muscular",
+   "reason": "the muscular body has no shoot art, so a character holding it would vanish while attacking"
+  }
+ ],
+ "layers": [
+  {
+   "def": "body/prostheses/prosthesis_hook.json",
+   "bodyType": "male",
+   "layer": "layer_1",
+   "reason": "is a mask the generator uses to erase the body, not art"
+  },
+  {
+   "def": "body/prostheses/prosthesis_peg_leg.json",
+   "bodyType": "male",
+   "layer": "layer_1",
+   "reason": "is a mask the generator uses to erase the body, not art"
+  },
+  {
+   "def": "body/wheelchair.json",
+   "bodyType": "male",
+   "layer": "layer_1",
+   "reason": "custom animation wheelchair is not one the preset plays"
+  },
+  {
+   "def": "body/wheelchair.json",
+   "bodyType": "male",
+   "layer": "layer_2",
+   "reason": "custom animation wheelchair is not one the preset plays"
+  },
+  {
+   "def": "body/wheelchair.json",
+   "bodyType": "female",
+   "layer": "layer_1",
+   "reason": "custom animation wheelchair is not one the preset plays"
+  },
+  {
+   "def": "body/wheelchair.json",
+   "bodyType": "female",
+   "layer": "layer_2",
+   "reason": "custom animation wheelchair is not one the preset plays"
+  },
+  {
+   "def": "body/wheelchair.json",
+   "bodyType": "muscular",
+   "layer": "layer_1",
+   "reason": "custom animation wheelchair is not one the preset plays"
+  },
+  {
+   "def": "body/wheelchair.json",
+   "bodyType": "muscular",
+   "layer": "layer_2",
+   "reason": "custom animation wheelchair is not one the preset plays"
+  },
+  {
+   "def": "body/wheelchair.json",
+   "bodyType": "teen",
+   "layer": "layer_1",
+   "reason": "custom animation wheelchair is not one the preset plays"
+  },
+  {
+   "def": "body/wheelchair.json",
+   "bodyType": "teen",
+   "layer": "layer_2",
+   "reason": "custom animation wheelchair is not one the preset plays"
+  },
+  {
+   "def": "body/wheelchair.json",
+   "bodyType": "pregnant",
+   "layer": "layer_1",
+   "reason": "custom animation wheelchair is not one the preset plays"
+  },
+  {
+   "def": "body/wheelchair.json",
+   "bodyType": "pregnant",
+   "layer": "layer_2",
+   "reason": "custom animation wheelchair is not one the preset plays"
+  },
+  {
+   "def": "hair/braids/hair_relm_ponytail.json",
+   "bodyType": "child",
+   "layer": "layer_1",
+   "reason": "the generator names hair/relm_ponytail/child/mg/ but the checkout has no such art"
+  },
+  {
+   "def": "hair/braids/hair_relm_ponytail.json",
+   "bodyType": "child",
+   "layer": "layer_2",
+   "reason": "the generator names hair/relm_ponytail/child/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "hair/braids/hair_relm_ponytail.json",
+   "bodyType": "child",
+   "layer": "layer_3",
+   "reason": "the generator names hair/relm_ponytail/child/fg/ but the checkout has no such art"
+  },
+  {
+   "def": "hair/short/hair_messy.json",
+   "bodyType": "child",
+   "layer": "layer_1",
+   "reason": "the generator names hair/messy/child/ but the checkout has no such art"
+  },
+  {
+   "def": "hair/short/hair_parted_side_bangs.json",
+   "bodyType": "pregnant",
+   "layer": "layer_1",
+   "reason": "the generator names hair/parted_side_bangs/adult but the checkout has no such art"
+  },
+  {
+   "def": "hair/short/hair_parted_side_bangs2.json",
+   "bodyType": "pregnant",
+   "layer": "layer_1",
+   "reason": "the generator names hair/parted_side_bangs2/adult but the checkout has no such art"
+  },
+  {
+   "def": "headwear/accessories/eyepatch/facial_eyepatch_right.json",
+   "bodyType": "male",
+   "layer": "layer_1",
+   "reason": "the generator names facial/patches/eyepatch/right/adult/ but the checkout has no such art"
+  },
+  {
+   "def": "headwear/accessories/eyepatch/facial_eyepatch_right.json",
+   "bodyType": "female",
+   "layer": "layer_1",
+   "reason": "the generator names facial/patches/eyepatch/right/adult/ but the checkout has no such art"
+  },
+  {
+   "def": "headwear/accessories/eyepatch/facial_eyepatch_right.json",
+   "bodyType": "muscular",
+   "layer": "layer_1",
+   "reason": "the generator names facial/patches/eyepatch/right/adult/ but the checkout has no such art"
+  },
+  {
+   "def": "headwear/accessories/eyepatch/facial_eyepatch_right.json",
+   "bodyType": "teen",
+   "layer": "layer_1",
+   "reason": "the generator names facial/patches/eyepatch/right/adult/ but the checkout has no such art"
+  },
+  {
+   "def": "headwear/accessories/eyepatch/facial_eyepatch_right.json",
+   "bodyType": "pregnant",
+   "layer": "layer_1",
+   "reason": "the generator names facial/patches/eyepatch/right/adult/ but the checkout has no such art"
+  },
+  {
+   "def": "headwear/accessories/glasses/facial_glasses_shades.json",
+   "bodyType": "male",
+   "layer": "layer_1",
+   "reason": "the generator names facial/glasses/shades/adult/ but the checkout has no such art"
+  },
+  {
+   "def": "headwear/accessories/glasses/facial_glasses_shades.json",
+   "bodyType": "female",
+   "layer": "layer_1",
+   "reason": "the generator names facial/glasses/shades/adult/ but the checkout has no such art"
+  },
+  {
+   "def": "headwear/accessories/glasses/facial_glasses_shades.json",
+   "bodyType": "muscular",
+   "layer": "layer_1",
+   "reason": "the generator names facial/glasses/shades/adult/ but the checkout has no such art"
+  },
+  {
+   "def": "headwear/accessories/glasses/facial_glasses_shades.json",
+   "bodyType": "teen",
+   "layer": "layer_1",
+   "reason": "the generator names facial/glasses/shades/adult/ but the checkout has no such art"
+  },
+  {
+   "def": "headwear/accessories/glasses/facial_glasses_shades.json",
+   "bodyType": "pregnant",
+   "layer": "layer_1",
+   "reason": "the generator names facial/glasses/shades/adult/ but the checkout has no such art"
+  },
+  {
+   "def": "tools/tool_axe.json",
+   "bodyType": "male",
+   "layer": "layer_2",
+   "reason": "custom animation tool_axe is not one the preset plays"
+  },
+  {
+   "def": "tools/tool_axe.json",
+   "bodyType": "male",
+   "layer": "layer_3",
+   "reason": "custom animation tool_axe is not one the preset plays"
+  },
+  {
+   "def": "tools/tool_axe.json",
+   "bodyType": "female",
+   "layer": "layer_2",
+   "reason": "custom animation tool_axe is not one the preset plays"
+  },
+  {
+   "def": "tools/tool_axe.json",
+   "bodyType": "female",
+   "layer": "layer_3",
+   "reason": "custom animation tool_axe is not one the preset plays"
+  },
+  {
+   "def": "tools/tool_axe.json",
+   "bodyType": "muscular",
+   "layer": "layer_2",
+   "reason": "custom animation tool_axe is not one the preset plays"
+  },
+  {
+   "def": "tools/tool_axe.json",
+   "bodyType": "muscular",
+   "layer": "layer_3",
+   "reason": "custom animation tool_axe is not one the preset plays"
+  },
+  {
+   "def": "tools/tool_axe.json",
+   "bodyType": "teen",
+   "layer": "layer_2",
+   "reason": "custom animation tool_axe is not one the preset plays"
+  },
+  {
+   "def": "tools/tool_axe.json",
+   "bodyType": "teen",
+   "layer": "layer_3",
+   "reason": "custom animation tool_axe is not one the preset plays"
+  },
+  {
+   "def": "tools/tool_axe.json",
+   "bodyType": "pregnant",
+   "layer": "layer_2",
+   "reason": "custom animation tool_axe is not one the preset plays"
+  },
+  {
+   "def": "tools/tool_axe.json",
+   "bodyType": "pregnant",
+   "layer": "layer_3",
+   "reason": "custom animation tool_axe is not one the preset plays"
+  },
+  {
+   "def": "tools/tool_hammer.json",
+   "bodyType": "male",
+   "layer": "layer_2",
+   "reason": "custom animation tool_hammer is not one the preset plays"
+  },
+  {
+   "def": "tools/tool_hammer.json",
+   "bodyType": "male",
+   "layer": "layer_3",
+   "reason": "custom animation tool_hammer is not one the preset plays"
+  },
+  {
+   "def": "tools/tool_hammer.json",
+   "bodyType": "female",
+   "layer": "layer_2",
+   "reason": "custom animation tool_hammer is not one the preset plays"
+  },
+  {
+   "def": "tools/tool_hammer.json",
+   "bodyType": "female",
+   "layer": "layer_3",
+   "reason": "custom animation tool_hammer is not one the preset plays"
+  },
+  {
+   "def": "tools/tool_hammer.json",
+   "bodyType": "muscular",
+   "layer": "layer_2",
+   "reason": "custom animation tool_hammer is not one the preset plays"
+  },
+  {
+   "def": "tools/tool_hammer.json",
+   "bodyType": "muscular",
+   "layer": "layer_3",
+   "reason": "custom animation tool_hammer is not one the preset plays"
+  },
+  {
+   "def": "tools/tool_hammer.json",
+   "bodyType": "teen",
+   "layer": "layer_2",
+   "reason": "custom animation tool_hammer is not one the preset plays"
+  },
+  {
+   "def": "tools/tool_hammer.json",
+   "bodyType": "teen",
+   "layer": "layer_3",
+   "reason": "custom animation tool_hammer is not one the preset plays"
+  },
+  {
+   "def": "tools/tool_hammer.json",
+   "bodyType": "pregnant",
+   "layer": "layer_2",
+   "reason": "custom animation tool_hammer is not one the preset plays"
+  },
+  {
+   "def": "tools/tool_hammer.json",
+   "bodyType": "pregnant",
+   "layer": "layer_3",
+   "reason": "custom animation tool_hammer is not one the preset plays"
+  },
+  {
+   "def": "tools/tool_pickaxe.json",
+   "bodyType": "male",
+   "layer": "layer_2",
+   "reason": "custom animation tool_axe is not one the preset plays"
+  },
+  {
+   "def": "tools/tool_pickaxe.json",
+   "bodyType": "male",
+   "layer": "layer_3",
+   "reason": "custom animation tool_axe is not one the preset plays"
+  },
+  {
+   "def": "tools/tool_pickaxe.json",
+   "bodyType": "female",
+   "layer": "layer_2",
+   "reason": "custom animation tool_axe is not one the preset plays"
+  },
+  {
+   "def": "tools/tool_pickaxe.json",
+   "bodyType": "female",
+   "layer": "layer_3",
+   "reason": "custom animation tool_axe is not one the preset plays"
+  },
+  {
+   "def": "tools/tool_pickaxe.json",
+   "bodyType": "muscular",
+   "layer": "layer_2",
+   "reason": "custom animation tool_axe is not one the preset plays"
+  },
+  {
+   "def": "tools/tool_pickaxe.json",
+   "bodyType": "muscular",
+   "layer": "layer_3",
+   "reason": "custom animation tool_axe is not one the preset plays"
+  },
+  {
+   "def": "tools/tool_pickaxe.json",
+   "bodyType": "teen",
+   "layer": "layer_2",
+   "reason": "custom animation tool_axe is not one the preset plays"
+  },
+  {
+   "def": "tools/tool_pickaxe.json",
+   "bodyType": "teen",
+   "layer": "layer_3",
+   "reason": "custom animation tool_axe is not one the preset plays"
+  },
+  {
+   "def": "tools/tool_pickaxe.json",
+   "bodyType": "pregnant",
+   "layer": "layer_2",
+   "reason": "custom animation tool_axe is not one the preset plays"
+  },
+  {
+   "def": "tools/tool_pickaxe.json",
+   "bodyType": "pregnant",
+   "layer": "layer_3",
+   "reason": "custom animation tool_axe is not one the preset plays"
+  },
+  {
+   "def": "tools/tool_rod.json",
+   "bodyType": "male",
+   "layer": "layer_1",
+   "reason": "custom animation tool_rod is not one the preset plays"
+  },
+  {
+   "def": "tools/tool_rod.json",
+   "bodyType": "male",
+   "layer": "layer_2",
+   "reason": "custom animation tool_rod is not one the preset plays"
+  },
+  {
+   "def": "tools/tool_rod.json",
+   "bodyType": "female",
+   "layer": "layer_1",
+   "reason": "custom animation tool_rod is not one the preset plays"
+  },
+  {
+   "def": "tools/tool_rod.json",
+   "bodyType": "female",
+   "layer": "layer_2",
+   "reason": "custom animation tool_rod is not one the preset plays"
+  },
+  {
+   "def": "tools/tool_rod.json",
+   "bodyType": "muscular",
+   "layer": "layer_1",
+   "reason": "custom animation tool_rod is not one the preset plays"
+  },
+  {
+   "def": "tools/tool_rod.json",
+   "bodyType": "muscular",
+   "layer": "layer_2",
+   "reason": "custom animation tool_rod is not one the preset plays"
+  },
+  {
+   "def": "tools/tool_rod.json",
+   "bodyType": "teen",
+   "layer": "layer_1",
+   "reason": "custom animation tool_rod is not one the preset plays"
+  },
+  {
+   "def": "tools/tool_rod.json",
+   "bodyType": "teen",
+   "layer": "layer_2",
+   "reason": "custom animation tool_rod is not one the preset plays"
+  },
+  {
+   "def": "tools/tool_rod.json",
+   "bodyType": "pregnant",
+   "layer": "layer_1",
+   "reason": "custom animation tool_rod is not one the preset plays"
+  },
+  {
+   "def": "tools/tool_rod.json",
+   "bodyType": "pregnant",
+   "layer": "layer_2",
+   "reason": "custom animation tool_rod is not one the preset plays"
+  },
+  {
+   "def": "tools/tool_whip.json",
+   "bodyType": "male",
+   "layer": "layer_1",
+   "reason": "custom animation tool_whip is not one the preset plays"
+  },
+  {
+   "def": "tools/tool_whip.json",
+   "bodyType": "male",
+   "layer": "layer_2",
+   "reason": "custom animation tool_whip is not one the preset plays"
+  },
+  {
+   "def": "tools/tool_whip.json",
+   "bodyType": "female",
+   "layer": "layer_1",
+   "reason": "custom animation tool_whip is not one the preset plays"
+  },
+  {
+   "def": "tools/tool_whip.json",
+   "bodyType": "female",
+   "layer": "layer_2",
+   "reason": "custom animation tool_whip is not one the preset plays"
+  },
+  {
+   "def": "tools/tool_whip.json",
+   "bodyType": "muscular",
+   "layer": "layer_1",
+   "reason": "custom animation tool_whip is not one the preset plays"
+  },
+  {
+   "def": "tools/tool_whip.json",
+   "bodyType": "muscular",
+   "layer": "layer_2",
+   "reason": "custom animation tool_whip is not one the preset plays"
+  },
+  {
+   "def": "tools/tool_whip.json",
+   "bodyType": "teen",
+   "layer": "layer_1",
+   "reason": "custom animation tool_whip is not one the preset plays"
+  },
+  {
+   "def": "tools/tool_whip.json",
+   "bodyType": "teen",
+   "layer": "layer_2",
+   "reason": "custom animation tool_whip is not one the preset plays"
+  },
+  {
+   "def": "tools/tool_whip.json",
+   "bodyType": "pregnant",
+   "layer": "layer_1",
+   "reason": "custom animation tool_whip is not one the preset plays"
+  },
+  {
+   "def": "tools/tool_whip.json",
+   "bodyType": "pregnant",
+   "layer": "layer_2",
+   "reason": "custom animation tool_whip is not one the preset plays"
+  },
+  {
+   "def": "torso/shirts/longsleeve/torso_clothes_longsleeve.json",
+   "bodyType": "pregnant",
+   "layer": "layer_1",
+   "reason": "the generator names torso/clothes/longsleeve/longsleeve/pregnant/ but the checkout has no such art"
+  },
+  {
+   "def": "torso/shirts/longsleeve/torso_clothes_longsleeve_scoop.json",
+   "bodyType": "pregnant",
+   "layer": "layer_1",
+   "reason": "the generator names torso/clothes/longsleeve/scoop/pregnant/ but the checkout has no such art"
+  },
+  {
+   "def": "torso/shirts/shortsleeve/torso_clothes_shortsleeve.json",
+   "bodyType": "pregnant",
+   "layer": "layer_1",
+   "reason": "the generator names torso/clothes/shortsleeve/shortsleeve/pregnant/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/blunt/weapon_blunt_club.json",
+   "bodyType": "male",
+   "layer": "layer_1",
+   "reason": "custom animation slash_reverse_oversize is not one the preset plays"
+  },
+  {
+   "def": "weapons/blunt/weapon_blunt_club.json",
+   "bodyType": "male",
+   "layer": "layer_2",
+   "reason": "custom animation slash_reverse_oversize is not one the preset plays"
+  },
+  {
+   "def": "weapons/blunt/weapon_blunt_club.json",
+   "bodyType": "female",
+   "layer": "layer_1",
+   "reason": "custom animation slash_reverse_oversize is not one the preset plays"
+  },
+  {
+   "def": "weapons/blunt/weapon_blunt_club.json",
+   "bodyType": "female",
+   "layer": "layer_2",
+   "reason": "custom animation slash_reverse_oversize is not one the preset plays"
+  },
+  {
+   "def": "weapons/blunt/weapon_blunt_club.json",
+   "bodyType": "muscular",
+   "layer": "layer_1",
+   "reason": "custom animation slash_reverse_oversize is not one the preset plays"
+  },
+  {
+   "def": "weapons/blunt/weapon_blunt_club.json",
+   "bodyType": "muscular",
+   "layer": "layer_2",
+   "reason": "custom animation slash_reverse_oversize is not one the preset plays"
+  },
+  {
+   "def": "weapons/blunt/weapon_blunt_club.json",
+   "bodyType": "pregnant",
+   "layer": "layer_1",
+   "reason": "custom animation slash_reverse_oversize is not one the preset plays"
+  },
+  {
+   "def": "weapons/blunt/weapon_blunt_club.json",
+   "bodyType": "pregnant",
+   "layer": "layer_2",
+   "reason": "custom animation slash_reverse_oversize is not one the preset plays"
+  },
+  {
+   "def": "weapons/ranged/weapon_ranged_boomerang.json",
+   "bodyType": "male",
+   "layer": "layer_1",
+   "reason": "custom animation slash_reverse_oversize is not one the preset plays"
+  },
+  {
+   "def": "weapons/ranged/weapon_ranged_boomerang.json",
+   "bodyType": "female",
+   "layer": "layer_1",
+   "reason": "custom animation slash_reverse_oversize is not one the preset plays"
+  },
+  {
+   "def": "weapons/ranged/weapon_ranged_boomerang.json",
+   "bodyType": "muscular",
+   "layer": "layer_1",
+   "reason": "custom animation slash_reverse_oversize is not one the preset plays"
+  },
+  {
+   "def": "weapons/ranged/weapon_ranged_boomerang.json",
+   "bodyType": "pregnant",
+   "layer": "layer_1",
+   "reason": "custom animation slash_reverse_oversize is not one the preset plays"
+  },
+  {
+   "def": "weapons/shields/engrailed/shield_two_engrailed_trim.json",
+   "bodyType": "male",
+   "layer": "layer_1",
+   "reason": "the generator names shield/two_engrailed/trim/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/engrailed/shield_two_engrailed_trim.json",
+   "bodyType": "female",
+   "layer": "layer_1",
+   "reason": "the generator names shield/two_engrailed/trim/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/engrailed/shield_two_engrailed_trim.json",
+   "bodyType": "muscular",
+   "layer": "layer_1",
+   "reason": "the generator names shield/two_engrailed/trim/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/engrailed/shield_two_engrailed_trim.json",
+   "bodyType": "pregnant",
+   "layer": "layer_1",
+   "reason": "the generator names shield/two_engrailed/trim/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_barry.json",
+   "bodyType": "male",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/barry/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_barry.json",
+   "bodyType": "female",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/barry/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_barry.json",
+   "bodyType": "muscular",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/barry/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_barry.json",
+   "bodyType": "teen",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/barry/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_barry.json",
+   "bodyType": "pregnant",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/barry/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_bend.json",
+   "bodyType": "male",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/bend/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_bend.json",
+   "bodyType": "female",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/bend/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_bend.json",
+   "bodyType": "muscular",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/bend/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_bend.json",
+   "bodyType": "teen",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/bend/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_bend.json",
+   "bodyType": "pregnant",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/bend/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_bend_sinister.json",
+   "bodyType": "male",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/bend_sinister/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_bend_sinister.json",
+   "bodyType": "female",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/bend_sinister/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_bend_sinister.json",
+   "bodyType": "muscular",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/bend_sinister/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_bend_sinister.json",
+   "bodyType": "teen",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/bend_sinister/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_bend_sinister.json",
+   "bodyType": "pregnant",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/bend_sinister/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_bendy.json",
+   "bodyType": "male",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/bendy/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_bendy.json",
+   "bodyType": "female",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/bendy/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_bendy.json",
+   "bodyType": "muscular",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/bendy/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_bendy.json",
+   "bodyType": "teen",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/bendy/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_bendy.json",
+   "bodyType": "pregnant",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/bendy/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_bendy_sinister.json",
+   "bodyType": "male",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/bendy_sinister/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_bendy_sinister.json",
+   "bodyType": "female",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/bendy_sinister/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_bendy_sinister.json",
+   "bodyType": "muscular",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/bendy_sinister/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_bendy_sinister.json",
+   "bodyType": "teen",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/bendy_sinister/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_bendy_sinister.json",
+   "bodyType": "pregnant",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/bendy_sinister/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_bordure.json",
+   "bodyType": "male",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/bordure/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_bordure.json",
+   "bodyType": "female",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/bordure/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_bordure.json",
+   "bodyType": "muscular",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/bordure/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_bordure.json",
+   "bodyType": "teen",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/bordure/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_bordure.json",
+   "bodyType": "pregnant",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/bordure/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_chevron.json",
+   "bodyType": "male",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/chevron/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_chevron.json",
+   "bodyType": "female",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/chevron/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_chevron.json",
+   "bodyType": "muscular",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/chevron/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_chevron.json",
+   "bodyType": "teen",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/chevron/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_chevron.json",
+   "bodyType": "pregnant",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/chevron/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_chevron_inverted.json",
+   "bodyType": "male",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/chevron_inverted/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_chevron_inverted.json",
+   "bodyType": "female",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/chevron_inverted/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_chevron_inverted.json",
+   "bodyType": "muscular",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/chevron_inverted/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_chevron_inverted.json",
+   "bodyType": "teen",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/chevron_inverted/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_chevron_inverted.json",
+   "bodyType": "pregnant",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/chevron_inverted/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_chief.json",
+   "bodyType": "male",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/chief/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_chief.json",
+   "bodyType": "female",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/chief/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_chief.json",
+   "bodyType": "muscular",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/chief/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_chief.json",
+   "bodyType": "teen",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/chief/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_chief.json",
+   "bodyType": "pregnant",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/chief/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_cross.json",
+   "bodyType": "male",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/cross/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_cross.json",
+   "bodyType": "female",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/cross/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_cross.json",
+   "bodyType": "muscular",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/cross/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_cross.json",
+   "bodyType": "teen",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/cross/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_cross.json",
+   "bodyType": "pregnant",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/cross/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_fess.json",
+   "bodyType": "male",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/fess/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_fess.json",
+   "bodyType": "female",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/fess/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_fess.json",
+   "bodyType": "muscular",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/fess/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_fess.json",
+   "bodyType": "teen",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/fess/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_fess.json",
+   "bodyType": "pregnant",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/fess/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_lozengy.json",
+   "bodyType": "male",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/lozengy/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_lozengy.json",
+   "bodyType": "female",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/lozengy/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_lozengy.json",
+   "bodyType": "muscular",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/lozengy/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_lozengy.json",
+   "bodyType": "teen",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/lozengy/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_lozengy.json",
+   "bodyType": "pregnant",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/lozengy/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_pale.json",
+   "bodyType": "male",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/pale/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_pale.json",
+   "bodyType": "female",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/pale/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_pale.json",
+   "bodyType": "muscular",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/pale/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_pale.json",
+   "bodyType": "teen",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/pale/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_pale.json",
+   "bodyType": "pregnant",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/pale/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_pall.json",
+   "bodyType": "male",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/pall/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_pall.json",
+   "bodyType": "female",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/pall/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_pall.json",
+   "bodyType": "muscular",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/pall/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_pall.json",
+   "bodyType": "teen",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/pall/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_pall.json",
+   "bodyType": "pregnant",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/pall/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_paly.json",
+   "bodyType": "male",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/paly/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_paly.json",
+   "bodyType": "female",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/paly/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_paly.json",
+   "bodyType": "muscular",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/paly/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_paly.json",
+   "bodyType": "teen",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/paly/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_paly.json",
+   "bodyType": "pregnant",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/paly/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_per_bend.json",
+   "bodyType": "male",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/per_bend/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_per_bend.json",
+   "bodyType": "female",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/per_bend/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_per_bend.json",
+   "bodyType": "muscular",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/per_bend/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_per_bend.json",
+   "bodyType": "teen",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/per_bend/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_per_bend.json",
+   "bodyType": "pregnant",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/per_bend/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_per_bend_sinister.json",
+   "bodyType": "male",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/per_bend_sinister/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_per_bend_sinister.json",
+   "bodyType": "female",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/per_bend_sinister/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_per_bend_sinister.json",
+   "bodyType": "muscular",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/per_bend_sinister/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_per_bend_sinister.json",
+   "bodyType": "teen",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/per_bend_sinister/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_per_bend_sinister.json",
+   "bodyType": "pregnant",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/per_bend_sinister/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_per_chevron.json",
+   "bodyType": "male",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/per_chevron/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_per_chevron.json",
+   "bodyType": "female",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/per_chevron/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_per_chevron.json",
+   "bodyType": "muscular",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/per_chevron/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_per_chevron.json",
+   "bodyType": "teen",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/per_chevron/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_per_chevron.json",
+   "bodyType": "pregnant",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/per_chevron/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_per_chevron_inverted.json",
+   "bodyType": "male",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/per_chevron_inverted/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_per_chevron_inverted.json",
+   "bodyType": "female",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/per_chevron_inverted/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_per_chevron_inverted.json",
+   "bodyType": "muscular",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/per_chevron_inverted/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_per_chevron_inverted.json",
+   "bodyType": "teen",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/per_chevron_inverted/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_per_chevron_inverted.json",
+   "bodyType": "pregnant",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/per_chevron_inverted/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_per_fess.json",
+   "bodyType": "male",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/per_fess/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_per_fess.json",
+   "bodyType": "female",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/per_fess/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_per_fess.json",
+   "bodyType": "muscular",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/per_fess/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_per_fess.json",
+   "bodyType": "teen",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/per_fess/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_per_fess.json",
+   "bodyType": "pregnant",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/per_fess/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_per_pale.json",
+   "bodyType": "male",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/per_pale/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_per_pale.json",
+   "bodyType": "female",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/per_pale/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_per_pale.json",
+   "bodyType": "muscular",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/per_pale/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_per_pale.json",
+   "bodyType": "teen",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/per_pale/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_per_pale.json",
+   "bodyType": "pregnant",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/per_pale/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_per_saltire.json",
+   "bodyType": "male",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/per_saltire/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_per_saltire.json",
+   "bodyType": "female",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/per_saltire/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_per_saltire.json",
+   "bodyType": "muscular",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/per_saltire/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_per_saltire.json",
+   "bodyType": "teen",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/per_saltire/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_per_saltire.json",
+   "bodyType": "pregnant",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/per_saltire/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_quarterly.json",
+   "bodyType": "male",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/quarterly/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_quarterly.json",
+   "bodyType": "female",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/quarterly/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_quarterly.json",
+   "bodyType": "muscular",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/quarterly/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_quarterly.json",
+   "bodyType": "teen",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/quarterly/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_quarterly.json",
+   "bodyType": "pregnant",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/quarterly/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_saltire.json",
+   "bodyType": "male",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/saltire/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_saltire.json",
+   "bodyType": "female",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/saltire/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_saltire.json",
+   "bodyType": "muscular",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/saltire/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_saltire.json",
+   "bodyType": "teen",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/saltire/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/pattern/shield_heater_pattern_saltire.json",
+   "bodyType": "pregnant",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/pattern/saltire/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/shield_heater_paint.json",
+   "bodyType": "male",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/paint/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/shield_heater_paint.json",
+   "bodyType": "female",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/paint/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/shield_heater_paint.json",
+   "bodyType": "muscular",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/paint/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/shield_heater_paint.json",
+   "bodyType": "teen",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/paint/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/shield_heater_paint.json",
+   "bodyType": "pregnant",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/paint/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/shield_heater_trim.json",
+   "bodyType": "male",
+   "layer": "layer_2",
+   "reason": "the generator names shield/heater/original/trim/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/shield_heater_trim.json",
+   "bodyType": "female",
+   "layer": "layer_2",
+   "reason": "the generator names shield/heater/original/trim/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/shield_heater_trim.json",
+   "bodyType": "muscular",
+   "layer": "layer_2",
+   "reason": "the generator names shield/heater/original/trim/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/shield_heater_trim.json",
+   "bodyType": "teen",
+   "layer": "layer_2",
+   "reason": "the generator names shield/heater/original/trim/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/shield_heater_trim.json",
+   "bodyType": "pregnant",
+   "layer": "layer_2",
+   "reason": "the generator names shield/heater/original/trim/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/shield_heater_wood.json",
+   "bodyType": "male",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/wood/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/shield_heater_wood.json",
+   "bodyType": "female",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/wood/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/shield_heater_wood.json",
+   "bodyType": "muscular",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/wood/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/shield_heater_wood.json",
+   "bodyType": "teen",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/wood/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/shields/heater/shield_heater_wood.json",
+   "bodyType": "pregnant",
+   "layer": "layer_1",
+   "reason": "the generator names shield/heater/original/wood/bg/ but the checkout has no such art"
+  },
+  {
+   "def": "weapons/sword/weapon_sword_arming.json",
+   "bodyType": "male",
+   "layer": "layer_5",
+   "reason": "custom animation backslash_128 is not one the preset plays"
+  },
+  {
+   "def": "weapons/sword/weapon_sword_arming.json",
+   "bodyType": "male",
+   "layer": "layer_6",
+   "reason": "custom animation backslash_128 is not one the preset plays"
+  },
+  {
+   "def": "weapons/sword/weapon_sword_arming.json",
+   "bodyType": "male",
+   "layer": "layer_7",
+   "reason": "custom animation halfslash_128 is not one the preset plays"
+  },
+  {
+   "def": "weapons/sword/weapon_sword_arming.json",
+   "bodyType": "male",
+   "layer": "layer_8",
+   "reason": "custom animation halfslash_128 is not one the preset plays"
+  },
+  {
+   "def": "weapons/sword/weapon_sword_arming.json",
+   "bodyType": "female",
+   "layer": "layer_5",
+   "reason": "custom animation backslash_128 is not one the preset plays"
+  },
+  {
+   "def": "weapons/sword/weapon_sword_arming.json",
+   "bodyType": "female",
+   "layer": "layer_6",
+   "reason": "custom animation backslash_128 is not one the preset plays"
+  },
+  {
+   "def": "weapons/sword/weapon_sword_arming.json",
+   "bodyType": "female",
+   "layer": "layer_7",
+   "reason": "custom animation halfslash_128 is not one the preset plays"
+  },
+  {
+   "def": "weapons/sword/weapon_sword_arming.json",
+   "bodyType": "female",
+   "layer": "layer_8",
+   "reason": "custom animation halfslash_128 is not one the preset plays"
+  },
+  {
+   "def": "weapons/sword/weapon_sword_arming.json",
+   "bodyType": "muscular",
+   "layer": "layer_5",
+   "reason": "custom animation backslash_128 is not one the preset plays"
+  },
+  {
+   "def": "weapons/sword/weapon_sword_arming.json",
+   "bodyType": "muscular",
+   "layer": "layer_6",
+   "reason": "custom animation backslash_128 is not one the preset plays"
+  },
+  {
+   "def": "weapons/sword/weapon_sword_arming.json",
+   "bodyType": "muscular",
+   "layer": "layer_7",
+   "reason": "custom animation halfslash_128 is not one the preset plays"
+  },
+  {
+   "def": "weapons/sword/weapon_sword_arming.json",
+   "bodyType": "muscular",
+   "layer": "layer_8",
+   "reason": "custom animation halfslash_128 is not one the preset plays"
+  },
+  {
+   "def": "weapons/sword/weapon_sword_arming.json",
+   "bodyType": "teen",
+   "layer": "layer_5",
+   "reason": "custom animation backslash_128 is not one the preset plays"
+  },
+  {
+   "def": "weapons/sword/weapon_sword_arming.json",
+   "bodyType": "teen",
+   "layer": "layer_6",
+   "reason": "custom animation backslash_128 is not one the preset plays"
+  },
+  {
+   "def": "weapons/sword/weapon_sword_arming.json",
+   "bodyType": "teen",
+   "layer": "layer_7",
+   "reason": "custom animation halfslash_128 is not one the preset plays"
+  },
+  {
+   "def": "weapons/sword/weapon_sword_arming.json",
+   "bodyType": "teen",
+   "layer": "layer_8",
+   "reason": "custom animation halfslash_128 is not one the preset plays"
+  },
+  {
+   "def": "weapons/sword/weapon_sword_arming.json",
+   "bodyType": "pregnant",
+   "layer": "layer_5",
+   "reason": "custom animation backslash_128 is not one the preset plays"
+  },
+  {
+   "def": "weapons/sword/weapon_sword_arming.json",
+   "bodyType": "pregnant",
+   "layer": "layer_6",
+   "reason": "custom animation backslash_128 is not one the preset plays"
+  },
+  {
+   "def": "weapons/sword/weapon_sword_arming.json",
+   "bodyType": "pregnant",
+   "layer": "layer_7",
+   "reason": "custom animation halfslash_128 is not one the preset plays"
+  },
+  {
+   "def": "weapons/sword/weapon_sword_arming.json",
+   "bodyType": "pregnant",
+   "layer": "layer_8",
+   "reason": "custom animation halfslash_128 is not one the preset plays"
+  },
+  {
+   "def": "weapons/sword/weapon_sword_longsword.json",
+   "bodyType": "male",
+   "layer": "layer_5",
+   "reason": "custom animation slash_reverse_oversize is not one the preset plays"
+  },
+  {
+   "def": "weapons/sword/weapon_sword_longsword.json",
+   "bodyType": "male",
+   "layer": "layer_6",
+   "reason": "custom animation slash_reverse_oversize is not one the preset plays"
+  },
+  {
+   "def": "weapons/sword/weapon_sword_longsword.json",
+   "bodyType": "female",
+   "layer": "layer_5",
+   "reason": "custom animation slash_reverse_oversize is not one the preset plays"
+  },
+  {
+   "def": "weapons/sword/weapon_sword_longsword.json",
+   "bodyType": "female",
+   "layer": "layer_6",
+   "reason": "custom animation slash_reverse_oversize is not one the preset plays"
+  },
+  {
+   "def": "weapons/sword/weapon_sword_longsword.json",
+   "bodyType": "muscular",
+   "layer": "layer_5",
+   "reason": "custom animation slash_reverse_oversize is not one the preset plays"
+  },
+  {
+   "def": "weapons/sword/weapon_sword_longsword.json",
+   "bodyType": "muscular",
+   "layer": "layer_6",
+   "reason": "custom animation slash_reverse_oversize is not one the preset plays"
+  },
+  {
+   "def": "weapons/sword/weapon_sword_longsword.json",
+   "bodyType": "pregnant",
+   "layer": "layer_5",
+   "reason": "custom animation slash_reverse_oversize is not one the preset plays"
+  },
+  {
+   "def": "weapons/sword/weapon_sword_longsword.json",
+   "bodyType": "pregnant",
+   "layer": "layer_6",
+   "reason": "custom animation slash_reverse_oversize is not one the preset plays"
+  }
+ ],
+ "noArt": {
+  "child": 556,
+  "female": 40,
+  "muscular": 123,
+  "teen": 93,
+  "pregnant": 109,
+  "male": 46
+ },
+ "recolors": [
+  {
+   "def": "body/wounds/wound_ribs.json",
+   "slot": "color_2",
+   "material": "cloth",
+   "reason": "only the first colour slot is recoloured; this one keeps the colours it is drawn in"
+  },
+  {
+   "def": "body/wounds/wound_ribs.json",
+   "slot": "color_3",
+   "material": "body",
+   "reason": "only the first colour slot is recoloured; this one keeps the colours it is drawn in"
+  },
+  {
+   "def": "hair/braids/hair_long_tied.json",
+   "slot": "color_2",
+   "material": "cloth",
+   "reason": "only the first colour slot is recoloured; this one keeps the colours it is drawn in"
+  },
+  {
+   "def": "hair/pigtails/hair_pigtails.json",
+   "slot": "color_2",
+   "material": "cloth",
+   "reason": "only the first colour slot is recoloured; this one keeps the colours it is drawn in"
+  },
+  {
+   "def": "hair/xlong/hair_long_band.json",
+   "slot": "color_2",
+   "material": "cloth",
+   "reason": "only the first colour slot is recoloured; this one keeps the colours it is drawn in"
+  },
+  {
+   "def": "head/furry_ears/side/head_ears_lykon.json",
+   "slot": "color_2",
+   "material": "hair",
+   "reason": "only the first colour slot is recoloured; this one keeps the colours it is drawn in"
+  },
+  {
+   "def": "head/furry_ears/side/head_ears_zabos.json",
+   "slot": "color_2",
+   "material": "hair",
+   "reason": "only the first colour slot is recoloured; this one keeps the colours it is drawn in"
+  },
+  {
+   "def": "head/furry_ears/top/head_ears_cat.json",
+   "slot": "color_2",
+   "material": "hair",
+   "reason": "only the first colour slot is recoloured; this one keeps the colours it is drawn in"
+  },
+  {
+   "def": "head/furry_ears/top/head_ears_wolf.json",
+   "slot": "color_2",
+   "material": "hair",
+   "reason": "only the first colour slot is recoloured; this one keeps the colours it is drawn in"
+  },
+  {
+   "def": "head/heads/human/heads_human_child.json",
+   "slot": "color_2",
+   "material": "eye",
+   "reason": "only the first colour slot is recoloured; this one keeps the colours it is drawn in"
+  },
+  {
+   "def": "head/heads/human/heads_human_elderly_small.json",
+   "slot": "color_2",
+   "material": "eye",
+   "reason": "only the first colour slot is recoloured; this one keeps the colours it is drawn in"
+  },
+  {
+   "def": "head/heads/human/heads_human_female.json",
+   "slot": "color_2",
+   "material": "eye",
+   "reason": "only the first colour slot is recoloured; this one keeps the colours it is drawn in"
+  },
+  {
+   "def": "head/heads/human/heads_human_female_elderly.json",
+   "slot": "color_2",
+   "material": "eye",
+   "reason": "only the first colour slot is recoloured; this one keeps the colours it is drawn in"
+  },
+  {
+   "def": "head/heads/human/heads_human_female_small.json",
+   "slot": "color_2",
+   "material": "eye",
+   "reason": "only the first colour slot is recoloured; this one keeps the colours it is drawn in"
+  },
+  {
+   "def": "head/heads/human/heads_human_male.json",
+   "slot": "color_2",
+   "material": "eye",
+   "reason": "only the first colour slot is recoloured; this one keeps the colours it is drawn in"
+  },
+  {
+   "def": "head/heads/human/heads_human_male_elderly.json",
+   "slot": "color_2",
+   "material": "eye",
+   "reason": "only the first colour slot is recoloured; this one keeps the colours it is drawn in"
+  },
+  {
+   "def": "head/heads/human/heads_human_male_gaunt.json",
+   "slot": "color_2",
+   "material": "eye",
+   "reason": "only the first colour slot is recoloured; this one keeps the colours it is drawn in"
+  },
+  {
+   "def": "head/heads/human/heads_human_male_plump.json",
+   "slot": "color_2",
+   "material": "eye",
+   "reason": "only the first colour slot is recoloured; this one keeps the colours it is drawn in"
+  },
+  {
+   "def": "head/heads/human/heads_human_male_small.json",
+   "slot": "color_2",
+   "material": "eye",
+   "reason": "only the first colour slot is recoloured; this one keeps the colours it is drawn in"
+  },
+  {
+   "def": "headwear/helmets/accessories/hat_accessory_plumage_centurion.json",
+   "slot": "color_2",
+   "material": "cloth",
+   "reason": "only the first colour slot is recoloured; this one keeps the colours it is drawn in"
+  },
+  {
+   "def": "headwear/helmets/helmets/hat_helmet_barbarian.json",
+   "slot": "color_2",
+   "material": "cloth",
+   "reason": "only the first colour slot is recoloured; this one keeps the colours it is drawn in"
+  },
+  {
+   "def": "headwear/helmets/helmets/hat_helmet_barbarian_nasal.json",
+   "slot": "color_2",
+   "material": "cloth",
+   "reason": "only the first colour slot is recoloured; this one keeps the colours it is drawn in"
+  },
+  {
+   "def": "headwear/helmets/helmets/hat_helmet_barbarian_viking.json",
+   "slot": "color_2",
+   "material": "cloth",
+   "reason": "only the first colour slot is recoloured; this one keeps the colours it is drawn in"
+  },
+  {
+   "def": "headwear/helmets/helmets/hat_helmet_kettle.json",
+   "slot": "color_2",
+   "material": "cloth",
+   "reason": "only the first colour slot is recoloured; this one keeps the colours it is drawn in"
+  },
+  {
+   "def": "headwear/neck/neck_capeclip.json",
+   "slot": "color_2",
+   "material": "metal",
+   "reason": "only the first colour slot is recoloured; this one keeps the colours it is drawn in"
+  },
+  {
+   "def": "tools/tool_axe.json",
+   "slot": "color_2",
+   "material": "wood",
+   "reason": "only the first colour slot is recoloured; this one keeps the colours it is drawn in"
+  },
+  {
+   "def": "tools/tool_hammer.json",
+   "slot": "color_2",
+   "material": "wood",
+   "reason": "only the first colour slot is recoloured; this one keeps the colours it is drawn in"
+  },
+  {
+   "def": "tools/tool_hoe.json",
+   "slot": "color_2",
+   "material": "wood",
+   "reason": "only the first colour slot is recoloured; this one keeps the colours it is drawn in"
+  },
+  {
+   "def": "tools/tool_pickaxe.json",
+   "slot": "color_2",
+   "material": "wood",
+   "reason": "only the first colour slot is recoloured; this one keeps the colours it is drawn in"
+  },
+  {
+   "def": "tools/tool_rod.json",
+   "slot": "color_2",
+   "material": "wood",
+   "reason": "only the first colour slot is recoloured; this one keeps the colours it is drawn in"
+  },
+  {
+   "def": "tools/tool_rod.json",
+   "slot": "color_3",
+   "material": "metal",
+   "reason": "only the first colour slot is recoloured; this one keeps the colours it is drawn in"
+  },
+  {
+   "def": "tools/tool_shovel.json",
+   "slot": "color_2",
+   "material": "wood",
+   "reason": "only the first colour slot is recoloured; this one keeps the colours it is drawn in"
+  },
+  {
+   "def": "torso/armour/torso_armour_leather.json",
+   "slot": "color_2",
+   "material": "metal",
+   "reason": "only the first colour slot is recoloured; this one keeps the colours it is drawn in"
+  }
+ ]
+}

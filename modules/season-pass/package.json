@@ -1,0 +1,24 @@
+{
+  "name": "@mmorpg/module-season-pass",
+  "version": "0.1.0",
+  "private": true,
+  "description": "season-pass: a free seasonal pass. Pass EXP from the season's quests and a little from play; each level gives points to spend on the season's rewards; a new season (theme) every two months.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./client": "./src/client.ts"
+  },
+  "mmorpg": {
+    "entry": "./src/index.ts"
+  },
+  "dependencies": {
+    "@mmorpg/module-inventory": "workspace:*",
+    "@mmorpg/module-mobs": "workspace:*",
+    "@mmorpg/module-quests": "workspace:*",
+    "@mmorpg/sdk": "workspace:*"
+  },
+  "devDependencies": {
+    "@mmorpg/client-core": "workspace:*",
+    "@mmorpg/module-chat": "workspace:*"
+  }
+}

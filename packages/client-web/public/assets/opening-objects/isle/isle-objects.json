@@ -1,0 +1,2228 @@
+{
+  "version": 1,
+  "name": "isle-objects",
+  "width": 1024,
+  "height": 692,
+  "objects": {
+    "signpost": {
+      "label": "Signpost",
+      "kind": "prop",
+      "pack": "lpc-medieval-village-decorations",
+      "foot": {
+        "x": 15,
+        "y": 64
+      },
+      "sprite": {
+        "x": 153,
+        "y": 327,
+        "w": 30,
+        "h": 64
+      },
+      "shadow": {
+        "x": 185,
+        "y": 327,
+        "w": 30,
+        "h": 64
+      }
+    },
+    "signpost-board": {
+      "label": "Notice board",
+      "kind": "prop",
+      "pack": "lpc-medieval-village-decorations",
+      "foot": {
+        "x": 15,
+        "y": 64
+      },
+      "sprite": {
+        "x": 217,
+        "y": 327,
+        "w": 30,
+        "h": 64
+      },
+      "shadow": {
+        "x": 249,
+        "y": 327,
+        "w": 30,
+        "h": 64
+      }
+    },
+    "scarecrow": {
+      "label": "Scarecrow",
+      "kind": "prop",
+      "pack": "lpc-medieval-village-decorations",
+      "foot": {
+        "x": 16,
+        "y": 62
+      },
+      "sprite": {
+        "x": 982,
+        "y": 327,
+        "w": 32,
+        "h": 62
+      },
+      "shadow": {
+        "x": 0,
+        "y": 400,
+        "w": 32,
+        "h": 62
+      }
+    },
+    "laundry-line": {
+      "label": "Laundry line",
+      "kind": "prop",
+      "pack": "lpc-medieval-village-decorations",
+      "foot": {
+        "x": 22,
+        "y": 22
+      },
+      "sprite": {
+        "x": 479,
+        "y": 662,
+        "w": 64,
+        "h": 22
+      },
+      "shadow": {
+        "x": 386,
+        "y": 662,
+        "w": 64,
+        "h": 26
+      }
+    },
+    "rope-fence": {
+      "label": "Rope fence",
+      "kind": "fence",
+      "pack": "lpc-medieval-village-decorations",
+      "foot": {
+        "x": 64,
+        "y": 12
+      },
+      "sprite": {
+        "x": 834,
+        "y": 662,
+        "w": 128,
+        "h": 12
+      }
+    },
+    "haystack": {
+      "label": "Haystack",
+      "kind": "prop",
+      "pack": "lpc-medieval-village-decorations",
+      "foot": {
+        "x": 26,
+        "y": 55
+      },
+      "sprite": {
+        "x": 480,
+        "y": 464,
+        "w": 51,
+        "h": 55
+      }
+    },
+    "hay-round": {
+      "label": "Round hay",
+      "kind": "prop",
+      "pack": "lpc-medieval-village-decorations",
+      "foot": {
+        "x": 27,
+        "y": 45
+      },
+      "sprite": {
+        "x": 810,
+        "y": 523,
+        "w": 51,
+        "h": 45
+      }
+    },
+    "hay-bales": {
+      "label": "Hay bales",
+      "kind": "prop",
+      "pack": "lpc-medieval-village-decorations",
+      "foot": {
+        "x": 48,
+        "y": 32
+      },
+      "sprite": {
+        "x": 166,
+        "y": 626,
+        "w": 96,
+        "h": 32
+      }
+    },
+    "wheelbarrow": {
+      "label": "Wheelbarrow",
+      "kind": "prop",
+      "pack": "lpc-medieval-village-decorations",
+      "foot": {
+        "x": 27,
+        "y": 57
+      },
+      "sprite": {
+        "x": 850,
+        "y": 400,
+        "w": 60,
+        "h": 57
+      }
+    },
+    "hand-cart": {
+      "label": "Hand cart",
+      "kind": "prop",
+      "pack": "lpc-medieval-village-decorations",
+      "foot": {
+        "x": 41,
+        "y": 45
+      },
+      "sprite": {
+        "x": 863,
+        "y": 523,
+        "w": 64,
+        "h": 45
+      },
+      "shadow": {
+        "x": 929,
+        "y": 523,
+        "w": 64,
+        "h": 45
+      }
+    },
+    "well-roofed": {
+      "label": "Roofed well",
+      "kind": "prop",
+      "pack": "lpc-medieval-village-decorations",
+      "foot": {
+        "x": 64,
+        "y": 96
+      },
+      "sprite": {
+        "x": 398,
+        "y": 124,
+        "w": 96,
+        "h": 96
+      },
+      "shadow": {
+        "x": 496,
+        "y": 124,
+        "w": 96,
+        "h": 96
+      }
+    },
+    "well-stone": {
+      "label": "Stone well",
+      "kind": "prop",
+      "pack": "lpc-medieval-village-decorations",
+      "foot": {
+        "x": 32,
+        "y": 80
+      },
+      "sprite": {
+        "x": 434,
+        "y": 233,
+        "w": 64,
+        "h": 80
+      }
+    },
+    "bucket": {
+      "label": "Bucket",
+      "kind": "prop",
+      "pack": "lpc-medieval-village-decorations",
+      "foot": {
+        "x": 11,
+        "y": 32
+      },
+      "sprite": {
+        "x": 264,
+        "y": 626,
+        "w": 22,
+        "h": 32
+      }
+    },
+    "woodpile": {
+      "label": "Woodpile",
+      "kind": "prop",
+      "pack": "lpc-medieval-village-decorations",
+      "foot": {
+        "x": 46,
+        "y": 63
+      },
+      "sprite": {
+        "x": 568,
+        "y": 327,
+        "w": 62,
+        "h": 63
+      },
+      "shadow": {
+        "x": 632,
+        "y": 327,
+        "w": 62,
+        "h": 63
+      }
+    },
+    "woodpile-big": {
+      "label": "Big woodpile",
+      "kind": "prop",
+      "pack": "lpc-medieval-village-decorations",
+      "foot": {
+        "x": 37,
+        "y": 55
+      },
+      "sprite": {
+        "x": 533,
+        "y": 464,
+        "w": 52,
+        "h": 55
+      },
+      "shadow": {
+        "x": 587,
+        "y": 464,
+        "w": 52,
+        "h": 55
+      }
+    },
+    "stone-fountain": {
+      "label": "Stone fountain",
+      "kind": "prop",
+      "pack": "lpc-medieval-village-decorations",
+      "foot": {
+        "x": 30,
+        "y": 60
+      },
+      "sprite": {
+        "x": 387,
+        "y": 400,
+        "w": 62,
+        "h": 60
+      },
+      "shadow": {
+        "x": 451,
+        "y": 400,
+        "w": 62,
+        "h": 60
+      }
+    },
+    "altar-steps": {
+      "label": "Old altar",
+      "kind": "prop",
+      "pack": "lpc-medieval-village-decorations",
+      "foot": {
+        "x": 37,
+        "y": 75
+      },
+      "sprite": {
+        "x": 835,
+        "y": 233,
+        "w": 77,
+        "h": 75
+      },
+      "shadow": {
+        "x": 914,
+        "y": 233,
+        "w": 77,
+        "h": 75
+      }
+    },
+    "statue-cat": {
+      "label": "Cat statue",
+      "kind": "prop",
+      "pack": "lpc-medieval-village-decorations",
+      "foot": {
+        "x": 15,
+        "y": 64
+      },
+      "sprite": {
+        "x": 281,
+        "y": 327,
+        "w": 27,
+        "h": 64
+      }
+    },
+    "statue-maiden": {
+      "label": "Maiden statue",
+      "kind": "prop",
+      "pack": "lpc-medieval-village-decorations",
+      "foot": {
+        "x": 12,
+        "y": 58
+      },
+      "sprite": {
+        "x": 762,
+        "y": 400,
+        "w": 24,
+        "h": 58
+      }
+    },
+    "grave-cross": {
+      "label": "Stone cross",
+      "kind": "prop",
+      "pack": "lpc-medieval-village-decorations",
+      "foot": {
+        "x": 15,
+        "y": 92
+      },
+      "sprite": {
+        "x": 790,
+        "y": 124,
+        "w": 32,
+        "h": 92
+      },
+      "shadow": {
+        "x": 594,
+        "y": 124,
+        "w": 32,
+        "h": 95
+      }
+    },
+    "hay-trough": {
+      "label": "Hay trough",
+      "kind": "prop",
+      "pack": "lpc-medieval-village-decorations",
+      "foot": {
+        "x": 36,
+        "y": 31
+      },
+      "sprite": {
+        "x": 635,
+        "y": 626,
+        "w": 74,
+        "h": 31
+      },
+      "shadow": {
+        "x": 288,
+        "y": 626,
+        "w": 74,
+        "h": 32
+      }
+    },
+    "water-trough": {
+      "label": "Water trough",
+      "kind": "prop",
+      "pack": "lpc-medieval-village-decorations",
+      "foot": {
+        "x": 36,
+        "y": 30
+      },
+      "sprite": {
+        "x": 0,
+        "y": 662,
+        "w": 74,
+        "h": 30
+      },
+      "shadow": {
+        "x": 711,
+        "y": 626,
+        "w": 74,
+        "h": 31
+      }
+    },
+    "torch-post": {
+      "label": "Torch post",
+      "kind": "prop",
+      "pack": "lpc-medieval-village-decorations",
+      "foot": {
+        "x": 5,
+        "y": 52
+      },
+      "light": {
+        "color": "#ffb060",
+        "radius": 96,
+        "intensity": 0.9
+      },
+      "sprite": {
+        "x": 223,
+        "y": 523,
+        "w": 24,
+        "h": 52
+      }
+    },
+    "twisted-tree": {
+      "label": "Twisted tree",
+      "kind": "tree",
+      "pack": "lpc-medieval-village-decorations",
+      "foot": {
+        "x": 15,
+        "y": 85
+      },
+      "sprite": {
+        "x": 100,
+        "y": 233,
+        "w": 32,
+        "h": 85
+      },
+      "shadow": {
+        "x": 134,
+        "y": 233,
+        "w": 32,
+        "h": 85
+      }
+    },
+    "butter-churn": {
+      "label": "Butter churn",
+      "kind": "prop",
+      "pack": "lpc-medieval-village-decorations",
+      "foot": {
+        "x": 12,
+        "y": 51
+      },
+      "sprite": {
+        "x": 553,
+        "y": 523,
+        "w": 25,
+        "h": 51
+      },
+      "shadow": {
+        "x": 138,
+        "y": 523,
+        "w": 25,
+        "h": 53
+      }
+    },
+    "chopping-block": {
+      "label": "Chopping block",
+      "kind": "prop",
+      "pack": "lpc-medieval-village-decorations",
+      "foot": {
+        "x": 12,
+        "y": 63
+      },
+      "sprite": {
+        "x": 696,
+        "y": 327,
+        "w": 28,
+        "h": 63
+      },
+      "shadow": {
+        "x": 726,
+        "y": 327,
+        "w": 28,
+        "h": 63
+      }
+    },
+    "anvil": {
+      "label": "Anvil",
+      "kind": "prop",
+      "pack": "lpc-medieval-village-decorations",
+      "foot": {
+        "x": 15,
+        "y": 30
+      },
+      "sprite": {
+        "x": 76,
+        "y": 662,
+        "w": 29,
+        "h": 30
+      },
+      "shadow": {
+        "x": 107,
+        "y": 662,
+        "w": 29,
+        "h": 30
+      }
+    },
+    "bench": {
+      "label": "Bench",
+      "kind": "prop",
+      "pack": "lpc-medieval-village-decorations",
+      "foot": {
+        "x": 33,
+        "y": 28
+      },
+      "sprite": {
+        "x": 168,
+        "y": 662,
+        "w": 63,
+        "h": 28
+      },
+      "shadow": {
+        "x": 233,
+        "y": 662,
+        "w": 63,
+        "h": 28
+      }
+    },
+    "table": {
+      "label": "Plank table",
+      "kind": "prop",
+      "pack": "lpc-medieval-village-decorations",
+      "foot": {
+        "x": 29,
+        "y": 64
+      },
+      "sprite": {
+        "x": 310,
+        "y": 327,
+        "w": 63,
+        "h": 64
+      },
+      "shadow": {
+        "x": 375,
+        "y": 327,
+        "w": 63,
+        "h": 64
+      }
+    },
+    "stool": {
+      "label": "Stool",
+      "kind": "prop",
+      "pack": "lpc-medieval-village-decorations",
+      "foot": {
+        "x": 11,
+        "y": 32
+      },
+      "sprite": {
+        "x": 364,
+        "y": 626,
+        "w": 25,
+        "h": 32
+      },
+      "shadow": {
+        "x": 391,
+        "y": 626,
+        "w": 25,
+        "h": 32
+      }
+    },
+    "banner-white": {
+      "label": "White banner",
+      "kind": "prop",
+      "pack": "lpc-medieval-village-decorations",
+      "foot": {
+        "x": 15,
+        "y": 71
+      },
+      "sprite": {
+        "x": 0,
+        "y": 327,
+        "w": 32,
+        "h": 71
+      }
+    },
+    "banner-blue": {
+      "label": "Blue banner",
+      "kind": "prop",
+      "pack": "lpc-medieval-village-decorations",
+      "foot": {
+        "x": 15,
+        "y": 71
+      },
+      "sprite": {
+        "x": 34,
+        "y": 327,
+        "w": 32,
+        "h": 71
+      }
+    },
+    "banner-green": {
+      "label": "Green banner",
+      "kind": "prop",
+      "pack": "lpc-medieval-village-decorations",
+      "foot": {
+        "x": 15,
+        "y": 71
+      },
+      "sprite": {
+        "x": 68,
+        "y": 327,
+        "w": 32,
+        "h": 71
+      }
+    },
+    "covered-wagon": {
+      "label": "Covered wagon",
+      "kind": "prop",
+      "pack": "lpc-medieval-village-decorations",
+      "foot": {
+        "x": 57,
+        "y": 103
+      },
+      "sprite": {
+        "x": 162,
+        "y": 124,
+        "w": 116,
+        "h": 103
+      },
+      "shadow": {
+        "x": 280,
+        "y": 124,
+        "w": 116,
+        "h": 103
+      }
+    },
+    "plough": {
+      "label": "Plough",
+      "kind": "prop",
+      "pack": "lpc-medieval-village-decorations",
+      "foot": {
+        "x": 26,
+        "y": 31
+      },
+      "sprite": {
+        "x": 787,
+        "y": 626,
+        "w": 105,
+        "h": 31
+      },
+      "shadow": {
+        "x": 418,
+        "y": 626,
+        "w": 105,
+        "h": 32
+      }
+    },
+    "hay-cart": {
+      "label": "Hay cart",
+      "kind": "prop",
+      "pack": "lpc-medieval-village-decorations",
+      "foot": {
+        "x": 7,
+        "y": 55
+      },
+      "sprite": {
+        "x": 641,
+        "y": 464,
+        "w": 56,
+        "h": 55
+      },
+      "shadow": {
+        "x": 699,
+        "y": 464,
+        "w": 56,
+        "h": 55
+      }
+    },
+    "rowboat": {
+      "label": "Rowboat",
+      "kind": "prop",
+      "pack": "lpc-tile-atlas2",
+      "foot": {
+        "x": 46,
+        "y": 59
+      },
+      "sprite": {
+        "x": 515,
+        "y": 400,
+        "w": 92,
+        "h": 59
+      },
+      "shadow": {
+        "x": 756,
+        "y": 327,
+        "w": 92,
+        "h": 63
+      }
+    },
+    "rowboat-long": {
+      "label": "Long rowboat",
+      "kind": "prop",
+      "pack": "lpc-tile-atlas2",
+      "foot": {
+        "x": 45,
+        "y": 59
+      },
+      "sprite": {
+        "x": 609,
+        "y": 400,
+        "w": 123,
+        "h": 59
+      },
+      "shadow": {
+        "x": 34,
+        "y": 400,
+        "w": 123,
+        "h": 62
+      }
+    },
+    "sacks": {
+      "label": "Grain sacks",
+      "kind": "prop",
+      "pack": "lpc-tile-atlas2",
+      "foot": {
+        "x": 51,
+        "y": 63
+      },
+      "sprite": {
+        "x": 850,
+        "y": 327,
+        "w": 64,
+        "h": 63
+      },
+      "shadow": {
+        "x": 916,
+        "y": 327,
+        "w": 64,
+        "h": 63
+      }
+    },
+    "firewood": {
+      "label": "Firewood",
+      "kind": "prop",
+      "pack": "lpc-tile-atlas2",
+      "foot": {
+        "x": 46,
+        "y": 64
+      },
+      "sprite": {
+        "x": 440,
+        "y": 327,
+        "w": 62,
+        "h": 64
+      },
+      "shadow": {
+        "x": 504,
+        "y": 327,
+        "w": 62,
+        "h": 64
+      }
+    },
+    "dead-tree": {
+      "label": "Dead tree",
+      "kind": "tree",
+      "pack": "lpc-tile-atlas2",
+      "foot": {
+        "x": 35,
+        "y": 83
+      },
+      "sprite": {
+        "x": 378,
+        "y": 233,
+        "w": 54,
+        "h": 83
+      },
+      "shadow": {
+        "x": 824,
+        "y": 124,
+        "w": 54,
+        "h": 92
+      }
+    },
+    "starfish": {
+      "label": "Starfish",
+      "kind": "flat",
+      "pack": "lpc-beach-desert",
+      "foot": {
+        "x": 14,
+        "y": 14.5
+      },
+      "flat": true,
+      "sprite": {
+        "x": 138,
+        "y": 662,
+        "w": 28,
+        "h": 29
+      }
+    },
+    "shell": {
+      "label": "Shell",
+      "kind": "flat",
+      "pack": "lpc-beach-desert",
+      "foot": {
+        "x": 10.5,
+        "y": 11
+      },
+      "flat": true,
+      "sprite": {
+        "x": 545,
+        "y": 662,
+        "w": 21,
+        "h": 22
+      }
+    },
+    "conch": {
+      "label": "Conch",
+      "kind": "flat",
+      "pack": "lpc-beach-desert",
+      "foot": {
+        "x": 13,
+        "y": 14
+      },
+      "flat": true,
+      "sprite": {
+        "x": 298,
+        "y": 662,
+        "w": 26,
+        "h": 28
+      }
+    },
+    "sand-dollar": {
+      "label": "Sand dollar",
+      "kind": "flat",
+      "pack": "lpc-beach-desert",
+      "foot": {
+        "x": 12.5,
+        "y": 11.5
+      },
+      "flat": true,
+      "sprite": {
+        "x": 452,
+        "y": 662,
+        "w": 25,
+        "h": 23
+      }
+    },
+    "driftwood": {
+      "label": "Driftwood",
+      "kind": "flat",
+      "pack": "lpc-beach-desert",
+      "foot": {
+        "x": 25,
+        "y": 11
+      },
+      "flat": true,
+      "sprite": {
+        "x": 568,
+        "y": 662,
+        "w": 50,
+        "h": 22
+      }
+    },
+    "driftwood-small": {
+      "label": "Driftwood piece",
+      "kind": "flat",
+      "pack": "lpc-beach-desert",
+      "foot": {
+        "x": 16,
+        "y": 9
+      },
+      "flat": true,
+      "sprite": {
+        "x": 800,
+        "y": 662,
+        "w": 32,
+        "h": 18
+      }
+    },
+    "driftwood-bent": {
+      "label": "Bent driftwood",
+      "kind": "flat",
+      "pack": "lpc-beach-desert",
+      "foot": {
+        "x": 13.5,
+        "y": 17.5
+      },
+      "flat": true,
+      "sprite": {
+        "x": 932,
+        "y": 579,
+        "w": 27,
+        "h": 35
+      }
+    },
+    "fern": {
+      "label": "Fern",
+      "kind": "bush",
+      "pack": "lpc-beach-desert",
+      "foot": {
+        "x": 19,
+        "y": 42
+      },
+      "sprite": {
+        "x": 119,
+        "y": 579,
+        "w": 59,
+        "h": 42
+      },
+      "shadow": {
+        "x": 0,
+        "y": 579,
+        "w": 59,
+        "h": 45
+      }
+    },
+    "fern-low": {
+      "label": "Low fern",
+      "kind": "bush",
+      "pack": "lpc-beach-desert",
+      "foot": {
+        "x": 36,
+        "y": 42
+      },
+      "sprite": {
+        "x": 180,
+        "y": 579,
+        "w": 56,
+        "h": 42
+      },
+      "shadow": {
+        "x": 61,
+        "y": 579,
+        "w": 56,
+        "h": 44
+      }
+    },
+    "slab": {
+      "label": "Rock slab",
+      "kind": "rock",
+      "pack": "lpc-rocks",
+      "foot": {
+        "x": 5,
+        "y": 48
+      },
+      "sprite": {
+        "x": 776,
+        "y": 523,
+        "w": 32,
+        "h": 48
+      },
+      "shadow": {
+        "x": 742,
+        "y": 523,
+        "w": 32,
+        "h": 49
+      }
+    },
+    "standing-rock": {
+      "label": "Standing rock",
+      "kind": "rock",
+      "pack": "lpc-rocks",
+      "foot": {
+        "x": 12,
+        "y": 59
+      },
+      "sprite": {
+        "x": 734,
+        "y": 400,
+        "w": 26,
+        "h": 59
+      },
+      "shadow": {
+        "x": 225,
+        "y": 400,
+        "w": 26,
+        "h": 61
+      }
+    },
+    "rock-stack": {
+      "label": "Rock stack",
+      "kind": "rock",
+      "pack": "lpc-rocks",
+      "foot": {
+        "x": 32,
+        "y": 76
+      },
+      "sprite": {
+        "x": 709,
+        "y": 233,
+        "w": 61,
+        "h": 76
+      },
+      "shadow": {
+        "x": 500,
+        "y": 233,
+        "w": 61,
+        "h": 79
+      }
+    },
+    "rock-pile-grey": {
+      "label": "Grey rock pile",
+      "kind": "rock",
+      "pack": "lpc-rocks",
+      "foot": {
+        "x": 24,
+        "y": 57
+      },
+      "sprite": {
+        "x": 912,
+        "y": 400,
+        "w": 58,
+        "h": 57
+      },
+      "shadow": {
+        "x": 0,
+        "y": 464,
+        "w": 58,
+        "h": 57
+      }
+    },
+    "pebbles": {
+      "label": "Pebbles",
+      "kind": "flat",
+      "pack": "lpc-rocks",
+      "foot": {
+        "x": 49,
+        "y": 17
+      },
+      "flat": true,
+      "sprite": {
+        "x": 0,
+        "y": 626,
+        "w": 98,
+        "h": 34
+      }
+    },
+    "stalagmite": {
+      "label": "Stalagmite",
+      "kind": "rock",
+      "pack": "lpc-rocks",
+      "foot": {
+        "x": 8,
+        "y": 54
+      },
+      "sprite": {
+        "x": 1001,
+        "y": 464,
+        "w": 20,
+        "h": 54
+      },
+      "shadow": {
+        "x": 757,
+        "y": 464,
+        "w": 20,
+        "h": 55
+      }
+    },
+    "stalagmite-2": {
+      "label": "Stalagmite",
+      "kind": "rock",
+      "pack": "lpc-rocks",
+      "foot": {
+        "x": 10,
+        "y": 51
+      },
+      "sprite": {
+        "x": 580,
+        "y": 523,
+        "w": 23,
+        "h": 51
+      },
+      "shadow": {
+        "x": 249,
+        "y": 523,
+        "w": 23,
+        "h": 52
+      }
+    },
+    "stalagmite-small": {
+      "label": "Small stalagmite",
+      "kind": "rock",
+      "pack": "lpc-rocks",
+      "foot": {
+        "x": 7,
+        "y": 38
+      },
+      "sprite": {
+        "x": 346,
+        "y": 579,
+        "w": 19,
+        "h": 38
+      },
+      "shadow": {
+        "x": 367,
+        "y": 579,
+        "w": 19,
+        "h": 38
+      }
+    },
+    "mossy-boulder": {
+      "label": "Mossy boulder",
+      "kind": "rock",
+      "pack": "lpc-rocks",
+      "foot": {
+        "x": 29,
+        "y": 52
+      },
+      "sprite": {
+        "x": 274,
+        "y": 523,
+        "w": 48,
+        "h": 52
+      },
+      "shadow": {
+        "x": 779,
+        "y": 464,
+        "w": 48,
+        "h": 55
+      }
+    },
+    "mossy-boulder-2": {
+      "label": "Mossy boulder",
+      "kind": "rock",
+      "pack": "lpc-rocks",
+      "foot": {
+        "x": 18,
+        "y": 52
+      },
+      "sprite": {
+        "x": 324,
+        "y": 523,
+        "w": 48,
+        "h": 52
+      },
+      "shadow": {
+        "x": 829,
+        "y": 464,
+        "w": 48,
+        "h": 55
+      }
+    },
+    "flat-rock": {
+      "label": "Flat rock",
+      "kind": "rock",
+      "pack": "lpc-rocks",
+      "foot": {
+        "x": 21,
+        "y": 61
+      },
+      "sprite": {
+        "x": 253,
+        "y": 400,
+        "w": 65,
+        "h": 61
+      },
+      "shadow": {
+        "x": 320,
+        "y": 400,
+        "w": 65,
+        "h": 61
+      }
+    },
+    "round-rock": {
+      "label": "Round rock",
+      "kind": "rock",
+      "pack": "lpc-rocks",
+      "foot": {
+        "x": 32,
+        "y": 56
+      },
+      "sprite": {
+        "x": 302,
+        "y": 464,
+        "w": 60,
+        "h": 56
+      },
+      "shadow": {
+        "x": 788,
+        "y": 400,
+        "w": 60,
+        "h": 58
+      }
+    },
+    "dark-stack": {
+      "label": "Dark rock stack",
+      "kind": "rock",
+      "pack": "lpc-rocks",
+      "foot": {
+        "x": 32,
+        "y": 76
+      },
+      "sprite": {
+        "x": 772,
+        "y": 233,
+        "w": 61,
+        "h": 76
+      },
+      "shadow": {
+        "x": 563,
+        "y": 233,
+        "w": 61,
+        "h": 79
+      }
+    },
+    "dark-rocks": {
+      "label": "Dark rocks",
+      "kind": "rock",
+      "pack": "lpc-rocks",
+      "foot": {
+        "x": 24,
+        "y": 51
+      },
+      "sprite": {
+        "x": 605,
+        "y": 523,
+        "w": 56,
+        "h": 51
+      },
+      "shadow": {
+        "x": 165,
+        "y": 523,
+        "w": 56,
+        "h": 53
+      }
+    },
+    "dark-rocks-2": {
+      "label": "Dark rocks",
+      "kind": "rock",
+      "pack": "lpc-rocks",
+      "foot": {
+        "x": 25,
+        "y": 54
+      },
+      "sprite": {
+        "x": 0,
+        "y": 523,
+        "w": 56,
+        "h": 54
+      },
+      "shadow": {
+        "x": 364,
+        "y": 464,
+        "w": 56,
+        "h": 56
+      }
+    },
+    "dark-rocks-3": {
+      "label": "Dark rocks",
+      "kind": "rock",
+      "pack": "lpc-rocks",
+      "foot": {
+        "x": 24,
+        "y": 57
+      },
+      "sprite": {
+        "x": 60,
+        "y": 464,
+        "w": 58,
+        "h": 57
+      },
+      "shadow": {
+        "x": 120,
+        "y": 464,
+        "w": 58,
+        "h": 57
+      }
+    },
+    "dark-stalagmite": {
+      "label": "Dark stalagmite",
+      "kind": "rock",
+      "pack": "lpc-rocks",
+      "foot": {
+        "x": 8,
+        "y": 54
+      },
+      "sprite": {
+        "x": 58,
+        "y": 523,
+        "w": 20,
+        "h": 54
+      },
+      "shadow": {
+        "x": 879,
+        "y": 464,
+        "w": 20,
+        "h": 55
+      }
+    },
+    "dark-stalagmite-2": {
+      "label": "Dark stalagmite",
+      "kind": "rock",
+      "pack": "lpc-rocks",
+      "foot": {
+        "x": 10,
+        "y": 51
+      },
+      "sprite": {
+        "x": 663,
+        "y": 523,
+        "w": 23,
+        "h": 51
+      },
+      "shadow": {
+        "x": 374,
+        "y": 523,
+        "w": 23,
+        "h": 52
+      }
+    },
+    "sand-rocks": {
+      "label": "Sand rocks",
+      "kind": "rock",
+      "pack": "lpc-rocks",
+      "foot": {
+        "x": 25,
+        "y": 54
+      },
+      "sprite": {
+        "x": 80,
+        "y": 523,
+        "w": 56,
+        "h": 54
+      },
+      "shadow": {
+        "x": 422,
+        "y": 464,
+        "w": 56,
+        "h": 56
+      }
+    },
+    "sand-boulder": {
+      "label": "Sand boulder",
+      "kind": "rock",
+      "pack": "lpc-rocks",
+      "foot": {
+        "x": 29,
+        "y": 52
+      },
+      "sprite": {
+        "x": 399,
+        "y": 523,
+        "w": 48,
+        "h": 52
+      },
+      "shadow": {
+        "x": 901,
+        "y": 464,
+        "w": 48,
+        "h": 55
+      }
+    },
+    "sand-boulder-2": {
+      "label": "Sand boulder",
+      "kind": "rock",
+      "pack": "lpc-rocks",
+      "foot": {
+        "x": 18,
+        "y": 52
+      },
+      "sprite": {
+        "x": 449,
+        "y": 523,
+        "w": 48,
+        "h": 52
+      },
+      "shadow": {
+        "x": 951,
+        "y": 464,
+        "w": 48,
+        "h": 55
+      }
+    },
+    "lantern": {
+      "label": "Lantern",
+      "kind": "prop",
+      "pack": "lpc-mine",
+      "foot": {
+        "x": 10,
+        "y": 32
+      },
+      "light": {
+        "color": "#ffd27a",
+        "radius": 110,
+        "intensity": 1
+      },
+      "sprite": {
+        "x": 525,
+        "y": 626,
+        "w": 20,
+        "h": 32
+      },
+      "shadow": {
+        "x": 547,
+        "y": 626,
+        "w": 20,
+        "h": 32
+      }
+    },
+    "mine-crate": {
+      "label": "Mine crate",
+      "kind": "prop",
+      "pack": "lpc-mine",
+      "foot": {
+        "x": 26,
+        "y": 62
+      },
+      "sprite": {
+        "x": 159,
+        "y": 400,
+        "w": 64,
+        "h": 62
+      }
+    },
+    "mine-entrance": {
+      "label": "Mine entrance",
+      "kind": "prop",
+      "pack": "lpc-mine",
+      "foot": {
+        "x": 46,
+        "y": 92
+      },
+      "sprite": {
+        "x": 880,
+        "y": 124,
+        "w": 98,
+        "h": 92
+      },
+      "shadow": {
+        "x": 0,
+        "y": 233,
+        "w": 98,
+        "h": 92
+      }
+    },
+    "ore-copper": {
+      "label": "Copper ore",
+      "kind": "rock",
+      "pack": "lpc-mine",
+      "foot": {
+        "x": 26,
+        "y": 36
+      },
+      "sprite": {
+        "x": 508,
+        "y": 579,
+        "w": 51,
+        "h": 36
+      },
+      "shadow": {
+        "x": 561,
+        "y": 579,
+        "w": 51,
+        "h": 36
+      }
+    },
+    "ore-silver": {
+      "label": "Silver ore",
+      "kind": "rock",
+      "pack": "lpc-mine",
+      "foot": {
+        "x": 26,
+        "y": 36
+      },
+      "sprite": {
+        "x": 614,
+        "y": 579,
+        "w": 51,
+        "h": 36
+      },
+      "shadow": {
+        "x": 667,
+        "y": 579,
+        "w": 51,
+        "h": 36
+      }
+    },
+    "ore-iron": {
+      "label": "Iron ore",
+      "kind": "rock",
+      "pack": "lpc-mine",
+      "foot": {
+        "x": 26,
+        "y": 36
+      },
+      "sprite": {
+        "x": 720,
+        "y": 579,
+        "w": 51,
+        "h": 36
+      },
+      "shadow": {
+        "x": 773,
+        "y": 579,
+        "w": 51,
+        "h": 36
+      }
+    },
+    "ore-gold": {
+      "label": "Gold ore",
+      "kind": "rock",
+      "pack": "lpc-mine",
+      "foot": {
+        "x": 26,
+        "y": 36
+      },
+      "sprite": {
+        "x": 826,
+        "y": 579,
+        "w": 51,
+        "h": 36
+      },
+      "shadow": {
+        "x": 879,
+        "y": 579,
+        "w": 51,
+        "h": 36
+      }
+    },
+    "dig-pit": {
+      "label": "Dig pit",
+      "kind": "flat",
+      "pack": "lpc-mine",
+      "foot": {
+        "x": 40.5,
+        "y": 39.5
+      },
+      "flat": true,
+      "sprite": {
+        "x": 626,
+        "y": 233,
+        "w": 81,
+        "h": 79
+      }
+    },
+    "barrel": {
+      "label": "Barrel",
+      "kind": "prop",
+      "pack": "lpc-containers",
+      "foot": {
+        "x": 14,
+        "y": 37
+      },
+      "sprite": {
+        "x": 448,
+        "y": 579,
+        "w": 28,
+        "h": 37
+      },
+      "shadow": {
+        "x": 388,
+        "y": 579,
+        "w": 28,
+        "h": 38
+      }
+    },
+    "barrel-2": {
+      "label": "Barrel",
+      "kind": "prop",
+      "pack": "lpc-containers",
+      "foot": {
+        "x": 14,
+        "y": 37
+      },
+      "sprite": {
+        "x": 478,
+        "y": 579,
+        "w": 28,
+        "h": 37
+      },
+      "shadow": {
+        "x": 418,
+        "y": 579,
+        "w": 28,
+        "h": 38
+      }
+    },
+    "barrel-tall": {
+      "label": "Tall barrel",
+      "kind": "prop",
+      "pack": "lpc-containers",
+      "foot": {
+        "x": 12,
+        "y": 40
+      },
+      "sprite": {
+        "x": 292,
+        "y": 579,
+        "w": 25,
+        "h": 40
+      },
+      "shadow": {
+        "x": 238,
+        "y": 579,
+        "w": 25,
+        "h": 42
+      }
+    },
+    "barrels": {
+      "label": "Barrels",
+      "kind": "prop",
+      "pack": "lpc-containers",
+      "foot": {
+        "x": 17,
+        "y": 57
+      },
+      "sprite": {
+        "x": 180,
+        "y": 464,
+        "w": 59,
+        "h": 57
+      },
+      "shadow": {
+        "x": 241,
+        "y": 464,
+        "w": 59,
+        "h": 57
+      }
+    },
+    "treasure-chest": {
+      "label": "Treasure chest",
+      "kind": "prop",
+      "pack": "lpc-containers",
+      "foot": {
+        "x": 25,
+        "y": 50
+      },
+      "sprite": {
+        "x": 688,
+        "y": 523,
+        "w": 52,
+        "h": 50
+      },
+      "shadow": {
+        "x": 499,
+        "y": 523,
+        "w": 52,
+        "h": 52
+      }
+    },
+    "apple-tree": {
+      "label": "Apple tree",
+      "kind": "tree",
+      "pack": "lpc-fruit-trees",
+      "foot": {
+        "x": 40,
+        "y": 110
+      },
+      "sprite": {
+        "x": 510,
+        "y": 0,
+        "w": 83,
+        "h": 110
+      },
+      "shadow": {
+        "x": 0,
+        "y": 0,
+        "w": 83,
+        "h": 122
+      }
+    },
+    "pear-tree": {
+      "label": "Green apple tree",
+      "kind": "tree",
+      "pack": "lpc-fruit-trees",
+      "foot": {
+        "x": 40,
+        "y": 110
+      },
+      "sprite": {
+        "x": 595,
+        "y": 0,
+        "w": 83,
+        "h": 110
+      },
+      "shadow": {
+        "x": 85,
+        "y": 0,
+        "w": 83,
+        "h": 122
+      }
+    },
+    "orange-tree": {
+      "label": "Orange tree",
+      "kind": "tree",
+      "pack": "lpc-fruit-trees",
+      "foot": {
+        "x": 40,
+        "y": 110
+      },
+      "sprite": {
+        "x": 680,
+        "y": 0,
+        "w": 83,
+        "h": 110
+      },
+      "shadow": {
+        "x": 170,
+        "y": 0,
+        "w": 83,
+        "h": 122
+      }
+    },
+    "plum-tree": {
+      "label": "Plum tree",
+      "kind": "tree",
+      "pack": "lpc-fruit-trees",
+      "foot": {
+        "x": 40,
+        "y": 110
+      },
+      "sprite": {
+        "x": 765,
+        "y": 0,
+        "w": 83,
+        "h": 110
+      },
+      "shadow": {
+        "x": 255,
+        "y": 0,
+        "w": 83,
+        "h": 122
+      }
+    },
+    "lemon-tree": {
+      "label": "Lemon tree",
+      "kind": "tree",
+      "pack": "lpc-fruit-trees",
+      "foot": {
+        "x": 40,
+        "y": 110
+      },
+      "sprite": {
+        "x": 850,
+        "y": 0,
+        "w": 83,
+        "h": 110
+      },
+      "shadow": {
+        "x": 340,
+        "y": 0,
+        "w": 83,
+        "h": 122
+      }
+    },
+    "white-blossom": {
+      "label": "White blossom tree",
+      "kind": "tree",
+      "pack": "lpc-fruit-trees",
+      "foot": {
+        "x": 40,
+        "y": 95
+      },
+      "sprite": {
+        "x": 628,
+        "y": 124,
+        "w": 79,
+        "h": 95
+      },
+      "shadow": {
+        "x": 0,
+        "y": 124,
+        "w": 79,
+        "h": 107
+      }
+    },
+    "green-tree": {
+      "label": "Leafy tree",
+      "kind": "tree",
+      "pack": "lpc-fruit-trees",
+      "foot": {
+        "x": 40,
+        "y": 95
+      },
+      "sprite": {
+        "x": 709,
+        "y": 124,
+        "w": 79,
+        "h": 95
+      },
+      "shadow": {
+        "x": 81,
+        "y": 124,
+        "w": 79,
+        "h": 107
+      }
+    },
+    "bare-tree-a": {
+      "label": "Bare tree",
+      "kind": "tree",
+      "pack": "lpc-fruit-trees",
+      "foot": {
+        "x": 31,
+        "y": 85
+      },
+      "sprite": {
+        "x": 168,
+        "y": 233,
+        "w": 71,
+        "h": 85
+      }
+    },
+    "bare-tree-b": {
+      "label": "Bare tree",
+      "kind": "tree",
+      "pack": "lpc-fruit-trees",
+      "foot": {
+        "x": 40,
+        "y": 85
+      },
+      "sprite": {
+        "x": 241,
+        "y": 233,
+        "w": 74,
+        "h": 85
+      }
+    },
+    "bare-tree-c": {
+      "label": "Bare sapling",
+      "kind": "tree",
+      "pack": "lpc-fruit-trees",
+      "foot": {
+        "x": 21,
+        "y": 71
+      },
+      "sprite": {
+        "x": 102,
+        "y": 327,
+        "w": 49,
+        "h": 71
+      }
+    },
+    "bare-tree-d": {
+      "label": "Bare tree",
+      "kind": "tree",
+      "pack": "lpc-fruit-trees",
+      "foot": {
+        "x": 30,
+        "y": 84
+      },
+      "sprite": {
+        "x": 317,
+        "y": 233,
+        "w": 59,
+        "h": 84
+      }
+    },
+    "green-bush-tree": {
+      "label": "Round tree",
+      "kind": "tree",
+      "pack": "lpc-fruit-trees",
+      "foot": {
+        "x": 40,
+        "y": 110
+      },
+      "sprite": {
+        "x": 935,
+        "y": 0,
+        "w": 83,
+        "h": 110
+      },
+      "shadow": {
+        "x": 425,
+        "y": 0,
+        "w": 83,
+        "h": 122
+      }
+    },
+    "corn": {
+      "label": "Corn",
+      "kind": "crop",
+      "pack": "lpc-crops",
+      "foot": {
+        "x": 15,
+        "y": 40
+      },
+      "sprite": {
+        "x": 319,
+        "y": 579,
+        "w": 25,
+        "h": 40
+      },
+      "shadow": {
+        "x": 265,
+        "y": 579,
+        "w": 25,
+        "h": 41
+      }
+    },
+    "tomatoes": {
+      "label": "Tomatoes",
+      "kind": "crop",
+      "pack": "lpc-crops",
+      "foot": {
+        "x": 15,
+        "y": 32
+      },
+      "sprite": {
+        "x": 569,
+        "y": 626,
+        "w": 31,
+        "h": 32
+      },
+      "shadow": {
+        "x": 100,
+        "y": 626,
+        "w": 31,
+        "h": 33
+      }
+    },
+    "peppers": {
+      "label": "Peppers",
+      "kind": "crop",
+      "pack": "lpc-crops",
+      "foot": {
+        "x": 15,
+        "y": 32
+      },
+      "sprite": {
+        "x": 602,
+        "y": 626,
+        "w": 31,
+        "h": 32
+      },
+      "shadow": {
+        "x": 133,
+        "y": 626,
+        "w": 31,
+        "h": 33
+      }
+    },
+    "melon": {
+      "label": "Melon",
+      "kind": "crop",
+      "pack": "lpc-crops",
+      "foot": {
+        "x": 9,
+        "y": 31
+      },
+      "sprite": {
+        "x": 894,
+        "y": 626,
+        "w": 29,
+        "h": 31
+      },
+      "shadow": {
+        "x": 925,
+        "y": 626,
+        "w": 29,
+        "h": 31
+      }
+    },
+    "pumpkin": {
+      "label": "Pumpkin",
+      "kind": "crop",
+      "pack": "lpc-crops",
+      "foot": {
+        "x": 19,
+        "y": 28
+      },
+      "sprite": {
+        "x": 326,
+        "y": 662,
+        "w": 28,
+        "h": 28
+      },
+      "shadow": {
+        "x": 356,
+        "y": 662,
+        "w": 28,
+        "h": 28
+      }
+    },
+    "cabbage": {
+      "label": "Cabbage",
+      "kind": "crop",
+      "pack": "lpc-crops",
+      "foot": {
+        "x": 12,
+        "y": 19
+      },
+      "sprite": {
+        "x": 710,
+        "y": 662,
+        "w": 29,
+        "h": 19
+      },
+      "shadow": {
+        "x": 620,
+        "y": 662,
+        "w": 29,
+        "h": 20
+      }
+    },
+    "cabbage-2": {
+      "label": "Cabbage",
+      "kind": "crop",
+      "pack": "lpc-crops",
+      "foot": {
+        "x": 12,
+        "y": 19
+      },
+      "sprite": {
+        "x": 741,
+        "y": 662,
+        "w": 29,
+        "h": 19
+      },
+      "shadow": {
+        "x": 651,
+        "y": 662,
+        "w": 29,
+        "h": 20
+      }
+    },
+    "lettuce": {
+      "label": "Lettuce",
+      "kind": "crop",
+      "pack": "lpc-crops",
+      "foot": {
+        "x": 12,
+        "y": 19
+      },
+      "sprite": {
+        "x": 772,
+        "y": 662,
+        "w": 26,
+        "h": 19
+      },
+      "shadow": {
+        "x": 682,
+        "y": 662,
+        "w": 26,
+        "h": 20
+      }
+    }
+  },
+  "packs": {
+    "lpc-medieval-village-decorations": {
+      "title": "[LPC] Medieval Village Decorations",
+      "url": "https://opengameart.org/content/lpc-medieval-village-decorations",
+      "authors": [
+        "bluecarrot16",
+        "Lanea Zimmerman (Sharm)",
+        "Reemax (Tuomo Untinen)",
+        "Xenodora",
+        "Johann C",
+        "Johannes Sjölund",
+        "Casper Nilsson",
+        "Daniel Cook",
+        "Rayane Félix (RayaneFLX)",
+        "Wolthera van Hövell tot Westerflier (TheraHedwig)",
+        "Hyptosis",
+        "mold",
+        "Zachariah Husiar (Zabin)",
+        "Clint Bellanger",
+        "Jetrel",
+        "Nemisys",
+        "Guido Bos",
+        "Curt",
+        "Bertram",
+        "Daniel Eddeland (daneeklu)"
+      ],
+      "licenses": [
+        "CC-BY-SA 4.0",
+        "CC-BY-SA 3.0"
+      ],
+      "attribution": "\"[LPC] Medieval Village Decorations\" by bluecarrot16, Lanea Zimmerman (Sharm), Reemax (Tuomo Untinen), Xenodora, Johann C, Johannes Sjölund, Casper Nilsson, Daniel Cook, Rayane Félix (RayaneFLX), Wolthera van Hövell tot Westerflier (TheraHedwig), Hyptosis, mold, Zachariah Husiar (Zabin), Clint Bellanger, Jetrel, Nemisys, Guido Bos, Curt, Bertram, and Daniel Eddeland (daneeklu). License: CC-BY-SA 3.0+. See CREDITS-decorations-medieval.txt. All information in this file must be included."
+    },
+    "lpc-tile-atlas2": {
+      "title": "LPC Tile Atlas2",
+      "url": "https://opengameart.org/content/lpc-tile-atlas2",
+      "authors": [
+        "adrix89 (atlas)",
+        "Lanea Zimmerman (Sharm)",
+        "Barbara Rivera",
+        "Casper Nilsson",
+        "Chris Phillips",
+        "Daniel Eddeland",
+        "Anamaris and Krusmira",
+        "Jonas Klinger",
+        "Joshua Taylor",
+        "Leo Villeveygoux",
+        "Mark Weyer",
+        "Matthew Nash",
+        "Skyler Robert Colladay",
+        "Stephen Challener (Redshrike)",
+        "Charles Sanchez (CharlesGabriel)",
+        "Manuel Riecke (MrBeast)"
+      ],
+      "licenses": [
+        "CC-BY-SA 3.0",
+        "GPL 3.0"
+      ],
+      "attribution": "Per-file credits in Attribution2.txt."
+    },
+    "lpc-beach-desert": {
+      "title": "[LPC] Beach / Desert",
+      "url": "https://opengameart.org/content/lpc-beach-desert",
+      "authors": [
+        "bluecarrot16",
+        "Guillaume Lecollinet",
+        "Johann Charlot",
+        "cynicmusic",
+        "Surt",
+        "vk",
+        "Yar",
+        "Michele Bucelli (Buch)",
+        "Richard Kettering (Jetrel)",
+        "Zachariah Husiar (Zabin)",
+        "Hyptosis",
+        "Lanea Zimmerman (Sharm)",
+        "Frode Lindeijer (Modanung)",
+        "Leonard Pabin",
+        "Ali-G",
+        "William Thompson",
+        "Evol Online (Alige, Coolkid782, Hal9000, Len, Reid)"
+      ],
+      "licenses": [
+        "CC-BY-SA 3.0"
+      ],
+      "attribution": "See CREDITS-beach-desert.txt. You MUST credit all authors with the information in this file, and you must link back to this page on OpenGameArt."
+    },
+    "lpc-rocks": {
+      "title": "[LPC] Rocks",
+      "url": "https://opengameart.org/content/lpc-rocks",
+      "authors": [
+        "bluecarrot16",
+        "Johann Charlot",
+        "Yar",
+        "Hyptosis",
+        "Evert",
+        "Lanea Zimmerman (Sharm)",
+        "Guillaume Lecollinet",
+        "Richard Kettering (Jetrel)",
+        "Zachariah Husiar (Zabin)",
+        "Stephen Challener (Redshrike)",
+        "Rayane Félix (RayaneFLX)",
+        "Michele Bucelli (Buch)"
+      ],
+      "licenses": [
+        "CC-BY-SA 4.0",
+        "CC-BY-SA 3.0"
+      ]
+    },
+    "lpc-mine": {
+      "title": "[LPC] Mine",
+      "url": "https://opengameart.org/content/lpc-mine",
+      "authors": [
+        "bluecarrot16",
+        "Lanea Zimmerman (Sharm)",
+        "Ivan Voirol"
+      ],
+      "licenses": [
+        "CC-BY 4.0"
+      ]
+    },
+    "lpc-containers": {
+      "title": "[LPC] Containers",
+      "url": "https://opengameart.org/content/lpc-containers",
+      "authors": [
+        "bluecarrot16",
+        "Lanea Zimmerman (Sharm)",
+        "William Thompson",
+        "Tuomo Untinen (Reemax)",
+        "Evert",
+        "Buch",
+        "Blarumyrran",
+        "n2liquid",
+        "Jetrel",
+        "Guido Bos",
+        "Hyptosis",
+        "Bonsaiheldin",
+        "NaRNeRZz",
+        "PriorBlue",
+        "Jerom",
+        "7Soul",
+        "Wolthera van Hövell tot Westerflier (TheraHedwig)"
+      ],
+      "licenses": [
+        "CC-BY-SA 4.0"
+      ],
+      "attribution": "[LPC] Containers by bluecarrot16, Lanea Zimmerman (Sharm), William Thompson, Tuomo Untinen (Reemax), Evert, Buch, Blarumyrran, n2liquid, Jetrel, Guido Bos, Hyptosis, Bonsaiheldin, NaRNeRZz, PriorBlue, Jerom, 7Soul, and Wolthera van Hövell tot Westerflier (TheraHedwig). See CREDITS-container.txt. You MUST include all information in this file."
+    },
+    "lpc-fruit-trees": {
+      "title": "[LPC] Fruit Trees",
+      "url": "https://opengameart.org/content/lpc-fruit-trees",
+      "authors": [
+        "bluecarrot16",
+        "Joshua Taylor",
+        "cynicmusic"
+      ],
+      "licenses": [
+        "CC-BY-SA 4.0",
+        "CC-BY-SA 3.0",
+        "GPL 3.0"
+      ],
+      "attribution": "Commissioned by castelonia."
+    },
+    "lpc-crops": {
+      "title": "[LPC] Crops",
+      "url": "https://opengameart.org/content/lpc-crops",
+      "authors": [
+        "bluecarrot16",
+        "Daniel Eddeland (daneeklu)",
+        "Joshua Taylor",
+        "Richard Kettering (Jetrel)"
+      ],
+      "licenses": [
+        "CC-BY-SA 4.0",
+        "CC-BY-SA 3.0",
+        "GPL 3.0"
+      ],
+      "attribution": "\"[LPC] Crops\" by bluecarrot16, Daniel Eddeland (daneeklu), Joshua Taylor, Richard Kettering (Jetrel). Commissioned by castelonia. See CREDITS-crops.txt. You MUST include all information in the \"ATTRIBUTION STATEMENT\" section of this file."
+    }
+  }
+}

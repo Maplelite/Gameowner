@@ -1,0 +1,24 @@
+{
+  "name": "@mmorpg/module-sessions",
+  "version": "0.1.0",
+  "private": true,
+  "description": "sessions: entering and leaving the world, reconnect tokens, second-device login, combat logout, idle timeout (design 2.26.2, Review D28).",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./client": "./src/client.ts"
+  },
+  "mmorpg": {
+    "entry": "./src/index.ts"
+  },
+  "dependencies": {
+    "@mmorpg/module-characters": "workspace:*",
+    "@mmorpg/module-core-world": "workspace:*",
+    "@mmorpg/module-movement": "workspace:*",
+    "@mmorpg/sdk": "workspace:*"
+  },
+  "devDependencies": {
+    "@mmorpg/client-core": "workspace:*",
+    "@mmorpg/module-accounts": "workspace:*"
+  }
+}

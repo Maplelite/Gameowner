@@ -1,0 +1,5445 @@
+/*
+ * The editor's look (owner, 7 November: "human friendly and designed"): a calm workspace in
+ * the game's gold, a grouped sidebar, a page header that says what each section is for, and
+ * roomy, readable controls. Light by default, dark when the system is.
+ */
+:root {
+  --bg: #f4f2ee;
+  --surface: #ffffff;
+  --surface-2: #faf8f4;
+  --ink: #1f1d1a;
+  --muted: #6b665d;
+  --line: #e3ded4;
+  --line-strong: #cfc8ba;
+  --accent: #a2700f;
+  --accent-soft: #f6ead0;
+  --accent-ink: #ffffff;
+  --side: #1d1b18;
+  --side-ink: #ece6da;
+  --side-muted: #9c9483;
+  --side-hover: #2b2823;
+  --side-current: #3a3226;
+  --ok: #2f7a4f;
+  --error: #b3261e;
+  --added: #2f7a4f;
+  --changed: #8a5a00;
+  --removed: #b3261e;
+  --select: #f6ead0;
+  --radius: 8px;
+  --shadow: 0 1px 2px rgba(40, 30, 10, 0.06), 0 2px 8px rgba(40, 30, 10, 0.05);
+  color-scheme: light;
+  font:
+    14px/1.5 system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15171b;
+    --surface: #1d2026;
+    --surface-2: #22262d;
+    --ink: #e9e6df;
+    --muted: #a19b8f;
+    --line: #2e323a;
+    --line-strong: #3d424c;
+    --accent: #e4ad45;
+    --accent-soft: #3a2f1a;
+    --accent-ink: #17130b;
+    --side: #101114;
+    --side-ink: #e6e1d6;
+    --side-muted: #8d877b;
+    --side-hover: #1c1e23;
+    --side-current: #2d2618;
+    --ok: #6cc391;
+    --error: #ff8a80;
+    --added: #6cc391;
+    --changed: #e9b85a;
+    --removed: #ff8a80;
+    --select: #3a2f1a;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 2px 8px rgba(0, 0, 0, 0.2);
+    color-scheme: dark;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-weight: 600;
+}
+
+h2 {
+  font-size: 16px;
+}
+
+h3 {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+input,
+select,
+textarea {
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  padding: 6px 10px;
+  min-width: 0;
+  min-height: 32px;
+  transition:
+    border-color 0.12s,
+    box-shadow 0.12s;
+}
+
+input[type='checkbox'],
+input[type='radio'] {
+  min-height: 0;
+  accent-color: var(--accent);
+  width: 16px;
+  height: 16px;
+}
+
+input:hover,
+select:hover,
+textarea:hover {
+  border-color: var(--muted);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+input:invalid {
+  border-color: var(--error);
+}
+
+button {
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  padding: 6px 14px;
+  min-height: 32px;
+  cursor: pointer;
+  font-weight: 500;
+  transition:
+    background 0.12s,
+    border-color 0.12s,
+    color 0.12s;
+}
+
+button:hover:not(:disabled) {
+  background: var(--surface-2);
+  border-color: var(--muted);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+button.primary:hover:not(:disabled) {
+  background: var(--accent);
+  border-color: var(--accent);
+  filter: brightness(1.08);
+}
+
+button.danger {
+  border-color: var(--error);
+  color: var(--error);
+}
+
+button.small {
+  padding: 2px 10px;
+  min-height: 26px;
+  font-size: 12px;
+}
+
+button.link {
+  border: 0;
+  padding: 0;
+  background: none;
+  text-decoration: underline;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.ok {
+  color: var(--ok);
+}
+
+.error {
+  color: var(--error);
+}
+
+.center {
+  text-align: center;
+  margin-top: 20vh;
+}
+
+.login {
+  width: min(380px, calc(100vw - 32px));
+  margin: 14vh auto 0;
+  padding: 28px;
+  display: grid;
+  gap: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+
+.login h1 {
+  font-size: 20px;
+  margin-bottom: 4px;
+}
+
+.login label {
+  display: grid;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.app {
+  display: grid;
+  grid-template-columns: 224px minmax(0, 1fr);
+  height: 100vh;
+}
+
+/* The sidebar: the game, the sections in groups, and who is signed in. */
+.side {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--side);
+  color: var(--side-ink);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 18px 16px 14px;
+  font-size: 16px;
+  letter-spacing: 0.01em;
+}
+
+.side nav {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 4px 10px 12px;
+  display: grid;
+  align-content: start;
+  gap: 14px;
+}
+
+.nav-group {
+  display: grid;
+  gap: 2px;
+}
+
+.nav-group h3 {
+  padding: 0 8px 4px;
+  color: var(--side-muted);
+  font-size: 11px;
+}
+
+.side nav button {
+  width: 100%;
+  text-align: left;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--side-ink);
+  padding: 7px 10px;
+  min-height: 34px;
+  font-weight: 500;
+}
+
+.side nav button:hover:not(:disabled) {
+  background: var(--side-hover);
+  border: 0;
+}
+
+.side nav button[aria-current='true'] {
+  background: var(--side-current);
+  color: #f2c66a;
+  box-shadow: inset 3px 0 0 #e4ad45;
+}
+
+.account {
+  display: grid;
+  gap: 4px;
+  padding: 12px 16px 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 12px;
+}
+
+.account .who {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.account .muted {
+  color: var(--side-muted);
+}
+
+.account button {
+  justify-self: start;
+  margin-top: 6px;
+  background: transparent;
+  color: var(--side-ink);
+  border-color: rgba(255, 255, 255, 0.18);
+  min-height: 28px;
+  padding: 3px 12px;
+}
+
+.account button:hover:not(:disabled) {
+  background: var(--side-hover);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* The work area: the page header (what this section is for), then the section. */
+.workspace {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-width: 0;
+  min-height: 0;
+}
+
+.page-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 24px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.page-title {
+  display: grid;
+  gap: 2px;
+  margin-right: auto;
+  min-width: 0;
+}
+
+.page-title h1 {
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.page-title p {
+  margin: 0;
+  font-size: 13px;
+}
+
+@media (max-width: 900px) {
+  .app {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .side nav {
+    display: flex;
+    overflow-x: auto;
+    gap: 4px;
+  }
+
+  .nav-group {
+    display: flex;
+  }
+
+  .nav-group h3,
+  .account {
+    display: none;
+  }
+}
+
+main {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.browser {
+  display: grid;
+  grid-template-columns: 240px minmax(260px, 1fr) minmax(340px, 1.3fr);
+  height: 100%;
+}
+
+@media (max-width: 900px) {
+  .browser {
+    grid-template-columns: 1fr;
+    overflow: auto;
+  }
+}
+
+.browser .split-panel:not(:has(> .split)) {
+  padding: 16px;
+  border-right: 1px solid var(--line);
+}
+
+.browser .split-handle {
+  padding: 0 4px;
+  border: 0;
+}
+
+.browser > :first-child {
+  background: var(--surface);
+}
+
+.types {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+}
+
+.types ul {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+}
+
+.type {
+  width: 100%;
+  text-align: left;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  padding: 5px 10px;
+  min-height: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 400;
+}
+
+.type:hover:not(:disabled) {
+  background: var(--surface-2);
+  border: 0;
+}
+
+.type.selected {
+  background: var(--select);
+  box-shadow: inset 3px 0 0 var(--accent);
+  font-weight: 600;
+}
+
+.badge {
+  font-size: 11px;
+  color: var(--muted);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0 7px;
+  font-weight: 500;
+}
+
+.rows-head,
+.row-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 4px 6px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+th {
+  font-weight: 500;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+tbody tr {
+  cursor: pointer;
+}
+
+tr.selected {
+  background: var(--select);
+}
+
+tr.removed {
+  cursor: default;
+  color: var(--muted);
+}
+
+.status {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status.added {
+  color: var(--added);
+}
+
+.status.changed {
+  color: var(--changed);
+}
+
+.status.removed {
+  color: var(--removed);
+}
+
+.status.live {
+  color: var(--ok);
+}
+
+.row-editor {
+  display: grid;
+  gap: 10px;
+}
+
+.field {
+  display: grid;
+  gap: 3px;
+}
+
+.field > input,
+.field > select,
+.field > textarea {
+  width: 100%;
+}
+
+.field > input[type='checkbox'] {
+  width: auto;
+  justify-self: start;
+}
+
+.field.block > .field-head {
+  margin-top: 4px;
+}
+
+.field-head {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+}
+
+.field-head > label:first-child {
+  font-weight: 500;
+}
+
+.field-head .none {
+  font-size: 12px;
+  color: var(--muted);
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.hint {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+fieldset.object {
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 8px 10px;
+  display: grid;
+  gap: 8px;
+}
+
+.list {
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+}
+
+.list-item {
+  display: flex;
+  gap: 6px;
+  align-items: start;
+  width: 100%;
+  border-left: 2px solid var(--line);
+  padding-left: 8px;
+}
+
+.list-item > .field {
+  flex: 1;
+}
+
+textarea.json {
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 12px;
+  width: 100%;
+}
+
+.issues {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--error);
+}
+
+.issues .warning {
+  color: var(--changed);
+}
+
+.notice {
+  padding: 8px 10px;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  background: var(--select);
+}
+
+.conflict {
+  border: 1px solid var(--error);
+  border-radius: 6px;
+  padding: 10px;
+  display: grid;
+  gap: 8px;
+}
+
+.conflict .sides {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.conflict pre {
+  margin: 4px 0;
+  padding: 6px;
+  max-height: 240px;
+  overflow: auto;
+  font-size: 12px;
+  background: var(--bg);
+  border-radius: 4px;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.history ul {
+  margin: 4px 0 0;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.publish {
+  height: 100%;
+  overflow: auto;
+  padding: 16px;
+  display: grid;
+  gap: 24px;
+  align-content: start;
+  max-width: 1000px;
+}
+
+.publish-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.publish-form input {
+  flex: 1;
+}
+
+input[readonly] {
+  background: var(--bg);
+  color: var(--muted);
+}
+
+.formula {
+  display: grid;
+  gap: 4px;
+}
+
+.formula-box {
+  position: relative;
+}
+
+.formula-input {
+  width: 100%;
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 13px;
+  resize: vertical;
+}
+
+.formula-input[aria-invalid='true'] {
+  border-color: var(--error);
+}
+
+.suggest {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  top: 100%;
+  margin: 2px 0 0;
+  padding: 2px 0;
+  list-style: none;
+  min-width: 240px;
+  max-height: 220px;
+  overflow: auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.15);
+}
+
+.suggest li {
+  padding: 3px 8px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.suggest li[aria-selected='true'] {
+  background: var(--select);
+}
+
+.formula-error {
+  margin: 0;
+  display: grid;
+  gap: 2px;
+  color: var(--error);
+  font-size: 12px;
+}
+
+.formula-source {
+  white-space: pre-wrap;
+  color: var(--ink);
+}
+
+.formula-error-mark {
+  background: none;
+  color: var(--error);
+  text-decoration: underline wavy var(--error);
+  text-underline-offset: 3px;
+  font-weight: 700;
+}
+
+.deps {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+  font-size: 12px;
+}
+
+.chip {
+  padding: 0 6px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+}
+
+.test-panel summary {
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.test-inputs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 6px 0;
+}
+
+.test-inputs label {
+  display: grid;
+  gap: 2px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.test-inputs input[type='number'] {
+  width: 90px;
+}
+
+.test-result {
+  margin-left: 8px;
+  font-family: ui-monospace, Menlo, monospace;
+}
+
+/* Maps */
+.maps-panel {
+  height: 100%;
+  overflow: auto;
+  padding: 16px;
+  display: grid;
+  grid-template-columns: minmax(280px, 1fr) 280px;
+  gap: 24px;
+  align-content: start;
+}
+
+@media (max-width: 800px) {
+  .maps-panel {
+    grid-template-columns: 1fr;
+  }
+}
+
+.new-map {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+.new-map label {
+  display: grid;
+  gap: 2px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.map-editor {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 230px 1fr 300px;
+  grid-template-rows: auto auto 1fr auto;
+  min-height: 0;
+}
+
+.map-editor.loading {
+  display: flex;
+  gap: 12px;
+  padding: 16px;
+  align-items: center;
+}
+
+.map-bar {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  flex-wrap: wrap;
+}
+
+.map-bar .spacer {
+  flex: 1;
+}
+
+.map-bar button[aria-pressed='true'] {
+  background: var(--select);
+  border-color: var(--accent);
+}
+
+.map-tools,
+.map-side {
+  overflow: auto;
+  padding: 10px;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  background: var(--surface);
+}
+
+.map-tools {
+  border-right: 1px solid var(--line);
+  grid-auto-rows: max-content;
+}
+
+.map-side {
+  border-left: 1px solid var(--line);
+}
+
+.map-tools label {
+  display: grid;
+  gap: 2px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.map-tools label.inline,
+.layer-toggles label {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  color: var(--ink);
+}
+
+.tool-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+
+.tool-grid button {
+  padding: 4px 6px;
+  font-size: 12px;
+}
+
+.tool-grid button[aria-checked='true'] {
+  background: var(--select);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+
+.tool-options {
+  display: flex;
+  gap: 6px;
+}
+
+.tool-options input {
+  width: 70px;
+}
+
+.palette {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 44px);
+  gap: 4px;
+  max-height: 280px;
+  overflow: auto;
+}
+
+.palette-tile {
+  padding: 1px;
+  width: 44px;
+  height: 44px;
+  border: 2px solid transparent;
+}
+
+.palette-tile[aria-selected='true'] {
+  border-color: var(--accent);
+}
+
+.palette-tile canvas {
+  display: block;
+  image-rendering: pixelated;
+}
+
+.layer-toggles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+}
+
+.map-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+}
+
+.map-list.portals li {
+  display: grid;
+  gap: 4px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.portal-target {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.portal-target label {
+  display: flex;
+  gap: 3px;
+  align-items: center;
+}
+
+.map-list.portals .portal-target input {
+  width: 64px;
+}
+
+.map-list.portals li > input {
+  width: 100%;
+}
+
+.map-list.portals li > button {
+  justify-self: start;
+}
+
+.map-area {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.map-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.map-status {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  padding: 2px 8px;
+  font-size: 12px;
+  color: #e6e8ee;
+  background: rgb(14 16 22 / 0.7);
+  border-radius: 3px;
+  pointer-events: none;
+  max-width: calc(100% - 16px);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.map-message {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  margin: 0;
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.minimap {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+
+.minimap canvas {
+  image-rendering: pixelated;
+  cursor: pointer;
+  display: block;
+}
+
+.minimap-view {
+  position: absolute;
+  border: 1px solid #ffd34d;
+  pointer-events: none;
+}
+
+.preview-3d {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: 4px;
+}
+
+.preview-3d-wrap {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 0;
+  height: 100%;
+  background: #14161c;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.preview-3d-wrap .preview-3d {
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+.preview-3d-wrap.panel {
+  height: auto;
+}
+
+.preview-3d-wrap.panel .preview-3d {
+  flex: none;
+  height: auto;
+  aspect-ratio: 4 / 3;
+}
+
+.preview-3d-bar {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 4px 6px;
+  background: #0e1016;
+}
+
+.preview-3d-bar button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  font-size: 12px;
+  background: rgb(14 16 22 / 0.75);
+  color: #e6e8ee;
+  border: 1px solid rgb(255 255 255 / 0.2);
+}
+
+.preview-3d-bar button[aria-pressed='true'] {
+  border-color: var(--accent);
+}
+
+.map-centre {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  position: relative;
+}
+
+.map-centre > .map-area {
+  flex: 1 1 0;
+}
+
+.map-3d {
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  background: #14161c;
+}
+
+.map-3d[data-folded='true'] {
+  visibility: hidden;
+}
+
+.map-centre > .map-3d-handle {
+  flex: 0 0 10px;
+}
+
+.side-divider {
+  grid-column: 3;
+  grid-row: 3;
+  justify-self: start;
+  margin-left: -3px;
+  z-index: 3;
+  width: 6px;
+  background: transparent;
+}
+
+.seg {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+}
+
+.seg-label {
+  margin-right: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.seg button {
+  border-radius: 0;
+}
+
+.seg button.on {
+  background: var(--select);
+  border-color: var(--accent);
+}
+
+.section-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  justify-content: flex-start;
+  background: none;
+  border: 0;
+  padding: 2px 0;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.side-section {
+  display: grid;
+  gap: 6px;
+}
+
+/* Assets and tilesets */
+.assets-tab {
+  height: 100%;
+  overflow: auto;
+  padding: 16px;
+  display: grid;
+  gap: 20px;
+  align-content: start;
+}
+
+.assets-panel {
+  display: grid;
+  gap: 20px;
+}
+
+.upload {
+  display: grid;
+  gap: 8px;
+  max-width: 520px;
+}
+
+.upload label,
+.tileset-settings label {
+  display: grid;
+  gap: 2px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.tileset-settings label.inline {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  color: var(--ink);
+}
+
+.filters {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.asset-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.asset-card {
+  display: grid;
+  gap: 4px;
+  padding: 8px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: 12px;
+  min-width: 0;
+}
+
+.asset-card b {
+  overflow-wrap: anywhere;
+}
+
+.asset-preview {
+  height: 110px;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.asset-preview img {
+  max-width: 100%;
+  max-height: 110px;
+  image-rendering: pixelated;
+}
+
+.asset-preview audio {
+  width: 100%;
+}
+
+.tileset-editor {
+  display: grid;
+  gap: 10px;
+}
+
+.tileset-body {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+@media (max-width: 800px) {
+  .tileset-body {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tileset-settings {
+  display: grid;
+  gap: 8px;
+}
+
+.tileset-sheet {
+  overflow: auto;
+}
+
+.sheet {
+  position: relative;
+  background: repeating-conic-gradient(#c8c8c8 0 25%, #f0f0f0 0 50%) 0 0 / 16px 16px;
+}
+
+.sheet img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  image-rendering: pixelated;
+}
+
+.sheet .cell {
+  position: absolute;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 0.25);
+  border-radius: 0;
+  background: transparent;
+}
+
+.sheet .cell[aria-selected='true'] {
+  border: 2px solid #ffd34d;
+  z-index: 1;
+}
+
+.sheet .flags {
+  position: absolute;
+  left: 1px;
+  top: 1px;
+  padding: 0 2px;
+  font:
+    600 10px ui-monospace,
+    Menlo,
+    monospace;
+  color: #fff;
+  background: rgb(0 0 0 / 0.6);
+  border-radius: 2px;
+}
+
+.sheet .corners {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.sheet .corner {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1px solid #000;
+  background: rgb(0 0 0 / 0.35);
+}
+
+.sheet .corner[data-on='true'] {
+  background: #ffd400;
+}
+
+.sheet .corner.tl {
+  left: 1px;
+  top: 1px;
+}
+
+.sheet .corner.tr {
+  right: 1px;
+  top: 1px;
+}
+
+.sheet .corner.bl {
+  left: 1px;
+  bottom: 1px;
+}
+
+.sheet .corner.br {
+  right: 1px;
+  bottom: 1px;
+}
+
+.terrain-block {
+  display: grid;
+  gap: 6px;
+}
+
+.terrain-list {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.terrain-list li {
+  display: grid;
+  /* Two lines: the swatch and the whole name, then the counts and Delete. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 4px 6px;
+  align-items: center;
+}
+
+.terrain-list li > :nth-child(3) {
+  grid-column: 2;
+  justify-self: start;
+}
+
+.terrain-list li > :nth-child(4) {
+  grid-column: 2;
+  justify-self: end;
+  margin-top: -26px;
+}
+
+.terrain-list li[data-selected='true'] {
+  outline: 2px solid #ffd34d;
+}
+
+.terrain-pick {
+  padding: 0;
+  border: 1px solid rgb(0 0 0 / 0.3);
+  line-height: 0;
+}
+
+.terrain-swatch {
+  display: block;
+  background-color: #8a8a8a;
+}
+
+.object-sets {
+  display: grid;
+  gap: 8px;
+}
+
+.import-atlas {
+  display: flex;
+  gap: 10px;
+  align-items: end;
+  flex-wrap: wrap;
+}
+
+.import-atlas label {
+  display: grid;
+  gap: 2px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.small-label {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  font-size: 11px;
+}
+
+.object-thumb {
+  display: inline-block;
+  flex: none;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+  border-radius: 3px;
+  background-color: var(--bg);
+}
+
+.object-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.object-list li {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.object-list input:not([type='checkbox']) {
+  width: 140px;
+}
+
+.object-palette {
+  display: grid;
+  grid-template-columns: repeat(4, 44px);
+  gap: 4px;
+}
+
+.object-palette button {
+  padding: 1px;
+  border: 2px solid transparent;
+}
+
+.object-palette button[aria-selected='true'] {
+  border-color: var(--accent);
+}
+
+/* Sprites */
+.sprites-tab {
+  height: 100%;
+  overflow: auto;
+  padding: 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(360px, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+@media (max-width: 1000px) {
+  .sprites-tab {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sprite-def {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+/* Wide tables scroll inside their column rather than running under the previewer. */
+table.animations {
+  display: block;
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.frame-fields {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.frame-fields label {
+  display: grid;
+  gap: 2px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.frame-fields input {
+  width: 90px;
+}
+
+table.animations input:not([type='checkbox']) {
+  width: 64px;
+}
+
+table.animations input[aria-label^='Name'] {
+  width: 110px;
+}
+
+.rules {
+  display: grid;
+  gap: 10px;
+}
+
+.rule {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 8px;
+  display: grid;
+  gap: 6px;
+}
+
+.rule-head {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.layer-list {
+  margin: 0;
+  padding-left: 22px;
+  display: grid;
+  gap: 2px;
+  font-size: 12px;
+}
+
+.layer-list li span {
+  display: inline-block;
+  min-width: 110px;
+}
+
+.previewer {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.preview-stage {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+
+.preview-canvas {
+  width: 288px;
+  height: 288px;
+  image-rendering: pixelated;
+  background: repeating-conic-gradient(#c8c8c8 0 25%, #f0f0f0 0 50%) 0 0 / 16px 16px;
+  border-radius: 6px;
+}
+
+.preview-controls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.direction-buttons {
+  display: flex;
+  gap: 2px;
+}
+
+.direction-buttons button[aria-checked='true'] {
+  background: var(--select);
+  border-color: var(--accent);
+}
+
+.preview-side {
+  display: grid;
+  gap: 8px;
+}
+
+.art-row {
+  display: flex;
+  gap: 12px;
+}
+
+table.layers td,
+table.layers th {
+  padding: 2px 4px;
+  font-size: 12px;
+}
+
+table.layers select {
+  max-width: 160px;
+}
+
+/* Monster layers (tails, wings, horns, fins, ears). */
+table.layers tr.monster td:first-child {
+  font-style: italic;
+}
+
+.creation-flag {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin-top: 8px;
+  font-size: 12px;
+}
+
+.draw-order {
+  margin: 0;
+  padding-left: 22px;
+  columns: 2;
+  font-size: 12px;
+}
+
+.draw-order .worn {
+  font-weight: 700;
+}
+
+.draw-order .empty {
+  color: var(--muted);
+}
+
+/* Stats (B4.7) */
+
+.stats-tab,
+.text-tab {
+  height: 100%;
+  overflow: auto;
+  padding: 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(300px, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.text-tab {
+  grid-template-columns: minmax(220px, 300px) minmax(0, 1fr);
+}
+
+@media (max-width: 1000px) {
+  .stats-tab,
+  .text-tab {
+    grid-template-columns: 1fr;
+  }
+}
+
+.stat-defs,
+.stat-preview,
+.strings,
+.missing-summary {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.stat-table,
+.strings-table,
+.preview-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13px;
+}
+
+.stat-table th,
+.stat-table td,
+.strings-table th,
+.strings-table td,
+.preview-table td {
+  padding: 4px 6px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.stat-table tr.changed td:first-child {
+  box-shadow: inset 3px 0 var(--accent);
+}
+
+.stat-table .formula-cell {
+  max-width: 280px;
+  overflow-wrap: anywhere;
+}
+
+.preview-table .value {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.base-inputs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.base-inputs input,
+.stat-preview input[type='number'] {
+  width: 80px;
+}
+
+/* Text (B4.7) */
+
+.missing-summary {
+  position: sticky;
+  top: 0;
+  max-height: calc(100vh - 100px);
+  overflow: auto;
+}
+
+.strings-table textarea::placeholder {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.missing-summary ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.missing-summary li[data-missing='0'] summary {
+  color: var(--muted);
+}
+
+.missing-keys {
+  padding-left: 14px !important;
+  font:
+    12px ui-monospace,
+    monospace;
+  max-height: 260px;
+  overflow: auto;
+}
+
+.strings .rows-head {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.strings-table tr.missing td:first-child {
+  box-shadow: inset 3px 0 var(--error);
+}
+
+.strings-table textarea {
+  width: 100%;
+  min-width: 180px;
+  resize: vertical;
+  font: inherit;
+}
+
+.strings-table .mono,
+.stat-table .mono,
+.preview-table .mono {
+  font:
+    12px ui-monospace,
+    monospace;
+  overflow-wrap: anywhere;
+}
+
+/* Classes (B4.7b) */
+
+.classes-tab,
+.audio-tab {
+  height: 100%;
+  overflow: auto;
+  padding: 16px;
+  display: grid;
+  grid-template-columns: minmax(200px, 260px) minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.audio-tab {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+@media (max-width: 1100px) {
+  .classes-tab,
+  .audio-tab {
+    grid-template-columns: 1fr;
+  }
+}
+
+.job-tree,
+.job-detail,
+.job-preview,
+.sound-library,
+.playlists {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.job-tree {
+  position: sticky;
+  top: 0;
+  max-height: calc(100vh - 100px);
+  overflow: auto;
+}
+
+.job-tree ul {
+  list-style: none;
+  margin: 0;
+  padding-left: 14px;
+}
+
+.job-tree > ul {
+  padding-left: 0;
+}
+
+.job-node {
+  display: block;
+  width: 100%;
+  margin: 2px 0;
+  text-align: left;
+}
+
+.job-node[aria-current='true'] {
+  border-color: var(--accent);
+  box-shadow: inset 3px 0 var(--accent);
+}
+
+.job-ranges {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.range-table input[type='number'] {
+  width: 72px;
+}
+
+.job-preview {
+  max-height: calc(100vh - 100px);
+  overflow: auto;
+}
+
+.preview-levels {
+  font-size: 12px;
+}
+
+.preview-levels td,
+.preview-levels th {
+  padding: 2px 6px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.lineage {
+  margin: 0;
+}
+
+/* Audio (B4.7b) */
+
+.add-sound {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.sound-table tr.playing td {
+  background: var(--select);
+}
+
+.now-playing {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.playlist-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+/* The settings screen (B4.2c): groups | the group's form. */
+.settings-tab {
+  display: grid;
+  grid-template-columns: 220px minmax(320px, 1fr);
+  height: 100%;
+}
+
+.settings-tab.single {
+  grid-template-columns: minmax(320px, 640px);
+  justify-content: center;
+}
+
+@media (max-width: 900px) {
+  .settings-tab {
+    grid-template-columns: 1fr;
+    overflow: auto;
+  }
+}
+
+.settings-tab:not(.split) > *,
+.settings-tab.split > .split-panel {
+  overflow: auto;
+  padding: 12px;
+  border-right: 1px solid var(--line);
+}
+
+.settings-form {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  max-width: 820px;
+}
+
+.setting {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 8px;
+}
+
+.setting-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.badge.pending {
+  color: var(--changed);
+  border-color: var(--changed);
+}
+
+.secret-box {
+  display: grid;
+  gap: 4px;
+  max-width: 420px;
+}
+
+.note {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  font-size: 12px;
+}
+
+.note code {
+  user-select: all;
+  overflow-wrap: anywhere;
+}
+
+.actions.sticky {
+  position: sticky;
+  bottom: 0;
+  padding: 8px 0;
+  background: var(--bg);
+  align-items: baseline;
+}
+
+.two-step {
+  display: grid;
+  gap: 10px;
+}
+
+.two-step form {
+  display: grid;
+  gap: 8px;
+}
+
+.two-step label {
+  display: grid;
+  gap: 4px;
+}
+
+.check {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center;
+  gap: 8px;
+}
+
+.trusted-devices {
+  display: grid;
+  gap: 10px;
+}
+
+.two-step code {
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  word-break: break-all;
+}
+
+/* Sheets (B4.2b): any content type as a spreadsheet, its files and templates. */
+.sheets-tab {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  height: 100%;
+}
+
+@media (max-width: 900px) {
+  .sheets-tab {
+    grid-template-columns: 1fr;
+    overflow: auto;
+  }
+}
+
+.sheets-tab:not(.split) > *,
+.sheets-tab.split > .split-panel {
+  overflow: auto;
+  padding: 12px;
+  border-right: 1px solid var(--line);
+}
+
+.sheet-pane,
+.import-panel,
+.template-panel,
+.report,
+.used-by {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.sheet-pane .rows-head {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+
+.sheet-pane .rows-head h2 {
+  margin-right: auto;
+}
+
+a.button {
+  display: inline-block;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 5px 12px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.sheet-actions,
+.template-panel .actions,
+.import-panel .actions {
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.import-panel,
+.template-panel {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.import-panel label.inline,
+.template-panel label.inline {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  color: var(--ink);
+}
+
+.sheet-scroll {
+  overflow: auto;
+  max-height: 70vh;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.sheet-grid {
+  width: max-content;
+  min-width: 100%;
+  font-size: 13px;
+}
+
+.sheet-grid thead th {
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  z-index: 1;
+  white-space: nowrap;
+}
+
+.sheet-grid td {
+  padding: 1px 2px;
+}
+
+.sheet-grid tbody tr {
+  cursor: default;
+}
+
+.sheet-grid input {
+  width: 9em;
+  padding: 2px 4px;
+  border-color: transparent;
+  background: transparent;
+  font-variant-numeric: tabular-nums;
+}
+
+.sheet-grid td.wide input {
+  width: 16em;
+}
+
+.sheet-grid input:focus {
+  border-color: var(--accent);
+  background: var(--surface);
+}
+
+.sheet-grid input.edited {
+  background: var(--select);
+}
+
+.sheet-grid input[aria-invalid='true'] {
+  border-color: var(--error);
+}
+
+.sheet-grid tr.row-problems td {
+  padding: 2px 8px 6px;
+  font-size: 12px;
+}
+
+.report-rows {
+  font-size: 13px;
+}
+
+.report-rows .issues {
+  padding-left: 14px;
+}
+
+.template-field {
+  display: grid;
+  grid-template-columns: minmax(120px, 200px) minmax(0, 1fr) auto;
+  gap: 6px;
+  align-items: start;
+}
+
+.template-levels,
+.template-stored {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.template-levels input {
+  width: 6em;
+}
+
+.template-part legend select {
+  font-weight: 600;
+}
+
+.uses {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 4px;
+}
+
+.row-editor .used-by {
+  margin-top: 6px;
+}
+
+/* Which server the editor is on (B4.8b): plain text on a plain pill. */
+.server-role {
+  padding: 1px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.server-role.test {
+  background: #e7c35a;
+  color: #15120b;
+}
+
+.server-role.live {
+  background: var(--removed);
+  color: #ffffff;
+}
+
+/* A test play started from the map editor (B4.8b). */
+.test-play-bar {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  padding: 6px 10px;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  background: var(--select);
+}
+
+.test-play-bar input {
+  width: 22em;
+}
+
+/* Moving a game between servers (B4.8b). */
+.transfer-tab {
+  display: grid;
+  gap: 18px;
+  max-width: 960px;
+  padding: 16px;
+}
+
+.transfer-tab section {
+  display: grid;
+  gap: 8px;
+}
+
+.transfer-tab .import-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+/* Save to GitHub (H4b): in the Publish panel and the Transfer tab. */
+.save-github {
+  display: grid;
+  gap: 8px;
+}
+
+.save-github .publish-form input {
+  flex: 1 1 24em;
+}
+
+/* ---- Event editor (B6.9b) ---- */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  overflow: auto;
+  padding: 24px 16px;
+}
+.modal-card {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 16px;
+  width: min(980px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.modal-card.picker {
+  width: min(720px, 100%);
+}
+.modal-card header {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.event-head label,
+.npc-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 13px;
+}
+.page-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.page-tabs [role='tab'][aria-selected='true'] {
+  background: var(--select);
+  border-color: var(--accent);
+}
+.page-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 10px;
+}
+.page-form section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.look-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.look-frame {
+  width: 56px;
+  height: 56px;
+  border: 1px dashed var(--line);
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 10px;
+  color: var(--muted);
+}
+.commands-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.command-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.command-list {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  max-height: 340px;
+  overflow: auto;
+  font-family: ui-monospace, monospace;
+  font-size: 13px;
+  background: var(--bg);
+}
+.command-list:focus {
+  outline: 2px solid var(--accent);
+}
+.cmd-line {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 2px 8px;
+  cursor: default;
+  white-space: pre-wrap;
+}
+.cmd-line.selected {
+  background: var(--select);
+}
+.cmd-line.closer {
+  color: var(--muted);
+}
+.cmd-line.unknown,
+.cmd-line.has-issue {
+  box-shadow: inset 3px 0 0 var(--error);
+}
+.cmd-issue {
+  color: var(--error);
+  font-size: 12px;
+}
+.picker-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 12px;
+}
+.picker-groups ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.picker-groups .pick {
+  width: 100%;
+  text-align: left;
+}
+.command-form,
+.dialog-text {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.dialog-key {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 12px;
+  color: var(--muted);
+}
+.dialog-preview {
+  display: flex;
+  gap: 12px;
+  background: #1b1e25;
+  color: #f1f1f1;
+  border: 2px solid #8a93a8;
+  border-radius: 6px;
+  padding: 10px;
+  min-height: 72px;
+}
+.dialog-portrait {
+  flex: 0 0 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.portrait-frame {
+  width: 48px;
+  height: 64px;
+  border: 1px dashed #8a93a8;
+  border-radius: 4px;
+}
+.dialog-body p {
+  margin: 0 0 4px;
+}
+.dialog-choices {
+  margin: 4px 0 0;
+  padding-left: 22px;
+}
+.events-tab,
+.defs,
+.commons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 16px;
+}
+.subnav {
+  display: flex;
+  gap: 6px;
+}
+.defs table input {
+  width: 100%;
+}
+.map-list li.selected,
+.defs tr.selected {
+  background: var(--select);
+}
+.new-npc {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.map-toolbar {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 6px 12px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.map-toolbar button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  font-size: 13px;
+}
+
+.map-toolbar button[aria-checked='true'] {
+  background: var(--select);
+  border-color: var(--accent);
+  box-shadow: inset 0 -3px 0 var(--accent);
+  font-weight: 600;
+}
+
+.tool-icon {
+  font-size: 16px;
+  width: 1.2em;
+  text-align: center;
+}
+
+kbd {
+  font: inherit;
+  font-size: 11px;
+  padding: 0 4px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  color: var(--muted);
+  background: var(--bg);
+}
+
+.tileset-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+
+.tileset-tabs button {
+  padding: 2px 8px;
+  font-size: 12px;
+}
+
+.tileset-tabs button[aria-selected='true'] {
+  background: var(--select);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+
+.picked-tile {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.picked-tile-art {
+  image-rendering: pixelated;
+  border: 2px solid var(--accent);
+  border-radius: 3px;
+}
+
+.map-statusbar {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  padding: 4px 12px;
+  font-size: 12px;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.map-statusbar .spacer {
+  flex: 1;
+}
+
+.map-statusbar [data-status='coords'] {
+  min-width: 90px;
+  font-variant-numeric: tabular-nums;
+}
+
+.things {
+  display: grid;
+  gap: 6px;
+}
+
+.thing-list li {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.thing-list li.selected .thing-main {
+  background: var(--select);
+  border-color: var(--accent);
+}
+
+.thing-main {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 28px auto 1fr;
+  grid-template-areas: 'icon kind name' 'icon pos pos';
+  gap: 0 6px;
+  text-align: left;
+  padding: 3px 6px;
+  font-size: 12px;
+}
+
+.thing-icon {
+  grid-area: icon;
+  align-self: center;
+  text-align: center;
+  font-size: 18px;
+}
+
+.thing-kind {
+  grid-area: kind;
+  font-weight: 600;
+}
+
+.thing-name {
+  grid-area: name;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.thing-pos {
+  grid-area: pos;
+  color: var(--muted);
+}
+
+.map-help ol,
+.shortcut-list {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 4px;
+}
+
+.shortcut-list {
+  list-style: none;
+  padding: 0;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+}
+
+.map-help .primary {
+  align-self: flex-end;
+}
+
+.map-help-inline {
+  display: grid;
+  gap: 6px;
+  padding: 8px;
+  font-size: 12px;
+  background: var(--select);
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+}
+
+.map-help-inline h3,
+.map-help-inline ol {
+  margin: 0;
+}
+
+.map-help-inline ol {
+  padding-left: 18px;
+}
+
+.creator-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: end;
+  margin-bottom: 8px;
+}
+
+.creator-fields label:not(.inline) {
+  display: grid;
+  gap: 2px;
+}
+
+.creator-fields input[type='number'] {
+  width: 80px;
+}
+
+.creator-toolbar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.creator-toolbar button[aria-pressed='true'] {
+  outline: 2px solid var(--accent, #4a90d9);
+}
+
+.creator-grid {
+  position: relative;
+  display: grid;
+  background: var(--bg);
+  border: 1px solid var(--border, #888);
+  image-rendering: pixelated;
+}
+
+.creator-cell {
+  box-shadow: inset 0 0 0 1px rgb(128 128 128 / 0.45);
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+  cursor: pointer;
+}
+
+.creator-foot {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  background: #e0453a;
+  border: 2px solid #fff;
+  pointer-events: none;
+}
+
+.creator-source {
+  max-height: 480px;
+  overflow: auto;
+  margin-top: 8px;
+}
+
+.creator-source > div {
+  position: relative;
+  image-rendering: pixelated;
+  background-repeat: no-repeat;
+  background-color: var(--bg);
+  cursor: crosshair;
+  outline: 1px solid var(--border, #888);
+}
+
+.creator-source > div::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgb(128 128 128 / 0.45) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(128 128 128 / 0.45) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.creator-picked {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  box-sizing: border-box;
+  border: 2px solid #e0453a;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.creator-sources {
+  max-height: 160px;
+  overflow: auto;
+}
+
+.top-publish-confirm {
+  position: fixed;
+  top: 56px;
+  right: 16px;
+  z-index: 50;
+  width: min(420px, calc(100vw - 32px));
+  /* Never past the bottom of the screen: the message and the buttons stay reachable. */
+  max-height: calc(100dvh - 72px);
+  overflow-y: auto;
+  padding: 12px 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  box-shadow: 0 6px 24px rgb(0 0 0 / 0.35);
+}
+
+.top-publish-confirm label {
+  display: grid;
+  gap: 2px;
+}
+
+/* The quest arrow preview in the Quests settings (owner, 7 November). */
+.arrow-preview {
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+  margin: 0 0 12px;
+}
+.arrow-preview-stage {
+  position: relative;
+  border-radius: 10px;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.06), transparent 60%),
+    repeating-linear-gradient(45deg, #2f4a2c 0 12px, #33502f 12px 24px);
+  border: 1px solid var(--line, #2f3545);
+  overflow: hidden;
+}
+.arrow-preview-player {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 18px;
+  height: 26px;
+  margin: -13px 0 0 -9px;
+  border-radius: 9px 9px 6px 6px;
+  background: #d9c3a5;
+  box-shadow: 0 10px 0 -6px rgba(0, 0, 0, 0.35);
+}
+.arrow-preview-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border: 1px dashed rgba(255, 255, 255, 0.18);
+  border-radius: 50%;
+}
+.colour-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.colour-field input[type='color'] {
+  width: 40px;
+  height: 32px;
+  padding: 2px;
+}
+
+/*
+ * The design pass (owner, 7 November): sub-tabs as a segmented switch, lists of records as
+ * rows with the action at the end, roomier tables, and softer notices, across every tab.
+ */
+nav.subnav {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  width: max-content;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+nav.subnav button {
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  min-height: 30px;
+  color: var(--muted);
+}
+
+nav.subnav button:hover:not(:disabled) {
+  border: 0;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+nav.subnav button[aria-current='true'] {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  font-weight: 600;
+}
+
+.commons .map-list,
+.defs ul {
+  gap: 6px;
+  font-size: 13px;
+  max-width: 760px;
+}
+
+.commons .map-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 10px 8px 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.commons .map-list li:hover {
+  border-color: var(--line-strong);
+}
+
+.commons .map-list li.selected {
+  border-color: var(--accent);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+th,
+td {
+  padding: 8px 10px;
+}
+
+th {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+tbody tr:hover {
+  background: var(--surface-2);
+}
+
+.notice {
+  border-radius: var(--radius);
+  padding: 10px 12px;
+}
+
+.maps-panel > *,
+.settings-form {
+  min-width: 0;
+}
+
+.settings-form .setting {
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.settings-form fieldset.object {
+  border-radius: var(--radius);
+}
+
+/* The Items tab (owner, 7 November): the list beside the item editor and creator. */
+.items-tab {
+  display: grid;
+  grid-template-columns: minmax(420px, 1fr) minmax(400px, 560px);
+  height: 100%;
+  min-height: 0;
+}
+
+.items-list,
+.item-editor {
+  overflow: auto;
+  padding: 16px 20px;
+  min-width: 0;
+}
+
+.item-editor {
+  background: var(--surface);
+  border-left: 1px solid var(--line);
+  display: grid;
+  align-content: start;
+  gap: 14px;
+}
+
+.items-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.items-tools input[type='search'] {
+  flex: 1 1 200px;
+}
+
+.subnav .count {
+  margin-left: 6px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.items-table td {
+  vertical-align: middle;
+}
+
+.items-table tr.selected {
+  background: var(--select);
+}
+
+.item-icon {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: middle;
+  image-rendering: pixelated;
+  border-radius: 4px;
+  background: var(--surface-2);
+}
+
+.item-tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 6px;
+  font-size: 11px;
+  line-height: 18px;
+  border-radius: 9px;
+  background: var(--surface-2);
+  color: var(--muted);
+  border: 1px solid var(--line);
+  vertical-align: middle;
+}
+
+.item-icon.empty {
+  border: 1px dashed var(--line-strong);
+}
+
+.item-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.item-head > div {
+  margin-right: auto;
+  display: grid;
+}
+
+.item-section {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.item-section legend,
+.item-section summary {
+  font-weight: 600;
+  padding: 0 4px;
+  cursor: default;
+}
+
+.item-section summary {
+  cursor: pointer;
+}
+
+.item-section label {
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.item-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: end;
+}
+
+.item-row label {
+  flex: 1 1 110px;
+}
+
+.item-stats td {
+  padding: 4px 6px 4px 0;
+  border: 0;
+}
+
+/*
+ * The Skills tab's level table (E19): a row per level and a column per number. The section
+ * never grows wider than the form (a fieldset's default min-width would let the table push
+ * it out); many columns or levels scroll inside the table's box, with the level numbers and
+ * the column names kept in view.
+ */
+.levels-section {
+  min-width: 0;
+}
+
+.level-table-wrap {
+  max-width: 100%;
+  max-height: 420px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  /* Its sticky cells stack inside it, so the form's sticky Save bar stays on top. */
+  isolation: isolate;
+}
+
+.level-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: max-content;
+  min-width: 100%;
+}
+
+.level-table th,
+.level-table td {
+  padding: 3px 6px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.level-table thead th {
+  vertical-align: top;
+}
+
+.level-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--surface-2);
+  font-size: 12px;
+  font-weight: 600;
+  min-width: 92px;
+  max-width: 140px;
+}
+
+.level-table .level-number {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--surface-2);
+  /* Its edge, so columns scrolled under it do not run into it. */
+  box-shadow: inset -1px 0 0 var(--line);
+  min-width: 0;
+  width: 44px;
+  text-align: right;
+}
+
+.level-table thead .level-number {
+  z-index: 3;
+}
+
+.level-table .level-head,
+.level-table .level-of {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.level-table .level-of {
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.level-table .level-tools {
+  display: flex;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.level-table .level-tools button {
+  min-height: 0;
+  padding: 1px 6px;
+  font-size: 11px;
+}
+
+.level-table input[type='number'] {
+  width: 80px;
+  min-height: 0;
+  padding: 3px 6px;
+}
+
+.level-table input::placeholder {
+  color: var(--muted);
+  opacity: 0.75;
+}
+
+.level-fill .wide {
+  flex-basis: 100%;
+}
+
+/* A status's "changes per level" switches, on a line of their own under its length. */
+.level-switches {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+}
+
+.item-stats input[type='number'] {
+  width: 76px;
+}
+
+.icon-picker {
+  display: grid;
+  gap: 10px;
+}
+
+.icon-picker .upload input {
+  font-size: 12px;
+}
+
+.sheet-cells {
+  max-width: 100%;
+  max-height: 360px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface-2);
+}
+
+.sheet-cells-image {
+  position: relative;
+  cursor: crosshair;
+  image-rendering: pixelated;
+  background-repeat: repeat, repeat, no-repeat;
+}
+
+.sheet-cells-picked {
+  position: absolute;
+  outline: 2px solid var(--accent);
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+
+.icon-library {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.icon-library button {
+  padding: 3px;
+  min-height: 0;
+  width: 52px;
+  height: 52px;
+}
+
+.icon-library button[aria-selected='true'] {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+.icon-library img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+@media (max-width: 1000px) {
+  .items-tab {
+    grid-template-columns: 1fr;
+    overflow: auto;
+  }
+}
+
+/* The warnings panel (owner, 7 November, E8). */
+.warnings-tab {
+  height: 100%;
+  overflow: auto;
+  padding: 16px 24px;
+  display: grid;
+  align-content: start;
+  gap: 12px;
+}
+
+.warnings-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.warnings-tools input[type='search'] {
+  flex: 1 1 220px;
+}
+
+.warn-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 13px;
+}
+
+.warnings-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+  max-width: 980px;
+}
+
+.warnings-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.warnings-list li.error {
+  box-shadow: inset 3px 0 0 var(--error);
+}
+
+.warnings-list li.warning {
+  box-shadow: inset 3px 0 0 var(--changed);
+}
+
+.warnings-list li.check {
+  box-shadow: inset 3px 0 0 var(--line-strong);
+}
+
+.warn-what {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.warn-message {
+  display: block;
+  font-size: 13px;
+}
+
+.warn-badge {
+  flex: 0 0 auto;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 1px 8px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+}
+
+.warn-badge.error {
+  color: var(--error);
+}
+
+.warn-badge.warning {
+  color: var(--changed);
+}
+
+.warn-badge.check {
+  color: var(--muted);
+}
+
+/* The Monsters section (owner, 7 November, E2). */
+.mob-sheets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-height: 260px;
+  overflow: auto;
+}
+
+.mob-sheets button {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  width: 78px;
+  padding: 4px;
+  font-size: 11px;
+  min-height: 0;
+}
+
+.mob-sheets button span:last-child {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mob-sheets button[aria-selected='true'] {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+.mob-spawns {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.mob-spawns li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.item-section label.check {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink);
+  font-size: 13px;
+  flex: 0 0 auto;
+}
+
+/* The quest builder's flow (owner, 7 November, E4): giver, steps, turn-in, top to bottom. */
+.quest-flow {
+  display: grid;
+  gap: 10px;
+  position: relative;
+  padding-left: 14px;
+  border-left: 2px dashed var(--line-strong);
+}
+
+.flow-node {
+  display: grid;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.flow-node.step {
+  background: var(--surface);
+}
+
+.flow-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.objective input[type='number'] {
+  width: 76px;
+}
+
+/*
+ * The studio layout (owner, 7 November: like RPG Maker and Punkland): a menu bar, a toolbar of
+ * named icons, the map editor as the main window with the maps beside it, the Database window.
+ */
+.app.studio-app {
+  grid-template-columns: minmax(0, 1fr);
+  /* The menu bar, the toolbar, the update strip when a newer version is out, the work area. */
+  grid-template-rows: auto auto auto minmax(0, 1fr);
+}
+.app.studio-app > .workspace {
+  grid-row: 4;
+}
+
+.menubar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px;
+  background: var(--side);
+  color: var(--side-ink);
+  font-size: 13px;
+}
+
+.menubar .brand-name {
+  margin-right: 10px;
+  font-size: 14px;
+}
+
+.menubar .server-role {
+  margin-right: 8px;
+}
+
+.menubar-space {
+  flex: 1 1 auto;
+}
+
+.menubar .who {
+  color: var(--side-muted);
+  margin-right: 8px;
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.menubar > button.small {
+  background: transparent;
+  color: var(--side-ink);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+/* Painter's button keeps its icon only where the bar is tight (a phone). */
+@media (max-width: 700px) {
+  #open-painter span {
+    display: none;
+  }
+}
+
+/*
+ * The menu bar on a phone (E21a): below 760 px the menus, the account line, Painter and Log out
+ * go into one More menu, and Play the game keeps its icon; every control stays on the screen.
+ */
+div.menubar-wide {
+  display: contents;
+}
+.menubar-narrow {
+  display: none;
+}
+@media (max-width: 759px) {
+  .menubar .menubar-wide {
+    display: none;
+  }
+  .menubar-narrow {
+    display: contents;
+  }
+  #play-game span,
+  #install-note {
+    display: none;
+  }
+  /* The install offer keeps its icon and its Not now button. */
+  #install-button {
+    font-size: 0;
+  }
+}
+@media (max-width: 419px) {
+  .menubar .brand-name {
+    display: none;
+  }
+}
+.menu-list.more-list {
+  left: auto;
+  right: 0;
+  width: min(320px, calc(100vw - 16px));
+  max-height: calc(100vh - 56px);
+  overflow-y: auto;
+}
+.menu-list.more-list button {
+  min-height: 44px;
+  width: 100%;
+  align-items: center;
+}
+.more-who,
+.more-group {
+  margin: 0;
+  padding: 6px 10px 2px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.more-who {
+  overflow-wrap: anywhere;
+}
+.more-group {
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.menu {
+  position: relative;
+}
+
+.menu-title {
+  background: transparent;
+  border: 0;
+  color: var(--side-ink);
+  min-height: 28px;
+  padding: 3px 10px;
+  border-radius: 5px;
+}
+
+.menu-title:hover:not(:disabled),
+.menu-title[aria-expanded='true'] {
+  background: var(--side-hover);
+  border: 0;
+}
+
+.menu-list {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 60;
+  min-width: 230px;
+  display: grid;
+  padding: 4px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
+}
+
+.menu-list button {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  min-height: 32px;
+  font-weight: 400;
+}
+
+.menu-list button:hover:not(:disabled) {
+  background: var(--select);
+  border: 0;
+}
+
+/*
+ * The toolbar at every width (E21b): it holds what fits its band (toolbar.ts), the rest in More
+ * sections, so nothing scrolls, is squeezed or wraps; its More menu must not be clipped.
+ */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  overflow: visible;
+}
+
+.tool-group {
+  display: flex;
+  gap: 2px;
+  padding-right: 8px;
+  margin-right: 2px;
+  border-right: 1px solid var(--line);
+}
+
+.tool-group:not(:has(~ .tool-group)) {
+  border-right: 0;
+}
+
+.toolbar .tool-group button,
+.toolbar .tool-more > button,
+.tool-play {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  min-width: 64px;
+  min-height: 48px;
+  padding: 4px 8px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.toolbar .tool-group button:hover:not(:disabled),
+.toolbar .tool-more > button:hover:not(:disabled),
+.tool-play:hover {
+  background: var(--surface-2);
+  border-color: var(--line);
+}
+
+.toolbar .tool-group button[aria-current='true'],
+.toolbar .tool-more > button[aria-current='true'] {
+  background: var(--select);
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.tool-play {
+  color: var(--ok);
+}
+
+/* Nothing in the bar is squeezed and no label wraps. */
+.toolbar .tool-group button,
+.toolbar .tool-more > button,
+.tool-play,
+.toolbar > button.primary {
+  flex: none;
+  white-space: nowrap;
+}
+
+/* The toolbar's More sections menu: its items show their icon before the name. */
+.toolbar .more-list button {
+  justify-content: flex-start;
+  gap: 8px;
+}
+.toolbar .more-list button[aria-current='true'] {
+  background: var(--select);
+}
+
+/* After a publish, its result line is a row of its own under the buttons, at every width. */
+.toolbar > [role='status'],
+.toolbar > [role='alert'] {
+  flex: 1 0 100%;
+  order: 1;
+  text-align: right;
+}
+
+@media (max-width: 759px) {
+  .toolbar {
+    padding: 6px 8px;
+  }
+  .toolbar .tool-group button,
+  .toolbar .tool-more > button {
+    min-width: 56px;
+    padding: 4px 6px;
+  }
+  /* Publish to live game in two lines, as tall as the section buttons. */
+  .toolbar > button.primary {
+    width: 84px;
+    white-space: normal;
+    line-height: 1.2;
+    font-size: 12px;
+    padding: 4px 6px;
+    min-height: 48px;
+  }
+}
+
+.workspace main {
+  min-height: 0;
+}
+
+.page-head {
+  padding: 10px 24px;
+}
+
+.page-title h1 {
+  font-size: 18px;
+}
+
+/* The main window: the maps beside the map editor. */
+.studio {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  height: 100%;
+  min-height: 0;
+}
+
+.map-tree {
+  display: grid;
+  grid-template-rows: auto auto auto minmax(0, 1fr);
+  gap: 8px;
+  padding: 10px;
+  background: var(--surface);
+  border-right: 1px solid var(--line);
+  min-height: 0;
+}
+
+.map-tree-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.map-tree-head button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.map-tree ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.map-tree li button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  padding: 4px 8px;
+  min-height: 30px;
+  text-align: left;
+  font-weight: 400;
+}
+
+.map-tree li button:hover:not(:disabled) {
+  background: var(--surface-2);
+  border: 0;
+}
+
+.map-tree li button[aria-current='true'] {
+  background: var(--select);
+  box-shadow: inset 3px 0 0 var(--accent);
+  font-weight: 600;
+}
+
+.map-tree-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.studio-main {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.studio-welcome {
+  height: 100%;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 10px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.studio-welcome h2 {
+  color: var(--ink);
+}
+
+/* Dialogs: New map, Getting started, the Database window. */
+.dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  background: rgba(20, 16, 10, 0.45);
+}
+
+.dialog {
+  width: min(460px, calc(100vw - 32px));
+  display: grid;
+  gap: 12px;
+  padding: 22px;
+  background: var(--surface);
+  border-radius: 12px;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.3);
+}
+
+.dialog label {
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.dialog .actions {
+  display: flex;
+  gap: 8px;
+}
+
+/*
+ * The shared form's footer (P5, block p5a): OK, Cancel, Apply and Delete wrap at any width,
+ * Delete at the far end, the status on a line of its own under them; sticky at the bottom.
+ */
+.record-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.record-actions.sticky {
+  position: sticky;
+  bottom: 0;
+  padding: 8px 0;
+  background: var(--bg);
+}
+.record-actions .record-delete {
+  margin-left: auto;
+}
+.record-actions .record-status {
+  flex: 1 0 100%;
+  margin: 0;
+}
+.record-conflict p {
+  margin: 0 0 8px;
+}
+/* The leave and delete questions: their buttons wrap at any width. */
+.record-dialog .actions {
+  flex-wrap: wrap;
+}
+.record-uses {
+  margin: 0;
+  padding-left: 18px;
+}
+/*
+ * Stacked (1000px and narrower), the Crafting and Enhancement panels each take their full
+ * height and the window scrolls: sharing a short screen, the form shrank to a strip (P5).
+ */
+@media (max-width: 1000px) {
+  .split.crafting-tab,
+  .enhancement-tab > .split.items-tab {
+    grid-auto-rows: max-content;
+  }
+}
+
+.steps {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 8px;
+}
+
+.database {
+  width: calc(100vw - 48px);
+  height: calc(100vh - 48px);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  background: var(--bg);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+
+.database-head {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.database-head .muted {
+  margin-right: auto;
+  font-size: 13px;
+}
+
+.database-tabs {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  padding: 10px;
+  background: var(--surface);
+  border-right: 1px solid var(--line);
+  overflow-y: auto;
+}
+
+.database-tabs button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  text-align: left;
+  font-weight: 500;
+}
+
+.database-tabs button:hover:not(:disabled) {
+  background: var(--surface-2);
+  border: 0;
+}
+
+.database-tabs button[aria-current='true'] {
+  background: var(--select);
+  box-shadow: inset 3px 0 0 var(--accent);
+  font-weight: 600;
+}
+
+.database-body {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.database-body > * {
+  height: 100%;
+}
+
+.workspace {
+  position: relative;
+}
+
+.database-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  padding: 14px;
+  background: rgba(20, 16, 10, 0.4);
+}
+
+.database-overlay .database {
+  width: auto;
+  height: auto;
+  min-height: 0;
+}
+
+/* The map tree: rows with an arrow, the map and a ... button; the map's context menu. */
+.map-tree li button {
+  width: auto;
+}
+
+.map-tree li {
+  list-style: none;
+}
+
+.map-row {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  border-radius: 6px;
+}
+
+.map-row.drop {
+  background: var(--select);
+  outline: 2px dashed var(--accent);
+}
+
+.map-tree ul.drop-top {
+  outline: 2px dashed var(--accent);
+  outline-offset: -2px;
+}
+
+.map-row .map-open {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: auto;
+}
+
+.map-row .map-arrow {
+  flex: 0 0 18px;
+  width: 18px;
+  min-height: 24px;
+  padding: 0;
+  justify-content: center;
+}
+
+.map-row .map-more {
+  flex: 0 0 auto;
+  padding: 2px 4px;
+  min-height: 24px;
+  opacity: 0.55;
+}
+
+.map-row:hover .map-more,
+.map-row .map-more:focus-visible,
+.map-row:focus-within .map-more {
+  opacity: 1;
+}
+
+.map-row:hover {
+  background: var(--surface-2);
+}
+
+.map-row:has([aria-current='true']) {
+  background: var(--select);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.map-row .map-open[aria-current='true'] {
+  box-shadow: none;
+  background: transparent;
+}
+
+.map-menu {
+  position: fixed;
+  z-index: 90;
+  min-width: 220px;
+  display: grid;
+  padding: 4px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
+}
+
+.map-menu button {
+  border: 0;
+  background: transparent;
+  text-align: left;
+  padding: 6px 10px;
+  border-radius: 5px;
+  font-weight: 400;
+}
+
+.map-menu button:hover:not(:disabled),
+.map-menu button:focus-visible {
+  background: var(--select);
+}
+
+.map-menu button.danger {
+  color: var(--danger, #b3261e);
+}
+
+.dialog label.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dialog.map-properties {
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+}
+
+.map-editor > .map-tools {
+  grid-column: 1;
+  grid-row: 3;
+  min-width: 0;
+  overflow: auto;
+}
+
+.map-editor > .map-handle-start {
+  grid-column: 2;
+  grid-row: 3;
+}
+
+.map-editor > .map-centre {
+  grid-column: 3;
+  grid-row: 3;
+}
+
+.map-editor > .map-handle-end {
+  grid-column: 4;
+  grid-row: 3;
+}
+
+.map-editor > .map-side {
+  grid-column: 5;
+  grid-row: 3;
+  min-width: 0;
+}
+
+.map-editor > [data-folded='true']:not(.split-handle) {
+  visibility: hidden;
+}
+
+.enhancement-tab {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  /* One column no wider than the window, whatever a table inside asks for. */
+  grid-template-columns: minmax(0, 1fr);
+  height: 100%;
+  min-height: 0;
+}
+
+.enhancement-tab > .items-tab {
+  min-height: 0;
+}
+
+.enh-nav {
+  padding: 8px 20px 0;
+  align-items: center;
+}
+
+.enh-nav .hint {
+  margin-left: 12px;
+}
+
+/* The four-way strip under the previewer, and the part finder (B2.16b). */
+.direction-strip {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.direction-strip canvas,
+.part-preview canvas {
+  width: 144px;
+  height: 144px;
+  image-rendering: pixelated;
+  background: repeating-conic-gradient(#c8c8c8 0 25%, #f0f0f0 0 50%) 0 0 / 16px 16px;
+  border-radius: 6px;
+}
+
+.part-preview {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.part-picker {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.part-results {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-height: 260px;
+  overflow: auto;
+}
+
+.part-results button {
+  display: grid;
+  width: 100%;
+  text-align: left;
+  gap: 2px;
+}
+
+.part-results button.chosen {
+  background: var(--select);
+  border-color: var(--accent);
+}
+
+.part-results code {
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.part-chosen {
+  display: grid;
+  gap: 8px;
+}
+
+/* The UI theme tab (B4.10): the themes beside the editor and the live preview. */
+.themes-tab {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  height: 100%;
+  min-height: 0;
+}
+
+.themes-list {
+  overflow: auto;
+  padding: 12px;
+  border-right: 1px solid var(--line);
+  display: grid;
+  align-content: start;
+  gap: 6px;
+}
+
+.themes-list h3 {
+  margin: 8px 0 2px;
+  font-size: 12px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.theme-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+}
+
+.theme-item.selected {
+  background: var(--select);
+}
+
+.theme-swatch {
+  display: inline-flex;
+  flex: none;
+  overflow: hidden;
+  border-radius: 3px;
+  border: 1px solid var(--line-strong);
+}
+
+.theme-swatch i {
+  display: block;
+  width: 9px;
+  height: 18px;
+}
+
+.theme-tag {
+  margin-left: auto;
+  font-size: 11px;
+  font-style: normal;
+  color: var(--muted);
+}
+
+.themes-main {
+  overflow: auto;
+  padding: 16px 20px;
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  min-width: 0;
+}
+
+.themes-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  justify-content: space-between;
+}
+
+.themes-head h2 {
+  margin: 0;
+}
+
+.themes-mode {
+  display: flex;
+  gap: 12px;
+}
+
+.themes-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.themes-picks {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.theme-colours {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 8px;
+}
+
+.theme-colour {
+  display: grid;
+  grid-template-columns: 1fr 40px 90px;
+  gap: 8px;
+  align-items: center;
+}
+
+.theme-colour input[type='color'] {
+  padding: 0;
+  height: 28px;
+}
+
+@media (max-width: 1000px) {
+  .themes-tab {
+    grid-template-columns: 1fr;
+    overflow: auto;
+  }
+}
+
+/* The editor as an installable app (B9.3): the Install button, the iPhone steps, the update bar. */
+.install-offer {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+}
+.install-offer button.small {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+}
+.install-card {
+  position: fixed;
+  top: 52px;
+  right: 12px;
+  z-index: 60;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  max-width: 280px;
+  padding: 10px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  color: var(--ink);
+  background: var(--surface);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 25%);
+}
+.install-card ol {
+  margin: 4px 0 0;
+  padding-left: 20px;
+}
+.update-banner {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--line-strong);
+  color: var(--ink);
+  background: var(--surface);
+}
+/* On the sign-in it sits under the form, in the page's flow: it covers nothing. */
+.update-banner.update-banner-flow {
+  width: min(380px, calc(100vw - 32px));
+  margin: 12px auto;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 25%);
+}
+
+/* The Settings panel of the phone app: icon picker and the home screen and splash preview (B9.3). */
+.app-look {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.app-look .app-colour {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+}
+.app-icon-library {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 8px;
+  margin: 6px 0 0;
+  padding: 0;
+  max-height: 260px;
+  overflow: auto;
+  list-style: none;
+}
+.app-icon-library button {
+  display: grid;
+  gap: 2px;
+  justify-items: center;
+  width: 100%;
+  padding: 6px;
+  text-align: center;
+}
+.app-icon-library button.disabled {
+  opacity: 0.55;
+}
+.app-icon-library img {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+.app-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: flex-end;
+  margin: 0;
+}
+.app-preview-icons {
+  display: flex;
+  gap: 14px;
+}
+.app-tile {
+  margin: 0;
+  text-align: center;
+  font-size: 12px;
+}
+.app-tile-icon {
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  margin-bottom: 4px;
+  box-shadow: var(--shadow);
+}
+.app-tile-icon img {
+  image-rendering: pixelated;
+}
+.app-splash {
+  margin: 0;
+  width: 240px;
+  font-size: 12px;
+}
+.app-splash-bar {
+  height: 14px;
+  border: 1px solid var(--line-strong);
+  border-bottom: 0;
+}
+.app-splash-body {
+  display: grid;
+  gap: 6px;
+  place-items: center;
+  align-content: center;
+  height: 110px;
+  border: 1px solid var(--line-strong);
+  color: #e8ebf2;
+  mix-blend-mode: normal;
+}
+.app-splash-body img {
+  width: 56px;
+  height: 56px;
+  image-rendering: pixelated;
+}
+
+/* Resizable panels (E11): a panel with a drag handle, a fold button and a remembered width. */
+.split {
+  display: grid;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+}
+
+.split-panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+}
+
+.split-panel > * {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.split-panel[data-folded='true'] {
+  visibility: hidden;
+}
+
+.split-handle {
+  position: relative;
+  align-self: stretch;
+  overflow: visible;
+  border: 0;
+  cursor: col-resize;
+  touch-action: none;
+  user-select: none;
+  background: var(--line);
+  width: 10px;
+  /* A thin line in the middle, a wide place to grab around it. */
+  background-clip: content-box;
+  padding: 0 4px;
+}
+
+.split-handle:hover,
+.split-handle:focus-visible,
+.split-handle:active {
+  background-color: var(--accent, #4a7bd0);
+  outline: none;
+}
+
+.split-fold {
+  position: absolute;
+  top: 8px;
+  left: -4px;
+  width: 18px;
+  height: 22px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 4px;
+  cursor: pointer;
+  z-index: 2;
+}
+
+@media (max-width: 900px) {
+  .split {
+    grid-template-columns: minmax(0, 1fr) !important;
+    overflow: auto;
+  }
+  .split-handle {
+    display: none;
+  }
+  .split-panel[data-folded='true'] {
+    visibility: visible;
+  }
+}
+
+/* The Database lists and Sprites stacked at 1000px before the handles (E11), and still do. */
+@media (max-width: 1000px) {
+  .split.items-tab,
+  .split.sprites-tab {
+    grid-template-columns: minmax(0, 1fr) !important;
+    /* Stacked, each part is as tall as it needs, so the second never runs over the first. */
+    grid-template-rows: none;
+    grid-auto-rows: max-content;
+    overflow: auto;
+  }
+  .split.items-tab > .split-handle,
+  .split.sprites-tab > .split-handle {
+    display: none;
+  }
+  .split.items-tab > .split-panel[data-folded='true'],
+  .split.sprites-tab > .split-panel[data-folded='true'] {
+    visibility: visible;
+  }
+}
+
+.database-split {
+  grid-column: 1 / -1;
+}
+
+.split {
+  gap: 0;
+}
+
+/* Without a page heading (the maps window) the work area still takes the tall row. */
+.workspace > main {
+  grid-row: 2;
+}
+
+/* Handles on the rest of the Database tabs (E11b): the panels keep the padding the tab had. */
+.split.classes-tab,
+.split.classes-inner,
+.split.audio-tab,
+.split.stats-tab,
+.split.text-tab {
+  padding: 0;
+  align-items: stretch;
+  overflow: hidden;
+}
+
+.split.classes-tab > .split-panel,
+.split.classes-inner > .split-panel,
+.split.audio-tab > .split-panel,
+.split.stats-tab > .split-panel,
+.split.text-tab > .split-panel {
+  padding: 16px;
+}
+
+/* The Classes tab nests its own split in the second panel, which takes no padding of its own. */
+.split.classes-tab > .split-panel:has(> .classes-inner) {
+  padding: 0;
+  overflow: hidden;
+}
+
+/* Sections inside the panels keep their content height; they are not stretched down the column. */
+.job-tree,
+.job-detail,
+.job-preview,
+.sound-library,
+.playlists,
+.stat-defs,
+.stat-preview,
+.missing-summary,
+.strings {
+  align-content: start;
+}
+
+/* Stacked: each panel takes its content height and the tab scrolls as a whole. */
+@media (max-width: 1100px) {
+  .split.classes-tab,
+  .split.classes-inner,
+  .split.audio-tab {
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-auto-rows: max-content;
+    overflow: auto;
+  }
+  .split.classes-tab > .split-handle,
+  .split.classes-inner > .split-handle,
+  .split.audio-tab > .split-handle {
+    display: none;
+  }
+  .split.classes-tab > .split-panel,
+  .split.classes-inner > .split-panel,
+  .split.audio-tab > .split-panel,
+  .split.classes-tab > .split-panel:has(> .classes-inner) {
+    overflow: visible;
+  }
+  .split.classes-inner {
+    height: auto;
+  }
+  .split.classes-tab > .split-panel[data-folded='true'],
+  .split.classes-inner > .split-panel[data-folded='true'],
+  .split.audio-tab > .split-panel[data-folded='true'] {
+    visibility: visible;
+  }
+  .job-tree,
+  .job-preview {
+    position: static;
+    max-height: none;
+  }
+}
+
+@media (max-width: 1000px) {
+  .split.stats-tab,
+  .split.text-tab,
+  .split.themes-tab {
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-auto-rows: max-content;
+    overflow: auto;
+  }
+  .split.stats-tab > .split-handle,
+  .split.text-tab > .split-handle,
+  .split.themes-tab > .split-handle {
+    display: none;
+  }
+  .split.stats-tab > .split-panel,
+  .split.text-tab > .split-panel {
+    overflow: visible;
+  }
+  .split.stats-tab > .split-panel[data-folded='true'],
+  .split.text-tab > .split-panel[data-folded='true'],
+  .split.themes-tab > .split-panel[data-folded='true'] {
+    visibility: visible;
+  }
+}
+
+/*
+ * A folded panel's Show button sits inside the screen and clear of the buttons of the handles
+ * around it: each nesting level of handles puts it lower, and the 3D view's handle, which sits
+ * against the side panel's, is lower than that.
+ */
+.split-handle[data-folded='true'][data-side='start'] > .split-fold {
+  left: 0;
+}
+.split-handle[data-folded='true'][data-side='end'] > .split-fold {
+  left: auto;
+  right: 0;
+}
+.split-panel .split > .split-handle[data-folded='true'] > .split-fold {
+  top: 40px;
+}
+.split-panel .split-panel .split > .split-handle[data-folded='true'] > .split-fold {
+  top: 72px;
+}
+.map-centre > .map-3d-handle[data-folded='true'] > .split-fold {
+  top: 40px;
+}
+
+/* The look builder (B4.6b). */
+.look-builder {
+  display: grid;
+  gap: 0.75rem;
+}
+.look-builder-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-start;
+}
+.look-preview {
+  display: grid;
+  gap: 0.4rem;
+  justify-items: center;
+}
+.look-preview canvas {
+  width: 288px;
+  height: 288px;
+  max-width: 100%;
+  background: repeating-conic-gradient(#8883 0% 25%, transparent 0% 50%) 0 0 / 16px 16px;
+  border: 1px solid var(--border, #8886);
+  border-radius: 6px;
+}
+.look-builder-tools {
+  display: grid;
+  gap: 0.5rem;
+  flex: 1;
+  min-width: 220px;
+}
+.look-group > summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 0.25rem 0;
+}
+.look-rows,
+.look-tiles {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.look-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0;
+  border-bottom: 1px solid var(--border, #8883);
+}
+.look-row.misfit {
+  background: #c8402018;
+}
+.look-row-name {
+  display: grid;
+  flex: 1;
+  min-width: 140px;
+}
+.look-colour {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+.look-swatch {
+  display: inline-flex;
+  gap: 2px;
+}
+.look-swatch span {
+  width: 14px;
+  height: 14px;
+  border: 1px solid #0006;
+  border-radius: 3px;
+}
+.look-thumb,
+.look-thumb-canvas {
+  display: inline-block;
+  overflow: hidden;
+  flex: none;
+  background: #8881;
+  border-radius: 4px;
+}
+.look-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 0.4rem;
+}
+.look-tiles button {
+  display: grid;
+  justify-items: center;
+  gap: 0.15rem;
+  width: 100%;
+  padding: 0.3rem;
+  text-align: center;
+}
+.look-tiles li.misfit button {
+  opacity: 0.55;
+  border-style: dashed;
+}
+.look-tile-name {
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+}
+
+/*
+ * The map editor on a touch screen (owner, 19 November: an iPad Pro 13 and a Galaxy S25 Ultra,
+ * in landscape). The map fills the screen: one slim bar on top, the tool groups in a rail on
+ * the left, the zoom buttons on the map, and the tiles or what is placed sliding in from the
+ * right over the map.
+ */
+.map-editor[data-touch='true'] {
+  grid-template-columns: 68px minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+.map-editor[data-touch='true'] > .map-bar {
+  flex-wrap: nowrap;
+  gap: 6px;
+  padding: 4px 8px;
+  position: relative;
+  z-index: 30;
+}
+.map-editor[data-touch='true'] > .map-bar > button,
+.map-editor[data-touch='true'] .map-bar-more > button {
+  min-height: 40px;
+  min-width: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.map-editor[data-touch='true'] > .map-bar strong {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.map-editor[data-touch='true'] > .map-bar > .muted,
+.map-editor[data-touch='true'] > .map-bar > .notice {
+  white-space: nowrap;
+}
+@media (max-width: 1000px) {
+  .map-editor[data-touch='true'] > .map-bar > .muted {
+    display: none;
+  }
+}
+.map-bar-more {
+  position: relative;
+}
+.map-bar-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch;
+  gap: 6px;
+  width: 300px;
+  max-height: calc(100vh - 72px);
+  overflow-y: auto;
+  padding: 8px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);
+}
+.map-bar-menu > button {
+  min-height: 40px;
+  text-align: left;
+}
+.map-bar-menu .seg {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.map-bar-menu .seg button {
+  min-height: 40px;
+  flex: 1 1 auto;
+}
+.map-bar-menu .seg-label {
+  flex-basis: 100%;
+}
+.map-editor[data-touch='true'] > .map-rail {
+  grid-column: 1;
+  grid-row: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 6px;
+  background: var(--surface);
+  border-right: 1px solid var(--line);
+  z-index: 25;
+}
+.rail-group {
+  position: relative;
+}
+.rail-button {
+  width: 100%;
+  min-height: 52px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 4px 2px;
+}
+.rail-button[aria-pressed='true'] {
+  background: var(--select);
+  border-color: var(--accent);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+.rail-label {
+  font-size: 11px;
+}
+.rail-flyout {
+  position: absolute;
+  left: calc(100% + 8px);
+  top: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(120px, auto));
+  gap: 4px;
+  padding: 6px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);
+}
+.rail-flyout button {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  white-space: nowrap;
+}
+.rail-flyout button[aria-checked='true'] {
+  background: var(--select);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+.map-editor[data-touch='true'] > .map-centre {
+  grid-column: 2;
+  grid-row: 2;
+}
+.map-editor[data-touch='true'] > .map-zoom {
+  grid-column: 2;
+  grid-row: 2;
+  align-self: end;
+  justify-self: start;
+  margin: 0 0 10px 10px;
+  display: flex;
+  gap: 6px;
+  z-index: 15;
+}
+.zoom-button {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border-radius: 22px;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.2);
+}
+.zoom-button[aria-pressed='true'] {
+  background: var(--select);
+  border-color: var(--accent);
+}
+.map-editor[data-touch='true'] > .split-handle {
+  display: none;
+}
+.map-editor[data-touch='true'] > .map-tools,
+.map-editor[data-touch='true'] > .map-side {
+  grid-column: 2;
+  grid-row: 2;
+  justify-self: end;
+  width: min(340px, 85%);
+  height: 100%;
+  z-index: 20;
+  display: none;
+  visibility: visible;
+  box-shadow: -8px 0 24px rgb(0 0 0 / 0.16);
+}
+.map-editor[data-drawer='tiles'] > .map-tools,
+.map-editor[data-drawer='side'] > .map-side {
+  display: grid;
+}
+.map-editor[data-touch='true'] > .map-statusbar {
+  grid-column: 1 / -1;
+  grid-row: 3;
+}
+/* A phone on its side: the status line gives its height back to the map. */
+@media (max-height: 500px) {
+  .map-editor[data-touch='true'] > .map-statusbar {
+    display: none;
+  }
+  .map-editor[data-touch='true'] > .map-rail {
+    gap: 4px;
+    padding: 4px;
+  }
+  .rail-button {
+    min-height: 44px;
+  }
+}
+/* While a map is open on a touch screen, it has the whole screen. */
+body[data-map-focus='true'] header.menubar,
+body[data-map-focus='true'] nav.toolbar,
+body[data-map-focus='true'] .studio > .split-panel:first-child,
+body[data-map-focus='true'] .studio > .split-handle {
+  display: none;
+}
+body[data-map-focus='true'] .studio {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+/* On a touch screen the hint sits at the top, clear of the zoom buttons. */
+.map-editor[data-touch='true'] .map-status {
+  top: 8px;
+  bottom: auto;
+}
+
+/*
+ * The Database on a phone or a narrow window (owner, 19 November): it takes the whole screen,
+ * and its kinds are a narrow column of icons down the left, each named on a long press or to a
+ * screen reader, so the editing gets the room.
+ */
+@media (max-width: 1000px), (pointer: coarse) and (max-height: 500px) {
+  .database-overlay {
+    padding: 0;
+  }
+  .database-overlay .database {
+    border-radius: 0;
+  }
+  .database-head {
+    padding: 6px 10px;
+  }
+  .database-head .muted {
+    display: none;
+  }
+  .database-head h2 {
+    margin-right: auto;
+    font-size: 16px;
+  }
+  .split.database-split {
+    grid-template-columns: 56px minmax(0, 1fr) !important;
+    grid-template-rows: minmax(0, 1fr) !important;
+  }
+  .split.database-split > .split-handle {
+    display: none;
+  }
+  .split.database-split > .split-panel {
+    visibility: visible;
+    min-height: 0;
+  }
+  .database-tabs {
+    padding: 6px 4px;
+    gap: 4px;
+  }
+  .database-tabs button {
+    justify-content: center;
+    min-height: 44px;
+    padding: 0;
+  }
+  .database-tabs button svg {
+    width: 22px;
+    height: 22px;
+  }
+  .database-tabs button span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* A Database tab's own kinds (Rewards, Bosses, Game rules), listed like the content types. */
+.kind-list {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+}
+.kind-list button {
+  width: 100%;
+  text-align: left;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  padding: 5px 10px;
+  min-height: 36px;
+  font-weight: 400;
+}
+.kind-list button:hover:not(:disabled) {
+  background: var(--surface-2);
+  border: 0;
+}
+.kind-list button[aria-current='true'] {
+  background: var(--select);
+  box-shadow: inset 3px 0 0 var(--accent);
+  font-weight: 600;
+}
+
+/* The section for the tool in use comes first in the map's panel. */
+.map-tools > .tool-section {
+  display: grid;
+  gap: 8px;
+}
+.map-tools > .tool-section[data-active='true'] {
+  order: -1;
+}
+/* Picking what to place: a search, quick filters, and big named tiles with a star. */
+.place-picker {
+  display: grid;
+  gap: 8px;
+}
+.pick-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.pick-chips button {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  min-height: 32px;
+  text-transform: capitalize;
+}
+.pick-chips button[aria-checked='true'] {
+  background: var(--select);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+.pick-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: 6px;
+  max-height: 50vh;
+  overflow-y: auto;
+}
+.pick-list {
+  display: grid;
+  gap: 4px;
+  max-height: 40vh;
+  overflow-y: auto;
+}
+.pick-tile {
+  position: relative;
+}
+.pick-tile > button[role='option'] {
+  width: 100%;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 6px 4px;
+  font-size: 11px;
+  font-weight: 400;
+  min-height: 44px;
+}
+.pick-tile.wide > button[role='option'] {
+  display: flex;
+  justify-content: space-between;
+  padding-right: 40px;
+  font-size: 13px;
+}
+.pick-tile > button[role='option'] span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pick-tile > button[aria-selected='true'] {
+  background: var(--select);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+.pick-star {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 28px;
+  height: 28px;
+  min-height: 0;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+}
+.pick-star[aria-pressed='true'] {
+  color: var(--accent);
+}
+.pick-star[aria-pressed='true'] svg {
+  fill: currentColor;
+}
+
+/* The Build tool's four choices, big enough for a finger. */
+.build-modes {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+}
+.build-modes button {
+  min-height: 44px;
+}
+.build-modes button[aria-checked='true'] {
+  background: var(--select);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+.zoom-button[aria-pressed='true'][aria-label='Remove instead of place'] {
+  background: #b3261e;
+  border-color: #b3261e;
+  color: #fff;
+}
+/* The Build panel stacks: its four choices in a row, then the words and the height under them. */
+.tool-options.build-options {
+  display: grid;
+  gap: 8px;
+}
+/* A panel slid over the map keeps every field inside its own width. */
+.map-editor[data-touch='true'] > .map-tools,
+.map-editor[data-touch='true'] > .map-side {
+  overflow-x: hidden;
+  grid-template-columns: minmax(0, 1fr);
+}
+.map-editor[data-touch='true'] > .map-tools select,
+.map-editor[data-touch='true'] > .map-tools input:not([type='checkbox']):not([type='radio']) {
+  max-width: 100%;
+  min-width: 0;
+}
+/* The layer quick-switch: a column of buttons at the map's right edge, left of an open panel. */
+.map-layers {
+  display: none;
+}
+.map-editor[data-touch='true'] > .map-layers {
+  grid-column: 2;
+  grid-row: 2;
+  align-self: center;
+  justify-self: end;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-right: 10px;
+  z-index: 15;
+}
+.map-editor[data-touch='true'] > .map-layers .zoom-button {
+  width: 40px;
+  height: 40px;
+}
+.map-editor[data-touch='true'] > .map-layers .zoom-button[aria-pressed='false'] {
+  opacity: 0.55;
+}
+.map-editor[data-drawer='tiles'] > .map-layers,
+.map-editor[data-drawer='side'] > .map-layers {
+  margin-right: calc(min(340px, 85%) + 10px);
+}
+/* A phone held upright: an open panel takes the width, and the map's buttons wait behind it. */
+@media (max-width: 600px) {
+  .map-editor[data-drawer='tiles'] > .map-zoom,
+  .map-editor[data-drawer='side'] > .map-zoom,
+  .map-editor[data-drawer='tiles'] > .map-layers,
+  .map-editor[data-drawer='side'] > .map-layers {
+    display: none;
+  }
+}
+/* The long-press menu of a placed thing, beside the finger. */
+.held-menu {
+  position: fixed;
+  z-index: 60;
+  width: 170px;
+  display: grid;
+  gap: 4px;
+  padding: 6px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.22);
+}
+.held-menu button {
+  min-height: 44px;
+  text-align: left;
+}
+.carry-note {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 16;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  background: var(--surface);
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.2);
+  white-space: nowrap;
+}
+
+/*
+ * The map list on a phone, a tablet on its side or a narrow window (owner, 19 November: "when
+ * you choose to select a map why doesnt it pop out from side and show you full list?"): with no
+ * map open the list has the whole height and width, every map in view; a map opens over it, and
+ * closing the map brings the full list back.
+ */
+@media (max-width: 900px), (pointer: coarse) and (max-height: 600px) {
+  .split.studio {
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: minmax(0, 1fr) !important;
+    overflow: hidden;
+  }
+  .split.studio > .split-handle {
+    display: none;
+  }
+  .split.studio:not(.studio-open) > .split-panel:last-child,
+  .split.studio.studio-open > .split-panel:first-child {
+    display: none;
+  }
+  .split.studio > .split-panel {
+    visibility: visible;
+    height: 100%;
+  }
+  .split.studio .map-tree {
+    border-right: 0;
+  }
+  .split.studio .map-tree li button {
+    min-height: 44px;
+  }
+}
+
+/*
+ * Every stacked panel pair (a narrow window, a phone): each part is as tall as it needs and the
+ * page scrolls, so the second never runs over the first (owner, 19 November: Assets' Upload lay
+ * over its object sets).
+ */
+@media (max-width: 900px) {
+  .split:not(.studio):not(.database-split) {
+    grid-template-rows: none !important;
+    grid-auto-rows: max-content;
+  }
+  .split:not(.studio):not(.database-split) > .split-panel {
+    overflow: visible;
+  }
+}
+
+/*
+ * A short screen (a phone on its side, owner, 19 November): the menu bar and the toolbar give
+ * the work its height back. The bar is one slim line, the toolbar's buttons keep their icons and
+ * name themselves on a long press or to a screen reader, and a section's title loses its line of
+ * help.
+ */
+@media (pointer: coarse) and (max-height: 600px) {
+  .menubar {
+    padding: 2px 8px;
+    min-height: 0;
+  }
+  .menubar .who,
+  #install-note {
+    display: none;
+  }
+  .menubar > button.small,
+  .menubar button {
+    min-height: 36px;
+    padding-top: 2px;
+    padding-bottom: 2px;
+  }
+  .toolbar {
+    padding: 2px 8px;
+    gap: 4px;
+  }
+  .toolbar .tool-group button,
+  .toolbar .tool-more > button,
+  .tool-play {
+    min-height: 44px;
+    min-width: 48px;
+    font-size: 0;
+    gap: 0;
+    align-content: center;
+  }
+  .toolbar .tool-group button svg,
+  .toolbar .tool-more > button svg,
+  .tool-play svg {
+    width: 22px;
+    height: 22px;
+  }
+  .toolbar > button.primary {
+    min-height: 40px;
+  }
+  .page-head {
+    padding: 6px 12px;
+  }
+  .page-title p {
+    display: none;
+  }
+  .page-title h1 {
+    font-size: 16px;
+  }
+}
+
+/* The eye button's list of what to show (owner, 19 November): beside the button, over the map. */
+.map-editor[data-touch='true'] > .map-layers {
+  position: relative;
+}
+.map-show-list {
+  position: absolute;
+  right: 56px;
+  /* Centred on the eye button and never past the screen's edges. */
+  top: 50%;
+  transform: translateY(-50%);
+  max-height: calc(100dvh - 110px);
+  overflow-y: auto;
+  display: grid;
+  gap: 2px;
+  min-width: 170px;
+  padding: 6px 8px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 6px 24px rgb(0 0 0 / 0.3);
+}
+.map-show-list label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  font-size: 14px;
+}
+/* The rail's work-layer button names the layer under its icon, in full. */
+.rail-layer .rail-label {
+  white-space: normal;
+  text-align: center;
+  line-height: 1.1;
+}
+
+/* The work-layer list: every name in full, two columns that grow to fit them. */
+.rail-flyout[aria-label='Work on'] {
+  grid-template-columns: repeat(2, max-content) !important;
+  width: max-content;
+  max-width: calc(100vw - 90px);
+}
+.rail-flyout[aria-label='Work on'] button {
+  white-space: nowrap;
+  overflow: visible;
+}

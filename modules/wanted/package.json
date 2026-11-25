@@ -1,0 +1,25 @@
+{
+  "name": "@mmorpg/module-wanted",
+  "version": "0.1.0",
+  "private": true,
+  "description": "wanted: the wanted board at board NPCs: bounties on players who killed you in PvP, paid to whoever defeats them, less the gold tax, by mail (B8.2c).",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./client": "./src/client.ts"
+  },
+  "mmorpg": {
+    "entry": "./src/index.ts"
+  },
+  "dependencies": {
+    "@mmorpg/module-characters": "workspace:*",
+    "@mmorpg/module-mail": "workspace:*",
+    "@mmorpg/module-npcs": "workspace:*",
+    "@mmorpg/module-parties": "workspace:*",
+    "@mmorpg/module-pvp": "workspace:*",
+    "@mmorpg/sdk": "workspace:*"
+  },
+  "devDependencies": {
+    "@mmorpg/client-core": "workspace:*"
+  }
+}

@@ -1,0 +1,158 @@
+export const meta = {
+  name: 'block-pipeline',
+  description: 'Build one block in its own worktree: builder, three adversarial reviews, fixer, verifier (up to two rounds)',
+  phases: [
+    { title: 'Build', detail: 'one builder: tests first (failing), then the change, then the checks' },
+    { title: 'Review', detail: 'one strong adversarial reviewer with three lenses: proof, the logic, the player eye' },
+    { title: 'Fix', detail: 'one fixer per round for the confirmed findings' },
+    { title: 'Verify', detail: 'one verifier per round re-checks the fixes and the checks' },
+  ],
+}
+
+// args: { id, title, wt, base, db, read, owner, spec, notIn, unit, e2e, lens: {engine, proof, player}, reviewModel? }
+// reviewModel: 'fable' for risky blocks (owner, 11 November: remote control, accounts, payments, security); else the default 'opus'.
+const A = args
+const WT = A.wt
+
+const COMMON = `You work on KichiCreator (an MMORPG engine: server modules in modules/*, editor in packages/editor, web client in packages/client-web, shared client code in packages/client-core, Playwright tests in tests/e2e, the plan in docs/PLAN.md). The repository's CLAUDE.md rules apply to you; you act as the admin.
+WORK ONLY in the git worktree ${WT} (branch ${A.id.toLowerCase()}). Never touch /home/user/mmorpgmaker or any other worktree. Never use git stash. Never push. Never draw or generate art in code (art comes from the credited packs already in the repository). No secrets. No model names in code, docs or commits.
+The test database is already set for this worktree (.test-database-url); Postgres is running; packages are installed (pnpm, offline). Commit messages end with these two lines exactly:
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01PK3H3TvRk5DWP1o6Ur4Za4
+
+OTHER BLOCKS ARE BEING BUILT AT THE SAME TIME in other worktrees on the same machine (4 CPU cores). Two rules follow:
+1. Run every Playwright e2e command through the machine-wide lock so e2e runs never overlap: prefix it with "flock /home/user/wt/.e2e.lock" (for example: flock /home/user/wt/.e2e.lock pnpm exec playwright test tests/e2e/<file> --trace off; look at how the repository runs its e2e tests and wrap that). One e2e file at a time. A wait for the lock is normal, not a hang.
+2. Keep the change inside what this block needs, so it merges cleanly with the others; do not reformat or reorganise files you only pass through.
+BE ECONOMICAL WITH READING: docs/PLAN.md and docs/conversation-log.md are very large; never read them whole. Find a row with grep (for example: grep -n "\\*\\*${A.id} " docs/PLAN.md) and read only that line. Read the code you need, not whole folders. An earlier run of this block may have been cut off: if git status shows uncommitted work in the worktree, read it, keep what is right and carry on from it.
+
+THE OWNER'S STANDING RULES (they decide every choice): use common sense about what a player and a game maker expect; every system and every part of one can be switched on or off in the editor, with a sensible default, and switching one off leaves the rest working; comprehensive but easy (good defaults, plain words, the simple settings first); nothing ships without tests that would have caught the problem; on screen, no two HUD elements, controls or windows may overlap or leave the screen at any supported screen size and any Interface and Controls size, and a client UI change runs the layout sweep test; a phone, an iPad and a PC all count.
+
+THE BLOCK, ${A.id}: "${A.title}".
+Read first: ${A.read}
+The owner's words: ${A.owner}
+
+WHAT THE BLOCK DELIVERS (all of it, nothing else):
+${A.spec}
+
+ALWAYS PART OF A BLOCK:
+- Tests that would have caught the problem, each shown FAILING on the code before the change (write the tests first, run them, keep one line of the failing output for the report), then passing. Never weaken or delete an existing test to get green; a test that pinned behaviour the owner has now changed is rewritten to the new rule, and the report says which.
+- Checks, all green before finishing (owner, 11 November: faster blocks): pnpm typecheck; pnpm lint; pnpm format:check; the unit tests of the files you changed and of the files that import them (pnpm vitest run <those test files or folders>, within ${A.unit}), not whole packages; pnpm test:disable for a module you touched when the tool covers it; the block's own e2e files (${A.e2e}) through the lock, one at a time, with --trace off. Do NOT run the slow server app tests (packages/server-app/test/app.test.ts, app-signal.test.ts, game-exit.test.ts) or the whole e2e suite unless the block changes how the server app starts, stops or updates the game: the admin runs the full suite once per release. Build packages/client-web and packages/editor (vite build) once, only if an e2e or slow test you must run needs them.
+- Docs in the same branch: the README of each module or package whose behaviour changed; the row ${A.id} in docs/PLAN.md ticked with one line of what shipped. Do not write docs/conversation-log.md.
+NOT in this block (do not build): ${A.notIn}`
+
+// Blocks launched before the faster-blocks rule (W0s1, W0s2, B3.10c) were built with the old
+// trailer and check line; the builder keeps that text so a resume reuses the cached build.
+const COMMON_BUILD_V1 = COMMON
+  .replace('Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>', 'Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>')
+  .replace(`- Checks, all green before finishing (owner, 11 November: faster blocks): pnpm typecheck; pnpm lint; pnpm format:check; the unit tests of the files you changed and of the files that import them (pnpm vitest run <those test files or folders>, within ${A.unit}), not whole packages; pnpm test:disable for a module you touched when the tool covers it; the block's own e2e files (${A.e2e}) through the lock, one at a time, with --trace off. Do NOT run the slow server app tests (packages/server-app/test/app.test.ts, app-signal.test.ts, game-exit.test.ts) or the whole e2e suite unless the block changes how the server app starts, stops or updates the game: the admin runs the full suite once per release. Build packages/client-web and packages/editor (vite build) once, only if an e2e or slow test you must run needs them.`, `- Checks, all green before finishing: pnpm typecheck; pnpm lint; pnpm format:check; pnpm vitest run ${A.unit}; pnpm test:disable for a module you touched when the tool covers it; the e2e files of the block and those covering what it touched (${A.e2e}), through the lock, one at a time, with --trace off.`)
+
+const BUILD = `${COMMON_BUILD_V1}
+
+YOU ARE THE BUILDER. Do the whole block above in ${WT}, in small commits on its branch. Tests first, shown failing, then the change. If something in the block cannot be done as written, do the nearest correct thing and say so in your report; never fake a test.
+Report at the end (plain text, at most 500 words): the commits (hash and subject); each file changed and why; the failing output of each new test before the change (one line each); the final result of every check (command, pass or fail counts); new settings or fields with their defaults and their labels in the editor; and anything not done or uncertain.`
+
+const FINDINGS = {
+  type: 'object',
+  properties: {
+    findings: {
+      type: 'array',
+      items: {
+        type: 'object',
+        properties: {
+          title: { type: 'string' },
+          severity: { type: 'string', enum: ['blocker', 'should-fix', 'minor'] },
+          file: { type: 'string' },
+          line: { type: 'integer' },
+          scenario: { type: 'string', description: 'Concrete input or state, then the wrong result' },
+          fix: { type: 'string', description: 'The smallest correct fix' },
+        },
+        required: ['title', 'severity', 'file', 'scenario', 'fix'],
+      },
+    },
+    verdict: { type: 'string', description: 'Two sentences: is the block correct and complete as specified?' },
+  },
+  required: ['findings', 'verdict'],
+}
+
+const REVIEW_RULES = `YOU ARE AN ADVERSARIAL REVIEWER. The builder says the block is done. Assume it is wrong until the code proves otherwise. Read the diff (git -C ${WT} diff ${A.base}...HEAD, and git -C ${WT} log ${A.base}..HEAD) and the code around it. Report only real defects, each with a concrete scenario (inputs or state, then the wrong result); no style points. A finding is a blocker when the owner would see wrong behaviour, the change would not reach the owner's existing game, a test could not catch the bug it claims to, a switch does not switch, something overlaps or leaves the screen, or a check fails. Do not edit files in ${WT}. At most 8 findings, most severe first.`
+
+const LENSES = [
+  {
+    key: 'engine',
+    prompt: `YOUR LENS: correctness of the logic, server and client. Read only; do not run tests or servers. Check every path and edge the change touches: players, monsters, summons and NPCs; each new setting or field both on and off and at its limits; a module the change leans on being disabled; an old client talking to the new server and the other way round for any changed message; races and double sends; refusals that must cost nothing; saved data of existing characters; and that nothing else changed behaviour by accident. ${A.lens?.engine ?? ''}`,
+  },
+  {
+    key: 'proof',
+    prompt: `YOUR LENS: proof. Would the tests have caught the problem, and does the change reach the owner's world, which is already seeded and holds rows, settings and characters saved before this change? You may run unit tests (vitest) but ONLY in a separate throwaway worktree at the commit before the block: git -C /home/user/mmorpgmaker worktree add --detach ${WT}-base ${A.base}; write postgres://postgres:postgres@127.0.0.1:5432/${A.db}base into its .test-database-url; pnpm install --offline --frozen-lockfile there; copy the block's NEW unit test files into it and run them: each must FAIL there for the right reason (name any that pass or fail for the wrong reason). Remove that worktree when done (git -C /home/user/mmorpgmaker worktree remove --force ${WT}-base). Do not run e2e tests or start servers. Then trace by reading: seeded content rows (modules/opening/src/write.ts fills blank fields and never overwrites a row), settings saved before the change (do they read the new default the owner asked for), characters' saved state. Do the e2e tests really do what a person does (taps and clicks on the real controls, reading what is on screen) or do they call internals and assert attributes the code sets regardless? Would each assertion fail if the feature were broken? ${A.lens?.proof ?? ''}`,
+  },
+  {
+    key: 'player',
+    prompt: `YOUR LENS: what the player and the game maker see. Read only; do not run tests or servers. Walk through the block as a person on a small phone, an iPad and a PC (touch, mouse and keyboard): can each step be done with the controls that exist, is everything on screen and not overlapping at every supported size and Interface and Controls size (is the layout sweep test extended to cover what is new), is it plain what happened and why when something is refused, are all words plain and registered as strings the way the repository does, do the editor's labels and descriptions tell a game maker what a switch does, is nothing drawn as art in code, does it look finished in the game's UI theme? Use common sense: would the owner, doing a five-step test, see it work and find nothing idiotic? ${A.lens?.player ?? ''}`,
+  },
+]
+
+// A.preset = { report, findings }: the block is already built and reviewed once; start at the fix.
+let built = A.preset ? A.preset.report : null
+if (!A.preset) {
+  phase('Build')
+  built = await agent(BUILD, { label: `build-${A.id}`, phase: 'Build', model: 'sonnet' })
+  if (!built) return { ok: false, id: A.id, stage: 'build', note: 'The builder returned nothing (see its transcript).' }
+}
+
+let report = built
+const rounds = []
+for (let round = 1; round <= 2; round++) {
+  let findings, toFix
+  if (round === 1 && A.preset) {
+    findings = A.preset.findings
+    toFix = findings.filter(f => f.severity !== 'minor')
+    rounds.push({ round, preset: true, findings })
+  } else {
+  phase('Review')
+  const lensText = (i) => LENSES[i].prompt.split('YOUR LENS:')[1]
+  const one = await agent(`${COMMON}\n\n${REVIEW_RULES}\nYOU HOLD THREE LENSES. Work through them in this order and report at most 12 findings in all (this replaces the limit of 8 above), most severe first.\nLENS 1, PROOF:${lensText(1)}\nLENS 2, THE LOGIC:${lensText(0)}\nLENS 3, THE PLAYER'S EYE:${lensText(2)}\nThe only thing you may run is the unit-test check in the throwaway worktree described under lens 1; everything else is by reading. Be economical: never read docs/PLAN.md or docs/conversation-log.md whole.\n\nThe builder's (or last fixer's) report:\n${report}`, { label: `review-r${round}`, phase: 'Review', schema: FINDINGS, model: A.reviewModel || 'opus' })
+  if (!one) return { ok: false, stage: 'review', round, note: 'The reviewer returned nothing; the block is NOT reviewed.', built, rounds }
+  const reviews = [{ lens: 'all', ...one }]
+  findings = reviews.flatMap(r => r.findings.map(f => ({ ...f, lens: r.lens })))
+  toFix = findings.filter(f => f.severity !== 'minor')
+  rounds.push({ round, verdicts: reviews.map(r => ({ lens: r.lens, verdict: r.verdict })), findings })
+  log(`${A.id} round ${round}: ${findings.length} findings, ${toFix.length} to fix`)
+  if (!toFix.length) break
+  }
+
+  phase('Fix')
+  const fixed = await agent(`${COMMON}
+
+YOU ARE THE FIXER. A strong adversarial reviewer read the block. Below are their findings.${A.fixNote ? '\n' + A.fixNote : ''} For each one: check it against the code yourself first. If it is real, fix it with the smallest correct change and add or strengthen a test that fails without the fix. If it is not real, say exactly why (file and line). Minor findings: fix them only when the fix is a few lines and safe. Then run the checks again for what you changed (typecheck, lint, format, the unit tests of the changed files, and the e2e files your fixes touch, through the lock, one at a time, --trace off) and commit on the branch. Never weaken a test to get green.
+Report (plain text, at most 400 words): each finding as fixed (commit) or refuted (why), then the result of every check.
+
+FINDINGS:
+${JSON.stringify(findings, null, 1)}`, { label: `fix-${A.id}-r${round}`, phase: 'Fix', model: 'sonnet' })
+  if (!fixed) { rounds.push({ round, note: 'The fixer returned nothing.' }); break }
+
+  phase('Verify')
+  const verified = await agent(`${COMMON}
+
+YOU ARE THE VERIFIER. A fixer answered the reviewers' findings. Do not trust its report. For each finding below, read the code now in ${WT} and say whether it is truly fixed, wrongly refuted, or still open. Then run yourself, in ${WT}: pnpm typecheck; pnpm lint; pnpm format:check; the unit tests of the files the fixer changed (not whole packages); and the block's own e2e file(s) the fixes touch, through the lock (--trace off). Do not edit files.
+FINDINGS:
+${JSON.stringify(toFix, null, 1)}
+
+FIXER'S REPORT:
+${fixed}`, {
+    label: `verify-${A.id}-r${round}`, phase: 'Verify', model: 'sonnet',
+    schema: {
+      type: 'object',
+      properties: {
+        open: { type: 'array', items: { type: 'object', properties: { title: { type: 'string' }, why: { type: 'string' } }, required: ['title', 'why'] } },
+        checks: { type: 'array', items: { type: 'object', properties: { command: { type: 'string' }, passed: { type: 'boolean' }, note: { type: 'string' } }, required: ['command', 'passed'] } },
+        summary: { type: 'string' },
+      },
+      required: ['open', 'checks', 'summary'],
+    },
+  })
+  rounds.push({ round, fixed, verified })
+  report = fixed
+  if (verified && !verified.open.length && verified.checks.every(c => c.passed)) break
+}
+
+return { ok: true, id: A.id, built, rounds }

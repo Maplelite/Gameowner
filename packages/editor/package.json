@@ -1,0 +1,31 @@
+{
+  "name": "@mmorpg/editor",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The editor web app (design 21): content browser, forms generated from content schemas, the publish panel. Talks to the editor module's API.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@mmorpg/render-core": "workspace:*",
+    "@mmorpg/shared": "workspace:*",
+    "lucide-react": "0.460.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "three": "^0.186.1"
+  },
+  "devDependencies": {
+    "@mmorpg/module-editor": "workspace:*",
+    "@mmorpg/module-hot-time": "workspace:*",
+    "@mmorpg/module-skills": "workspace:*",
+    "@mmorpg/module-themes": "workspace:*",
+    "@types/react": "^18.3.31",
+    "@types/react-dom": "^18.3.7",
+    "@types/three": "^0.186.0",
+    "@vitejs/plugin-react": "^4.7.0",
+    "vite": "^6.4.5"
+  }
+}

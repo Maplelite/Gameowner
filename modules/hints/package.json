@@ -1,0 +1,25 @@
+{
+  "name": "@mmorpg/module-hints",
+  "version": "0.1.0",
+  "private": true,
+  "description": "hints: first-time hints, short texts a new player sees once each, when they first enter the world, reach a map, level up, pick something up or wear gear (B9.0).",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./client": "./src/client.ts"
+  },
+  "mmorpg": {
+    "entry": "./src/index.ts"
+  },
+  "dependencies": {
+    "@mmorpg/module-core-world": "workspace:*",
+    "@mmorpg/sdk": "workspace:*"
+  },
+  "devDependencies": {
+    "@mmorpg/client-core": "workspace:*",
+    "@mmorpg/module-accounts": "workspace:*",
+    "@mmorpg/module-characters": "workspace:*",
+    "@mmorpg/module-movement": "workspace:*",
+    "@mmorpg/module-sessions": "workspace:*"
+  }
+}

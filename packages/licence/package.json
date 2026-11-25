@@ -1,0 +1,13 @@
+{
+  "name": "@mmorpg/licence",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Key certificates, licences, commands, revocation lists and the release floor of the hub (H8a).",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  }
+}

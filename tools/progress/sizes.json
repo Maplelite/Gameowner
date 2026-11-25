@@ -1,0 +1,1537 @@
+{
+  "B0.1": {
+    "w": 20,
+    "area": "Engine server",
+    "name": "Server kernel and SDK"
+  },
+  "B0.2": {
+    "w": 1,
+    "area": "Tests and tooling",
+    "name": "Design and code review fixes"
+  },
+  "B0.3": {
+    "w": 1,
+    "area": "Other",
+    "name": "Build plan and questionnaire"
+  },
+  "B0.4": {
+    "w": 1,
+    "area": "Engine server",
+    "name": "SDK standard events catalog"
+  },
+  "B0.5": {
+    "w": 3,
+    "area": "Engine server",
+    "name": "Scripted commands and contexts"
+  },
+  "B0.6": {
+    "w": 1,
+    "area": "Engine server",
+    "name": "HTTP auth through hook"
+  },
+  "B0.7": {
+    "w": 1,
+    "area": "Other",
+    "name": "Consolidated design document"
+  },
+  "B2.1": {
+    "w": 8,
+    "area": "Game client",
+    "name": "Client web shell"
+  },
+  "B2.2": {
+    "w": 3,
+    "area": "Art and rendering",
+    "name": "Map data format"
+  },
+  "B2.3": {
+    "w": 3,
+    "area": "Art and rendering",
+    "name": "Render camera and zoom"
+  },
+  "B2.4": {
+    "w": 8,
+    "area": "Art and rendering",
+    "name": "Chunked tile meshes"
+  },
+  "B2.5": {
+    "w": 3,
+    "area": "Art and rendering",
+    "name": "Placeholder art generator"
+  },
+  "B2.6": {
+    "w": 3,
+    "area": "Art and rendering",
+    "name": "Sprites and objects rendering"
+  },
+  "B2.7": {
+    "w": 3,
+    "area": "Art and rendering",
+    "name": "Paper-doll baking atlas"
+  },
+  "B2.8": {
+    "w": 1,
+    "area": "Tests and tooling",
+    "name": "Rendering acceptance test"
+  },
+  "B2.9": {
+    "w": 1,
+    "area": "Art and rendering",
+    "name": "Tilt-shift depth of field"
+  },
+  "B2.10": {
+    "w": 3,
+    "area": "Art and rendering",
+    "name": "LPC character importer"
+  },
+  "B2.11": {
+    "w": 3,
+    "area": "Art and rendering",
+    "name": "LPC tiles and catalogue"
+  },
+  "B2.12": {
+    "w": 3,
+    "area": "Art and rendering",
+    "name": "LPC oversize attack sheets"
+  },
+  "B2.13": {
+    "w": 3,
+    "area": "Art and rendering",
+    "name": "LPC props and trees"
+  },
+  "B2.14": {
+    "w": 1,
+    "area": "Art and rendering",
+    "name": "LPC idle and run"
+  },
+  "B2.15": {
+    "w": 1,
+    "area": "Art and rendering",
+    "name": "Weapon display rules"
+  },
+  "B2.16": {
+    "w": 1,
+    "area": "Art and rendering",
+    "name": "LPC art only"
+  },
+  "B2.16b": {
+    "w": 8,
+    "area": "Art and rendering",
+    "name": "Whole LPC character generator"
+  },
+  "B2.16c": {
+    "w": 3,
+    "area": "Art and rendering",
+    "name": "Pack terrains and objects content"
+  },
+  "B2.17": {
+    "w": 3,
+    "area": "Art and rendering",
+    "name": "World atmosphere effects"
+  },
+  "B2.18": {
+    "w": 3,
+    "area": "Art and rendering",
+    "name": "Buildings with sloped roofs"
+  },
+  "B2.19": {
+    "w": 1,
+    "area": "Game client",
+    "name": "Frame rate setting"
+  },
+  "B2.20": {
+    "w": 3,
+    "area": "Art and rendering",
+    "name": "LPC monster parts"
+  },
+  "B3.1": {
+    "w": 20,
+    "area": "Engine server",
+    "name": "Accounts system"
+  },
+  "B3.2": {
+    "w": 8,
+    "area": "Engine server",
+    "name": "Characters module I"
+  },
+  "B3.3": {
+    "w": 8,
+    "area": "Engine server",
+    "name": "Stat engine"
+  },
+  "B3.4": {
+    "w": 3,
+    "area": "Engine server",
+    "name": "Level and EXP"
+  },
+  "B3.5": {
+    "w": 8,
+    "area": "Engine server",
+    "name": "Classes and job tiers"
+  },
+  "B3.6": {
+    "w": 3,
+    "area": "Engine server",
+    "name": "Height and cliff projection"
+  },
+  "B3.7": {
+    "w": 8,
+    "area": "Engine server",
+    "name": "Core world and maps"
+  },
+  "B3.8": {
+    "w": 8,
+    "area": "Engine server",
+    "name": "Movement and collision"
+  },
+  "B3.9": {
+    "w": 8,
+    "area": "Engine server",
+    "name": "Replication and prediction"
+  },
+  "B3.10": {
+    "w": 3,
+    "area": "Engine server",
+    "name": "Sessions and reconnect"
+  },
+  "B3.11": {
+    "w": 3,
+    "area": "Engine server",
+    "name": "Audio module"
+  },
+  "B3.12": {
+    "w": 3,
+    "area": "Game client",
+    "name": "Character select and creation"
+  },
+  "B3.13": {
+    "w": 3,
+    "area": "Art and rendering",
+    "name": "Paper-doll looks II"
+  },
+  "B3.14": {
+    "w": 1,
+    "area": "Game client",
+    "name": "Portals in play"
+  },
+  "B4.1": {
+    "w": 8,
+    "area": "Editor",
+    "name": "Editor module and publish"
+  },
+  "B4.2": {
+    "w": 20,
+    "area": "Editor",
+    "name": "Editor web app shell"
+  },
+  "B4.3": {
+    "w": 3,
+    "area": "Editor",
+    "name": "Formula field editor"
+  },
+  "B4.4": {
+    "w": 8,
+    "area": "Editor",
+    "name": "Map editor"
+  },
+  "B4.5": {
+    "w": 3,
+    "area": "Editor",
+    "name": "Tileset importer asset manager"
+  },
+  "B4.5b": {
+    "w": 3,
+    "area": "Editor",
+    "name": "Object sets and map art"
+  },
+  "B4.6": {
+    "w": 3,
+    "area": "Editor",
+    "name": "Sprite and paper-doll editor"
+  },
+  "B4.6b": {
+    "w": 3,
+    "area": "Editor",
+    "name": "Look builder in editor"
+  },
+  "B4.7": {
+    "w": 3,
+    "area": "Editor",
+    "name": "Stat and localization panels"
+  },
+  "B4.7b": {
+    "w": 3,
+    "area": "Editor",
+    "name": "Class and audio panels"
+  },
+  "B4.8": {
+    "w": 1,
+    "area": "Tests and tooling",
+    "name": "Map-building acceptance test"
+  },
+  "B3.1b": {
+    "w": 3,
+    "area": "Engine server",
+    "name": "Security basics rate limits"
+  },
+  "B4.2c": {
+    "w": 3,
+    "area": "Editor",
+    "name": "Editor settings screen"
+  },
+  "B3.1c": {
+    "w": 3,
+    "area": "Engine server",
+    "name": "Sign-in methods"
+  },
+  "B3.1d": {
+    "w": 3,
+    "area": "Engine server",
+    "name": "Sign-in providers OAuth"
+  },
+  "B3.1e": {
+    "w": 1,
+    "area": "Engine server",
+    "name": "Trusted devices"
+  },
+  "B3.1f": {
+    "w": 1,
+    "area": "Engine server",
+    "name": "Conditional email confirmation"
+  },
+  "B3.1g": {
+    "w": 3,
+    "area": "Engine server",
+    "name": "Mail service"
+  },
+  "B3.2b": {
+    "w": 3,
+    "area": "Engine server",
+    "name": "Legal and store rules"
+  },
+  "B3.3b": {
+    "w": 3,
+    "area": "Engine server",
+    "name": "Character services"
+  },
+  "B3.10b": {
+    "w": 3,
+    "area": "Game client",
+    "name": "Loading and rejoining"
+  },
+  "B4.2b": {
+    "w": 3,
+    "area": "Editor",
+    "name": "Bulk editing spreadsheet view"
+  },
+  "B4.8b": {
+    "w": 3,
+    "area": "Editor",
+    "name": "Test play and server"
+  },
+  "B4.9": {
+    "w": 3,
+    "area": "Editor",
+    "name": "Editor pass for test"
+  },
+  "B4.10": {
+    "w": 3,
+    "area": "Editor",
+    "name": "Game UI theme editor"
+  },
+  "B4.11": {
+    "w": 8,
+    "area": "Editor",
+    "name": "Layout editor"
+  },
+  "B4.11b": {
+    "w": 3,
+    "area": "Editor",
+    "name": "Custom windows from controls"
+  },
+  "B4.12": {
+    "w": 3,
+    "area": "Editor",
+    "name": "Particle effect editor"
+  },
+  "B5.1b": {
+    "w": 3,
+    "area": "Combat and skills",
+    "name": "MapleStory damage rules"
+  },
+  "B5.1c": {
+    "w": 3,
+    "area": "Combat and skills",
+    "name": "Hit reactions"
+  },
+  "B5.4d": {
+    "w": 1,
+    "area": "Combat and skills",
+    "name": "Skill master levels"
+  },
+  "B5.4c": {
+    "w": 3,
+    "area": "Combat and skills",
+    "name": "Skill kinds III"
+  },
+  "B2.19b": {
+    "w": 3,
+    "area": "Game client",
+    "name": "Settings window"
+  },
+  "B2.19c": {
+    "w": 1,
+    "area": "Game client",
+    "name": "Settings window tabs"
+  },
+  "B5.1": {
+    "w": 8,
+    "area": "Combat and skills",
+    "name": "Combat I"
+  },
+  "B5.2": {
+    "w": 3,
+    "area": "Combat and skills",
+    "name": "Projectiles and ground zones"
+  },
+  "B5.3": {
+    "w": 8,
+    "area": "Combat and skills",
+    "name": "Status effects module"
+  },
+  "B5.4": {
+    "w": 8,
+    "area": "Combat and skills",
+    "name": "Skills module"
+  },
+  "B5.4b": {
+    "w": 3,
+    "area": "Combat and skills",
+    "name": "Skill cast pipeline"
+  },
+  "B5.5": {
+    "w": 3,
+    "area": "Combat and skills",
+    "name": "Targeting module"
+  },
+  "B5.6": {
+    "w": 8,
+    "area": "Combat and skills",
+    "name": "Mobs module"
+  },
+  "B5.6c": {
+    "w": 1,
+    "area": "Combat and skills",
+    "name": "Monster aggro areas"
+  },
+  "B5.7": {
+    "w": 3,
+    "area": "Items and economy",
+    "name": "Loot module"
+  },
+  "B5.7b": {
+    "w": 3,
+    "area": "Items and economy",
+    "name": "Kill rewards"
+  },
+  "B5.7c": {
+    "w": 1,
+    "area": "Items and economy",
+    "name": "Level-gap EXP setting"
+  },
+  "B5.8": {
+    "w": 3,
+    "area": "Combat and skills",
+    "name": "Summons module"
+  },
+  "B5.11": {
+    "w": 8,
+    "area": "Combat and skills",
+    "name": "Class kit"
+  },
+  "B5.12": {
+    "w": 3,
+    "area": "Combat and skills",
+    "name": "Class bars"
+  },
+  "B5.13": {
+    "w": 3,
+    "area": "Combat and skills",
+    "name": "Healer kit"
+  },
+  "B5.9": {
+    "w": 3,
+    "area": "Game client",
+    "name": "Death respawn and HUD"
+  },
+  "B5.9b": {
+    "w": 3,
+    "area": "Game client",
+    "name": "Combat on screen"
+  },
+  "B5.9f": {
+    "w": 1,
+    "area": "Art and rendering",
+    "name": "Blood effects"
+  },
+  "B5.9g": {
+    "w": 3,
+    "area": "Game client",
+    "name": "Controller support"
+  },
+  "B5.9h": {
+    "w": 3,
+    "area": "Game client",
+    "name": "Phone HUD match"
+  },
+  "B5.9c": {
+    "w": 3,
+    "area": "Game client",
+    "name": "Touch controls"
+  },
+  "B5.4e": {
+    "w": 3,
+    "area": "Game client",
+    "name": "Skill window"
+  },
+  "B5.9d": {
+    "w": 3,
+    "area": "Game client",
+    "name": "Phone HUD layout"
+  },
+  "B5.9e": {
+    "w": 1,
+    "area": "Game client",
+    "name": "Draggable windows"
+  },
+  "B5.10": {
+    "w": 1,
+    "area": "Tests and tooling",
+    "name": "Combat acceptance test"
+  },
+  "B6.1": {
+    "w": 8,
+    "area": "Items and economy",
+    "name": "Items module"
+  },
+  "B6.15": {
+    "w": 3,
+    "area": "Items and economy",
+    "name": "Equipment sets and elemental gear"
+  },
+  "B6.2": {
+    "w": 8,
+    "area": "Items and economy",
+    "name": "Inventory module"
+  },
+  "B6.3": {
+    "w": 3,
+    "area": "Items and economy",
+    "name": "Item use and ammo"
+  },
+  "B6.3b": {
+    "w": 3,
+    "area": "Items and economy",
+    "name": "Item services"
+  },
+  "B6.4": {
+    "w": 8,
+    "area": "Items and economy",
+    "name": "Mail module"
+  },
+  "B6.5": {
+    "w": 3,
+    "area": "Items and economy",
+    "name": "Enhancement module"
+  },
+  "B6.5b": {
+    "w": 3,
+    "area": "Items and economy",
+    "name": "Bonus stat lines"
+  },
+  "B6.6": {
+    "w": 3,
+    "area": "Social and world",
+    "name": "NPCs module"
+  },
+  "B6.7": {
+    "w": 3,
+    "area": "Items and economy",
+    "name": "Shops module"
+  },
+  "B6.8": {
+    "w": 8,
+    "area": "Engine server",
+    "name": "Events I interpreter"
+  },
+  "B6.9": {
+    "w": 3,
+    "area": "Engine server",
+    "name": "Events II script command"
+  },
+  "B6.9b": {
+    "w": 8,
+    "area": "Editor",
+    "name": "Event and dialogue editor"
+  },
+  "B6.10": {
+    "w": 8,
+    "area": "Items and economy",
+    "name": "Crafting module"
+  },
+  "B6.12": {
+    "w": 3,
+    "area": "Game client",
+    "name": "Player windows I"
+  },
+  "B6.10b": {
+    "w": 1,
+    "area": "Items and economy",
+    "name": "Crafting grade floor"
+  },
+  "B6.11": {
+    "w": 1,
+    "area": "Tests and tooling",
+    "name": "Items acceptance test"
+  },
+  "B6.13": {
+    "w": 3,
+    "area": "Art and rendering",
+    "name": "Costumes in play"
+  },
+  "B6.14": {
+    "w": 3,
+    "area": "Art and rendering",
+    "name": "Faces and eye colours"
+  },
+  "B7.1": {
+    "w": 8,
+    "area": "Social and world",
+    "name": "Quests module"
+  },
+  "B7.1b": {
+    "w": 1,
+    "area": "Social and world",
+    "name": "NPC conditions and roles"
+  },
+  "B7.2": {
+    "w": 8,
+    "area": "Social and world",
+    "name": "Dungeons module"
+  },
+  "B7.3": {
+    "w": 8,
+    "area": "Social and world",
+    "name": "Chat module"
+  },
+  "B7.4": {
+    "w": 3,
+    "area": "Social and world",
+    "name": "Friends module"
+  },
+  "B7.4b": {
+    "w": 3,
+    "area": "Social and world",
+    "name": "Report and block"
+  },
+  "B7.5": {
+    "w": 3,
+    "area": "Social and world",
+    "name": "Parties module"
+  },
+  "B7.5b": {
+    "w": 1,
+    "area": "Social and world",
+    "name": "Party EXP share setting"
+  },
+  "B7.6": {
+    "w": 8,
+    "area": "Items and economy",
+    "name": "Trade with crash tests"
+  },
+  "B7.6c": {
+    "w": 1,
+    "area": "Items and economy",
+    "name": "Global gold tax"
+  },
+  "B7.6b": {
+    "w": 3,
+    "area": "Game client",
+    "name": "Name tags and player menu"
+  },
+  "B7.6e": {
+    "w": 3,
+    "area": "Social and world",
+    "name": "Sitting chairs and emotes"
+  },
+  "B7.7": {
+    "w": 8,
+    "area": "Social and world",
+    "name": "Guilds with symbol editor"
+  },
+  "B7.8": {
+    "w": 8,
+    "area": "Social and world",
+    "name": "Guild halls"
+  },
+  "B7.8b": {
+    "w": 3,
+    "area": "Social and world",
+    "name": "Guild alliances and wars"
+  },
+  "B7.9": {
+    "w": 8,
+    "area": "Social and world",
+    "name": "Pets module"
+  },
+  "B7.9b": {
+    "w": 3,
+    "area": "Social and world",
+    "name": "Pet extras"
+  },
+  "B7.10": {
+    "w": 8,
+    "area": "Items and economy",
+    "name": "Auction module"
+  },
+  "B7.11": {
+    "w": 8,
+    "area": "Items and economy",
+    "name": "Cash shop"
+  },
+  "B7.12": {
+    "w": 3,
+    "area": "Game client",
+    "name": "Player windows II"
+  },
+  "B7.13": {
+    "w": 8,
+    "area": "Social and world",
+    "name": "Achievements titles rankings"
+  },
+  "B8.1": {
+    "w": 8,
+    "area": "Social and world",
+    "name": "Factions module"
+  },
+  "B8.1b": {
+    "w": 3,
+    "area": "Social and world",
+    "name": "Honor and honor ranks"
+  },
+  "B8.2": {
+    "w": 8,
+    "area": "Social and world",
+    "name": "PvP zones module"
+  },
+  "B8.2b": {
+    "w": 3,
+    "area": "Social and world",
+    "name": "Player-killing rules"
+  },
+  "B8.2c": {
+    "w": 1,
+    "area": "Social and world",
+    "name": "Wanted board"
+  },
+  "B8.3": {
+    "w": 8,
+    "area": "Social and world",
+    "name": "Sieges"
+  },
+  "B8.3b": {
+    "w": 3,
+    "area": "Social and world",
+    "name": "Faction battlefields"
+  },
+  "B8.4": {
+    "w": 3,
+    "area": "Combat and skills",
+    "name": "Bosses"
+  },
+  "B8.4b": {
+    "w": 3,
+    "area": "Social and world",
+    "name": "Dungeon tiers and raids"
+  },
+  "B8.5": {
+    "w": 8,
+    "area": "Art and rendering",
+    "name": "FX module and particles"
+  },
+  "B8.6": {
+    "w": 3,
+    "area": "Social and world",
+    "name": "Calendar and weather"
+  },
+  "B8.7": {
+    "w": 3,
+    "area": "Social and world",
+    "name": "Live events"
+  },
+  "B8.8": {
+    "w": 3,
+    "area": "Social and world",
+    "name": "World map and minimap"
+  },
+  "B8.9": {
+    "w": 3,
+    "area": "Other",
+    "name": "Admin branch work"
+  },
+  "B8.10": {
+    "w": 3,
+    "area": "Tests and tooling",
+    "name": "Load test and performance"
+  },
+  "B8.11": {
+    "w": 3,
+    "area": "Server app and hosting",
+    "name": "Backups and safe updates"
+  },
+  "B8.12": {
+    "w": 3,
+    "area": "Server app and hosting",
+    "name": "Monitoring and alerts"
+  },
+  "B8.16": {
+    "w": 3,
+    "area": "Editor",
+    "name": "Balance tools"
+  },
+  "B8.19": {
+    "w": 1,
+    "area": "Game client",
+    "name": "Quest arrow"
+  },
+  "B8.20": {
+    "w": 3,
+    "area": "Website",
+    "name": "Player website and Discord bot"
+  },
+  "B8.20b": {
+    "w": 3,
+    "area": "Social and world",
+    "name": "Discord server per game"
+  },
+  "B8.21": {
+    "w": 3,
+    "area": "Social and world",
+    "name": "Opt-in push notifications"
+  },
+  "B5.11b": {
+    "w": 8,
+    "area": "Combat and skills",
+    "name": "Class kit II"
+  },
+  "B9.2": {
+    "w": 3,
+    "area": "Tests and tooling",
+    "name": "Documentation"
+  },
+  "B9.3": {
+    "w": 3,
+    "area": "Game client",
+    "name": "Installable phone apps"
+  },
+  "B9.3b": {
+    "w": 1,
+    "area": "Game client",
+    "name": "Switching between installed apps"
+  },
+  "B10.1": {
+    "w": 8,
+    "area": "Server app and hosting",
+    "name": "PC build with Tauri"
+  },
+  "B11.1": {
+    "w": 8,
+    "area": "Server app and hosting",
+    "name": "Android build with Capacitor"
+  },
+  "B9.1": {
+    "w": 3,
+    "area": "Other",
+    "name": "Sample game plan"
+  },
+  "B9.1b": {
+    "w": 3,
+    "area": "Other",
+    "name": "Sample game classes"
+  },
+  "B9.1c": {
+    "w": 3,
+    "area": "Other",
+    "name": "Sample game items"
+  },
+  "B9.1d": {
+    "w": 3,
+    "area": "Other",
+    "name": "Sample game monsters"
+  },
+  "B9.1e": {
+    "w": 3,
+    "area": "Other",
+    "name": "Sample game world"
+  },
+  "B9.1f": {
+    "w": 3,
+    "area": "Other",
+    "name": "Sample game stories"
+  },
+  "B9.1g": {
+    "w": 3,
+    "area": "Other",
+    "name": "Sample game balance"
+  },
+  "H7x": {
+    "w": 3,
+    "area": "Creator hub",
+    "name": "Game websites"
+  },
+  "H7y": {
+    "w": 8,
+    "area": "Creator hub",
+    "name": "Lumens hub currency"
+  },
+  "H7z": {
+    "w": 3,
+    "area": "Creator hub",
+    "name": "Premade games shop"
+  },
+  "W2": {
+    "w": 3,
+    "area": "Website",
+    "name": "Website admin suite"
+  },
+  "W1": {
+    "w": 3,
+    "area": "Website",
+    "name": "Engine showcase website"
+  },
+  "W1a": {
+    "w": 3,
+    "area": "Website",
+    "name": "Simple showcase website"
+  },
+  "H5": {
+    "w": 3,
+    "area": "Creator hub",
+    "name": "Host agent"
+  },
+  "H6": {
+    "w": 3,
+    "area": "Creator hub",
+    "name": "Game panel"
+  },
+  "H7": {
+    "w": 3,
+    "area": "Creator hub",
+    "name": "Hub accounts and provisioning"
+  },
+  "H8": {
+    "w": 3,
+    "area": "Creator hub",
+    "name": "Self-hosting licensing"
+  },
+  "H5a": {
+    "w": 3,
+    "area": "Creator hub",
+    "name": "Agent package"
+  },
+  "H5i": {
+    "w": 3,
+    "area": "Creator hub",
+    "name": "Game door"
+  },
+  "H7a0": {
+    "w": 3,
+    "area": "Creator hub",
+    "name": "Auth-kit move"
+  },
+  "H8a": {
+    "w": 3,
+    "area": "Creator hub",
+    "name": "Licence library"
+  },
+  "H5j": {
+    "w": 3,
+    "area": "Creator hub",
+    "name": "Machine setup and staging"
+  },
+  "H7a": {
+    "w": 3,
+    "area": "Creator hub",
+    "name": "Hub skeleton"
+  },
+  "H7s": {
+    "w": 3,
+    "area": "Creator hub",
+    "name": "Signer"
+  },
+  "H7b": {
+    "w": 3,
+    "area": "Creator hub",
+    "name": "Machines and enrolment"
+  },
+  "H5b": {
+    "w": 3,
+    "area": "Creator hub",
+    "name": "Agent connects and reports"
+  },
+  "H5c": {
+    "w": 3,
+    "area": "Creator hub",
+    "name": "Signed commands"
+  },
+  "H6a": {
+    "w": 3,
+    "area": "Creator hub",
+    "name": "Panel status and control"
+  },
+  "H7c": {
+    "w": 3,
+    "area": "Creator hub",
+    "name": "Plans given by staff"
+  },
+  "H7q": {
+    "w": 3,
+    "area": "Creator hub",
+    "name": "Self-host licence applications"
+  },
+  "H7p": {
+    "w": 8,
+    "area": "Creator hub",
+    "name": "Xsolla payments"
+  },
+  "H7u": {
+    "w": 3,
+    "area": "Creator hub",
+    "name": "Plan builder"
+  },
+  "H7v": {
+    "w": 3,
+    "area": "Creator hub",
+    "name": "Gifts and gift codes"
+  },
+  "H7w": {
+    "w": 3,
+    "area": "Creator hub",
+    "name": "First game in two minutes"
+  },
+  "H7i": {
+    "w": 3,
+    "area": "Creator hub",
+    "name": "Metrics and alerts"
+  },
+  "H5d": {
+    "w": 3,
+    "area": "Creator hub",
+    "name": "Container runner"
+  },
+  "H5e": {
+    "w": 3,
+    "area": "Creator hub",
+    "name": "Off-machine backups"
+  },
+  "H7n": {
+    "w": 3,
+    "area": "Creator hub",
+    "name": "Hosting and DNS adapters"
+  },
+  "H7d": {
+    "w": 3,
+    "area": "Creator hub",
+    "name": "Provisioning"
+  },
+  "H6b": {
+    "w": 3,
+    "area": "Creator hub",
+    "name": "Panel backups and players"
+  },
+  "H7e": {
+    "w": 1,
+    "area": "Creator hub",
+    "name": "Editor sign-in through hub"
+  },
+  "H5f": {
+    "w": 3,
+    "area": "Creator hub",
+    "name": "Updates and rollback"
+  },
+  "H5k": {
+    "w": 1,
+    "area": "Creator hub",
+    "name": "Agent releases"
+  },
+  "H5g": {
+    "w": 3,
+    "area": "Creator hub",
+    "name": "Domains"
+  },
+  "H6c": {
+    "w": 3,
+    "area": "Creator hub",
+    "name": "Panel versions and settings"
+  },
+  "H8b": {
+    "w": 3,
+    "area": "Creator hub",
+    "name": "Activation and renewal"
+  },
+  "H8c": {
+    "w": 3,
+    "area": "Creator hub",
+    "name": "Licence checks in engine"
+  },
+  "H5h": {
+    "w": 3,
+    "area": "Creator hub",
+    "name": "Move a game"
+  },
+  "H7f": {
+    "w": 3,
+    "area": "Creator hub",
+    "name": "Staff operations"
+  },
+  "H7g": {
+    "w": 3,
+    "area": "Creator hub",
+    "name": "Passkeys and staff console"
+  },
+  "H7m": {
+    "w": 1,
+    "area": "Creator hub",
+    "name": "Support access"
+  },
+  "H7l": {
+    "w": 3,
+    "area": "Creator hub",
+    "name": "Abuse and takedowns"
+  },
+  "H7h": {
+    "w": 3,
+    "area": "Creator hub",
+    "name": "Hub backups and rebuild"
+  },
+  "H7j": {
+    "w": 3,
+    "area": "Creator hub",
+    "name": "Replica and failover"
+  },
+  "H7k": {
+    "w": 3,
+    "area": "Creator hub",
+    "name": "Status page and paging"
+  },
+  "H8d": {
+    "w": 3,
+    "area": "Creator hub",
+    "name": "Self-host builds"
+  },
+  "H8e": {
+    "w": 2,
+    "area": "Creator hub",
+    "name": "Free licence activity rule"
+  },
+  "H6d": {
+    "w": 3,
+    "area": "Creator hub",
+    "name": "Panel in the app"
+  },
+  "H1": {
+    "w": 20,
+    "area": "Server app and hosting",
+    "name": "Server app"
+  },
+  "H2": {
+    "w": 3,
+    "area": "Server app and hosting",
+    "name": "Game controls in server app"
+  },
+  "H2b": {
+    "w": 1,
+    "area": "Server app and hosting",
+    "name": "Staff list and roles"
+  },
+  "H2c": {
+    "w": 1,
+    "area": "Server app and hosting",
+    "name": "Keys and tokens place"
+  },
+  "H3": {
+    "w": 8,
+    "area": "Server app and hosting",
+    "name": "Editor desktop app"
+  },
+  "H4": {
+    "w": 3,
+    "area": "Server app and hosting",
+    "name": "Releases and Update button"
+  },
+  "H4b": {
+    "w": 1,
+    "area": "Server app and hosting",
+    "name": "Save game to GitHub"
+  },
+  "P1": {
+    "w": 8,
+    "area": "Editor",
+    "name": "Painter main window"
+  },
+  "P2": {
+    "w": 3,
+    "area": "Editor",
+    "name": "Map tree"
+  },
+  "P3": {
+    "w": 1,
+    "area": "Editor",
+    "name": "Map properties dialog"
+  },
+  "P4": {
+    "w": 3,
+    "area": "Editor",
+    "name": "Event mode and quick events"
+  },
+  "P5": {
+    "w": 8,
+    "area": "Editor",
+    "name": "Database polish"
+  },
+  "P6": {
+    "w": 1,
+    "area": "Editor",
+    "name": "First-time help"
+  },
+  "E1": {
+    "w": 3,
+    "area": "Editor",
+    "name": "Undo and history"
+  },
+  "E2": {
+    "w": 3,
+    "area": "Editor",
+    "name": "Monster editor"
+  },
+  "E3": {
+    "w": 3,
+    "area": "Editor",
+    "name": "NPC and shop editors"
+  },
+  "E4": {
+    "w": 3,
+    "area": "Editor",
+    "name": "Quest builder"
+  },
+  "E5": {
+    "w": 3,
+    "area": "Editor",
+    "name": "Where-used links"
+  },
+  "E6": {
+    "w": 3,
+    "area": "Editor",
+    "name": "Test button on screens"
+  },
+  "E7": {
+    "w": 1,
+    "area": "Editor",
+    "name": "Duplicate and bulk edit"
+  },
+  "E8": {
+    "w": 3,
+    "area": "Editor",
+    "name": "Warnings panel"
+  },
+  "E9": {
+    "w": 3,
+    "area": "Editor",
+    "name": "Search across everything"
+  },
+  "E10": {
+    "w": 1,
+    "area": "Editor",
+    "name": "Shortcuts and autosaved drafts"
+  },
+  "E11": {
+    "w": 1,
+    "area": "Editor",
+    "name": "Resizable panels"
+  },
+  "E11b": {
+    "w": 1,
+    "area": "Editor",
+    "name": "Resize handles on rest"
+  },
+  "E12": {
+    "w": 1,
+    "area": "Editor",
+    "name": "Start-up publish fix"
+  },
+  "E13": {
+    "w": 3,
+    "area": "Editor",
+    "name": "Content updates reach worlds"
+  },
+  "E14": {
+    "w": 1,
+    "area": "Editor",
+    "name": "Terrain brush blending"
+  },
+  "E15": {
+    "w": 3,
+    "area": "Editor",
+    "name": "Creator art shows in editor"
+  },
+  "B5.9i": {
+    "w": 3,
+    "area": "Game client",
+    "name": "PC HUD like touch"
+  },
+  "E20": {
+    "w": 3,
+    "area": "Editor",
+    "name": "Font upload and choice"
+  },
+  "B5.9l": {
+    "w": 1,
+    "area": "Game client",
+    "name": "Touch shop buying"
+  },
+  "B3.10c": {
+    "w": 3,
+    "area": "Game client",
+    "name": "Automatic updates"
+  },
+  "H4g": {
+    "w": 1,
+    "area": "Server app and hosting",
+    "name": "Optional backups schedule"
+  },
+  "H4c": {
+    "w": 3,
+    "area": "Server app and hosting",
+    "name": "Update scheduler"
+  },
+  "H4d": {
+    "w": 3,
+    "area": "Server app and hosting",
+    "name": "Maintenance mode"
+  },
+  "B6.10d": {
+    "w": 3,
+    "area": "Items and economy",
+    "name": "Resources from maps"
+  },
+  "B6.10e": {
+    "w": 3,
+    "area": "Items and economy",
+    "name": "Profession skill trees"
+  },
+  "B8.15": {
+    "w": 3,
+    "area": "Social and world",
+    "name": "Channels"
+  },
+  "B7.14": {
+    "w": 8,
+    "area": "Social and world",
+    "name": "Housing"
+  },
+  "B7.15": {
+    "w": 3,
+    "area": "Social and world",
+    "name": "Marriage"
+  },
+  "H4e": {
+    "w": 1,
+    "area": "Server app and hosting",
+    "name": "Remove local links"
+  },
+  "B5.1e": {
+    "w": 1,
+    "area": "Combat and skills",
+    "name": "Weapon-based damage"
+  },
+  "B5.5b": {
+    "w": 1,
+    "area": "Combat and skills",
+    "name": "Targeting rules fix"
+  },
+  "B2.19d": {
+    "w": 1,
+    "area": "Game client",
+    "name": "Small screen windows"
+  },
+  "B5.4f": {
+    "w": 1,
+    "area": "Combat and skills",
+    "name": "Skill learned switch"
+  },
+  "W0p": {
+    "w": 1,
+    "area": "Website",
+    "name": "Website profile menu"
+  },
+  "W0t": {
+    "w": 1,
+    "area": "Website",
+    "name": "Website theme picker"
+  },
+  "W0n": {
+    "w": 3,
+    "area": "Website",
+    "name": "Sign up and own game"
+  },
+  "W0a2": {
+    "w": 3,
+    "area": "Website",
+    "name": "One Kichi Account"
+  },
+  "W0x": {
+    "w": 3,
+    "area": "Creator hub",
+    "name": "Creator hub for own game"
+  },
+  "H7r": {
+    "w": 3,
+    "area": "Creator hub",
+    "name": "Plans by live servers"
+  },
+  "H7t": {
+    "w": 1,
+    "area": "Creator hub",
+    "name": "Unlicensed games archived"
+  },
+  "W0s": {
+    "w": 3,
+    "area": "Creator hub",
+    "name": "Game server in hub"
+  },
+  "W0y": {
+    "w": 3,
+    "area": "Website",
+    "name": "Each game's own website"
+  },
+  "W0k": {
+    "w": 1,
+    "area": "Website",
+    "name": "Kichi mascot"
+  },
+  "W0z": {
+    "w": 3,
+    "area": "Website",
+    "name": "Developer help section"
+  },
+  "W0w": {
+    "w": 3,
+    "area": "Website",
+    "name": "Website at front of play"
+  },
+  "B5.1f": {
+    "w": 1,
+    "area": "Game client",
+    "name": "Real crit chance shown"
+  },
+  "E22": {
+    "w": 1,
+    "area": "Items and economy",
+    "name": "Edited item stats copies"
+  },
+  "W0": {
+    "w": 3,
+    "area": "Website",
+    "name": "Website repository merge"
+  },
+  "A1": {
+    "w": 8,
+    "area": "Tests and tooling",
+    "name": "The hard look review"
+  },
+  "E21": {
+    "w": 8,
+    "area": "Editor",
+    "name": "Editor layout rework"
+  },
+  "B5.1d": {
+    "w": 3,
+    "area": "Combat and skills",
+    "name": "Hit reaction and effect maker"
+  },
+  "B5.9k": {
+    "w": 3,
+    "area": "Game client",
+    "name": "Touch skill bar editing"
+  },
+  "B5.9j": {
+    "w": 1,
+    "area": "Game client",
+    "name": "Touch layout on tablets"
+  },
+  "E19": {
+    "w": 1,
+    "area": "Editor",
+    "name": "Skill level descriptions"
+  },
+  "E16": {
+    "w": 3,
+    "area": "Art and rendering",
+    "name": "Moving objects and frames"
+  },
+  "E17": {
+    "w": 3,
+    "area": "Art and rendering",
+    "name": "Character parts from packs"
+  },
+  "E18": {
+    "w": 1,
+    "area": "Other",
+    "name": "Later low-priority items"
+  },
+  "H6e": {
+    "w": 3,
+    "area": "Creator hub",
+    "name": "Control panel on the web"
+  },
+  "H9a": {
+    "w": 3,
+    "area": "Creator hub",
+    "name": "Social profiles and pictures"
+  },
+  "H9b": {
+    "w": 3,
+    "area": "Creator hub",
+    "name": "Social friends, following, blocking"
+  },
+  "H9c": {
+    "w": 3,
+    "area": "Creator hub",
+    "name": "Social posts, feed, reactions"
+  },
+  "H9d": {
+    "w": 3,
+    "area": "Creator hub",
+    "name": "Social hub guilds"
+  },
+  "H9e": {
+    "w": 3,
+    "area": "Creator hub",
+    "name": "Social forums"
+  },
+  "H9f": {
+    "w": 3,
+    "area": "Creator hub",
+    "name": "Social notifications and messages"
+  },
+  "H9g": {
+    "w": 3,
+    "area": "Creator hub",
+    "name": "Social reports and moderation"
+  },
+  "H9h": {
+    "w": 3,
+    "area": "Creator hub",
+    "name": "Social look"
+  }
+}

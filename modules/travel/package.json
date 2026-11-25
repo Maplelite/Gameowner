@@ -1,0 +1,19 @@
+{
+  "name": "@mmorpg/module-travel",
+  "version": "0.1.0",
+  "private": true,
+  "description": "travel: routes between places (ferries, airships, carts) as content rows: a fee, a level, a trip of so many seconds on a deck map, and the arrival; boarded by an event command, kept across a sign-out.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "mmorpg": {
+    "entry": "./src/index.ts"
+  },
+  "dependencies": {
+    "@mmorpg/module-characters": "workspace:*",
+    "@mmorpg/module-combat": "workspace:*",
+    "@mmorpg/module-core-world": "workspace:*",
+    "@mmorpg/sdk": "workspace:*"
+  }
+}
