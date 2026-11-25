@@ -58,6 +58,8 @@ The pivot is not from zero. Already in the tree, from the last weeks of work:
   with half-tile snapping; `packages/render-core/src/tileset.ts` already carries autotile rules.
 - **Skills engine:** full cast pipeline, kinds, class kits, healer kit, master levels, books, SP
   reset, hotbar/touch bar; 143 tests, all green.
+- **Storage and bank:** built in `modules/inventory` (owner, 18 November): a character's storage and
+  the account's shared bank, opened by a storage-keeper NPC. Nothing to build for v83's storage.
 - **Trade:** `modules/trade` (the player-to-player window) exists. The Free Market is content: five
   rooms where players meet and trade, with no player shops (owner, 24 November).
 - **PvP:** `modules/pvp` exists and is enabled: a per-map zone row (`safe`, `home`, `normal`,
@@ -137,10 +139,11 @@ against the server.
 
 ### Phase 7 — Items, economy and drops (L)
 
-Equipment slots, weapon attack/defense, scrolls, potions, mesos, NPC shops, storage, inventory tabs,
-drop tables, upgrade chances, and player-to-player trade (built). Import item data and prices. The
-Free Market itself is Phase 8's map. Done when a character buys, equips, scrolls, drops and trades
-gear, and the numbers match the table.
+Equipment slots, weapon attack/defense, scrolls, potions, mesos, NPC shops, inventory tabs, drop
+tables and upgrade chances. Storage, the account bank and player-to-player trade are built; import
+item data and prices, and wire the keepers and shops into the world. The Free Market itself is
+Phase 8's map. Done when a character buys, equips, scrolls, drops and trades gear, stores it and
+withdraws it, and the numbers match the table.
 
 ### Phase 8 — World, NPCs and quests (L)
 
@@ -251,8 +254,9 @@ stays dormant, like factions, until the pivot branch decides otherwise.
 ## 6. What stays
 
 Accounts, the module/content system, the content editor's forms and validation, skills' cast
-pipeline, quests, NPC shops, mail, trade (including the Free Market), party, guilds, PvP (map flag,
-pink/red name effects, honour), village guards, the server app and the hub rules. The
+pipeline, quests, NPC shops, storage and bank, mail, trade (including the Free Market), party,
+guilds, PvP (map flag, pink/red name effects, honour), village guards, the server app and the hub
+rules. The
 pivot changes the game's shape, not the engine's structure. Factions are the one thing dropped
 from the design (24 November).
 
