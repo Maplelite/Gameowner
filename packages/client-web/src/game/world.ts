@@ -163,6 +163,8 @@ export interface LiveWorldDeps {
   library(preset: SpritePreset): PaperdollLibrary;
   /** Stand-in looks for characters the server sends none for (paperdoll is off). */
   looks: DemoLooks;
+  /** Map pixels per frame pixel the character art is drawn at (1 for full-frame art). */
+  spriteScale: number;
   /** The map drawn behind the menus when the game has no title map to show. */
   backdrop: THREE.Object3D;
   /** What maps need, kept on the device (B3.10b). */
@@ -1284,6 +1286,7 @@ export class LiveWorld implements WorldRunner {
     this.library = library;
     this.characters = new CharacterLayer(preset, library, {
       pitch: this.deps.stage.view.settings.pitch,
+      scale: this.deps.spriteScale,
     });
     this.deps.stage.scene.add(this.characters.group);
     this.sheets = new SheetLayer(this.deps.stage.view.settings.pitch);

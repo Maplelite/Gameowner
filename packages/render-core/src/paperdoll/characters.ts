@@ -72,6 +72,13 @@ export interface CharacterLayerOptions {
   bakeBudgetMs?: number;
   pitch?: number;
   /**
+   * How many map pixels one frame pixel is drawn at (1 by default). A pack whose art is
+   * small inside its frames — the Pixel Heroes rig draws a body about 16 px tall in a 64 px
+   * frame — is drawn at 3, so a body reads about a tile and a half tall on a 32 px lane
+   * instead of half a tile.
+   */
+  scale?: number;
+  /**
    * When weapons show (design 4, the owner's rule): `when-fighting` (the default) draws
    * none while idle or walking, and shows the weapon from an attack until `weaponLingerMs`
    * after it ends, walking or not. `always` draws them all the time.
@@ -141,6 +148,8 @@ export class CharacterLayer {
   private readonly waiting = new Set<number>();
   private nextId = 1;
   private readonly pitch: number;
+  /** Map pixels per frame pixel (see `CharacterLayerOptions.scale`). */
+  private readonly scale: number;
   private readonly bakeBudgetMs: number;
   private readonly showWeapons: 'when-fighting' | 'always';
   private readonly weaponLingerMs: number;
@@ -162,6 +171,7 @@ export class CharacterLayer {
   ) {
     const pageSize = options.pageSize ?? 2048;
     this.pitch = options.pitch ?? 50;
+    this.scale = options.scale ?? 1;
     this.bakeBudgetMs = options.bakeBudgetMs ?? 4;
     this.showWeapons = options.showWeapons ?? 'when-fighting';
     this.weaponLingerMs = options.weaponLingerMs ?? 1000;
@@ -500,9 +510,9 @@ export class CharacterLayer {
     p.x = c.x;
     p.y = c.y;
     p.z = c.z;
-    p.width = baked.size;
-    p.height = baked.size;
-    p.lift = baked.lift;
+    p.width = baked.size * this.scale;
+    p.height = baked.size * this.scale;
+    p.lift = baked.lift * this.scale;
     p.opacity = c.opacity;
     baked.uvInto(c.direction, this.frameIndex(c), p.uv);
     // A bake may land in another atlas or on another page: the sprite moves there.
@@ -516,6 +526,7 @@ export class CharacterLayer {
     c.tinted = false;
     if (c.sprite) batch.update(c.sprite.id, p);
     else c.sprite = { batch, id: batch.add(p) };
+    // The shadow goes under a body, not under its frame: it keeps the size it always had.
     c.shadow ??= this.shadows.add({
       x: c.x,
       y: c.y,

@@ -1,4 +1,4 @@
-import { CharacterLayer, DEFAULT_PRESET, PLATFORMER_CAMERA } from '@mmorpg/render-core';
+import { CharacterLayer, PIXEL_HEROES_PRESET, PLATFORMER_CAMERA } from '@mmorpg/render-core';
 import {
   newBody,
   PLATFORMER_DEFAULTS,
@@ -20,6 +20,8 @@ const LANE_MID = 32;
 export interface PlaygroundArt {
   library: ConstructorParameters<typeof CharacterLayer>[1];
   looks: DemoLooks;
+  /** Map pixels per frame pixel the art is drawn at. */
+  spriteScale: number;
 }
 
 export interface Playground {
@@ -38,8 +40,9 @@ export interface Playground {
 export function runPlayground(stage: Stage, art: PlaygroundArt, input: KeyboardInput): Playground {
   const level = starterPlatformerMap();
   const lane = stage.setSideView(level)!;
-  const characters = new CharacterLayer(DEFAULT_PRESET, art.library, {
+  const characters = new CharacterLayer(PIXEL_HEROES_PRESET, art.library, {
     pitch: stage.view.settings.pitch,
+    scale: art.spriteScale,
   });
   stage.scene.add(characters.group);
 

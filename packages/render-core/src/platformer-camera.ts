@@ -37,9 +37,11 @@ export interface PlatformerCameraSettings {
 export const PLATFORMER_CAMERA: PlatformerCameraSettings = {
   fov: 30,
   pitch: 12,
-  width: 480,
+  // Ten 32 px tiles across, so a body reads at about a seventh of the screen's width and
+  // what it jumps onto is visible without squinting (owner: zoom the camera in).
+  width: 320,
   lane: 64,
-  lookUp: 40,
+  lookUp: 56,
   lead: 0.18,
   followRate: 12,
 };

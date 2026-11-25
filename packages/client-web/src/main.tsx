@@ -91,6 +91,13 @@ const ART = `${import.meta.env.BASE_URL}assets/`;
  */
 const CLIENT_BUILD = Math.max(1, Math.floor(Number(import.meta.env.VITE_CLIENT_BUILD ?? 1)) || 1);
 
+/**
+ * The rig draws a body about 16 px tall inside its 64 px frames; at three map pixels a frame
+ * pixel a body is roughly a tile and a half tall on the 32 px lane, the size a side-view
+ * character reads at.
+ */
+const HERO_SCALE = 3;
+
 /** The art is missing: the page says what to run instead of drawing anything else. */
 class MissingArt extends Error {}
 
@@ -104,6 +111,8 @@ async function loadArt(): Promise<{
   /** The same art for another sprite definition (the one the server publishes). */
   libraryFor(preset: SpritePreset): PaperdollLibrary;
   looks: DemoLooks;
+  /** Map pixels per frame pixel this art is drawn at. */
+  spriteScale: number;
 }> {
   const base = `${ART}pixelheroes/`;
   const res = await fetch(`${base}heroes.json`).catch(() => undefined);
@@ -116,6 +125,7 @@ async function loadArt(): Promise<{
     libraryFor: (_preset: SpritePreset) =>
       createPixelHeroesLibrary(manifest, PIXEL_HEROES_PRESET, { baseUrl: base }),
     looks: heroDemoLooks(library),
+    spriteScale: HERO_SCALE,
   };
 }
 
@@ -142,6 +152,7 @@ function runDemo(
 ) {
   const characters = new CharacterLayer(PIXEL_HEROES_PRESET, art.library, {
     pitch: stage.view.settings.pitch,
+    scale: art.spriteScale,
   });
   stage.scene.add(characters.group);
   const crowd = new DemoCrowd(characters, level, art.looks, count);
@@ -197,6 +208,7 @@ function runGame(
     tiles,
     library: art.libraryFor,
     looks: art.looks,
+    spriteScale: art.spriteScale,
     backdrop: backdropGroup,
     content,
     clientBuild: CLIENT_BUILD,
