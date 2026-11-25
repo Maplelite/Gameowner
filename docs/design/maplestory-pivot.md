@@ -3,9 +3,10 @@
 Owner's decision (24 November, notes and v83 reference): the game becomes a side-scroller with
 gravity and weight, an offset camera much lower than today, a walkable lane about 2 x 32 px, and
 MapleStory's rules underneath: four stats, its damage formulas, its mob stats and skills, the
-same class branches, plus our races and PvP. Factions are dropped (owner, 24 November: "we dont
-need factions"); the module stays in the tree but no game content or map plan uses it. The editor
-stops publishing straight to live: a creator submits, an admin sees the diff and applies or denies it. The Android app must be
+same class branches, plus our races and PvP. PvP is open-world plus dedicated PvP maps (owner, 24
+November), not contested territories. Factions are dropped (owner, 24 November: "we dont need
+factions"); the module stays in the tree but no game content or map plan uses it. The editor stops
+publishing straight to live: a creator submits, an admin sees the diff and applies or denies it. The Android app must be
 a real app, not a shell. Art comes from the owner's packs (Hippo games, Hero Pixel editor
 megapack).
 
@@ -140,13 +141,15 @@ small maps between them; NPCs, shops, quests and rewards in MapleStory's shape. 
 variants: one world for everyone. Done when a new character walks village to dungeon, takes and
 finishes the first quests.
 
-### Phase 9 — PvP on the new base (M)
+### Phase 9 — PvP: open world and PvP maps (M)
 
-Factions are out, so PvP is between players, parties and guilds, not sides. Define what it allows
-(zones, honour, level bands, skill rules, no safe-zone abuse) and keep the existing `modules/pvp`
-zones and honour, with the four-stat and v83 formulas applied so duels are not one-shot. The
-factions module is off for this phase; pvp already treats it as optional. Done when two characters
-duel in a zone, the honour numbers move, and no UI anywhere asks for a faction.
+Two ways to fight, and nothing contested (owner, 24 November): **open-world PvP** anywhere players
+meet, and **dedicated PvP maps** built for it. Factions are out, so sides are players, parties and
+guilds. Keep `modules/pvp`'s zones and honour, and decide the open-world rules (who can be
+attacked, level bands, penalties, safe maps such as towns and shops). Apply the four-stat and v83
+formulas so fights are not one-shot. Done when two players can fight in the open world and in a
+PvP map, the rules read plainly in the client, and no UI anywhere asks for a faction or a contested
+zone.
 
 ### Phase 10 — Editor simplification and the review gate (M)
 
@@ -164,25 +167,103 @@ Import the Hippo games and Hero Pixel megapack assets into the tileset/object/sp
 credits; build the MapleStory-feeling HUD, fonts and sounds from them. Done when the game installs
 from the store build, plays on a phone without a browser, and a newcomer recognises the look.
 
-## 4. What stays
+## 4. What matters most, in order
+
+The phases above are the build order; this is the ladder that proves the game works. Each step is
+one vertical slice through server, client and editor, playable before the next starts.
+
+| Step | What it proves        | Done when                                                                                        |
+| ---- | --------------------- | ------------------------------------------------------------------------------------------------ |
+| P0   | The numbers exist     | Data bible from the server files; version, races and PvP rules written down                      |
+| P1   | A body on a lane      | Walk, jump, climb, fall, collide on a painted map; camera feels right on PC and phone            |
+| P2   | A fight with v83 math | One mob on one field: damage ranges, hits, death, EXP, level up, four stats and AP               |
+| P3   | A character builds    | Race chosen, Warrior to level 10, skills learned and cast, weapon and potion bought and equipped |
+| P4   | A world               | One village, three fields and a dungeon, NPCs, the first quests                                  |
+| P5   | A class works         | All five 1st jobs playable to 30 with their skills, from imported data                           |
+| P6   | Players fight players | Open-world PvP and one PvP map with the rules shown                                              |
+| P7   | The pipeline is safe  | Submit-for-review editor, Android build, the owner's art in the game                             |
+| P8   | Breadth               | 2nd, 3rd and 4th jobs, all towns, mobs, items and quests from the data bible                     |
+
+Anything that does not move one of these steps is not next, whatever the old plan says.
+
+## 5. Proposed cuts
+
+Grouped by what happens to them. Rows are the old plan's ids so they can be ticked off in
+`docs/PLAN.md` if you approve. Cutting a row does not delete code that already works: a cut module
+stays dormant, like factions, until the pivot branch decides otherwise.
+
+### Cut now (not MapleStory v83 and not in your notes)
+
+| Rows                                    | What                                                                       | Why                                                                         |
+| --------------------------------------- | -------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| B8.1, B8.2b, B8.2c, B8.3, B8.3b         | Factions, player-killing karma, wanted board, sieges, faction battlefields | No factions; PvP is open world plus PvP maps                                |
+| B7.8, B7.8b                             | Guild halls, guild alliances and wars                                      | v83 has guilds, not halls or wars                                           |
+| B7.10                                   | Auction house                                                              | v83 has the Free Market instead (one map with shops)                        |
+| B7.14, B7.15                            | Housing, marriage                                                          | Not in v62/v83                                                              |
+| B7.13                                   | Achievements, titles, rankings                                             | Later MapleStory; not a launch system                                       |
+| B6.10d, B6.10e                          | Resources from maps, profession skill trees                                | Professions are not v83; the crafting module stays dormant                  |
+| B8.4b                                   | Dungeon tiers and raids                                                    | v83 has party quests, not raids                                             |
+| B8.6, B8.7, B8.20, B8.20b, B8.21        | Calendar and weather, live events, Discord/site, push notifications        | Not the game; the community can come later                                  |
+| B10.1, H3, B9.3, B9.3b                  | PC build (Tauri), editor desktop app, PWA install/switching                | Android is the app; the web client stays for PC play                        |
+| B4.11, B4.11b, B4.12, B8.5, B5.9f       | Layout editor, custom windows, particle editor, FX module, blood           | Fixed MapleStory-style UI; effects come from the art packs                  |
+| B6.5b, B6.15                            | Bonus stat lines, equipment sets and elemental gear                        | Post-v83 gear systems                                                       |
+| B2.9, B2.18, B2.17, B2.16b, B2.10-B2.16 | Tilt-shift, sloped-roof buildings, atmosphere, LPC generator and imports   | Replaced by the side view and the Hippo/Hero Pixel art pipeline             |
+| All H rows, all W rows                  | Creator hub, hosting, website                                              | One game run by the owner; keep only the account pages the game itself uses |
+| B9.1, B9.1b-g, O, K, G, J rows          | Sample game plan and content                                               | Already excluded from the engine count; the real game replaces it           |
+
+### Defer (keeps the plan, after the clone works)
+
+| Rows                            | What                                                                                 | Why later                                                        |
+| ------------------------------- | ------------------------------------------------------------------------------------ | ---------------------------------------------------------------- |
+| B7.9, B7.9b                     | Pets                                                                                 | v83 has them; not needed for the loop                            |
+| B7.11                           | Cash shop                                                                            | v83 has it; no payments needed at first                          |
+| B6.13                           | Costumes                                                                             | Cosmetic only                                                    |
+| B8.15                           | Channels                                                                             | One world is enough until players arrive                         |
+| B7.4b                           | Report and block                                                                     | Needed with a public server, not before                          |
+| B8.11, B8.12, H2, H2b, H4c, H4d | Backups, monitoring, maintenance, scheduler                                          | The server app's basics are done; this is live-operations polish |
+| A1                              | The hard look                                                                        | Refocus it on the pivot's systems, not the old top-down UI       |
+| E1, E5-E10, E20, P4, P6         | Undo, where-used, test button, bulk edit, search, fonts, event mode, first-time help | Editor comfort, not content the clone needs                      |
+
+### Rework (already built, wrong shape)
+
+| Rows                                        | What changes                                                                                                     |
+| ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| B3.6, B3.8, B2.2, B2.3, B2.4                | Height/cliff projection, movement, map format, camera, chunk meshes: rebuilt around the 64 px lane and side view |
+| B4.4, B4.1, E12                             | Map editor paints lanes and autotiles; publish becomes submit-for-review                                         |
+| B3.3, B3.4, B3.5, B5.1, B5.1b, B5.1e        | Stats to STR/DEX/INT/LUK with AP; v83 EXP table; class and job data; v83 damage formulas                         |
+| B5.4, B5.4b-d, B5.11-B5.13, B5.12           | Skill engine kept; numbers and data imported, kinds retuned                                                      |
+| B5.9, B5.9b-d, B5.9g-l, B6.12, B7.6b, B7.12 | HUD, touch bar, windows, player menu: MapleStory-shaped, four stats visible                                      |
+| B8.2                                        | PvP: open-world rules plus dedicated PvP maps, no contested zones                                                |
+| B11.1                                       | Android: from extra to core; hardened WebView or native renderer                                                 |
+| B2.16c                                      | Art import pipeline becomes the Hippo/Hero Pixel pack pipeline                                                   |
+
+## 6. What stays
 
 Accounts, the module/content system, the content editor's forms and validation, skills' cast
-pipeline, quests, shops, mail, trade, party, guilds, PvP, pets, the server app and the hub rules.
-The pivot changes the game's shape, not the engine's structure. Factions are the one thing dropped
+pipeline, quests, shops, mail, trade, party, guilds, PvP, the server app and the hub rules. The
+pivot changes the game's shape, not the engine's structure. Factions are the one thing dropped
 from the design (24 November).
 
-## 5. Decisions the owner must make
+## 7. Decisions the owner must make
 
 1. Target version: v62 or v83 (one), and the server files for the numbers.
 2. Race list and their stat deltas, and whether races change classes or only starting stats.
-3. PvP scope for the first release: duels in zones only, or party/guild battles too.
+3. Open-world PvP rules: who can be attacked, level bands, penalties, and which maps are safe.
 4. Android: hardened WebView first, or a native renderer now.
 5. Editor review: who approves (owner only, or admins), and whether a patch can be partial.
 6. Which existing top-down content is migrated and which is retired.
 7. Factions code: leave the module dormant (recommended, one line in `modules.json`), or remove it
    from the ten modules that reference it when the pivot branch is cut.
+8. The cuts in section 5: approve them, or name the ones to keep.
 
-## 6. Next action
+## 8. Next action
 
 Phase 0: the data bible. Until the server files are in hand, Phase 1's remaining work (porting the
 tests and tuning the camera/lane feel) can proceed, because it needs no MapleStory numbers.
+
+## 9. What this does to the number
+
+82.9% counts rows this plan now cuts (hub, website, factions, sieges, housing, LPC art) and rows
+that must be redone for the side view. It is no longer a useful headline. After the cuts are
+approved, re-run `tools/progress/report.py` over the kept rows only and track the pivot ladder
+(P0-P8) beside it.
