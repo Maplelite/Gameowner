@@ -57,6 +57,8 @@ The pivot is not from zero. Already in the tree, from the last weeks of work:
   with half-tile snapping; `packages/render-core/src/tileset.ts` already carries autotile rules.
 - **Skills engine:** full cast pipeline, kinds, class kits, healer kit, master levels, books, SP
   reset, hotbar/touch bar; 143 tests, all green.
+- **Trade:** `modules/trade` (the player-to-player window) exists. The Free Market is content: five
+  rooms where players meet and trade, with no player shops (owner, 24 November).
 - **PvP:** `modules/pvp` (zones, honour) exists and is enabled. `modules/factions` also exists and
   is enabled today, but is dropped from the game's design (24 November); it is woven into about ten
   modules (characters, core-world, dungeons, guilds, mail, npcs, pvp), so it is left dormant rather
@@ -130,16 +132,18 @@ against the server.
 
 ### Phase 7 — Items, economy and drops (L)
 
-Equipment slots, weapon attack/defense, scrolls, potions, mesos, shops, storage, inventory tabs,
-drop tables, upgrade chances. Import item data and prices. Done when a character buys, equips,
-scrolls and drops gear and the numbers match the table.
+Equipment slots, weapon attack/defense, scrolls, potions, mesos, NPC shops, storage, inventory tabs,
+drop tables, upgrade chances, and player-to-player trade (built). Import item data and prices. The
+Free Market itself is Phase 8's map. Done when a character buys, equips, scrolls, drops and trades
+gear, and the numbers match the table.
 
 ### Phase 8 — World, NPCs and quests (L)
 
 The four villages (Henesys, Ellinia, Kerning, Perion) connected to a central dungeon, with the
-small maps between them; NPCs, shops, quests and rewards in MapleStory's shape. No faction
-variants: one world for everyone. Done when a new character walks village to dungeon, takes and
-finishes the first quests.
+small maps between them; NPCs, shops, quests and rewards in MapleStory's shape. The **Free Market**
+is a meeting map of five rooms where players trade with each other: no player shops and no auction
+house (owner, 24 November). No faction variants: one world for everyone. Done when a new character
+walks village to dungeon, trades in the Free Market, takes and finishes the first quests.
 
 ### Phase 9 — PvP: open world and PvP maps (M)
 
@@ -178,7 +182,7 @@ one vertical slice through server, client and editor, playable before the next s
 | P1   | A body on a lane      | Walk, jump, climb, fall, collide on a painted map; camera feels right on PC and phone            |
 | P2   | A fight with v83 math | One mob on one field: damage ranges, hits, death, EXP, level up, four stats and AP               |
 | P3   | A character builds    | Race chosen, Warrior to level 10, skills learned and cast, weapon and potion bought and equipped |
-| P4   | A world               | One village, three fields and a dungeon, NPCs, the first quests                                  |
+| P4   | A world               | One village, three fields, a dungeon and the five-room Free Market, NPCs, the first quests       |
 | P5   | A class works         | All five 1st jobs playable to 30 with their skills, from imported data                           |
 | P6   | Players fight players | Open-world PvP and one PvP map with the rules shown                                              |
 | P7   | The pipeline is safe  | Submit-for-review editor, Android build, the owner's art in the game                             |
@@ -194,22 +198,22 @@ stays dormant, like factions, until the pivot branch decides otherwise.
 
 ### Cut now (not MapleStory v83 and not in your notes)
 
-| Rows                                    | What                                                                       | Why                                                                         |
-| --------------------------------------- | -------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| B8.1, B8.2b, B8.2c, B8.3, B8.3b         | Factions, player-killing karma, wanted board, sieges, faction battlefields | No factions; PvP is open world plus PvP maps                                |
-| B7.8, B7.8b                             | Guild halls, guild alliances and wars                                      | v83 has guilds, not halls or wars                                           |
-| B7.10                                   | Auction house                                                              | v83 has the Free Market instead (one map with shops)                        |
-| B7.14, B7.15                            | Housing, marriage                                                          | Not in v62/v83                                                              |
-| B7.13                                   | Achievements, titles, rankings                                             | Later MapleStory; not a launch system                                       |
-| B6.10d, B6.10e                          | Resources from maps, profession skill trees                                | Professions are not v83; the crafting module stays dormant                  |
-| B8.4b                                   | Dungeon tiers and raids                                                    | v83 has party quests, not raids                                             |
-| B8.6, B8.7, B8.20, B8.20b, B8.21        | Calendar and weather, live events, Discord/site, push notifications        | Not the game; the community can come later                                  |
-| B10.1, H3, B9.3, B9.3b                  | PC build (Tauri), editor desktop app, PWA install/switching                | Android is the app; the web client stays for PC play                        |
-| B4.11, B4.11b, B4.12, B8.5, B5.9f       | Layout editor, custom windows, particle editor, FX module, blood           | Fixed MapleStory-style UI; effects come from the art packs                  |
-| B6.5b, B6.15                            | Bonus stat lines, equipment sets and elemental gear                        | Post-v83 gear systems                                                       |
-| B2.9, B2.18, B2.17, B2.16b, B2.10-B2.16 | Tilt-shift, sloped-roof buildings, atmosphere, LPC generator and imports   | Replaced by the side view and the Hippo/Hero Pixel art pipeline             |
-| All H rows, all W rows                  | Creator hub, hosting, website                                              | One game run by the owner; keep only the account pages the game itself uses |
-| B9.1, B9.1b-g, O, K, G, J rows          | Sample game plan and content                                               | Already excluded from the engine count; the real game replaces it           |
+| Rows                                    | What                                                                       | Why                                                                                                   |
+| --------------------------------------- | -------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| B8.1, B8.2b, B8.2c, B8.3, B8.3b         | Factions, player-killing karma, wanted board, sieges, faction battlefields | No factions; PvP is open world plus PvP maps                                                          |
+| B7.8, B7.8b                             | Guild halls, guild alliances and wars                                      | v83 has guilds, not halls or wars                                                                     |
+| B7.10                                   | Auction house                                                              | v83 has the Free Market instead: five rooms where players trade; no player shops (owner, 24 November) |
+| B7.14, B7.15                            | Housing, marriage                                                          | Not in v62/v83                                                                                        |
+| B7.13                                   | Achievements, titles, rankings                                             | Later MapleStory; not a launch system                                                                 |
+| B6.10d, B6.10e                          | Resources from maps, profession skill trees                                | Professions are not v83; the crafting module stays dormant                                            |
+| B8.4b                                   | Dungeon tiers and raids                                                    | v83 has party quests, not raids                                                                       |
+| B8.6, B8.7, B8.20, B8.20b, B8.21        | Calendar and weather, live events, Discord/site, push notifications        | Not the game; the community can come later                                                            |
+| B10.1, H3, B9.3, B9.3b                  | PC build (Tauri), editor desktop app, PWA install/switching                | Android is the app; the web client stays for PC play                                                  |
+| B4.11, B4.11b, B4.12, B8.5, B5.9f       | Layout editor, custom windows, particle editor, FX module, blood           | Fixed MapleStory-style UI; effects come from the art packs                                            |
+| B6.5b, B6.15                            | Bonus stat lines, equipment sets and elemental gear                        | Post-v83 gear systems                                                                                 |
+| B2.9, B2.18, B2.17, B2.16b, B2.10-B2.16 | Tilt-shift, sloped-roof buildings, atmosphere, LPC generator and imports   | Replaced by the side view and the Hippo/Hero Pixel art pipeline                                       |
+| All H rows, all W rows                  | Creator hub, hosting, website                                              | One game run by the owner; keep only the account pages the game itself uses                           |
+| B9.1, B9.1b-g, O, K, G, J rows          | Sample game plan and content                                               | Already excluded from the engine count; the real game replaces it                                     |
 
 ### Defer (keeps the plan, after the clone works)
 
@@ -240,7 +244,7 @@ stays dormant, like factions, until the pivot branch decides otherwise.
 ## 6. What stays
 
 Accounts, the module/content system, the content editor's forms and validation, skills' cast
-pipeline, quests, shops, mail, trade, party, guilds, PvP, the server app and the hub rules. The
+pipeline, quests, NPC shops, mail, trade (including the Free Market), party, guilds, PvP, the server app and the hub rules. The
 pivot changes the game's shape, not the engine's structure. Factions are the one thing dropped
 from the design (24 November).
 
