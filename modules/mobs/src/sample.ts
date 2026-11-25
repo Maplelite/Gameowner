@@ -18,6 +18,7 @@ export const SAMPLE_MOBS = [
     wander_radius: 24,
     speed: 30,
     exp: 6,
+    loot_table: 'starter',
   },
   {
     id: 2,
@@ -33,6 +34,7 @@ export const SAMPLE_MOBS = [
     wander_radius: 32,
     speed: 40,
     exp: 10,
+    loot_table: 'starter',
   },
   {
     id: 3,
@@ -47,17 +49,22 @@ export const SAMPLE_MOBS = [
     wander_radius: 16,
     speed: 34,
     exp: 18,
+    loot_table: 'starter_orc',
   },
 ] as const;
 
 /**
- * Where those monsters stand on the starter map: on its first ground (west of centre) and
- * on the second, in the middle of the lane (y 32 of 64).
+ * Where those monsters stand on the starter map: the west ground, the middle of the lane, the
+ * slope east of the ladder, and the high ground past it, so a player who walks the field
+ * meets something all the way along it.
  */
 export const SAMPLE_SPAWNERS = [
   { id: 1, map: 1, mob: 1, x: 360, y: 32, width: 120, count: 2, respawn_ms: 9000 },
   { id: 2, map: 1, mob: 2, x: 560, y: 32, width: 96, count: 2, respawn_ms: 11000 },
   { id: 3, map: 1, mob: 3, x: 900, y: 32, width: 80, count: 1, respawn_ms: 15000 },
+  { id: 4, map: 1, mob: 1, x: 1320, y: 32, width: 140, count: 2, respawn_ms: 9000 },
+  { id: 5, map: 1, mob: 2, x: 1560, y: 32, width: 160, count: 2, respawn_ms: 11000 },
+  { id: 6, map: 1, mob: 3, x: 1860, y: 32, width: 140, count: 1, respawn_ms: 15000 },
 ] as const;
 
 /** The default-locale text of the sample monsters' names. */

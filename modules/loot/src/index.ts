@@ -20,6 +20,7 @@ import {
 import { migrations, TABLES } from './migrations.js';
 import { RATE_KINDS } from './rates.js';
 import { rollTables, tablesFor } from './rolls.js';
+import { SAMPLE_TABLES } from './sample.js';
 import { LootService, type LootState } from './service.js';
 import { settingsSchema, type LootSettings } from './settings.js';
 import { LOOT_STRINGS } from './strings.js';
@@ -253,6 +254,18 @@ export default defineModule<LootApi, LootState>({
   },
 
   api: (ctx) => runtimeOf(ctx).service,
+
+  /**
+   * A new game's first drop tables: a potion and gold from the small monsters, and the orc's
+   * own gear from the orc, so the sample monsters drop something a player can use.
+   */
+  async seed(ctx) {
+    if ((await ctx.content.drafts(lootTables)).length > 0) return;
+    const author = { author: 'seed' };
+    for (const table of SAMPLE_TABLES) {
+      await ctx.content.saveDraft(lootTables, lootTables.schema.parse(table), author);
+    }
+  },
 
   async start(ctx) {
     const runtime = runtimeOf(ctx);

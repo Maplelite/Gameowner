@@ -28,6 +28,7 @@ import {
   turnInMessage,
 } from './messages.js';
 import { migrations, TABLES } from './migrations.js';
+import { SAMPLE_QUEST_STRINGS, SAMPLE_QUESTS } from './sample.js';
 import { CONDITION_STATES, QuestsService } from './service.js';
 import { settingsSchema, type QuestsSettings } from './settings.js';
 import { QUESTS_STRINGS } from './strings.js';
@@ -121,7 +122,7 @@ export default defineModule<QuestsApi>({
     ctx.db.registerMigrations(migrations);
     ctx.settings.register(settingsSchema);
     ctx.content.register(questDefs);
-    ctx.strings.register(QUESTS_STRINGS);
+    ctx.strings.register({ ...QUESTS_STRINGS, ...SAMPLE_QUEST_STRINGS });
     ctx.content.addValidator('quests.references', (v) =>
       checkQuests(v, ctx.conditions, ctx.effects, {
         items: ctx.modules.has('items'),
@@ -443,6 +444,18 @@ export default defineModule<QuestsApi>({
   },
 
   api: (ctx) => runtimeOf(ctx).service,
+
+  /**
+   * A new game's first quest: the sample warden's skeletons, so a new character is pointed at
+   * a quest giver, sees a marker over it and has a log entry to work toward.
+   */
+  async seed(ctx) {
+    if ((await ctx.content.drafts(questDefs)).length > 0) return;
+    const author = { author: 'seed' };
+    for (const quest of SAMPLE_QUESTS) {
+      await ctx.content.saveDraft(questDefs, questDefs.schema.parse(quest), author);
+    }
+  },
 
   serialize: (ctx) => runtimeOf(ctx).service.serialize(),
   restore: (ctx, state) => runtimeOf(ctx).service.takeOver(state as never),

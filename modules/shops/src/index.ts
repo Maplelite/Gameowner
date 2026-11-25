@@ -22,6 +22,7 @@ import {
   windowMessage,
 } from './messages.js';
 import { migrations, TABLES } from './migrations.js';
+import { SAMPLE_ENTRIES, SAMPLE_SHOPS, SAMPLE_STRINGS } from './sample.js';
 import { REACH_CHECK_MS, ShopsService, type Done } from './service.js';
 import { settingsSchema, type ShopsSettings } from './settings.js';
 import { SHOPS_STRINGS } from './strings.js';
@@ -93,7 +94,7 @@ export default defineModule<ShopsApi>({
     ctx.settings.register(settingsSchema);
     ctx.content.register(shops);
     ctx.content.register(entries);
-    ctx.strings.register(SHOPS_STRINGS);
+    ctx.strings.register({ ...SHOPS_STRINGS, ...SAMPLE_STRINGS });
     ctx.content.addValidator('shops.references', (v) =>
       checkReferences(v, ctx.conditions, ctx.modules.has('npcs')),
     );
@@ -212,6 +213,26 @@ export default defineModule<ShopsApi>({
   },
 
   api: (ctx) => runtimeOf(ctx).service,
+
+  /**
+   * A new game's first shop: the sample trader's stock, so a new character can buy a potion
+   * and its next blade with what the starter monsters drop.
+   */
+  async seed(ctx) {
+    const author = { author: 'seed' };
+    const haveShops = (await ctx.content.drafts(shops)).length > 0;
+    const haveEntries = (await ctx.content.drafts(entries)).length > 0;
+    if (!haveShops) {
+      for (const shop of SAMPLE_SHOPS) {
+        await ctx.content.saveDraft(shops, shops.schema.parse(shop), author);
+      }
+    }
+    if (!haveEntries) {
+      for (const entry of SAMPLE_ENTRIES) {
+        await ctx.content.saveDraft(entries, entries.schema.parse(entry), author);
+      }
+    }
+  },
 
   async start(ctx) {
     const runtime = runtimeOf(ctx);
