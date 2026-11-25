@@ -12,7 +12,13 @@ beforeAll(async () => {
   await resetDatabase();
   const sources = await discoverModules([resolve(root, 'modules')]);
   ts = testServer(
-    await loadEnabledModules(sources, await readModulesFile(resolve(root, 'modules.json'))),
+    await loadEnabledModules(sources, [
+      ...(await readModulesFile(resolve(root, 'modules.json'))),
+      // Cut from the game (owner, 25 November) but still in the tree: this check covers every
+      // built-in module's client messages, dormant ones included.
+      'factions',
+      'wanted',
+    ]),
   );
   await ts.server.start();
 });

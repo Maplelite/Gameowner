@@ -25,7 +25,6 @@
     "trade",
     "auction",
     "cash-shop",
-    "wanted",
     "pets",
     "hot-time",
     "travel",
@@ -43,7 +42,6 @@
     "friends",
     "guilds",
     "dungeons",
-    "factions",
     "pvp",
     "security",
     "editor"

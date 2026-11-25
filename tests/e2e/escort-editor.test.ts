@@ -27,7 +27,9 @@ beforeAll(async () => {
   await resetDatabase();
   const sources = await discoverModules([resolve(root, 'modules')]);
   const enabled = await readModulesFile(resolve(root, 'modules.json'));
-  ts = testServer(await loadEnabledModules(sources, enabled), { autoTick: true });
+  // Factions are cut from the game (owner, 25 November) but still in the tree: this test drafts
+  // and publishes a faction for an NPC's escort rule, so it loads the dormant module itself.
+  ts = testServer(await loadEnabledModules(sources, [...enabled, 'factions']), { autoTick: true });
   await ts.server.start();
   await ts.server.settings.set('opening', { seed: true });
   expect(await ts.server.seedIfEmpty()).toBeGreaterThan(0);

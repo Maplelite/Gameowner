@@ -91,7 +91,11 @@ beforeAll(async () => {
   await resetDatabase();
   const sources = await discoverModules([resolve(root, 'modules')]);
   const enabled = await readModulesFile(resolve(root, 'modules.json'));
-  ts = testServer([...(await loadEnabledModules(sources, enabled)), probe], { autoTick: true });
+  // Factions are cut from the game (owner, 25 November) but still in the tree; the probe needs
+  // them for the side it shows on a name tag, so they are loaded here.
+  ts = testServer([...(await loadEnabledModules(sources, [...enabled, 'factions'])), probe], {
+    autoTick: true,
+  });
   await ts.server.start();
   await ts.server.seed();
   const a = { author: 'test' };

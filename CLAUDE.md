@@ -53,6 +53,7 @@ a time.
 
 ## Rules for every session
 
+- **Never assume; ask the owner** (owner, 25 November: "never assume- ask me"). When a request leaves a choice open — a rule, a number, a default, which files or modules are touched, whether to commit — ask the owner with concrete options before acting, not after. Guessing and reporting it afterwards is not asking.
 - **This is the `own-game` branch, now the main line** (owner, 14 November: "Own game- the other is to be saved for a different project"): our own MMORPG only, no hub. Read HANDOFF-own-game.md first; it overrides the hub rules below. `claude/new-session-wqq51f` (the hub timeline) is saved untouched for a different project: never push this work there.
 - On this branch the rules are docs/timeline-own-game.md (one game, ours, at kichicreator.com, no hub). docs/rules-hub-and-games.md is the hub timeline and does not apply here.
 - The owner pays for every session on their account: spend as little of it as the work allows (owner, 12 November: "Not sure why you constantly forget specific things that take money directly away from me"). No extra sessions or agents on the owner's account beyond the work in hand; the partner, on its own account, takes the volume of building; one builder per lane; one review round for small blocks; lighter models for mechanical work; the full test suite once per release. Before starting anything that costs (a session, a workflow, a long run), check it against this rule.

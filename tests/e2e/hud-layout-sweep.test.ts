@@ -141,9 +141,13 @@ beforeAll(async () => {
   await resetDatabase();
   const sources = await discoverModules([resolve(root, 'modules')]);
   const enabled = await readModulesFile(resolve(root, 'modules.json'));
-  ts = testServer([...(await loadEnabledModules(sources, enabled)), probe, socialProbe], {
-    autoTick: true,
-  });
+  // Cut from the game (owner, 25 November) but still in the tree: loaded here for its window.
+  ts = testServer(
+    [...(await loadEnabledModules(sources, [...enabled, 'wanted'])), probe, socialProbe],
+    {
+      autoTick: true,
+    },
+  );
   await ts.server.start();
   await ts.server.seed();
   const a = { author: 'test' };

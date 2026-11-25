@@ -89,10 +89,13 @@ const probe = defineModule({
 beforeAll(async () => {
   await resetDatabase();
   const sources = await discoverModules([resolve(root, 'modules')]);
-  const enabled = await loadEnabledModules(
-    sources,
-    await readModulesFile(resolve(root, 'modules.json')),
-  );
+  const enabled = await loadEnabledModules(sources, [
+    ...(await readModulesFile(resolve(root, 'modules.json'))),
+    // Cut from the game (owner, 25 November) but still in the tree: their tables are part of what
+    // a deleted character must leave behind, so they are loaded here.
+    'factions',
+    'wanted',
+  ]);
   ts = testServer([...enabled, probe], { secretsKey: randomBytes(32).toString('base64') });
   await ts.server.start();
   // A sign-in provider (B3.1c), so the account links one.

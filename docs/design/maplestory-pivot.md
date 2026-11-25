@@ -44,8 +44,19 @@ accuracy, avoidability, defense, HP/MP growth per job and level, starting stats,
 (HP, MP, EXP, attack, defense, accuracy, avoidability, element, boss), skill data (MP cost, damage,
 range, mob count, duration), item stats and prices, drop tables and quest data.
 
-**Decision to lock:** which version is the target. The reference is v83; the notes say v62/v83.
-One version, written down, or numbers will drift between systems.
+**Locked (owner, 25 November): v83.** One version, written down, so numbers do not drift between
+systems. The numbers come from these, checked against each other where they disagree:
+
+| Source                                             | What it gives                                                                   |
+| -------------------------------------------------- | ------------------------------------------------------------------------------- |
+| mapletip.com/maplestory/gms-v83 (and its subpages) | A browsable GMS v83 database: monsters with stats, items, maps, quests, NPCs    |
+| github.com/MapleStoryUnity/wzData                  | The GMS 62 and 83 WZ archives themselves, the data the server files carry       |
+| github.com/andrenogrib/gms_v83_wztoweb             | A v83 WZ-to-website exporter with tabbed JSON per data type and Cosmic drop SQL |
+| maplearchive.app                                   | Pre-Big Bang archive; fills a gap where v83 is missing or looks wrong           |
+| bbb.hidden-street.net                              | Pre-Big Bang database; a second opinion for drops, quests and prices            |
+
+The data bible is compiled from these into `v83-data` rows. Anything the sources disagree on is
+written down with both values and the one chosen.
 
 ## 2. What the source already has (read 24 November)
 
@@ -121,10 +132,10 @@ first version of this plan: most phases are now **data plus wiring**, not new sy
 
 ### Phase 0 — Data bible and decisions (S, blocks everything)
 
-Collect the v62/v83 server data (WZ or database extracts) and turn every number in section 1 into
-one checked table: formulas, weapon multipliers, mobs, skills, items, drops, quests, maps. Pick the
-target version. Record the race list with stat deltas, and the PvP name-colour rules. Nothing else
-that reads numbers starts until this exists.
+Compile the v83 data from section 1's sources (the owner's server files if they arrive) and turn
+every number in section 1 into one checked table: formulas, weapon multipliers, mobs, skills, items,
+drops, quests, maps. The version is v83 (owner, 25 November). Record the race list with stat deltas,
+and the PvP name-colour rules. Nothing else that reads numbers starts until this exists.
 
 ### Phase 1 — Lane, movement and camera (S/M; the system exists)
 
@@ -197,8 +208,9 @@ module, collapse the five faction-shaped zone rules to two (safe and PvP) and dr
 (The code is done, 25 November: `pvp.zone` is safe or pvp, regions the same, the zone and honour
 sides are gone, a player kill registers the killer as an outlaw in `npcs` so guards attack red
 names, and party or guild members are never enemies on a PvP map, a red name included (owner,
-25 November: "you cant attack red name guild or party members"). What is left here is the
-owner's timing and penalty choices.) Keep the name effects:
+25 November: "you cant attack red name guild or party members"). The timings and penalties are
+settled too (owner, 25 November: keep the defaults): pink ten minutes, red an hour of time online,
+no PvP death EXP loss unless red, no level bands.) Keep the name effects:
 attacking turns a name pink, killing a player who was not fighting turns it red, and it wears off.
 Villages are safe maps with guards, and a guard attacks a red name on sight: the NPC side exists
 (`fighting.outlaws`); the missing half is player kills registering the killer as an outlaw. Done
@@ -259,8 +271,8 @@ as a new module beside the engine, not as a change to the kernel. Third-party mo
 | B7.8, B7.8b                      | none (row only)                      | Guild halls, alliances and wars                                     | v83 has guilds; the `guilds` module stays on                        |
 | B7.14, B7.15                     | none (row only)                      | Housing, marriage                                                   | Not in v62/v83                                                      |
 | B7.13                            | none (row only)                      | Achievements                                                        | Later MapleStory; `titles` and rankings are already built as extras |
-| B6.10d, B6.10e                   | `crafting` (optional)                | Professions, gathering, disassembly                                 | Not v83; the module can go off without touching loot or shops       |
-| B8.4b                            | `dungeons` (optional)                | Raid tiers                                                          | v83 has party quests; the module is better used for them            |
+| B6.10d, B6.10e                   | none (row only; `crafting` stays on) | Deep professions: gathering from maps, profession trees             | Not v83; kept for recipes (decision 8, 25 November)                 |
+| B8.4b                            | none (row only; `dungeons` stays on) | Raid tiers                                                          | v83 has party quests; kept for them (decision 8)                    |
 | B8.6, B8.7, B8.20, B8.20b, B8.21 | none (row only)                      | Calendar and weather, live events, Discord/site, push notifications | Not the game; the community can come later                          |
 | B10.1, H3, B9.3, B9.3b           | none (row only)                      | Tauri, the desktop editor, PWA install and switching                | Android is the app; the web client stays for PC play                |
 | B4.11, B4.11b, B4.12, B8.5       | none (row only)                      | Layout editor, window editor, particle editor, FX                   | Fixed MapleStory-style UI; effects come from the art packs          |
@@ -322,17 +334,22 @@ backups. Factions are the one thing dropped from the design (24 November). All o
 
 ## 8. Decisions the owner must make
 
-1. Target version: v62 or v83 (one), and the server files for the numbers.
+1. ~~Target version: v62 or v83 (one), and the server files for the numbers.~~ **v83** (owner,
+   25 November), from the sources in section 1.
 2. Race list and their stat deltas, and whether races change classes or only starting stats.
-3. PvP rules: what turns a name pink or red, how long it lasts, and whether PvP maps need level bands.
+3. ~~PvP rules: what turns a name pink or red, how long it lasts, and whether PvP maps need level
+   bands.~~ **Defaults kept** (owner, 25 November): pink ten minutes, red an hour of time online,
+   no PvP death EXP loss unless red, no level bands.
 4. Android: hardened WebView first, or a native renderer now.
 5. Editor review: who approves (owner only, or admins), and whether a patch can be partial.
 6. Which existing top-down content is migrated and which is retired.
 7. Factions code: leave the module dormant (recommended, one line in `modules.json`), or remove it
    from the ten modules that reference it when the pivot branch is cut.
-8. The cuts in section 6: approve them, or name the ones to keep.
+8. ~~The cuts in section 6: approve them, or name the ones to keep.~~ **Approved** (owner,
+   25 November) with `crafting` and `dungeons` left on: only `factions` and `wanted` leave
+   `modules.json`, and the cut rows are dropped from the plan.
 9. Which modules launch on: the built extras (pets, cash shop, crafting, season pass, titles, hot
-   time) can all go off, and only factions has to.
+   time) can all go off, and only factions has to. **Open.**
 
 ## 9. Next action
 
@@ -342,7 +359,8 @@ lane feel, porting the tests) can proceed, because it needs no MapleStory number
 ## 10. What this does to the number
 
 82.9% counts rows this plan now cuts (hub, website, factions, sieges, housing, LPC art) and rows
-that must be redone for the side view. It is no longer a useful headline. The honest split after
+that must be redone for the side view. The cuts were approved on 25 November (`factions` and
+`wanted` off, `crafting` and `dungeons` kept), so the re-baseline can run over the kept rows. It is no longer a useful headline. The honest split after
 this audit is: engine and editor largely built, game content at the sample stage. After the cuts are
 approved, re-run `tools/progress/report.py` over the kept rows only, and track the pivot ladder
 (P0-P8) beside it, because every step on that ladder needs content that does not exist yet.

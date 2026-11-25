@@ -43,7 +43,11 @@ beforeAll(async () => {
   await resetDatabase();
   const sources = await discoverModules([resolve(root, 'modules')]);
   const enabled = await readModulesFile(resolve(root, 'modules.json'));
-  ts = testServer([...(await loadEnabledModules(sources, enabled)), probe], { autoTick: true });
+  // The game cuts the wanted board (owner, 25 November); the module stays in the tree, and this
+  // test still proves it, so it loads the dormant module itself.
+  ts = testServer([...(await loadEnabledModules(sources, [...enabled, 'wanted'])), probe], {
+    autoTick: true,
+  });
   await ts.server.start();
   await ts.server.seed();
   expect(
