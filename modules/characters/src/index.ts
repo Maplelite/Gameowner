@@ -1,6 +1,6 @@
 import {
   defineModule,
-  STARTER_SPAWN,
+  STARTER_MAP,
   standardEvents,
   z,
   type HttpReply,
@@ -990,7 +990,13 @@ export default defineModule<CharactersApi>({
     if ((await ctx.content.drafts(startingKits)).length > 0) return;
     await ctx.content.saveDraft(
       startingKits,
-      startingKits.schema.parse({ key: 'default', map_id: 1, ...STARTER_SPAWN }),
+      // A new character starts on the starter map's own spawn, in the middle of the lane.
+      startingKits.schema.parse({
+        key: 'default',
+        map_id: STARTER_MAP.id,
+        x: STARTER_MAP.spawn.x,
+        y: STARTER_MAP.spawn.y,
+      }),
       { author: 'seed' },
     );
   },

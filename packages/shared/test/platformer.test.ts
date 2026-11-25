@@ -6,8 +6,11 @@ import {
   ontoLane,
   starterPlatformerMap,
   STARTER_LEVEL_SPAWN,
+  STARTER_MAP,
+  STARTER_MAP_PIXELS,
   jumpArc,
   newBody,
+  PLATFORMER_DEFAULTS,
   ropeNear,
   stepPlatformer,
   supportAt,
@@ -273,40 +276,61 @@ describe('platformer movement', () => {
   });
 });
 
-describe('starter level', () => {
-  it('spawns a body standing on the ground', () => {
+describe('the starter map', () => {
+  it('is a map in its own right: a size in tiles, a spawn on its own ground, a drawn lane', () => {
+    expect(STARTER_MAP.id).toBe(1);
+    expect(STARTER_MAP.width).toBeGreaterThan(0);
+    expect(STARTER_MAP.level.footholds.length).toBeGreaterThan(5);
     const map = starterPlatformerMap();
+    // The lane lives in the map's pixels, and the physics is built in that space.
+    expect(map.width).toBe(STARTER_MAP_PIXELS.width);
+    expect(map.height).toBe(STARTER_MAP_PIXELS.height);
+    // Its spawn is the map's, and a body stands there from the first frame.
+    expect(STARTER_LEVEL_SPAWN).toBe(STARTER_MAP.spawn);
     expect(supportAt(map, STARTER_LEVEL_SPAWN.x, STARTER_LEVEL_SPAWN.z)?.z).toBe(
       STARTER_LEVEL_SPAWN.z,
     );
     expect(bodyAt(map, STARTER_LEVEL_SPAWN.x, STARTER_LEVEL_SPAWN.z).grounded).toBe(true);
   });
 
-  it('puts the first ledge within one jump of the ground', () => {
+  it('puts its first ledge within one jump of the ground', () => {
     const map = starterPlatformerMap();
-    const ledge = map.footholds.find((f) => f.id === 3)!;
+    const ground = floorAt(map, STARTER_LEVEL_SPAWN.x)!;
+    const ledge = map.footholds.find((f) => f.id === 6)!;
     const reach = jumpArc().height;
-    expect(ledge.z1 - STARTER_LEVEL_SPAWN.z).toBeLessThanOrEqual(reach);
-    expect(ledge.z1 - STARTER_LEVEL_SPAWN.z).toBeGreaterThan(reach * 0.8);
+    expect(ledge.z1 - ground).toBeLessThanOrEqual(reach);
+    expect(ledge.z1 - ground).toBeGreaterThan(reach * 0.8);
   });
 
   it('is traversable: a jump from the ground lands on the ledge', () => {
     const map = starterPlatformerMap();
-    const start = bodyAt(map, 250, STARTER_LEVEL_SPAWN.z);
-    const { body } = run(map, start, { ...WALK, moveX: 1, jump: true }, 90);
-    expect(body.z).toBe(420);
+    const ledge = map.footholds.find((f) => f.id === 6)!;
+    let body = bodyAt(map, ledge.x1 - 30, floorAt(map, ledge.x1 - 30)!);
+    for (let frame = 0; frame < 40; frame++) {
+      body = stepPlatformer(
+        map,
+        body,
+        { moveX: 1, up: false, down: false, jump: frame === 0 },
+        16,
+        PLATFORMER_DEFAULTS,
+      );
+    }
+    expect(body.z).toBe(ledge.z1);
     expect(body.grounded).toBe(true);
   });
 
-  it('has one of everything the physics does: a plate, a rope and a wall', () => {
+  it('has one of everything the physics does: a plate, a slope, a wall and both climbs', () => {
     const map = starterPlatformerMap();
     expect(map.footholds.some((f) => f.oneWay)).toBe(true);
-    expect(map.footholds.some((f) => f.x1 === f.x2)).toBe(true);
-    expect(map.ropes.length).toBeGreaterThan(0);
-    const rope = map.ropes[0]!;
-    expect(ropeNear(map, rope.x + 2, (rope.z1 + rope.z2) / 2, 12)?.id).toBe(rope.id);
-    expect(wallBetween(map, 1090, 1110, 400)).toBe(true);
-    expect(wallBetween(map, 1090, 1110, 600)).toBe(false);
+    expect(map.footholds.some((f) => f.x1 !== f.x2 && f.z1 !== f.z2 && f.x1 !== f.x2)).toBe(true);
+    const wall = map.footholds.find((f) => f.x1 === f.x2)!;
+    expect(wallBetween(map, wall.x1 - 10, wall.x1 + 10, (wall.z1 + wall.z2) / 2)).toBe(true);
+    expect(wallBetween(map, wall.x1 - 10, wall.x1 + 10, wall.z2 + 100)).toBe(false);
+    expect(map.ropes.some((r) => r.kind === 'rope')).toBe(true);
+    expect(map.ropes.some((r) => r.kind === 'ladder')).toBe(true);
+    for (const rope of map.ropes) {
+      expect(ropeNear(map, rope.x + 2, (rope.z1 + rope.z2) / 2, 12)?.id).toBe(rope.id);
+    }
   });
 });
 

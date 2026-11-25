@@ -112,6 +112,8 @@ export {
   ropeNear,
   starterPlatformerMap,
   STARTER_LEVEL_SPAWN,
+  STARTER_MAP,
+  type StarterMap,
   stepPlatformer,
   supportAt,
   surfaceAt,

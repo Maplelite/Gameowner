@@ -53,9 +53,12 @@ describe('the platformer camera', () => {
 describe('the side-view map', () => {
   it('draws one face a tile across for every foothold, and the wall', () => {
     const view = new SideMapView(level, null);
-    // The starter map's surfaces: 520 + 680 + 220 + 280 + 150 px, in 32 px tiles.
-    expect(view.quads.front).toBe(17 + 22 + 7 + 9 + 5);
-    expect(view.quads.walls).toBe(1);
+    // A face a tile across for every floor the map draws, and one for each wall.
+    const tiles = (px: number) => Math.ceil(px / 32);
+    const floors = level.footholds.filter((f) => f.x1 !== f.x2);
+    const walls = level.footholds.filter((f) => f.x1 === f.x2);
+    expect(view.quads.front).toBe(floors.reduce((n, f) => n + tiles(Math.abs(f.x2 - f.x1)), 0));
+    expect(view.quads.walls).toBe(walls.length);
     // The lane's back edge, a shade darker, for depth.
     expect(view.quads.back).toBe(view.quads.front);
     view.dispose();
@@ -72,10 +75,11 @@ describe('the side-view map', () => {
       for (let i = 2; i < position.array.length; i += 3) heights.push(position.array[i]!);
     });
     expect(heights.length).toBeGreaterThan(0);
-    // The highest edge of the level is the wall's top (520); the plate above the ground, a
-    // platform's surface, is 500.
-    expect(Math.max(...heights)).toBe(520);
-    expect(heights.filter((z) => z === 500).length).toBeGreaterThan(0);
+    // The highest edge of the level is the map's highest foothold; the plate above the
+    // ground is a platform's surface, and its face is drawn there.
+    expect(Math.max(...heights)).toBe(Math.max(...level.footholds.flatMap((f) => [f.z1, f.z2])));
+    const plate = level.footholds.find((f) => f.oneWay)!;
+    expect(heights.filter((z) => z === plate.z1).length).toBeGreaterThan(0);
     view.dispose();
   });
 

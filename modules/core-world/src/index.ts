@@ -2,11 +2,10 @@ import {
   checkRoofs,
   circleBlocked,
   coreEvents,
-  createStarterMap,
   decodeChunks,
   defineModule,
   MapFormatError,
-  STARTER_SPAWN,
+  STARTER_MAP,
   STARTER_TILE_COUNT,
   TILE_LAYERS,
   tileCellOf,
@@ -16,7 +15,6 @@ import {
   type ModuleContext,
 } from '@mmorpg/sdk';
 import {
-  chunkRows,
   loadingTips,
   mapChunks,
   mapObjects,
@@ -452,21 +450,23 @@ export default defineModule<WorldApi>({
   /** A new game gets the starter field as map 1, so there is somewhere to walk. */
   async seed(ctx) {
     if ((await ctx.content.drafts(maps)).length > 0) return;
-    const grid = createStarterMap();
     const author = { author: 'seed' };
+    // Map 1 is the starter map itself (shared/src/map/maps/starter.json), lane and all, so the
+    // game starts on a map the editor can open and change — not on geometry made up in code.
     await ctx.content.saveDraft(
       maps,
       maps.schema.parse({
-        id: 1,
-        name: 'core-world.map.starter',
-        width: grid.size.width,
-        height: grid.size.height,
-        spawn_x: STARTER_SPAWN.x,
-        spawn_y: STARTER_SPAWN.y,
+        id: STARTER_MAP.id,
+        name: STARTER_MAP.name,
+        width: STARTER_MAP.width,
+        height: STARTER_MAP.height,
+        tile_size: STARTER_MAP.tileSize,
+        spawn_x: STARTER_MAP.spawn.x,
+        spawn_y: STARTER_MAP.spawn.y,
+        level: STARTER_MAP.level,
       }),
       author,
     );
-    for (const row of chunkRows(1, grid)) await ctx.content.saveDraft(mapChunks, row, author);
     let id = 0;
     for (const text of Object.keys(SEEDED_TIPS)) {
       await ctx.content.saveDraft(loadingTips, { id: ++id, text, map: null }, author);
