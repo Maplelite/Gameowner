@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
+import { ArrowUp } from 'lucide-react';
 import { useShallow } from 'zustand/react/shallow';
 import { clearSlot, putItem, putSkill, respawn, swapSlots } from '../game/actions.js';
 import { t } from '../game/api.js';
@@ -16,6 +17,7 @@ import {
 import { useInventory } from '../game/inventory.js';
 import { BAR_SKILL } from '../game/player-windows.js';
 import { BAR_ITEM } from './InventoryWindows.js';
+import { touchInput } from '../game/touch.js';
 import { actionKey, useKeys } from './keys.js';
 import { control, onWorld, theme } from './theme.js';
 import { setStatsContent, useSlotProps } from './layout.js';
@@ -100,9 +102,54 @@ export function BottomBar() {
         </div>
         <AmmoCount />
         <SkillBar />
+        <JumpButton />
       </div>
       <ExpBar />
     </div>
+  );
+}
+
+/**
+ * The jump (side view) as a button at the bar's right end: a click jumps, as the key does, and
+ * it says which key that is. A platformer needs the jump under the mouse as much as under a
+ * thumb, and a player who has rebound it still sees the key that works.
+ */
+function JumpButton() {
+  useKeys();
+  const key = actionKey('jump');
+  const label = t('core.hud.touch.jump');
+  return (
+    <button
+      type="button"
+      id="hud-jump"
+      aria-label={`${label} (${key})`}
+      title={`${label} (${key})`}
+      onPointerDown={(e) => {
+        e.preventDefault();
+        touchInput.tap('jump');
+      }}
+      style={{
+        // Above the bar's right end, so it is never one of the things a narrow window clips.
+        position: 'absolute',
+        right: 'max(10px, var(--safe-right))',
+        bottom: `calc(100% + 56px)`,
+        display: 'flex',
+        alignItems: 'center',
+        gap: 4,
+        height: 40,
+        padding: '0 10px',
+        borderRadius: 20,
+        border: `1px solid ${control.ink}`,
+        background: control.fill,
+        color: control.ink,
+        font: `600 12px ${theme.readFont}`,
+        cursor: 'pointer',
+      }}
+    >
+      <ArrowUp size={14} aria-hidden="true" />
+      {label}
+      <span style={{ opacity: 0.6, font: `500 11px ${theme.readFont}` }}>{key}</span>
+    </button>
   );
 }
 

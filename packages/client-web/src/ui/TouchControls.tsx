@@ -131,6 +131,7 @@ export function TouchControls() {
       <Action />
       <Arc />
       <Quick />
+      <Jump />
       <PageSwitch />
       <ClearTarget />
     </div>
@@ -767,6 +768,31 @@ function Quick() {
     >
       <ArrowUp size={16} aria-hidden="true" style={{ justifySelf: 'center', marginBottom: -2 }} />
       <span style={{ font: `700 9px/1.1 ${theme.readFont}` }}>{t('core.hud.touch.pickup')}</span>
+    </button>
+  );
+}
+
+/**
+ * The jump (side view), left of the skill arc's foot: a tap jumps, as Space does, so a thumb
+ * can jump without leaving the attacks.
+ */
+function Jump() {
+  const jump = useHoldButton(['jump'], 'tap', t('core.hud.touch.jump'));
+  const slot = useSlotProps('jump');
+  if (!slot) return null;
+  return (
+    <button
+      id="touch-jump"
+      type="button"
+      aria-label={t('core.hud.touch.jump')}
+      data-held="false"
+      data-shape="round"
+      {...jump}
+      {...slot}
+      style={{ ...round, ...slot.style, gap: 0, alignContent: 'center' }}
+    >
+      <ArrowUp size={16} aria-hidden="true" style={{ justifySelf: 'center', marginBottom: -2 }} />
+      <span style={{ font: `700 9px/1.1 ${theme.readFont}` }}>{t('core.hud.touch.jump')}</span>
     </button>
   );
 }

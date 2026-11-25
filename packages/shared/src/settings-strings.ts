@@ -311,6 +311,7 @@ export const HUD_STRINGS: Readonly<Record<string, string>> = {
   'core.hud.touch.attack_tip':
     'Attack: hits your enemy, or the nearest one, until it falls or you walk away.',
   'core.hud.touch.pickup': 'Pick up',
+  'core.hud.touch.jump': 'Jump',
   'core.hud.coords': 'Map position',
   'core.hud.touch.action': 'Action',
   'core.hud.touch.slot': 'Slot',

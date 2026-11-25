@@ -346,7 +346,8 @@ const ARC: readonly (readonly [number, number])[] = [
  * it; top right the gold and the Chat button; bottom left the D-pad; bottom centre-left the
  * chat's last lines over the world's notices, over the thin EXP bar along the bottom edge;
  * bottom right the Action button with the five skill circles in an arc round it, Pick above
- * it, and the page switch up and to the left of the arc.
+ * it, the page switch up and to the left of the arc, and Jump left of the arc's foot, where a
+ * right thumb reaches it without leaving the attacks (a side-scroller's jump).
  */
 export function phoneLayout(options: PhoneOptions = {}): Layout {
   const lines = Math.min(
@@ -398,8 +399,13 @@ export function phoneLayout(options: PhoneOptions = {}): Layout {
     around('action', 0, 0, action, action),
   ];
   ARC.forEach(([x, y], i) => elements.push(around(`arc-${i}`, x, y, button, button)));
-  // Pick stands above Action, at the right (TWOM's); the page switch is above the arc's start.
-  elements.push(around('pick', 27, -89, button, button), around('page', -49, -206, 70, 44));
+  // Pick stands above Action, at the right (TWOM's); the page switch is above the arc's start,
+  // and Jump sits left of the arc's foot, out of its way.
+  elements.push(
+    around('pick', 27, -89, button, button),
+    around('page', -49, -206, 70, 44),
+    around('jump', -200, -20, button, button),
+  );
   return {
     profile: 'phone',
     ref: { ...PHONE.ref },
