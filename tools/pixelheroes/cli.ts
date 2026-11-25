@@ -10,12 +10,14 @@ import {
 import { join, relative, resolve } from 'node:path';
 import {
   ANIMATIONS,
+  animationOf,
   animationsOf,
   keyOf,
   layerOf,
   originalPath,
   parseSpriteFrames,
   type PartEntry,
+  type SpriteFrame,
 } from './catalog.js';
 
 /**
@@ -32,6 +34,17 @@ const root = resolve(import.meta.dirname, '../..');
 const PACK = join(root, 'Pixel Hero Maker');
 const OUT = join(root, 'packages', 'client-web', 'public', 'assets', 'pixelheroes');
 
+interface ManifestPart {
+  key: string;
+  file: string;
+  /**
+   * Each animation's frames as `[x, y, w, h]` in sheet order, straight from the pack's
+   * metadata. They are not a grid: the pack's own rects are off by a pixel in places
+   * (`Slash_2` sits at x 129, not 128), so a computed grid would shear the sprite.
+   */
+  frames: Record<string, [number, number, number, number][]>;
+}
+
 interface Manifest {
   version: 1;
   source: string;
@@ -41,7 +54,7 @@ interface Manifest {
   /** Each animation's frame count, as the pack names them. */
   animations: Record<string, number>;
   /** Paper-doll layer to the parts that may be worn on it. */
-  layers: Record<string, { key: string; file: string; animations: Record<string, number> }[]>;
+  layers: Record<string, ManifestPart[]>;
 }
 
 function parts(): { entries: PartEntry[]; skipped: string[] } {
@@ -77,6 +90,29 @@ function parts(): { entries: PartEntry[]; skipped: string[] } {
   return { entries, skipped };
 }
 
+/**
+ * A part's rects per animation, in frame order (an out-of-order frame lands in its place),
+ * with Unity's bottom-up y turned into the image's own top-down y. Unity measures a sprite
+ * rect from the bottom of the texture, so a sheet read as a PNG needs `height - y - h`;
+ * without it every row lands on the wrong pose and the last ones land on nothing.
+ */
+function framesByAnimation(
+  frames: readonly SpriteFrame[],
+  sheetHeight: number,
+): Record<string, [number, number, number, number][]> {
+  const out: Record<string, [number, number, number, number][]> = {};
+  for (const frame of frames) {
+    const { animation, index } = animationOf(frame.name);
+    (out[animation] ??= [])[index] = [frame.x, sheetHeight - frame.y - frame.h, frame.w, frame.h];
+  }
+  return out;
+}
+
+/** The height of a PNG, read from its IHDR chunk (what the pixels will be laid out by). */
+function pngHeight(bytes: Buffer): number {
+  return bytes.readUInt32BE(20);
+}
+
 function main(): void {
   const { entries, skipped } = parts();
   if (entries.length === 0) {
@@ -102,7 +138,10 @@ function main(): void {
     (manifest.layers[entry.layer] ??= []).push({
       key: entry.key,
       file,
-      animations: animationsOf(entry.frames),
+      frames: framesByAnimation(
+        entry.frames,
+        pngHeight(readFileSync(join(PACK, entry.dir, 'asset'))),
+      ),
     });
     for (const [animation, count] of Object.entries(animationsOf(entry.frames))) {
       counts[animation] = Math.max(counts[animation] ?? 0, count);

@@ -19,6 +19,7 @@ export * from './paperdoll/atlas-pool.js';
 export * from './paperdoll/baker.js';
 export * from './paperdoll/texture-atlas.js';
 export * from './paperdoll/lpc-library.js';
+export * from './paperdoll/pixel-heroes.js';
 export * from './paperdoll/look-builder.js';
 export * from './paperdoll/characters.js';
 export * from './effects/effects.js';
