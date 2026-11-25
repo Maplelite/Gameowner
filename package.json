@@ -26,6 +26,7 @@
     "lpc:import": "tsx tools/lpc/cli.ts",
     "lpc:fetch": "tsx tools/lpc/fetch-cli.ts",
     "lpc:tiles": "tsx tools/lpc/tiles-cli.ts",
+    "tiles:build": "tsx tools/tiles/fourseasons.ts",
     "lpc:objects": "tsx tools/lpc/objects-cli.ts",
     "lpc:index": "tsx tools/lpc/index-cli.ts",
     "heroes:build": "tsx tools/pixelheroes/cli.ts",
