@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { formatIcon, iconUrl, PAPERDOLL_LAYERS, parseIcon } from '@mmorpg/shared';
 import type { FieldSpec } from '@mmorpg/module-editor';
-import { lpcSheetFinder, type PaperdollLayer } from '@mmorpg/render-core';
 import { ApiError, editorApi, errorText } from '../api.js';
 import { usePainterSaved } from '../painter.js';
 import { base64Of } from '../assets/AssetsPanel.js';
@@ -9,14 +8,9 @@ import { StringsProvider, useStrings } from '../events/DialogText.js';
 import type { TypeSchema } from '../RowEditor.js';
 import { Field, FieldGroup } from '../SchemaForm.js';
 import { slotsOf, type Scroll, type SlotTable } from '../enhancement/odds.js';
-import {
-  bodyNeutralPart,
-  bodyTypesOfIndex,
-  creationBodyTypes,
-  useLpcLibrary,
-} from '../sprites/lpc-art.js';
 import { BuildItemLookButton } from '../looks/BuildLook.js';
-import { PartPicker } from '../sprites/PartPicker.js';
+import { partPicture, useHeroesLibrary } from '../sprites/hero-art.js';
+import { RigArtPicker } from '../sprites/RigArtPicker.js';
 import { Split } from '../ui/Split.js';
 import { useDraftUnsaved } from '../ui/unsaved.js';
 import { EDITOR_SIZE } from '../ui/sizes.js';
@@ -285,42 +279,35 @@ export function defaultsOf(spec: Extract<FieldSpec, { kind: 'object' }>): Record
   return out;
 }
 
-/** An LPC part's picture: the front-most plain sheet of the part (as the game's bag draws it). */
-export const lpcSheet = lpcSheetFinder('/assets/lpc/');
-
 /** The item sheet's wooden box: what the game shows for an item with no art of its own. */
 const BOX_ICON = `${ITEM_SHEET.file}#320,224,32`;
 
 /**
  * An icon as the game draws it: its own (an image, or one cell of a sheet scaled up); else a
- * frame of the look it wears (walking, facing down); else the box.
+ * picture of the art the item wears, drawn from the character rig; else the box.
  */
 export function ItemIcon({ icon, part = '', size }: { icon: string; part?: string; size: number }) {
-  const [sheet, setSheet] = useState<string>();
+  const library = useHeroesLibrary();
+  const [picture, setPicture] = useState<string>();
   useEffect(() => {
     let live = true;
-    if (!icon && part) void lpcSheet(part).then((u) => live && setSheet(u));
+    setPicture(undefined);
+    if (!icon && part && library)
+      void partPicture(library, part, 64).then((u) => live && setPicture(u));
     return () => {
       live = false;
     };
-  }, [icon, part]);
-  if (!icon && sheet) {
-    // The universal LPC sheet: 64 px frames; row 10 walks facing down.
+  }, [icon, part, library]);
+  if (!icon && picture) {
     return (
-      <span className="item-icon" style={{ width: size, height: size }}>
-        <span
-          style={{
-            display: 'block',
-            width: 64,
-            height: 64,
-            backgroundImage: `url(${sheet})`,
-            backgroundPosition: '0 -640px',
-            transform: `scale(${size / 64})`,
-            transformOrigin: '0 0',
-            imageRendering: 'pixelated',
-          }}
-        />
-      </span>
+      <img
+        className="item-icon"
+        src={picture}
+        alt=""
+        width={size}
+        height={size}
+        style={{ imageRendering: 'pixelated' }}
+      />
     );
   }
   const ref = parseIcon(icon || BOX_ICON);
@@ -379,10 +366,8 @@ function ItemEditor({
   const [stats, setStats] = useState<string[]>([]);
   const [uses, setUses] = useState<string[]>([]);
   const [weapons, setWeapons] = useState<string[]>([]);
-  const lpc = useLpcLibrary();
   /** The look row the art finder fills; -1 adds a row; null when closed. */
   const [finding, setFinding] = useState<number | null>(null);
-  const [artNote, setArtNote] = useState<string | null>(null);
   const [slotTables, setSlotTables] = useState<SlotTable[]>([]);
   const [scrollRows, setScrollRows] = useState<Scroll[]>([]);
   const isNew = revision === 0;
@@ -779,29 +764,14 @@ function ItemEditor({
               )}
             </div>
           ))}
-          {canEdit && finding !== null && lpc && (
+          {canEdit && finding !== null && (
             <div className="item-art-finder">
-              <PartPicker
-                library={lpc}
-                bodyTypes={bodyTypesOfIndex(lpc.manifest)}
+              <RigArtPicker
+                layer={row.look[finding]?.layer as never}
+                part={row.look[finding]?.part ?? ''}
                 label="Find art for the look"
-                onUse={(picked, palette) => {
-                  const slot = lpc.manifest.parts[picked]!.slot;
-                  // Worn by anyone: the server fits the art to the wearer's body type.
-                  const part = bodyNeutralPart(picked);
-                  const next = { layer: slot, part, palette };
-                  const bodyOf = /^lpc\.([^.]+)\./.exec(picked)?.[1];
-                  const others = creationBodyTypes(lpc.manifest).filter((b) => b !== bodyOf);
-                  setArtNote(null);
-                  void Promise.all(others.map((b) => lpc.loadParts(b, [slot]))).then(() => {
-                    const missing = others.filter(
-                      (b) => lpc.has(slot as PaperdollLayer, part.replace('{body}', b)) === false,
-                    );
-                    if (missing.length > 0)
-                      setArtNote(
-                        `This art has no ${missing.join(', ')} version: those bodies wear nothing.`,
-                      );
-                  });
+                onUse={(layer, part) => {
+                  const next = { layer, part, palette: '' };
                   set({
                     look:
                       finding >= 0 && finding < row.look.length
@@ -815,11 +785,6 @@ function ItemEditor({
                 Close the finder
               </button>
             </div>
-          )}
-          {artNote && (
-            <p className="muted" role="note">
-              {artNote}
-            </p>
           )}
           {canEdit && <BuildItemLookButton look={row.look} onApply={(look) => set({ look })} />}
           {canEdit && finding === null && (

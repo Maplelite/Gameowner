@@ -18,6 +18,7 @@ export * from './sprites/objects.js';
 export * from './sprites/sheets.js';
 export * from './paperdoll/look.js';
 export * from './paperdoll/compose.js';
+export * from './paperdoll/part-icon.js';
 export * from './paperdoll/atlas-pool.js';
 export * from './paperdoll/baker.js';
 export * from './paperdoll/texture-atlas.js';

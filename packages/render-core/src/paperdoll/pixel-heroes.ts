@@ -183,6 +183,19 @@ function steady(id: string, count: number): number {
 }
 
 /**
+ * The layer a part id is worn on, for a picture of it: this rig's ids name their layer, and
+ * an id written the old way (`lpc.<body>.<definition>`) is read as the rig reads it.
+ */
+export function partLayer(id: string, library: PixelHeroesLibrary): PaperdollLayer | undefined {
+  const own = parseHeroPart(id);
+  if (own)
+    return library.partsFor(own.layer as PaperdollLayer).includes(id)
+      ? (own.layer as PaperdollLayer)
+      : undefined;
+  return id.startsWith('lpc.') ? legacyLayer(id) : undefined;
+}
+
+/**
  * The part of this rig a legacy LPC id stands for, or undefined when the rig has no art for
  * its layer. Content and saved looks still name parts the old way (`lpc.male.hair_plain`);
  * the rig reads those ids so a look built before the pack changed keeps drawing, and it

@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import { lpcSheetFinder } from '@mmorpg/render-core';
 import { iconUrl, parseIcon } from '@mmorpg/shared';
 import { create } from 'zustand';
 import { useShallow } from 'zustand/react/shallow';
@@ -18,6 +17,7 @@ import { HOTBAR_KEYS, useHud } from '../game/hud.js';
 import { putItem } from '../game/actions.js';
 import { useBagItem } from '../game/use-prompt.js';
 import { paintSelf } from '../game/self-portrait.js';
+import { itemPicture, type ItemPicture } from '../game/item-art.js';
 import { keyBindings } from '../store.js';
 import { keyLabel, useKeys } from './keys.js';
 import {
@@ -49,7 +49,6 @@ for (const [id, label, key] of [
 
 export const SLOT = 40;
 const COLUMNS = 6;
-const ART = `${import.meta.env.BASE_URL}assets/`;
 
 export const box: React.CSSProperties = {
   position: 'absolute',
@@ -120,92 +119,51 @@ let onWorld = false;
 
 // ---------------------------------------------------------------- icons
 
-/** The LPC part sheets (the artist's art): each part's front-most plain sheet, by part id. */
-const lpcSheet = lpcSheetFinder(`${ART}lpc/`);
-
-function useSheet(part: string): string | undefined {
-  const [url, setUrl] = useState<string>();
+/** A picture of the part an item wears, drawn from the character rig's own art. */
+function usePartPicture(part: string): ItemPicture | undefined {
+  const [picture, setPicture] = useState<ItemPicture>();
   useEffect(() => {
     let live = true;
-    if (part) void lpcSheet(part).then((u) => live && setUrl(u));
+    setPicture(undefined);
+    if (part) void itemPicture(part).then((p) => live && setPicture(p ?? undefined));
     return () => {
       live = false;
     };
   }, [part]);
-  return url;
+  return picture;
 }
 
 /**
- * One frame of an LPC sheet (walking, facing down) cut to what is drawn in it: a sword is
- * a thin line in the middle of a 64 px frame, so the frame is cropped to its opaque pixels
- * and that is scaled up, centred, to fill the slot (crisp: no smoothing). Nothing is drawn
- * in code, only a chosen block of the art is composed.
+ * The picture of what an item wears, in its slot: the item's own art, cut to the pixels it
+ * draws (a sword is a thin line in a frame, so the frame is cropped rather than shrunk) and
+ * scaled up crisp to fill the slot. Nothing is drawn in code.
  */
-function SheetIcon({ url }: { url: string }) {
-  const canvas = useRef<HTMLCanvasElement>(null);
-  const [fit, setFit] = useState<{ w: number; h: number }>();
-  useEffect(() => {
-    let live = true;
-    const img = new Image();
-    img.onload = () => {
-      const c = canvas.current;
-      if (!live || !c) return;
-      const probe = document.createElement('canvas');
-      probe.width = probe.height = 64;
-      const px = probe.getContext('2d', { willReadFrequently: true });
-      if (!px) return;
-      px.drawImage(img, 0, 640, 64, 64, 0, 0, 64, 64);
-      const data = px.getImageData(0, 0, 64, 64).data;
-      let [x0, y0, x1, y1] = [64, 64, -1, -1];
-      for (let y = 0; y < 64; y++) {
-        for (let x = 0; x < 64; x++) {
-          if ((data[(y * 64 + x) * 4 + 3] ?? 0) < 8) continue;
-          [x0, y0, x1, y1] = [Math.min(x0, x), Math.min(y0, y), Math.max(x1, x), Math.max(y1, y)];
-        }
-      }
-      if (x1 < 0) [x0, y0, x1, y1] = [0, 0, 63, 63];
-      const [w, h] = [x1 - x0 + 1, y1 - y0 + 1];
-      c.width = w;
-      c.height = h;
-      const draw = c.getContext('2d');
-      if (!draw) return;
-      draw.imageSmoothingEnabled = false;
-      draw.drawImage(probe, x0, y0, w, h, 0, 0, w, h);
-      setFit({ w, h });
-    };
-    img.src = url;
-    return () => {
-      live = false;
-    };
-  }, [url]);
+function PartIcon({ picture }: { picture: ItemPicture }) {
   const size = SLOT - 6;
-  const scale = fit ? size / Math.max(fit.w, fit.h) : 0;
   return (
     <span
       aria-hidden
-      data-icon="sheet"
+      data-icon="part"
       style={{ display: 'grid', placeItems: 'center', width: size, height: size }}
     >
-      <canvas
-        ref={canvas}
-        style={{
-          width: fit ? fit.w * scale : 0,
-          height: fit ? fit.h * scale : 0,
-          imageRendering: 'pixelated',
-        }}
+      <img
+        src={picture.url}
+        alt=""
+        width={size}
+        height={size}
+        style={{ imageRendering: 'pixelated' }}
       />
     </span>
   );
 }
 
 /**
- * An item's icon: its own icon from the asset library when it has one, else one frame of
- * the LPC sheet its look wears (walking, facing down), else its name. Nothing is drawn in
- * code; the frame only takes the grade's colour.
+ * An item's icon: its own icon from the asset library when it has one, else a picture of the
+ * art it wears, drawn from the character rig, else its name. Nothing is drawn in code.
  */
 export function Icon({ def }: { def: Pick<ItemView, 'icon' | 'part' | 'name'> }) {
   const icon = parseIcon(def.icon);
-  const sheet = useSheet(icon ? '' : def.part);
+  const picture = usePartPicture(icon ? '' : def.part);
   if (icon?.cell) {
     // One cell of a sheet (the item creator's pick), scaled up to the slot.
     const size = SLOT - 6;
@@ -237,7 +195,7 @@ export function Icon({ def }: { def: Pick<ItemView, 'icon' | 'part' | 'name'> })
       />
     );
   }
-  if (sheet) return <SheetIcon url={sheet} />;
+  if (picture) return <PartIcon picture={picture} />;
   return <span style={{ fontSize: 10, lineHeight: '11px' }}>{t(def.name).slice(0, 8)}</span>;
 }
 

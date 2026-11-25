@@ -1,11 +1,12 @@
 import * as THREE from 'three';
 import { create } from 'zustand';
 import type { Input } from '@mmorpg/client-core';
-import { ABOVE_GROUND, lpcSheetFinder, toWorld } from '@mmorpg/render-core';
+import { ABOVE_GROUND, toWorld } from '@mmorpg/render-core';
 import { iconUrl, parseIcon, surfaceZ, type MapGrid } from '@mmorpg/shared';
 import type { Gained, GroundState, LootClient } from '@mmorpg/module-loot/client';
 import type { Stage } from '../render/stage.js';
 import { formatNumber, t } from './api.js';
+import { itemPicture } from './item-art.js';
 
 /** What the HUD offers for the pick-up key: the nearest item the player may take. */
 export interface NearLoot {
@@ -30,13 +31,11 @@ const ART = `${import.meta.env.BASE_URL}assets/`;
 const ITEMS_SHEET = `${ART}lpc-items/items.png`;
 const GOLD_CELL = { col: 4, row: 2 };
 const BOX_CELL = { col: 10, row: 7 };
-/** One frame of the universal LPC sheet: 64 px, row 10 walks facing down (as the bag). */
-const LPC_FRAME = { x: 0, y: 640, size: 64 };
-
-/** How big things stand on the ground, in pixels: an icon, a 32 px sheet cell, an LPC frame. */
+/** How big things stand on the ground, in pixels: an icon, a 32 px sheet cell, a part. */
 const ICON_PX = 26;
 const CELL_PX = 30;
-const LPC_PX = 52;
+/** A picture of what the item wears, drawn from the character rig: about a tile. */
+const PART_PX = 40;
 /** The drop's hop: how long and how high. */
 const POP_MS = 420;
 const POP_PX = 18;
@@ -60,9 +59,6 @@ interface Drawn {
   popAt: number;
 }
 
-/** The LPC part sheets (the artist's art): each part's front-most plain sheet, by part id. */
-const lpcSheet = lpcSheetFinder(`${ART}lpc/`);
-
 /** Where an item's picture comes from: an image, and the part of it (pixels), if not all. */
 interface Picture {
   url: string;
@@ -74,7 +70,7 @@ function cellOf(c: { col: number; row: number }): Picture {
   return { url: ITEMS_SHEET, cell: { x: c.col * 32, y: c.row * 32, size: 32 }, px: CELL_PX };
 }
 
-/** An item's picture: gold's bag, its own icon, a frame of its LPC sheet, or a box. */
+/** An item's picture: gold's bag, its own icon, the art it wears, or a box. */
 async function pictureOf(g: GroundState): Promise<Picture> {
   if (g.item === 0) return cellOf(GOLD_CELL);
   const icon = parseIcon(g.icon);
@@ -83,14 +79,9 @@ async function pictureOf(g: GroundState): Promise<Picture> {
     return { url: iconUrl(icon, import.meta.env.BASE_URL), cell: icon.cell, px: CELL_PX };
   }
   if (icon) return { url: iconUrl(icon, import.meta.env.BASE_URL), px: ICON_PX };
-  const sheet = g.part ? await lpcSheet(g.part) : undefined;
-  if (sheet) {
-    return {
-      url: sheet,
-      cell: { x: LPC_FRAME.x, y: LPC_FRAME.y, size: LPC_FRAME.size },
-      px: LPC_PX,
-    };
-  }
+  // What the item is, drawn from the art it wears on a character.
+  const worn = g.part ? await itemPicture(g.part) : null;
+  if (worn) return { url: worn.url, px: PART_PX };
   return cellOf(BOX_CELL);
 }
 

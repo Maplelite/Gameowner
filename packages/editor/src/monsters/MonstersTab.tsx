@@ -3,12 +3,13 @@ import { parseMobLook } from '@mmorpg/shared';
 import type { FieldSpec } from '@mmorpg/module-editor';
 import { ApiError, editorApi, errorText } from '../api.js';
 import { StringsProvider, useStrings } from '../events/DialogText.js';
-import { defaultsOf, ItemIcon, lpcSheet } from '../items/ItemsTab.js';
+import { defaultsOf, ItemIcon } from '../items/ItemsTab.js';
 import type { TypeSchema } from '../RowEditor.js';
 import { Field, FieldGroup } from '../SchemaForm.js';
 import { AggroAreaChoice } from '../people/AggroArea.js';
 import { BuildLookButton } from '../looks/BuildLook.js';
 import { LookCodePicker } from '../sprites/LookCodePicker.js';
+import { partPicture, useHeroesLibrary } from '../sprites/hero-art.js';
 import { resolverOf, useSavedLooks } from '../looks/saved-looks.js';
 import { Split } from '../ui/Split.js';
 import { useDraftUnsaved } from '../ui/unsaved.js';
@@ -98,19 +99,21 @@ export const loadManifest = () =>
 export function MobPicture({ sprite, size }: { sprite: string; size: number }) {
   const [sheets, setSheets] = useState<Record<string, Sheet>>({});
   const [part, setPart] = useState<string>();
+  const library = useHeroesLibrary();
   const saved = useSavedLooks();
   const look = parseMobLook(sprite, resolverOf(saved));
   useEffect(() => {
     let live = true;
     void loadManifest().then((m) => live && setSheets(m));
-    if ('look' in look && look.look.kind === 'paperdoll') {
+    // A paper doll: the picture of the part it wears, drawn from the character rig.
+    if ('look' in look && look.look.kind === 'paperdoll' && library) {
       const first = Object.values(look.look.layers)[0]?.part;
-      if (first) void lpcSheet(first).then((u) => live && setPart(u));
+      if (first) void partPicture(library, first, 64).then((u) => live && setPart(u));
     }
     return () => {
       live = false;
     };
-  }, [sprite, saved]);
+  }, [sprite, saved, library]);
   let url: string | undefined;
   let frame = 64;
   let x = 0;
@@ -124,8 +127,16 @@ export function MobPicture({ sprite, size }: { sprite: string; size: number }) {
       y = (s.rows.down ?? 0) * frame;
     }
   } else if (part) {
-    url = part;
-    y = 640;
+    return (
+      <img
+        className="item-icon"
+        src={part}
+        alt=""
+        width={size}
+        height={size}
+        style={{ imageRendering: 'pixelated' }}
+      />
+    );
   }
   if (!url) return <span className="item-icon empty" style={{ width: size, height: size }} />;
   return (

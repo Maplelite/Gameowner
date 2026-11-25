@@ -2,7 +2,10 @@ import { useEffect, useMemo, useState } from 'react';
 import {
   createPixelHeroesLibrary,
   heroPartId,
+  lookIcon,
+  partLayer,
   PIXEL_HEROES_PRESET,
+  type Look,
   type PaperdollLayer,
   type PixelHeroesLibrary,
   type PixelHeroesManifest,
@@ -66,3 +69,39 @@ export function heroKeyOf(id: string): string {
  * it for the other way, so the editor shows both by drawing the one sheet and flipping it.
  */
 export const HERO_FACINGS = ['right', 'left'] as const;
+
+/**
+ * A picture of one part of the rig, as an item draws it: the part composed on a character
+ * and cut to the pixels it draws, squared and scaled up crisp. Undefined for a part the rig
+ * has no art for.
+ */
+export async function partPicture(
+  library: PixelHeroesLibrary,
+  part: string,
+  side = 64,
+): Promise<string | undefined> {
+  const layer = partLayer(part, library);
+  if (!layer) return undefined;
+  const look: Look = { [layer]: { part } };
+  await library.prepare(look);
+  const icon = lookIcon(look, library, PIXEL_HEROES_PRESET);
+  if (!icon) return undefined;
+  const art = document.createElement('canvas');
+  art.width = icon.width;
+  art.height = icon.height;
+  const artCtx = art.getContext('2d');
+  if (!artCtx) return undefined;
+  const image = artCtx.createImageData(icon.width, icon.height);
+  image.data.set(icon.pixels);
+  artCtx.putImageData(image, 0, 0);
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = side;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return undefined;
+  ctx.imageSmoothingEnabled = false;
+  const scale = Math.min(side / icon.width, side / icon.height);
+  const w = Math.max(1, Math.round(icon.width * scale));
+  const h = Math.max(1, Math.round(icon.height * scale));
+  ctx.drawImage(art, Math.round((side - w) / 2), Math.round((side - h) / 2), w, h);
+  return canvas.toDataURL();
+}
