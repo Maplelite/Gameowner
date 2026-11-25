@@ -30,6 +30,7 @@ import { startThemes } from './game/theme.js';
 import { loadGameLayout, padName, padStyle, usePad } from './game/pad.js';
 import { Inputs, Pinch, touchInput } from './game/touch.js';
 import { LiveWorld } from './game/world.js';
+import { loadLaneArt } from './render/lane-art.js';
 import { runPlayground } from './game/playground.js';
 import { HowlerAudio } from './platform/audio.js';
 import { BrowserStorage, isTouchDevice, KeyboardInput, onPhone } from './platform/browser.js';
@@ -334,6 +335,8 @@ if (!hasWebGL2(canvas)) {
     ui.noArt(err instanceof MissingArt ? err.message : `The art did not load: ${String(err)}`);
     throw err;
   }
+  // The lane's tile art: the terrain sheet every side view draws with (flat if it is missing).
+  stage.setLaneArt(await loadLaneArt(ART).catch(() => null));
   // The lane the client draws: the starter level's footholds, seen from the side. Maps carry
   // their own footholds once the map editor paints them.
   const level = starterPlatformerMap();

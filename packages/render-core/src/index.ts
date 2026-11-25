@@ -2,6 +2,7 @@ export * from './space.js';
 export * from './camera.js';
 export * from './platformer-camera.js';
 export * from './side-map-view.js';
+export * from './lane-art.js';
 export * from './tileset.js';
 export * from './starter-tileset.js';
 export * from './chunk-geometry.js';

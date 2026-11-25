@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Foothold, Rope } from '@mmorpg/shared';
 import type { MapDocument } from './document.js';
+import { tileSource, type LaneSheet } from './lane-art.js';
 import type { LanePoint } from './level.js';
 import {
   fitLane,
@@ -19,7 +20,19 @@ import {
  * out, and the wheel zooms. Everything snaps to half a tile, so what is drawn here is exactly
  * what a body stands on.
  */
-export function LaneEditor({ doc, readOnly = false }: { doc: MapDocument; readOnly?: boolean }) {
+export function LaneEditor({
+  doc,
+  readOnly = false,
+  sheet = null,
+  sky,
+}: {
+  doc: MapDocument;
+  readOnly?: boolean;
+  /** The tile sheet the lane is drawn with; flat colours without it. */
+  sheet?: LaneSheet | null;
+  /** The map's sky: its furthest layer is the view's backdrop, so the lane sits in its sky. */
+  sky?: readonly { color: string; parallax: number; distance: number }[];
+}) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const box = useRef<HTMLDivElement>(null);
   const [tool, setTool] = useState<LaneTool>('floor');
@@ -72,13 +85,22 @@ export function LaneEditor({ doc, readOnly = false }: { doc: MapDocument; readOn
       }
       if (dirty.current && viewRef.current) {
         dirty.current = false;
-        draw(el, viewRef.current, doc.level.map.footholds, doc.level.map.ropes, brush.current, dpr);
+        draw(
+          el,
+          viewRef.current,
+          doc.level.map.footholds,
+          doc.level.map.ropes,
+          brush.current,
+          sheet,
+          sky,
+          dpr,
+        );
       }
       frame = requestAnimationFrame(loop);
     };
     frame = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(frame);
-  }, [doc, tool]);
+  }, [doc, tool, sheet, sky]);
 
   const brushFor = () => brush.current;
 
@@ -222,6 +244,8 @@ function draw(
   footholds: readonly Foothold[],
   ropes: readonly Rope[],
   brush: LaneBrush,
+  sheet: LaneSheet | null,
+  sky: readonly { color: string; parallax: number; distance: number }[] | undefined,
   dpr: number,
 ) {
   const ctx = canvas.getContext('2d');
@@ -232,7 +256,8 @@ function draw(
   const cw = w / dpr;
   const ch = h / dpr;
   ctx.clearRect(0, 0, cw, ch);
-  ctx.fillStyle = '#14161c';
+  // The sky the map stands in: its furthest layer, so the lane is seen the way the game sees it.
+  ctx.fillStyle = sky && sky.length > 0 ? (sky[0]?.color ?? '#14161c') : '#14161c';
   ctx.fillRect(0, 0, cw, ch);
 
   // The tile grid, faint, so a foothold can be placed against the map's own scale.
@@ -269,10 +294,52 @@ function draw(
     ctx.setLineDash([]);
   }
 
+  // The sheet's cells: the surface a tile tall, the earth under it, the plate and the wall.
+  const cell = (id: number, x: number, z: number, w: number, h: number, shade = 1): void => {
+    if (!sheet) return;
+    const at = laneToScreen(view, { x, z: z + h });
+    const source = tileSource(sheet, id, 32);
+    ctx.globalAlpha = shade;
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(
+      sheet.image,
+      source.sx,
+      source.sy,
+      source.size,
+      source.size,
+      at.sx,
+      at.sy,
+      Math.max(1, w * view.zoom),
+      Math.max(1, h * view.zoom),
+    );
+    ctx.globalAlpha = 1;
+  };
+
   for (const f of footholds) {
     const a = laneToScreen(view, { x: f.x1, z: f.z1 });
     const b = laneToScreen(view, { x: f.x2, z: f.z2 });
     const wall = f.x1 === f.x2;
+    if (sheet) {
+      // The lane's own tiles: one cell across, the surface's cell one tile tall and the
+      // earth's under it, so what is drawn here is what the game draws.
+      if (wall) {
+        const top = Math.max(f.z1, f.z2);
+        const low = Math.min(f.z1, f.z2);
+        for (let z = top; z > low; z -= 32) {
+          cell(sheet.cells.wall, f.x1 - 16, Math.max(low, z - 32), 32, Math.min(32, z - low), 0.95);
+        }
+        continue;
+      }
+      const lo = Math.min(f.x1, f.x2);
+      const hi = Math.max(f.x1, f.x2);
+      for (let x = lo; x < hi; x += 32) {
+        const w = Math.min(32, hi - x);
+        const z = f.z1 + ((f.z2 - f.z1) * (x - f.x1)) / (f.x2 - f.x1 || 1);
+        cell(f.oneWay ? sheet.cells.plate : sheet.cells.surface, x, z, w, 32);
+        cell(sheet.cells.under, x, z - 32, w, 32, 0.9);
+      }
+      continue;
+    }
     ctx.strokeStyle = wall ? '#d4634a' : f.oneWay ? '#5fb0d4' : '#79c07a';
     ctx.lineWidth = Math.max(2, (wall ? 4 : 3) * view.zoom);
     ctx.setLineDash(f.oneWay ? [6, 5] : []);

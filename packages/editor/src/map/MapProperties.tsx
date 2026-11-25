@@ -3,6 +3,13 @@ import { editorApi, errorText } from '../api.js';
 import { KEY, useStrings } from '../events/DialogText.js';
 import { childrenOf, descendantsOf, withLeases, type MapSummary } from './mapTree.js';
 
+/** One layer of a map's sky: a colour behind the lane, scrolling slower than the level. */
+interface SkyLayer {
+  color: string;
+  parallax: number;
+  distance: number;
+}
+
 interface MapRow {
   id: number;
   name: string;
@@ -16,6 +23,7 @@ interface MapRow {
   spawn_x: number;
   spawn_y: number;
   return_map: number | null;
+  background?: SkyLayer[];
   parent: number | null;
   sort: number;
   [k: string]: unknown;
@@ -75,6 +83,8 @@ export function MapProperties({
   const [sy, setSy] = useState('0');
   const [pitch, setPitch] = useState('50');
   const [tilt, setTilt] = useState(false);
+  /** The map's sky, furthest layer first. */
+  const [sky, setSky] = useState<SkyLayer[]>([]);
   /** The map's PvP rule (pvp.zone); null when the game has no pvp module. */
   const [zone, setZone] = useState<ZoneRow | null>(null);
   const [zoneRev, setZoneRev] = useState(0);
@@ -127,6 +137,7 @@ export function MapProperties({
         setSy(String(Math.floor(m.spawn_y / m.tile_size)));
         setPitch(String(m.pitch ?? 50));
         setTilt(Boolean(m.tilt_shift));
+        setSky((m.background ?? []).map((l) => ({ ...l })));
       } catch (err) {
         if (live) setError(errorText(err));
       }
@@ -189,6 +200,7 @@ export function MapProperties({
         spawn_y: syN * row.tile_size,
         pitch: tilt20,
         tilt_shift: tilt,
+        background: sky,
       };
       if (zone && zoneRule === 'home' && zoneSide === null) {
         throw new Error('A home zone needs the side whose home it is.');
@@ -351,6 +363,94 @@ export function MapProperties({
               <input type="checkbox" checked={tilt} onChange={(e) => setTilt(e.target.checked)} />
               Tilt-shift blur (blurs the top and bottom of the view, like a miniature)
             </label>
+            <h3>Sky</h3>
+            <p className="hint">
+              The layers drawn behind the lane, furthest first. Parallax 0 nails a layer to the
+              screen, 1 moves it with the level; a far hill is about 0.2. Distance sets how far
+              behind the lane it sits.
+            </p>
+            <ul className="map-list background-layers" aria-label="Sky layers">
+              {sky.map((layer, i) => (
+                <li key={i} className="item-row">
+                  <input
+                    type="color"
+                    aria-label={`Sky layer ${i + 1} colour`}
+                    value={layer.color}
+                    onChange={(e) =>
+                      setSky(sky.map((l, n) => (n === i ? { ...l, color: e.target.value } : l)))
+                    }
+                  />
+                  <label>
+                    Parallax
+                    <input
+                      type="number"
+                      aria-label={`Sky layer ${i + 1} parallax`}
+                      min={0}
+                      max={1}
+                      step={0.01}
+                      value={layer.parallax}
+                      onChange={(e) =>
+                        setSky(
+                          sky.map((l, n) =>
+                            n === i
+                              ? {
+                                  ...l,
+                                  parallax: Math.min(1, Math.max(0, Number(e.target.value) || 0)),
+                                }
+                              : l,
+                          ),
+                        )
+                      }
+                    />
+                  </label>
+                  <label>
+                    Distance
+                    <input
+                      type="number"
+                      aria-label={`Sky layer ${i + 1} distance`}
+                      min={0}
+                      max={1024}
+                      value={layer.distance}
+                      onChange={(e) =>
+                        setSky(
+                          sky.map((l, n) =>
+                            n === i
+                              ? {
+                                  ...l,
+                                  distance: Math.min(
+                                    1024,
+                                    Math.max(0, Number(e.target.value) || 0),
+                                  ),
+                                }
+                              : l,
+                          ),
+                        )
+                      }
+                    />
+                  </label>
+                  <button
+                    type="button"
+                    className="danger"
+                    aria-label={`Remove sky layer ${i + 1}`}
+                    onClick={() => setSky(sky.filter((_, n) => n !== i))}
+                  >
+                    Remove
+                  </button>
+                </li>
+              ))}
+            </ul>
+            <button
+              type="button"
+              disabled={sky.length >= 8}
+              onClick={() =>
+                setSky([
+                  ...sky,
+                  { color: '#7fa2b8', parallax: 0.3, distance: 100 + sky.length * 80 },
+                ])
+              }
+            >
+              Add a layer
+            </button>
             {zone && (
               <div className="item-row">
                 <label>

@@ -12,6 +12,7 @@ import {
   SideMapView,
   type AtmosphereMap,
   type AtmosphereSettings,
+  type BackgroundLayer,
   type SideMapArt,
   type TiltShiftSettings,
 } from '@mmorpg/render-core';
@@ -57,6 +58,8 @@ export class Stage implements Renderer {
   readonly view = new P2DCamera();
   /** The side view of a platformer level, when one is on screen. */
   private sideView: SideMapView | undefined;
+  /** The lane's tile art, set once at load and drawn by every side view after it. */
+  private sideArt: SideMapArt | null = null;
   /** The map's fog, sun, shadows, glow and particles. */
   readonly atmosphere = new Atmosphere(1024, BACKGROUND);
   /** Depth of field (or tilt-shift), bloom and light shafts. */
@@ -270,9 +273,18 @@ export class Stage implements Renderer {
    * front of, seen by the low-offset camera. `undefined` takes it away and puts the camera
    * back to its map tilt.
    */
+  /**
+   * Sets the lane's tile art once, at load; every side view after it draws with it, so no
+   * caller has to remember to carry the art around.
+   */
+  setLaneArt(art: SideMapArt | null): void {
+    this.sideArt = art;
+  }
+
   setSideView(
     level: PlatformerMap | undefined,
-    art: SideMapArt | null = null,
+    art: SideMapArt | null = this.sideArt,
+    background?: readonly BackgroundLayer[],
   ): SideMapView | undefined {
     if (this.sideView) {
       this.scene.remove(this.sideView.group);
@@ -283,7 +295,7 @@ export class Stage implements Renderer {
       this.view.setPitch(DEFAULT_CAMERA.pitch);
       return undefined;
     }
-    this.sideView = new SideMapView(level, art);
+    this.sideView = new SideMapView(level, art, background ? { background } : {});
     this.scene.add(this.sideView.group);
     this.view.setPitch(PLATFORMER_CAMERA.pitch);
     this.view.bounds = { width: level.width, height: level.height };

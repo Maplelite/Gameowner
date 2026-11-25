@@ -1,6 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { starterPlatformerMap, STARTER_LEVEL_SPAWN } from '@mmorpg/shared';
-import { PLATFORMER_CAMERA, PlatformerCamera, SideMapView } from '../src/index.js';
+import * as THREE from 'three';
+import { bodyAt, STARTER_LEVEL_SPAWN, starterPlatformerMap, supportAt } from '@mmorpg/shared';
+import {
+  cellOf,
+  FOURSEASONS_ATLAS,
+  FOURSEASONS_CELLS,
+  laneArt,
+  PLATFORMER_CAMERA,
+  PlatformerCamera,
+  SideMapView,
+} from '../src/index.js';
 
 /**
  * The side view: the camera that looks at the lane from low down, and the map drawn as the
@@ -104,5 +113,56 @@ describe('the side-view map', () => {
     expect(view.quads.back).toBe(0);
     expect(view.lane).toBe(64);
     view.dispose();
+  });
+
+  it('draws the map’s tiles along its footholds, and a body stands on the tile it is drawn on', () => {
+    const art = laneArt({ texture: new THREE.Texture(), ...FOURSEASONS_ATLAS }, FOURSEASONS_CELLS);
+    const view = new SideMapView(level, art);
+    expect(view.edges.length).toBeGreaterThan(0);
+    for (const edge of view.edges) {
+      // A body put on the tile's top-left corner stands on the drawn surface, not beside it
+      // and not inside it: the picture and the physics are the same ground.
+      const body = bodyAt(level, edge.x, edge.z);
+      expect(body.grounded).toBe(true);
+      expect(body.z).toBe(edge.z);
+      // On a slope the drawn top is the surface at that corner too.
+      expect(supportAt(level, edge.x, edge.z)?.z).toBe(edge.z);
+    }
+    // One-way plates are drawn with the plate's own cell, and counted.
+    expect(view.quads.plates).toBe(view.edges.filter((e) => e.oneWay).length);
+    expect(view.quads.plates).toBeGreaterThan(0);
+    expect(art.plate).not.toEqual(art.surface);
+    view.dispose();
+  });
+
+  it('draws art only where the lane is: every surface tile is one the map has', () => {
+    const art = laneArt({ texture: new THREE.Texture(), ...FOURSEASONS_ATLAS }, FOURSEASONS_CELLS);
+    const view = new SideMapView(level, art);
+    const tiles = view.edges.length;
+    // Surface plus earth under each tile, and a plate gets its own.
+    expect(view.quads.front).toBe(tiles * 2);
+    for (const edge of view.edges) {
+      const f = level.footholds.find(
+        (x) => x.x1 !== x.x2 && edge.x >= Math.min(x.x1, x.x2) && edge.x < Math.max(x.x1, x.x2),
+      );
+      expect(f).toBeDefined();
+    }
+    view.dispose();
+  });
+
+  it('cuts a tile sheet cell by cell, row by row, with v up', () => {
+    const atlas = { texture: new THREE.Texture(), ...FOURSEASONS_ATLAS };
+    expect(cellOf(atlas, 1)).toEqual({ u0: 0, v0: 0.95, u1: 0.125, v1: 1 });
+    expect(cellOf(atlas, 25)).toEqual({ u0: 0, v0: 0.8, u1: 0.125, v1: 0.85 });
+    expect(cellOf(atlas, 8)).toEqual({ u0: 0.875, v0: 0.95, u1: 1, v1: 1 });
+    const last = cellOf(atlas, 160);
+    expect(last.u0).toBeCloseTo(0.875, 9);
+    expect(last.v0).toBe(0);
+    expect(last.u1).toBe(1);
+    expect(last.v1).toBeCloseTo(0.05, 9);
+    // The lane's four cells are all inside the sheet and all different from each other.
+    const cells = Object.values(FOURSEASONS_CELLS).map((id) => cellOf(atlas, id));
+    const keys = new Set(cells.map((c) => [c.u0, c.v0].join(',')));
+    expect(keys.size).toBe(4);
   });
 });

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { LevelDocument } from '../src/map/level.js';
+import { tileSource } from '../src/map/lane-art.js';
 import {
   distanceToSegment,
   fitLane,
@@ -150,5 +151,16 @@ describe('drawing on the lane', () => {
     brush.up({ x: 300, z: 320 });
     expect(brush.rubber).toBeNull();
     expect(l.footholdCount).toBe(1);
+  });
+
+  it('cuts a tile sheet cell by cell for the lane view, row by row', () => {
+    const sheet = { columns: 8, rows: 20 };
+    expect(tileSource(sheet, 1, 32)).toEqual({ sx: 0, sy: 0, size: 32 });
+    expect(tileSource(sheet, 8, 32)).toEqual({ sx: 224, sy: 0, size: 32 });
+    expect(tileSource(sheet, 9, 32)).toEqual({ sx: 0, sy: 32, size: 32 });
+    expect(tileSource(sheet, 160, 32)).toEqual({ sx: 224, sy: 608, size: 32 });
+    // Out of the sheet, it stays inside it.
+    expect(tileSource(sheet, 0, 32)).toEqual({ sx: 0, sy: 0, size: 32 });
+    expect(tileSource(sheet, 999, 32)).toEqual({ sx: 224, sy: 608, size: 32 });
   });
 });

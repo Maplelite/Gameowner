@@ -1,4 +1,5 @@
 import { setSceneWeather, setWeather, type WeatherData } from '../ui/Weather.js';
+import { skyLayers } from '../render/lane-art.js';
 import * as THREE from 'three';
 import { useUi } from '../store.js';
 import {
@@ -365,6 +366,8 @@ export class LiveWorld implements WorldRunner {
    * editor paints them; until then every map runs on the starter level.
    */
   private sideLevel: PlatformerMap = starterPlatformerMap();
+  /** The map's sky, furthest layer first; undefined for the side view's own default sky. */
+  private sideBackground: { color: number; parallax: number; distance: number }[] | undefined;
   /** The map behind the menus (core-world's title map), while it is the one on screen. */
   private titleScene: { mapId: number; width: number; height: number } | undefined;
   private title: Screens['title'] = null;
@@ -1587,6 +1590,8 @@ export class LiveWorld implements WorldRunner {
     // back to the starter level, exactly as the server does.
     this.sideLevel =
       levelOf(payload.map.level, grid.pixelWidth, grid.pixelHeight) ?? starterPlatformerMap();
+    // The map's sky, the same layers on every device (side view parallax).
+    this.sideBackground = skyLayers(payload.map.background);
     const textures: THREE.Texture[] = [];
     let tileset = this.deps.tileset;
     let tiles = this.deps.tiles;
@@ -1657,7 +1662,7 @@ export class LiveWorld implements WorldRunner {
     const { stage } = this.deps;
     this.textures.push(...scene.textures);
     // The level's side view: the only view the client draws, its footholds the ground.
-    stage.setSideView(this.sideLevel);
+    stage.setSideView(this.sideLevel, undefined, this.sideBackground);
     this.placeObjects(scene);
     this.portals = withPortals ? (scene.payload.portals ?? []) : [];
     this.portalLayer = new PortalLayer(

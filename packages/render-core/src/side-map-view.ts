@@ -25,6 +25,8 @@ export interface SideMapArt {
   texture: THREE.Texture;
   /** The cell drawn for a platform's walking surface. */
   surface: Cell;
+  /** The cell drawn for a one-way plate; the surface's when the sheet has none. */
+  plate?: Cell;
   /** The cell drawn under a surface (the earth below it). */
   under?: Cell;
   /** The cell drawn on a wall face. */
@@ -128,7 +130,12 @@ export class SideMapView {
   private readonly canvas: { mesh: THREE.Mesh; parallax: number }[] = [];
   private readonly disposables: (THREE.BufferGeometry | THREE.Material)[] = [];
   /** How many quads the level drew, per plane (tests and the debug readout). */
-  readonly quads: { front: number; back: number; walls: number };
+  readonly quads: { front: number; back: number; walls: number; plates: number };
+  /**
+   * The top-left corner of every surface tile drawn, in map pixels: the ground as the eye sees
+   * it. The physics stands a body on the same points, and the tests hold the two together.
+   */
+  readonly edges: { x: number; z: number; oneWay: boolean }[] = [];
 
   constructor(level: PlatformerMap, art: SideMapArt | null, options: SideMapViewOptions = {}) {
     this.level = level;
@@ -139,6 +146,7 @@ export class SideMapView {
 
     const front: Quad[] = [];
     const walls: Quad[] = [];
+    let plates = 0;
     for (const f of level.footholds) {
       const lo = footholdMin(f);
       const hi = footholdMax(f);
@@ -155,25 +163,30 @@ export class SideMapView {
         });
         continue;
       }
-      // One quad a tile across, its top edge following the surface (a slope steps down).
+      // One quad a tile across, its top edge following the surface (a slope steps down). The
+      // surface is one tile of art tall, the earth under it fills the rest of the face.
+      const face = Math.min(this.tile, this.depth);
       for (let x = lo; x < hi; x += this.tile) {
         const w = Math.min(this.tile, hi - x);
         const z = f.z1 + ((f.z2 - f.z1) * (x - f.x1)) / (f.x2 - f.x1 || 1);
+        this.edges.push({ x, z, oneWay: f.oneWay });
         front.push({
           x,
           z,
           w,
-          h: this.depth,
+          h: face,
           y: 0,
-          cell: art?.surface,
-          shade: 1,
+          cell: f.oneWay ? (art?.plate ?? art?.surface) : art?.surface,
+          shade: f.oneWay ? 1.1 : 1,
         });
-        if (art?.under) {
+        if (f.oneWay) plates++;
+        const under = this.depth - face;
+        if (art?.under && under > 0) {
           front.push({
             x,
-            z: z - this.depth,
+            z: z - face,
             w,
-            h: this.depth,
+            h: under,
             y: 0,
             cell: art.under,
             shade: 0.85,
@@ -251,7 +264,7 @@ export class SideMapView {
     this.background = this.canvas[0]?.mesh;
     this.parallax = this.canvas[0]?.parallax ?? 0;
 
-    this.quads = { front: front.length, back: backQuads.length, walls: walls.length };
+    this.quads = { front: front.length, back: backQuads.length, walls: walls.length, plates };
   }
 
   /**

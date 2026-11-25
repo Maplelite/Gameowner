@@ -47,6 +47,7 @@ import { isTouch, useTouch } from '../touch.js';
 import { SplitHandle, trackWidth, useSplitState } from '../ui/Split.js';
 import { MAP_3D_SIZE, MAP_SIDE_SIZE, MAP_TOOLS_SIZE } from '../ui/sizes.js';
 import { LaneEditor } from './LaneEditor.js';
+import { loadLaneSheet, type LaneSheet } from './lane-art.js';
 import { Preview3D } from './Preview3D.js';
 import {
   Ban,
@@ -631,6 +632,8 @@ export function MapEditor({
   const [hover, setHover] = useState<Pointer | null>(null);
   /** Which view of the map the centre shows: its tiles from above, or the lane from the side. */
   const [mapTab, setMapTab] = useState<'tiles' | 'lane'>('tiles');
+  /** The tile sheet the lane is drawn with, loaded once; null draws flat colours. */
+  const [laneSheet, setLaneSheet] = useState<LaneSheet | null>(null);
   const [selection, setSelection] = useState<Rect | null>(null);
   const [clipboard, setClipboard] = useState<Clipboard | null>(null);
   const [, setTick] = useState(0);
@@ -2058,6 +2061,17 @@ export function MapEditor({
     })),
   ].filter((t) => kindFilter === 'all' || t.kind === kindFilter);
   const hoverTile = hover && doc.grid.inBounds(hover.tx, hover.ty) ? hover : null;
+  // The lane's tile art, once: the 2D lane view cuts cells out of it and the 3D preview
+  // textures its platforms with it, so both show the ground the game will draw.
+  useEffect(() => {
+    let live = true;
+    void loadLaneSheet().then((sheet) => {
+      if (live) setLaneSheet(sheet);
+    });
+    return () => {
+      live = false;
+    };
+  }, []);
   const closeHelp = () => {
     rememberHelpSeen();
     setHelp('none');
@@ -2066,6 +2080,11 @@ export function MapEditor({
     <div className={`preview-3d-wrap ${view3d}`}>
       <Preview3D
         doc={doc}
+        art={laneSheet?.art ?? null}
+        sky={
+          (map.background as { color: string; parallax: number; distance: number }[] | undefined) ??
+          undefined
+        }
         atmosphere={map.atmosphere as AtmosphereData | undefined}
         resetSignal={resetCamera}
         paused={view3d === 'beside' && view3dSize.saved.folded}
@@ -3527,7 +3546,7 @@ export function MapEditor({
               setHover(at);
             }}
           />
-          {mapTab === 'lane' && <LaneEditor doc={doc} readOnly={readOnly} />}
+          {mapTab === 'lane' && <LaneEditor doc={doc} readOnly={readOnly} sheet={laneSheet} />}
           {held && (
             <div
               className="held-menu"

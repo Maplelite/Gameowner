@@ -22,6 +22,8 @@ export interface MapPayload {
     atmosphere?: AtmosphereData;
     /** The map's lane (side view): its footholds and ropes, in pixels. */
     level?: LevelData;
+    /** The map's sky, furthest layer first: a colour that scrolls slower than the level. */
+    background?: { color: string; parallax: number; distance: number }[];
     spawn_x: number;
     spawn_y: number;
   };

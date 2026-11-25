@@ -177,11 +177,31 @@ export const levelSchema = z.object({
     .default([]),
 });
 
+/**
+ * One layer of a map's sky, furthest first (side view): a flat colour drawn behind the lane
+ * that scrolls slower than the level, so the map reads as deep without any 3D.
+ */
+export const backgroundLayer = z.object({
+  /** The layer's colour, `#rrggbb`. */
+  color: colour.default('#8fb8d8'),
+  /** 0 is nailed to the screen, 1 moves with the level; a far hill is about 0.2. */
+  parallax: z.number().min(0).max(1).default(0.2),
+  /** How far behind the lane it sits, in pixels; further is smaller. */
+  distance: z.number().min(0).max(1024).default(0),
+});
+
+/** The sky a map has when nobody has painted one: pale blue over two softer bands. */
+export const DEFAULT_BACKGROUND = [
+  { color: '#8fb8d8', parallax: 0.02, distance: 0 },
+  { color: '#7fa2b8', parallax: 0.18, distance: 120 },
+  { color: '#5d7f93', parallax: 0.38, distance: 260 },
+];
+
 export const maps = defineContentType({
   id: 'core-world.map',
   table: 'core_world_maps',
   key: 'id',
-  schemaVersion: 4,
+  schemaVersion: 5,
   migrations: {
     // Version 1 maps have no atmosphere: the defaults (every effect off) fill it.
     1: (row) => ({ ...row, atmosphere: row.atmosphere ?? {} }),
@@ -197,6 +217,8 @@ export const maps = defineContentType({
     // Version 3 maps have no lane: an empty one says the map is not painted in the side view
     // yet, and its space stands on the starter level until it is.
     3: (row) => ({ ...row, level: row.level ?? { footholds: [], ropes: [] } }),
+    // Version 4 maps have no sky: the default bands fill it, so every map has a backdrop.
+    4: (row) => ({ ...row, background: row.background ?? DEFAULT_BACKGROUND }),
   },
   // One person edits a map and its layers, regions and portals at a time (2.26.8).
   lease: (r) => `map:${r.id}`,
@@ -224,6 +246,8 @@ export const maps = defineContentType({
     /** Tilt-shift blur by screen band (the cheap depth of field). */
     tilt_shift: z.boolean().default(false),
     atmosphere: atmosphereSchema.prefault({}),
+    /** The map's sky, furthest layer first (side view). */
+    background: z.array(backgroundLayer).max(8).default(DEFAULT_BACKGROUND),
     /** The map's lane: its footholds and ropes, in pixels. */
     level: levelSchema.prefault({}),
     /** Where a player arrives with no other position (pixels). */

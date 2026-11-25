@@ -44,6 +44,9 @@ describe('the starter map', () => {
     expect(row.height).toBe(STARTER_MAP.height);
     expect(row.tile_size).toBe(STARTER_MAP.tileSize);
     expect(row.spawn_x).toBe(STARTER_MAP.spawn.x);
+    // And it has a sky to stand in front of: the default bands, furthest first.
+    expect(row.background.length).toBeGreaterThan(1);
+    expect(row.background[0]!.parallax).toBeLessThan(1);
     // And the space the game runs on is built from that lane, not from a stand-in.
     const space = api.refresh(STARTER_MAP.id);
     expect(api.level(space.id)?.footholds.length).toBe(STARTER_MAP.level.footholds.length);

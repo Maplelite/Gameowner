@@ -127,4 +127,10 @@ ALTER TABLE core_world_maps ADD COLUMN sort integer NOT NULL DEFAULT 0;
 ALTER TABLE core_world_tilesets ADD COLUMN terrains jsonb NOT NULL DEFAULT '[]'::jsonb;
 `,
   },
+  {
+    // A map's sky (side view): layers drawn behind the lane, each with its own parallax and
+    // distance. Maps stored before it have none, and the schema's default bands fill them.
+    id: '0011_map_background',
+    sql: `ALTER TABLE core_world_maps ADD COLUMN background jsonb NOT NULL DEFAULT '[]'::jsonb;`,
+  },
 ];
