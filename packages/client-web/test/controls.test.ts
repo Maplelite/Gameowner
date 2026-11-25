@@ -70,7 +70,8 @@ describe('the keyboard (B2.19b)', () => {
   it('starts an action once and ends it once, whatever its keys do (B5.4c skills.release)', () => {
     const keys = new KeyBindings([
       ...CLIENT_ACTIONS,
-      { id: 'charge', label: 'charge', keys: ['KeyQ', 'Space'] },
+      // Not Space: that is the jump now, and a key belongs to one action.
+      { id: 'charge', label: 'charge', keys: ['KeyQ', 'KeyG'] },
     ]);
     const { target, send } = keyboard();
     const input = new KeyboardInput(keys, target);
@@ -80,11 +81,11 @@ describe('the keyboard (B2.19b)', () => {
 
     // Both keys of one action: it starts with the first and ends with the last.
     send('keydown', 'KeyQ');
-    send('keydown', 'Space');
+    send('keydown', 'KeyG');
     send('keyup', 'KeyQ');
     expect(input.isDown('charge')).toBe(true);
     expect(seen).toEqual(['start']);
-    send('keyup', 'Space');
+    send('keyup', 'KeyG');
     expect(input.isDown('charge')).toBe(false);
     expect(seen).toEqual(['start', 'end']);
 

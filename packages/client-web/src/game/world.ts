@@ -291,11 +291,6 @@ const LOOK_WAIT_MS = 1000;
 /** No movement (while the map changes, or while the connection is away). */
 const STILL = { x: 0, y: 0 };
 
-/** 0 up, 1 left, 2 down, 3 right, as movement sends it. */
-function facingOf(x: number, y: number): number {
-  return Math.abs(x) > Math.abs(y) ? (x > 0 ? 3 : 1) : y > 0 ? 2 : 0;
-}
-
 function bytes(base64: string): Uint8Array {
   const raw = atob(base64);
   const out = new Uint8Array(raw.length);
@@ -383,6 +378,9 @@ export class LiveWorld implements WorldRunner {
   private switching = false;
   /** Stops the `interact` key (E by default) using the portal stood by. */
   private stopInteract: (() => void) | undefined;
+  /** A jump was pressed since the last frame (the action starts once per press). */
+  private stopJump: (() => void) | undefined;
+  private jumpQueued = false;
   /** Objects drawn on the current map, for tests and debugging. */
   objectCount = 0;
   private characters: CharacterLayer | undefined;
@@ -965,6 +963,11 @@ export class LiveWorld implements WorldRunner {
       this.stopInteract?.();
       // The context key speaks to the nearest NPC when it is nearer than the portal (B6.6).
       this.stopInteract = this.deps.input.onPress('interact', () => this.interact());
+      // The jump (side view): an edge, not a hold, or landing would bounce the body again.
+      this.stopJump?.();
+      this.stopJump = this.deps.input.onPress('jump', () => {
+        this.jumpQueued = true;
+      });
       // The attack and skill bar keys (B5.9).
       this.hud.bind();
       // The pick-up key (B5.7).
@@ -2098,14 +2101,16 @@ export class LiveWorld implements WorldRunner {
     // The dead lie still until they wake up (B5.9); the server holds them too.
     const still = this.switching || !live || useHud.getState().dead;
     const move = still ? STILL : this.deps.input.move();
-    if (move.x !== 0 || move.y !== 0) {
-      this.facing = facingOf(move.x, move.y);
-      // Side view: x walks, up/down take hold of a rope and drop through a plate. The jump
-      // button is wired in the next step; until then the body only falls.
-      movement.input(move.x, this.facing, dtMs, {
-        up: move.y < -0.5,
-        down: move.y > 0.5,
-      });
+    // Side view: x walks, up/down take hold of a rope and drop through a plate, and the
+    // jump is a press, spent on the frame it arrives.
+    const jump = !still && this.jumpQueued;
+    this.jumpQueued = false;
+    const up = !still && move.y < -0.5;
+    const down = !still && move.y > 0.5;
+    // Facing is left or right only in the side view; standing still keeps the last one.
+    if (move.x !== 0) this.facing = move.x > 0 ? 3 : 1;
+    if (move.x !== 0 || jump || up || down) {
+      movement.input(move.x, this.facing, dtMs, { jump, up, down });
     }
     this.sinceFlush += dtMs;
     if (this.sinceFlush >= this.tickMs) {
@@ -2280,6 +2285,8 @@ export class LiveWorld implements WorldRunner {
     this.deps.notes.remove(NOTE);
     this.stopInteract?.();
     this.stopInteract = undefined;
+    this.stopJump?.();
+    this.stopJump = undefined;
     this.targeting.unbind();
     this.targeting.use(undefined);
     useInventory.getState().use(undefined);

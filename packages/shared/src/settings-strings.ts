@@ -126,6 +126,7 @@ export const SETTINGS_STRINGS: Readonly<Record<string, string>> = {
   'core.settings.group.move': 'Movement',
   'core.settings.group.game': 'Game',
   'core.settings.action.up': 'Move up',
+  'core.settings.action.jump': 'Jump',
   'core.settings.action.down': 'Move down',
   'core.settings.action.left': 'Move left',
   'core.settings.action.right': 'Move right',

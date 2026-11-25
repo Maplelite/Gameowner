@@ -31,6 +31,16 @@ export const CLIENT_ACTIONS: readonly KeyAction[] = [
     group: 'core.settings.group.move',
     keys: ['KeyD', 'ArrowRight'],
   },
+  /**
+   * The jump (side view). Space is the one every hand reaches for; C is there for the left
+   * hand, so a player can jump while the right hand is on the attack keys.
+   */
+  {
+    id: 'jump',
+    label: 'core.settings.action.jump',
+    group: 'core.settings.group.move',
+    keys: ['Space', 'KeyC'],
+  },
   /** Portals (B3.14); later the nearest thing to talk to or pick up. */
   {
     id: 'interact',
