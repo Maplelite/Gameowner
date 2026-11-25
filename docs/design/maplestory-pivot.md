@@ -59,7 +59,8 @@ The pivot is not from zero. Already in the tree, from the last weeks of work:
 - **Skills engine:** full cast pipeline, kinds, class kits, healer kit, master levels, books, SP
   reset, hotbar/touch bar; 143 tests, all green.
 - **Storage and bank:** built in `modules/inventory` (owner, 18 November): a character's storage and
-  the account's shared bank, opened by a storage-keeper NPC. Nothing to build for v83's storage.
+  the account's shared bank. A game uses it by making an NPC with the `storage` role and placing it
+  in the editor; the role button opens both boxes. No code work.
 - **NPC shops:** `modules/shops` is built and the editor has the shop screen, so a game sets a
   shop's stock and prices as content (the starter trader uses it).
 - **Auction house:** `modules/auction` is built (owner, 18 November) and enabled: an NPC with the
@@ -147,8 +148,8 @@ against the server.
 Equipment slots, weapon attack/defense, scrolls, potions, mesos, inventory tabs, drop tables and
 upgrade chances, plus the post-v83 gear kept by the owner (bonus stat lines, equipment sets and
 elemental gear). NPC shops, storage, the account bank, player-to-player trade and the auction
-house are built; import item data and prices, and wire the keepers, the shops and the auction NPC
-into the world. The Free Market itself is Phase 8's map. Done when a character buys, equips,
+house are built; import item data and prices, and place the keepers (an NPC with the `storage`
+role), the shops and the auction NPC with the editor. The Free Market itself is Phase 8's map. Done when a character buys, equips,
 scrolls, drops and trades gear, stores and withdraws it, and sells and buys through the auction
 house, and the numbers match the table.
 
