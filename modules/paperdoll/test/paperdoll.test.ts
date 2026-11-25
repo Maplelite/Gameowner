@@ -32,35 +32,31 @@ describe('sprite definitions (B4.6)', () => {
     expect((await fetch(ts.server.url('/api/paperdoll/sprites/nope'))).status).toBe(404);
   });
 
-  it('seeds the sample creation choices, which dress a character in LPC parts', async () => {
+  it('seeds the sample creation choices, which dress a character in Pixel Heroes parts', async () => {
     await ts.server.seed();
     expect((await ts.server.content.publish({ author: 'test' })).issues).toEqual([]);
     expect(await ts.server.content.drafts(creationOptions)).toHaveLength(SAMPLE_OPTIONS.length);
     const res = await fetch(ts.server.url('/api/characters/creation'));
     const { options } = (await res.json()) as { options: CreationOption[] };
     const look = creationLook(options, {
-      body: 'female',
-      head: 'human',
-      skin: 'skin-olive',
-      hair: 'hair-bob',
-      hair_colour: 'hair-ginger',
-      shirt: 'shirt-forest',
-      legs: 'pants',
-      feet: 'shoes',
+      body: 'Elf',
+      head: 'natural',
+      hair: 'hair-Hair7',
+      shirt: 'shirt-NinjaTunic',
     });
+    // The rig draws its parts in their own colours, so nothing is recoloured.
     expect(look).toEqual({
-      body: { part: 'lpc.female.body', palette: 'body.olive' },
-      head: { part: 'lpc.female.heads_human_female', palette: 'body.olive' },
-      hair_front: { part: 'lpc.female.hair_bob', palette: 'hair.ginger' },
-      torso: { part: 'lpc.female.torso_clothes_longsleeve', palette: 'cloth.forest' },
-      legs: { part: 'lpc.female.legs_pants', palette: 'cloth.brown' },
-      feet: { part: 'lpc.female.feet_shoes_basic', palette: 'cloth.leather' },
+      body: { part: 'heroes.body.Elf' },
+      head: { part: 'heroes.head.Elf' },
+      hair_front: { part: 'heroes.hair_front.Hair7' },
+      torso: { part: 'heroes.torso.NinjaTunic' },
     });
     // The labels are strings the creation screen shows.
     const strings = await fetch(ts.server.url('/api/strings/en')).then(
       (r) => r.json() as Promise<{ strings: Record<string, string> }>,
     );
-    expect(strings.strings['paperdoll.creation.hair-curly_short']).toBe('Short curls');
+    expect(strings.strings['paperdoll.creation.hair-Hair7']).toBe('Hair 7');
+    expect(strings.strings['paperdoll.creation.shirt-NinjaTunic']).toBe('Ninja Tunic');
   });
 
   it('refuses animations and draw orders that do not fit', async () => {

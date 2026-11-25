@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   composeFrame,
+  FOURSEASONS_ATLAS,
+  FOURSEASONS_CELLS,
   needsOversize,
   createPixelHeroesLibrary,
   PIXEL_HEROES_PRESET,
@@ -19,7 +21,7 @@ import { theme } from './theme.js';
 
 const ART = `${import.meta.env.BASE_URL}assets/pixelheroes/`;
 const SCALE = 5;
-const TILES = `${import.meta.env.BASE_URL}assets/lpc-tiles/`;
+const TILES = `${import.meta.env.BASE_URL}assets/tiles/`;
 const THUMB = 52;
 /** Categories shown as small heads rather than whole bodies. */
 const HEAD_CATEGORIES = new Set(['hair', 'head', 'eyes', 'glasses', 'beard', 'ears', 'nose']);
@@ -89,7 +91,11 @@ function paint(
   const ctx = el.getContext('2d')!;
   ctx.imageSmoothingEnabled = false;
   ctx.clearRect(0, 0, size, size);
-  if (scene) ctx.drawImage(scene, 0, 0, size, size);
+  if (scene) {
+    // The ground sits under the character's feet, so it is drawn low in the frame.
+    const h = size * 0.24;
+    ctx.drawImage(scene, 0, 0, scene.width, scene.height, 0, size - h, size, h);
+  }
   if (scale > 0) {
     // A frame wider than the body's (a swing) is centred on it at the same scale.
     const d = raster.width * scale;
@@ -131,20 +137,20 @@ function Thumb({ look, art, crop }: { look: Look; art: Art; crop: boolean }) {
 
 let scene: Promise<HTMLCanvasElement | null> | undefined;
 /**
- * A bit of ground to stand on, made of the game's own LPC tiles (the demo tile sheet): grass
- * with a dirt path and a hedge at the back. Null when the tiles are missing.
+ * A bit of ground to stand on, made of the game's own lane tiles (the fourSeasons sheet the
+ * maps draw with): a strip of surface over the body it sits on, low in the picture.
  */
 function loadScene(): Promise<HTMLCanvasElement | null> {
   scene ??= (async () => {
     try {
       const image = new Image();
-      image.src = `${TILES}demo.png`;
+      image.src = `${TILES}fourseasons.png`;
       await image.decode();
       const cell = 32;
-      const cols = Math.floor(image.width / cell);
+      const cols = FOURSEASONS_ATLAS.columns;
       const out = document.createElement('canvas');
       out.width = cell * 4;
-      out.height = cell * 4;
+      out.height = cell * 2;
       const ctx = out.getContext('2d')!;
       ctx.imageSmoothingEnabled = false;
       const tile = (id: number, tx: number, ty: number) =>
@@ -159,10 +165,9 @@ function loadScene(): Promise<HTMLCanvasElement | null> {
           cell,
           cell,
         );
-      for (let ty = 0; ty < 4; ty++) {
-        for (let tx = 0; tx < 4; tx++) {
-          tile(ty === 0 ? 20 : ty === 3 ? 3 : (tx + ty) % 3 === 0 ? 2 : 1, tx, ty);
-        }
+      for (let tx = 0; tx < 4; tx++) {
+        tile(FOURSEASONS_CELLS.surface, tx, 0);
+        tile(FOURSEASONS_CELLS.under, tx, 1);
       }
       return out;
     } catch {
