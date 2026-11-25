@@ -1,6 +1,8 @@
 pnpm-lock.yaml
 docs/design/*.pdf
 **/migrations/*.sql
+# Written by tools/progress/report.py
+docs/progress.md
 # Written by tools/lpc/import.ts
 packages/client-web/public/assets/
 assets/lpc-packs/
