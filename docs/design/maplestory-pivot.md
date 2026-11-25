@@ -15,6 +15,9 @@ This document was rewritten after reading the whole tree (24 November): every mo
 app was inventoried by its README, its source and its tests. The short version: **the engine is
 mostly built and the game content is mostly missing.** The order below follows from that.
 
+Everything is modular (section 6): the clone's own work arrives as a few new modules and one edited
+one, and anything the clone does not want is switched off in `modules.json` rather than deleted.
+
 ## 1. What MapleStory v83 does (what we copy)
 
 From the attached v83 reference (classes, rules, EXP tabs):
@@ -143,10 +146,9 @@ four-village world can be laid out by a person who has not read the code, and it
 ### Phase 3 — Stats, AP and races (S/M; stats and AP exist)
 
 Four stats are already content rows, and AP allocation, reset and modifiers are built. Left: set the
-four stats and the 5 AP per level, the classic creation rolls (summing to 25), HP/MP growth from the
-table, job requirements read from stats, and a **race** content type with base stat deltas, a look
-and maybe a start map, chosen at creation. Done when a new character picks a race, rolls stats,
-spends AP, meets a Warrior's 35 STR, and the numbers match the table.
+four stats and the 5 AP per level, the classic creation rolls (summing to 25), HP/MP growth from the table, job requirements read from stats, and a new **`races` module**: a content type with base
+stat deltas, a look and maybe a start map, chosen at creation. Done when a new character picks a
+race, rolls stats, spends AP, meets a Warrior's 35 STR, and the numbers match the table.
 
 ### Phase 4 — Combat, damage and monsters (M; the engine exists)
 
@@ -190,8 +192,8 @@ first quests.
 
 ### Phase 9 — PvP: maps marked for it, names, guards (S/M; the module exists)
 
-The rule is a map flag (owner, 24 November): **a map is a PvP map or it is not.** Collapse the five
-faction-shaped zone rules to two (safe and PvP) and drop the faction side. Keep the name effects:
+The rule is a map flag (owner, 24 November): **a map is a PvP map or it is not.** In the `pvp`
+module, collapse the five faction-shaped zone rules to two (safe and PvP) and drop the faction side. Keep the name effects:
 attacking turns a name pink, killing a player who was not fighting turns it red, and it wears off.
 Villages are safe maps with guards, and a guard attacks a red name on sight: the NPC side exists
 (`fighting.outlaws`); the missing half is player kills registering the killer as an outlaw. Done
@@ -201,10 +203,10 @@ guard attacks that red name, and no UI asks for a faction or a contested zone.
 ### Phase 10 — Editor review gate and the menu editor (M; half exists)
 
 Publish is currently a permission (`editor.publish`) that goes live, and Save to GitHub pushes a
-`content/...` branch for review outside the game. Left: **submit for review** as a first-class
-queue: a creator's patch of row changes, an admin screen showing the diff with validation results,
-and apply or deny with a reason. Then the menu/title screen authoring the owner asked for, and
-removing editor options the clone does not use. Done when a creator submits, the admin applies, and
+`content/...` branch for review outside the game. Left: a new **`review` module** with submit for
+review as a first-class queue: a creator's patch of row changes, an admin screen showing the diff
+with validation results, and apply or deny with a reason. Then a **`menus` module** for the
+menu/title screen authoring the owner asked for, and removing editor options the clone does not use. Done when a creator submits, the admin applies, and
 the game shows the change without the creator touching live content; a denied patch changes nothing.
 
 ### Phase 11 — Android, art and the nostalgia pass (L)
@@ -234,35 +236,52 @@ The phases are the build order; this is the ladder that proves the game works.
 
 Anything that does not move one of these steps is not next, whatever the old plan says.
 
-## 6. Cuts, dormant code and the built extras
+## 6. Everything is a module: switch it off, or add one
 
-Rows are the old plan's ids so they can be ticked off in `docs/PLAN.md` if you approve. Cutting a
-row does not delete code that already works: a cut module stays dormant until the pivot branch
-decides otherwise.
+The tree is modular by construction (`docs/writing-a-module.md`): a module is a package with a
+manifest, it is on when its id is in `modules.json`, and its manifest declares `requires` and
+`optional`, so a module that is not loaded reports itself absent to the ones that ask instead of
+breaking them. That changes what "cut" means here: a row is left out of `modules.json`, no code is
+deleted, and turning it back on is a one-line change. It is also how the clone gets its own rules:
+as a new module beside the engine, not as a change to the kernel. Third-party modules live in a
+`/modules` folder outside the tree and load the same way.
 
-### Cut from the design (code stays dormant)
+### Switched off in `modules.json`
 
-| Rows                             | What                                                                     | Why                                                               |
-| -------------------------------- | ------------------------------------------------------------------------ | ----------------------------------------------------------------- |
-| B8.1, B8.2c, B8.3, B8.3b         | Factions, wanted board, sieges, faction battlefields                     | No factions; PvP is a map flag. Red names stay (B8.2b)            |
-| B7.8, B7.8b                      | Guild halls, guild alliances and wars                                    | v83 has guilds, not halls or wars                                 |
-| B7.14, B7.15                     | Housing, marriage                                                        | Not in v62/v83                                                    |
-| B7.13                            | Achievements, titles, rankings                                           | Later MapleStory; titles and rankings are already built as extras |
-| B6.10d, B6.10e                   | Resources from maps, profession skill trees                              | Professions are not v83; the crafting module stays dormant        |
-| B8.4b                            | Dungeon tiers and raids                                                  | v83 has party quests, not raids                                   |
-| B8.6, B8.7, B8.20, B8.20b, B8.21 | Calendar and weather, live events, Discord/site, push notifications      | Not the game; the community can come later                        |
-| B10.1, H3, B9.3, B9.3b           | PC build (Tauri), editor desktop app, PWA install/switching              | Android is the app; the web client stays for PC play              |
-| B4.11, B4.11b, B4.12, B8.5       | Layout editor, custom windows, particle editor, FX module                | Fixed MapleStory-style UI; effects come from the art packs        |
-| B2.9, B2.18, B2.17, B2.16b       | Tilt-shift, sloped-roof buildings, atmosphere, LPC generator and imports | Replaced by the side view and the Hippo/Hero Pixel art pipeline   |
-| All H rows, all W rows           | Creator hub, hosting, website                                            | One game run by the owner; the website is already built and cut   |
-| B9.1, B9.1b-g, O, K, G, J rows   | Sample game plan and content                                             | The real game replaces it                                         |
+| Rows                             | Module(s)                            | What goes with it                                                   | Why                                                                 |
+| -------------------------------- | ------------------------------------ | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| B8.1, B8.2c, B8.3, B8.3b         | `factions`, `wanted`                 | Sides, sieges, faction battlefields, bounties                       | No factions; PvP is a map flag. Red names stay in `pvp` (B8.2b)     |
+| B7.8, B7.8b                      | none (row only)                      | Guild halls, alliances and wars                                     | v83 has guilds; the `guilds` module stays on                        |
+| B7.14, B7.15                     | none (row only)                      | Housing, marriage                                                   | Not in v62/v83                                                      |
+| B7.13                            | none (row only)                      | Achievements                                                        | Later MapleStory; `titles` and rankings are already built as extras |
+| B6.10d, B6.10e                   | `crafting` (optional)                | Professions, gathering, disassembly                                 | Not v83; the module can go off without touching loot or shops       |
+| B8.4b                            | `dungeons` (optional)                | Raid tiers                                                          | v83 has party quests; the module is better used for them            |
+| B8.6, B8.7, B8.20, B8.20b, B8.21 | none (row only)                      | Calendar and weather, live events, Discord/site, push notifications | Not the game; the community can come later                          |
+| B10.1, H3, B9.3, B9.3b           | none (row only)                      | Tauri, the desktop editor, PWA install and switching                | Android is the app; the web client stays for PC play                |
+| B4.11, B4.11b, B4.12, B8.5       | none (row only)                      | Layout editor, window editor, particle editor, FX                   | Fixed MapleStory-style UI; effects come from the art packs          |
+| B2.9, B2.18, B2.17, B2.16b       | none (row only)                      | Tilt-shift, sloped roofs, atmosphere, LPC generator and imports     | Replaced by the side view and the Hippo/Hero Pixel art pipeline     |
+| All H rows, all W rows           | `agent`, `licence`, `signer`, `site` | Hub, hosting, website                                               | One game run by the owner; the website is already built and off     |
+| B9.1, B9.1b-g, O, K, G, J rows   | none (row only)                      | The sample game's plan and content                                  | The real game replaces it                                           |
 
-### Built extras: no work, keep unless they clash
+### Added as new modules (the clone's real work)
 
-These were owner requests and are already in the tree with tests: pets, the cash shop, professions
-and crafting, the season pass, titles, hot time, hints, themes, the auction house, mail, storage and
-bank. They need no phase work. Only factions clash with the design; the rest can stay enabled and
-be decorated with content later.
+| New module            | What it is                                                                                                                | What it hooks into                                                                        |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| `races`               | A content type: name, base stat deltas, a look, a start map; a creation step that applies them and shows the delta        | `characters` stats and creation, `paperdoll` for the look                                 |
+| `v83-data`            | The data bible as seed content: jobs, skills, items, monsters, maps, drops, quests and the EXP table                      | The content types of `classes`, `skills`, `items`, `mobs`, `core-world`, `loot`, `quests` |
+| `review`              | Submit-for-review: a creator's patch of editor drafts, an admin diff with validation results, apply or deny with a reason | `editor` drafts and publish, `accounts` permissions, `chat` notices                       |
+| `menus`               | Menu and title-screen definitions and their editor screen                                                                 | The editor's content types, `themes`, the client's menu bar                               |
+| `pvp` (edit, not new) | Two zone rules (safe and PvP), no faction side, player kills registering a red name so guards attack it                   | `npcs`' `fighting.outlaws`, `characters` relations                                        |
+
+Every one of these is a normal module with its own tables, tests and content types, so it can be
+turned off like the rest if a game does not want it.
+
+### Built extras: no work, keep them on
+
+These were owner requests and are already in the tree with tests: pets, the cash shop, crafting, the
+season pass, titles, hot time, hints, themes, the auction house, mail, storage and bank. They need
+no phase work. Only factions clashes with the design; the rest can stay enabled and be decorated
+with content later.
 
 ### Defer (kept in the plan, after the clone works)
 
@@ -293,7 +312,8 @@ The whole engine: accounts, the module/content system, the editor's forms, valid
 publish, the skill cast pipeline, quests, events, NPCs, dungeons, shops, storage and bank, mail,
 trade (including the Free Market), the auction house, bonus stat lines and equipment sets, party,
 guilds, PvP (map flag, pink/red name effects, honour), village guards, the server app and its
-backups. Factions are the one thing dropped from the design (24 November).
+backups. Factions are the one thing dropped from the design (24 November). All of it is switchable:
+`modules.json` decides what a game runs, so none of this has to be deleted to go unused.
 
 ## 8. Decisions the owner must make
 
@@ -306,6 +326,8 @@ backups. Factions are the one thing dropped from the design (24 November).
 7. Factions code: leave the module dormant (recommended, one line in `modules.json`), or remove it
    from the ten modules that reference it when the pivot branch is cut.
 8. The cuts in section 6: approve them, or name the ones to keep.
+9. Which modules launch on: the built extras (pets, cash shop, crafting, season pass, titles, hot
+   time) can all go off, and only factions has to.
 
 ## 9. Next action
 
