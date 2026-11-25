@@ -1,5 +1,5 @@
 import { type CharacterLayer, type Direction, type Look } from '@mmorpg/render-core';
-import { laneZ, surfaceAt, type PlatformerMap } from '@mmorpg/shared';
+import { floorAt, surfaceClosest, type PlatformerMap } from '@mmorpg/shared';
 
 /** The depth a demo walker stands at: the middle of the 64 px lane. */
 const LANE_MID = 32;
@@ -24,6 +24,8 @@ interface Walker {
   id: number;
   look: number;
   targetX: number;
+  /** The height it stands at: the foothold under it, tracked as it walks. */
+  z: number;
   wait: number;
   swingIn: number;
 }
@@ -34,7 +36,8 @@ const FIGHT_EVERY = { min: 600, more: 1000 };
 
 /**
  * 100 characters walking the demo lane: the M2 acceptance scene. They walk along x on the
- * level's footholds, so they stand on the same ground a player does.
+ * level's footholds, each on the one it stands on, so a walker under a ledge stays on the
+ * ground instead of being drawn up on the ledge.
  */
 export class DemoCrowd {
   private readonly walkers: Walker[] = [];
@@ -59,19 +62,21 @@ export class DemoCrowd {
   ) {
     for (let i = 0; i < count; i++) {
       const x = this.randomX();
+      const z = floorAt(level, x) ?? 0;
       const look = i % 24;
       const id = layer.add({
         look: looks.look(look),
         x,
         y: LANE_MID,
-        z: laneZ(level, x),
+        z,
         direction: 'right',
         animation: 'walk',
       });
       this.walkers.push({
         id,
         look,
-        targetX: this.nextTarget(x),
+        targetX: this.nextTarget(x, z),
+        z,
         wait: this.random() * 2000,
         swingIn: 2000 + this.random() * 6000,
       });
@@ -83,32 +88,26 @@ export class DemoCrowd {
     return 64 + this.random() * Math.max(1, this.level.width - 128);
   }
 
-  /** Ground under x, so a walker stands on a foothold rather than in the air. */
-  private grounded(x: number): boolean {
-    for (const f of this.level.footholds) if (surfaceAt(f, x) !== null) return true;
-    return false;
+  /** Where a walker at (x, z) ends up if it walks to toX: its new height, or null. */
+  private groundOn(x: number, z: number, toX: number): number | null {
+    const steps = Math.max(Math.ceil(Math.abs(toX - x) / 16), 1);
+    let at = z;
+    for (let i = 1; i <= steps; i++) {
+      const surface = surfaceClosest(this.level, x + ((toX - x) * i) / steps, at);
+      // No foothold under it, or a step it would have to jump: it cannot walk there.
+      if (surface === null || Math.abs(surface - at) > STEP_UP) return null;
+      at = surface;
+    }
+    return at;
   }
 
   /** A target along the lane it can walk to in one go, or where it stands if none is found. */
-  private nextTarget(fromX: number): number {
+  private nextTarget(fromX: number, fromZ: number): number {
     for (let i = 0; i < 8; i++) {
       const x = this.randomX();
-      if (this.walkable(fromX, x)) return x;
+      if (this.groundOn(fromX, fromZ, x) !== null) return x;
     }
     return fromX;
-  }
-
-  /** Ground the whole way, with no step up or down a walker would have to jump. */
-  private walkable(fromX: number, x: number): boolean {
-    if (!this.grounded(x)) return false;
-    const steps = Math.max(Math.ceil(Math.abs(x - fromX) / 16), 1);
-    let last = laneZ(this.level, fromX);
-    for (let i = 1; i <= steps; i++) {
-      const z = laneZ(this.level, fromX + ((x - fromX) * i) / steps);
-      if (Math.abs(z - last) > STEP_UP) return false;
-      last = z;
-    }
-    return true;
   }
 
   /** The equipment-swap button: every character changes outfit at once. */
@@ -155,16 +154,25 @@ export class DemoCrowd {
       const dx = w.targetX - c.x;
       if (Math.abs(dx) < speed) {
         // The next target, chosen with a clear path once rather than checked every frame.
-        w.targetX = this.nextTarget(c.x);
+        w.targetX = this.nextTarget(c.x, w.z);
+        w.wait = this.random() * 1500;
+        continue;
+      }
+      const nextX = c.x + Math.sign(dx) * speed;
+      const z = surfaceClosest(this.level, nextX, w.z);
+      // Off the end of its ground: it turns to somewhere it can walk to.
+      if (z === null || Math.abs(z - w.z) > STEP_UP) {
+        w.targetX = this.nextTarget(c.x, w.z);
         w.wait = this.random() * 1500;
         continue;
       }
       const step = this.step;
       step.direction = dx > 0 ? 'right' : 'left';
-      step.x = c.x + Math.sign(dx) * speed;
-      // Gravity holds a walker on the lane: its height comes from the foothold under it.
-      step.z = laneZ(this.level, step.x);
+      step.x = nextX;
+      // Gravity holds a walker on the foothold it is on: its height follows that one.
+      step.z = z;
       step.animation = gait;
+      w.z = z;
       this.layer.set(w.id, step);
     }
   }

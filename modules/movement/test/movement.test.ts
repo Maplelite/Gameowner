@@ -279,6 +279,28 @@ describe('server movement', () => {
     expect(worldApi.position(walker.e)!.y).toBe(100);
   });
 
+  it('puts a body spawned under the lane on its floor, and never lets it sink', () => {
+    const spaceId = worldApi.field(1).id;
+    api.setPlatformerMap(spaceId, {
+      width: 800,
+      height: 600,
+      footholds: [{ id: 1, x1: 0, z1: 320, x2: 800, z2: 320, oneWay: false }],
+      ropes: [],
+    });
+    // A spawn written for a top-down map: its feet at the tile's height, under the lane.
+    const spawned = mover({ x: 200, y: 300 });
+    expect(worldApi.position(spawned.e)!.z).toBe(320);
+    expect(worldApi.position(spawned.e)!.y).toBe(300);
+    // Gravity keeps it there, and walking never takes it under the lane either.
+    api.setSpeed(spawned.e, 200);
+    api.receive(spawned.conn, cmds(5, 1, 0));
+    tick(1000);
+    expect(worldApi.position(spawned.e)!.z).toBe(320);
+    const went = api.walk(spawned.e, 100);
+    expect(went.x).toBeGreaterThan(200);
+    expect(worldApi.position(spawned.e)!.z).toBe(320);
+  });
+
   it('keeps 250 ms of positions and rewinds between ticks', () => {
     const { e, conn } = mover({ x: 100, y: 100 });
     // Ten ticks of 50 ms (the input the slack allows at once), 7.5 px each: after tick k,

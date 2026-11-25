@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import {
   bodyAt,
+  floorAt,
   groundBetween,
+  ontoLane,
   starterPlatformerMap,
   STARTER_LEVEL_SPAWN,
   jumpArc,
@@ -305,5 +307,32 @@ describe('starter level', () => {
     expect(ropeNear(map, rope.x + 2, (rope.z1 + rope.z2) / 2, 12)?.id).toBe(rope.id);
     expect(wallBetween(map, 1090, 1110, 400)).toBe(true);
     expect(wallBetween(map, 1090, 1110, 600)).toBe(false);
+  });
+});
+
+describe('the lane a body lives in', () => {
+  const level: PlatformerMap = {
+    width: 600,
+    height: 400,
+    ropes: [],
+    footholds: [
+      { id: 1, x1: 0, z1: 100, x2: 600, z2: 100, oneWay: false },
+      { id: 2, x1: 200, z1: 300, x2: 400, z2: 300, oneWay: false },
+    ],
+  };
+
+  it('finds the lowest surface at x, and none where the lane has a pit', () => {
+    // A ledge is not the floor: a body under the lane comes back on the ground, not on it.
+    expect(floorAt(level, 300)).toBe(100);
+    expect(floorAt(level, 100)).toBe(100);
+    expect(floorAt({ ...level, footholds: [level.footholds[1]!] }, 100)).toBeNull();
+  });
+
+  it('stands a body under the lane on its floor, and leaves its depth as it is', () => {
+    expect(ontoLane(level, 300, 42, 0)).toEqual({ y: 42, z: 100 });
+    // Already above the floor: untouched.
+    expect(ontoLane(level, 300, 42, 350)).toEqual({ y: 42, z: 350 });
+    // In a pit, nothing to stand on.
+    expect(ontoLane({ ...level, footholds: [] }, 300, 7, -40)).toEqual({ y: 7, z: -40 });
   });
 });

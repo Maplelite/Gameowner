@@ -33,7 +33,6 @@ import {
 } from '@mmorpg/render-core';
 import {
   decodeChunks,
-  laneZ as groundAt,
   starterPlatformerMap,
   surfaceZ,
   type LayerName,
@@ -1636,14 +1635,10 @@ export class LiveWorld implements WorldRunner {
     }
   }
 
-  /** The lane's ground at x: the highest foothold there (0 when there is none). */
-  private laneZ(x: number): number {
-    return groundAt(this.sideLevel, x);
-  }
-
   /** Puts the camera on a body at once (a map change, a teleport). */
-  private snapCamera(at: { x: number; y: number }): void {
-    this.deps.stage.view.snap({ x: at.x, y: at.y }, this.laneZ(at.x) + PLATFORMER_CAMERA.lookUp);
+  private snapCamera(at: { x: number; y: number; z?: number }): void {
+    // The camera rides the body's own feet, so a ledge overhead never lifts the view.
+    this.deps.stage.view.snap({ x: at.x, y: at.y }, (at.z ?? 0) + PLATFORMER_CAMERA.lookUp);
   }
 
   private disposeTextures(scene: LoadedMap): void {
@@ -2191,7 +2186,7 @@ export class LiveWorld implements WorldRunner {
       was.z = at.z;
       if (own) {
         // The camera looks up from the feet, so the lane sits low in the frame.
-        this.deps.stage.view.follow(at, this.laneZ(at.x) + PLATFORMER_CAMERA.lookUp);
+        this.deps.stage.view.follow(at, at.z + PLATFORMER_CAMERA.lookUp);
         this.link?.audio.setListener(at.x, at.y);
         this.setNearPortal(this.switching || !live ? null : this.portalAt(at.x, at.y));
         if (this.switching || !live) clearCoords();

@@ -13,7 +13,12 @@ import {
   type SideMapView,
   type SpritePreset,
 } from '@mmorpg/render-core';
-import { laneZ, starterPlatformerMap, type LpcManifest, type PlatformerMap } from '@mmorpg/shared';
+import {
+  floorAt,
+  starterPlatformerMap,
+  type LpcManifest,
+  type PlatformerMap,
+} from '@mmorpg/shared';
 import type { AudioCategory } from '@mmorpg/client-core';
 import { DemoCrowd, type DemoLooks } from './demo/crowd.js';
 import { lpcDemoLooks } from './demo/lpc-looks.js';
@@ -143,7 +148,7 @@ function runDemo(
     characters.add({
       look: art.looks.look(5),
       ...player,
-      z: laneZ(level, player.x),
+      z: floorAt(level, player.x) ?? 0,
       direction: 'right',
       animation: 'idle',
     });
@@ -160,7 +165,7 @@ function runDemo(
     if (move.x === 0 && move.y === 0) return;
     goal.x = stage.view.goal.x + move.x * 0.3 * dt;
     goal.y = stage.view.goal.y + move.y * 0.3 * dt;
-    stage.view.follow(goal, laneZ(level, goal.x) + PLATFORMER_CAMERA.lookUp);
+    stage.view.follow(goal, (floorAt(level, goal.x) ?? 0) + PLATFORMER_CAMERA.lookUp);
   });
   return { characters, crowd };
 }
@@ -338,7 +343,7 @@ if (!hasWebGL2(canvas)) {
     focus?.length === 2 && focus.every(Number.isFinite)
       ? { x: focus[0]!, y: focus[1]! }
       : { x: level.width / 2, y: 32 };
-  stage.view.snap(at, laneZ(level, at.x) + PLATFORMER_CAMERA.lookUp);
+  stage.view.snap(at, (floorAt(level, at.x) ?? 0) + PLATFORMER_CAMERA.lookUp);
   let debug: Record<string, unknown>;
   if (ui.mode === 'demo') {
     // ?crowd=n sets the crowd's size.

@@ -1,6 +1,8 @@
 import {
+  floorAt,
   moveCircle,
   newBody,
+  ontoLane,
   stepPlatformer,
   starterPlatformerMap,
   type ComponentType,
@@ -127,6 +129,13 @@ export class MovementService {
   ): void {
     const { space, position } = this.located(entity);
     const s = this.settings();
+    // A body lives in the lane. Spawned with a top-down map's coordinates (any depth, its
+    // feet at the tile's height) it lands in the walkway, on its floor, not under it.
+    const map = s.mode === 'platformer' ? this.platformerMap(space.id) : undefined;
+    const at = map ? ontoLane(map, position.x, position.y, position.z) : position;
+    if (map && (at.y !== position.y || at.z !== position.z)) {
+      this.world().moveTo(entity, space.id, { x: position.x, y: at.y, z: at.z });
+    }
     space.world.add(entity, this.movers, {
       speed: options.speed ?? s.baseSpeed,
       radius: options.radius ?? s.radius,
@@ -139,7 +148,7 @@ export class MovementService {
       teleports: 0,
       lastInputAt: options.lastInputAt ?? this.now(),
       walks: 0,
-      body: newBody(position.x, position.z),
+      body: newBody(position.x, at.z),
     });
     space.world.add(entity, this.history, []);
   }
@@ -411,8 +420,13 @@ export class MovementService {
       dtMs,
       this.physics(m),
     );
-    m.body = next;
-    this.world().moveTo(entity, space.id, { x: next.x, y: position.y, z: next.z });
+    // The lane's floor is a wall to a body under it: a fall into nothing never takes a body
+    // through the map, whatever put it there.
+    const floor = floorAt(map, next.x);
+    const body =
+      floor !== null && next.z < floor ? { ...next, z: floor, vz: 0, grounded: true } : next;
+    m.body = body;
+    this.world().moveTo(entity, space.id, { x: body.x, y: position.y, z: body.z });
   }
 
   private step(
@@ -457,8 +471,12 @@ export class MovementService {
       next = stepPlatformer(map, next, input, Math.min(left, 250), settings);
       left -= 250;
     } while (left > 0);
-    m.body = next;
-    this.world().moveTo(entity, space.id, { x: next.x, y: position.y, z: next.z });
+    // Walking never sinks a body under the lane's floor either.
+    const floor = floorAt(map, next.x);
+    const body =
+      floor !== null && next.z < floor ? { ...next, z: floor, vz: 0, grounded: true } : next;
+    m.body = body;
+    this.world().moveTo(entity, space.id, { x: body.x, y: position.y, z: body.z });
     return {
       x: next.x,
       y: position.y,
@@ -498,7 +516,11 @@ export class MovementService {
   /** Puts an entity somewhere with no path (warps): clears its queue and history. */
   teleport(entity: EntityId, x: number, y: number): void {
     const { space } = this.located(entity);
-    this.world().moveTo(entity, space.id, { x, y });
+    const map = this.settings().mode === 'platformer' ? this.platformerMap(space.id) : undefined;
+    // A warp goes to a place in the lane too: its depth inside the walkway, its feet on
+    // the floor there.
+    const at = map ? ontoLane(map, x, y, 0) : { y, z: 0 };
+    this.world().moveTo(entity, space.id, map ? { x, y: at.y, z: at.z } : { x, y });
     const m = space.world.get(entity, this.movers);
     if (m) {
       m.queue.length = 0;

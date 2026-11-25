@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import type { CharacterLayer } from '@mmorpg/render-core';
-import { laneZ, starterPlatformerMap } from '@mmorpg/shared';
+import { surfaceAt, type PlatformerMap } from '@mmorpg/shared';
+
+/** Whether some foothold of the level has its surface right where the walker stands. */
+const onFoothold = (level: PlatformerMap, x: number, z: number) =>
+  level.footholds.some((f) => surfaceAt(f, x) !== null && Math.abs(surfaceAt(f, x)! - z) < 0.001);
+import { starterPlatformerMap } from '@mmorpg/shared';
 import { DemoCrowd, type DemoLooks } from '../src/demo/crowd.js';
 
 interface Drawn {
@@ -38,14 +43,14 @@ describe('the demo crowd walks the lane', () => {
       // The lane's depth is 64 px and a walker stands at its middle.
       expect(w.y).toBe(32);
       // Its feet are on the level's ground, not floating at 0 where there is a platform.
-      expect(w.z).toBe(laneZ(level, w.x));
+      expect(onFoothold(level, w.x, w.z)).toBe(true);
     }
     // Ten seconds of walking: never off the lane, never off the ground.
     for (let i = 0; i < 100; i++) {
       crowd.update(100);
       for (const w of drawn.values()) {
         expect(w.y).toBe(32);
-        expect(w.z).toBeCloseTo(laneZ(level, w.x), 6);
+        expect(onFoothold(level, w.x, w.z)).toBe(true);
       }
     }
     // They walked: the crowd is not a wall of statues.
@@ -60,7 +65,7 @@ describe('the demo crowd walks the lane', () => {
       crowd.update(100);
       for (const w of drawn.values()) {
         // Whatever it stands on, the surface under it is a foothold's.
-        expect(w.z).toBeCloseTo(laneZ(level, w.x), 6);
+        expect(onFoothold(level, w.x, w.z)).toBe(true);
         // It stays inside the level, never wandering off its ends.
         expect(w.x).toBeGreaterThanOrEqual(0);
         expect(w.x).toBeLessThanOrEqual(level.width);

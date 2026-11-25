@@ -69,16 +69,53 @@ export function surfaceAt(f: Foothold, x: number): number | null {
 }
 
 /**
- * The lane's ground at x: the highest foothold surface there, and 0 where the lane has none.
- * A side view hangs its camera, its crowd and its drawing off this.
+ * The surface at x nearest z: the foothold a body at that height is on (or stepping to). A
+ * ledge overhead is not the ground a body walks on, so a walker's height is tracked, never
+ * guessed from the tallest thing at its x. Null where the lane has no foothold at all.
  */
-export function laneZ(level: PlatformerMap, x: number): number {
-  let z = 0;
+export function surfaceClosest(level: PlatformerMap, x: number, z: number): number | null {
+  let best: number | null = null;
   for (const f of level.footholds) {
     const surface = surfaceAt(f, x);
-    if (surface !== null && surface > z) z = surface;
+    if (surface !== null && (best === null || Math.abs(surface - z) < Math.abs(best - z))) {
+      best = surface;
+    }
+  }
+  return best;
+}
+
+/**
+ * The lane's depth: the walkway a side-scrolling map keeps between its near edge (y 0, the
+ * front, closest to the camera) and its far edge. Bodies live inside it.
+ */
+export const LANE_DEPTH = 64;
+
+/**
+ * The lowest surface at x: the floor a body under the lane belongs on, or null in a pit
+ * (no foothold at that x at all).
+ */
+export function floorAt(level: PlatformerMap, x: number): number | null {
+  let z: number | null = null;
+  for (const f of level.footholds) {
+    const surface = surfaceAt(f, x);
+    if (surface !== null && (z === null || surface < z)) z = surface;
   }
   return z;
+}
+
+/**
+ * Puts a body on the lane: its feet on the floor at x when they are below it, so a position
+ * authored elsewhere (z smaller than the ground) stands on the lane instead of falling
+ * through it. The depth is left as it is: it belongs to the map's lane, not to the physics.
+ */
+export function ontoLane(
+  level: PlatformerMap,
+  x: number,
+  y: number,
+  z: number,
+): { y: number; z: number } {
+  const floor = floorAt(level, x);
+  return { y, z: floor === null ? z : Math.max(z, floor) };
 }
 
 /** A surface under a body, with the foothold it belongs to. */
