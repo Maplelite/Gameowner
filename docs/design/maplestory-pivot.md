@@ -3,8 +3,9 @@
 Owner's decision (24 November, notes and v83 reference): the game becomes a side-scroller with
 gravity and weight, an offset camera much lower than today, a walkable lane about 2 x 32 px, and
 MapleStory's rules underneath: four stats, its damage formulas, its mob stats and skills, the
-same class branches, plus our races, factions and PvP. The editor stops publishing straight to
-live: a creator submits, an admin sees the diff and applies or denies it. The Android app must be
+same class branches, plus our races and PvP. Factions are dropped (owner, 24 November: "we dont
+need factions"); the module stays in the tree but no game content or map plan uses it. The editor
+stops publishing straight to live: a creator submits, an admin sees the diff and applies or denies it. The Android app must be
 a real app, not a shell. Art comes from the owner's packs (Hippo games, Hero Pixel editor
 megapack).
 
@@ -55,8 +56,10 @@ The pivot is not from zero. Already in the tree, from the last weeks of work:
   with half-tile snapping; `packages/render-core/src/tileset.ts` already carries autotile rules.
 - **Skills engine:** full cast pipeline, kinds, class kits, healer kit, master levels, books, SP
   reset, hotbar/touch bar; 143 tests, all green.
-- **Factions and PvP:** `modules/factions` (reputation, content, client) and `modules/pvp` (zones,
-  honour) exist and are enabled.
+- **PvP:** `modules/pvp` (zones, honour) exists and is enabled. `modules/factions` also exists and
+  is enabled today, but is dropped from the game's design (24 November); it is woven into about ten
+  modules (characters, core-world, dungeons, guilds, mail, npcs, pvp), so it is left dormant rather
+  than cut out in this pass.
 - **Android:** a real APK with the client's files inside it and the server for sign-in/API/ws
   (`android/game`, `android/editor`), not a URL-only shell, but still a WebView.
 
@@ -72,9 +75,8 @@ works with keyboard, touch and the Android build.
 
 Collect the v62/v83 server data (WZ or database extracts) and turn every number in section 1 into
 one checked table: stats, formulas, weapon multipliers, mobs, skills, items, drops, quests, maps,
-quests. Pick the target version. Record the race list and their stat deltas, and decide how
-factions differ per map (villages) and what PvP allows. Nothing else starts until this exists,
-because every later phase reads it.
+quests. Pick the target version. Record the race list and their stat deltas, and what PvP allows.
+Nothing else starts until this exists, because every later phase reads it.
 
 ### Phase 1 — Side-scroller foundation (M, mostly exists)
 
@@ -134,16 +136,17 @@ scrolls and drops gear and the numbers match the table.
 ### Phase 8 — World, NPCs and quests (L)
 
 The four villages (Henesys, Ellinia, Kerning, Perion) connected to a central dungeon, with the
-small maps between them; NPCs, shops, quests and rewards in MapleStory's shape. Faction variants of
-the map set where the plan says so. Done when a new character walks village to dungeon, takes and
-finishes the first quests, and factions change what they see.
+small maps between them; NPCs, shops, quests and rewards in MapleStory's shape. No faction
+variants: one world for everyone. Done when a new character walks village to dungeon, takes and
+finishes the first quests.
 
-### Phase 9 — PvP and factions on the new base (M)
+### Phase 9 — PvP on the new base (M)
 
-Keep both modules; define what factions change (reputation, access, map variants, vendors) and what
-PvP allows (zones, honour, level bands, skill rules, no safe-zone abuse), with the four-stat and
-v83 formulas applied so duels are not one-shot. Done when two characters of different factions
-duel in a zone and the honour/reputation numbers move.
+Factions are out, so PvP is between players, parties and guilds, not sides. Define what it allows
+(zones, honour, level bands, skill rules, no safe-zone abuse) and keep the existing `modules/pvp`
+zones and honour, with the four-stat and v83 formulas applied so duels are not one-shot. The
+factions module is off for this phase; pvp already treats it as optional. Done when two characters
+duel in a zone, the honour numbers move, and no UI anywhere asks for a faction.
 
 ### Phase 10 — Editor simplification and the review gate (M)
 
@@ -164,19 +167,20 @@ from the store build, plays on a phone without a browser, and a newcomer recogni
 ## 4. What stays
 
 Accounts, the module/content system, the content editor's forms and validation, skills' cast
-pipeline, quests, shops, mail, trade, party, guilds, factions, PvP, pets, the server app and the
-hub rules. The pivot changes the game's shape, not the engine's structure.
+pipeline, quests, shops, mail, trade, party, guilds, PvP, pets, the server app and the hub rules.
+The pivot changes the game's shape, not the engine's structure. Factions are the one thing dropped
+from the design (24 November).
 
 ## 5. Decisions the owner must make
 
 1. Target version: v62 or v83 (one), and the server files for the numbers.
 2. Race list and their stat deltas, and whether races change classes or only starting stats.
-3. Faction rules: what changes per faction (maps, vendors, quests, PvP), since the notes keep
-   factions but MapleStory has none.
-4. PvP scope for the first release: duels in zones only, or party/guild battles too.
-5. Android: hardened WebView first, or a native renderer now.
-6. Editor review: who approves (owner only, or admins), and whether a patch can be partial.
-7. Which existing top-down content is migrated and which is retired.
+3. PvP scope for the first release: duels in zones only, or party/guild battles too.
+4. Android: hardened WebView first, or a native renderer now.
+5. Editor review: who approves (owner only, or admins), and whether a patch can be partial.
+6. Which existing top-down content is migrated and which is retired.
+7. Factions code: leave the module dormant (recommended, one line in `modules.json`), or remove it
+   from the ten modules that reference it when the pivot branch is cut.
 
 ## 6. Next action
 
