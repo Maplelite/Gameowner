@@ -133,6 +133,32 @@ describe('red names are outlaws (B8.2b)', () => {
   });
 });
 
+describe('a party or a guild sticks together, red name or not (owner, 25 November)', () => {
+  it('a red name is no enemy of its party or guild, and cannot attack them', async () => {
+    // B is red from the kills above. Being an outlaw opens it to guards and to strangers, not
+    // to its own party or guild: the group check comes before any name colour is read.
+    await place(MAP.pvp);
+    expect(r.pvp.colourOf(B.id)).toBe('red');
+    const undoParty = r.chars.groups.register('party', {
+      of: (id) => (id === A.id || id === B.id ? { id: 'p1', members: [A.id, B.id] } : undefined),
+    });
+    const undoGuild = r.chars.groups.register('guild', {
+      of: (id) => (id === B.id || id === C.id ? { id: 'g1', members: [B.id, C.id] } : undefined),
+    });
+    try {
+      const rel = (x: Player, y: Player) =>
+        r.chars.relations.get({ kind: 'player', id: x.id }, { kind: 'player', id: y.id });
+      expect(rel(A, B)).toBe('friendly');
+      expect(rel(B, A)).toBe('friendly');
+      expect(rel(B, C)).toBe('friendly');
+      expect(rel(A, C)).toBe('enemy');
+    } finally {
+      undoParty();
+      undoGuild();
+    }
+  });
+});
+
 describe('the kill log and honor (b82d, b82e, B8.1b)', () => {
   it('logs who defeated whom, tells both, and moves honor; a red victim loses double', async () => {
     const log = await r.pvp.killLog(B.id);

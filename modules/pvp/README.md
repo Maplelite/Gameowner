@@ -18,7 +18,10 @@ each tick) and targeting asks for a selection. Summons are decided for their own
 
 Party and guild members are never enemies on a PvP map (owner, 25 November): pvp asks
 characters' `groups` registry, which parties and guilds fill (`party`, `guild`), before it
-answers `enemy`, so a party or a guild stays together and everyone else is fair game.
+answers `enemy`, so a party or a guild stays together and everyone else is fair game. The group
+check comes before the name colours are read, so a red name cannot be attacked by its own party
+or guild, and cannot attack them either (owner, 25 November: "you cant attack red name guild or
+party members"); its outlaw hour reaches guards and strangers only.
 
 Name colours (src/colours.ts): on a PvP map an attack turns the attacker's name pink for ten
 minutes, and killing a player who was not fighting turns it red for an hour of time online (a

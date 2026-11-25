@@ -196,7 +196,8 @@ The rule is a map flag (owner, 24 November): **a map is a PvP map or it is not.*
 module, collapse the five faction-shaped zone rules to two (safe and PvP) and drop the faction side.
 (The code is done, 25 November: `pvp.zone` is safe or pvp, regions the same, the zone and honour
 sides are gone, a player kill registers the killer as an outlaw in `npcs` so guards attack red
-names, and party or guild members are never enemies on a PvP map. What is left here is the
+names, and party or guild members are never enemies on a PvP map, a red name included (owner,
+25 November: "you cant attack red name guild or party members"). What is left here is the
 owner's timing and penalty choices.) Keep the name effects:
 attacking turns a name pink, killing a player who was not fighting turns it red, and it wears off.
 Villages are safe maps with guards, and a guard attacks a red name on sight: the NPC side exists
