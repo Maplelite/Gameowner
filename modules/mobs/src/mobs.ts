@@ -1,6 +1,5 @@
 import {
   circleBlocked,
-  moveCircle,
   type ComponentType,
   type EntityId,
   type EntityKilled,
@@ -28,7 +27,7 @@ import {
 } from './content.js';
 import { Bosses, type BossRun } from './boss.js';
 import type { MobsSettings } from './settings.js';
-import { facingOf, lineClear, steer, type Point } from './steer.js';
+import { facingOf, lineClear, type Point } from './steer.js';
 
 /** What a monster means to do next on the main tick: a basic attack or a pool skill. */
 export type Intent = { kind: 'basic' } | { kind: 'skill'; entry: number };
@@ -928,7 +927,7 @@ export class MobsService {
       m.state === 'chase' && m.target !== null
         ? Math.max(0, this.reachOf(entity, m.target) - 4)
         : 0;
-    const dist = this.distance(at, goal);
+    const dist = Math.abs(goal.x - at.x);
     const step = Math.min(m.def.speed * dt, dist - stop);
     if (step <= 0.01) {
       // There already (or in reach): standing is not being stuck.
@@ -936,27 +935,15 @@ export class MobsService {
       return;
     }
     const movement = this.movement();
-    const cliffs = movement.cliffs();
-    const obstacles = movement.obstaclesOf(inst.space.id);
-    // How far a step along an angle really goes along it: sliding along a wall the other
-    // way counts for little, so it turns until it can follow the wall.
-    const free = (angle: number) => {
-      const dx = Math.cos(angle);
-      const dy = Math.sin(angle);
-      const r = moveCircle(inst.grid, at, dx * step, dy * step, {
-        radius: m.def.radius,
-        cliffs,
-        obstacles,
-      });
-      return (r.x - at.x) * dx + (r.y - at.y) * dy;
-    };
-    const way = steer(at, goal, step, m.side, m.clear, free);
-    m.side = way.side;
-    const to = movement.tryMove(entity, Math.cos(way.angle) * step, Math.sin(way.angle) * step);
-    this.face(entity, way.angle);
-    // Progress: nearer the goal than ever, or moved on from where it last was (following a
-    // wall). Pushing against a wall at its nearest point is neither.
-    const left = this.distance(to, goal);
+    // The lane is a side view: a body walks along it, left or right, never across it. Its
+    // walls, its edges and its footholds are the platformer's, so a monster stands on the
+    // same ledge a player does and is stopped by the same wall.
+    const dir = Math.sign(goal.x - at.x) || 1;
+    const to = movement.walk(entity, dir * step);
+    this.face(entity, dir > 0 ? 0 : Math.PI);
+    // Progress: nearer the goal than ever, or moved on from where it last was. Pushing
+    // against a wall at its nearest point is neither.
+    const left = Math.abs(goal.x - to.x);
     if (left < m.best - 2) {
       m.best = left;
       m.bestAt = now;

@@ -91,7 +91,7 @@ export const ANIMATIONS: Readonly<Record<string, Played>> = {
  * head and hair, the clothes, then what is held. The pack's art is drawn facing right, so
  * held items are in front of the body.
  */
-const LAYER_ORDER: readonly PaperdollLayer[] = [
+const LAYER_ORDER: PaperdollLayer[] = [
   'cape_back',
   'hair_back',
   'body',

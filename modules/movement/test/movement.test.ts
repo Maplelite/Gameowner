@@ -252,6 +252,33 @@ describe('server movement', () => {
     expect(worldApi.position(hopper.e)!.z).toBe(100);
   });
 
+  it('walks an entity sideways through the platformer: monsters walk the lane with it', () => {
+    const spaceId = worldApi.field(1).id;
+    api.setPlatformerMap(spaceId, {
+      width: 800,
+      height: 400,
+      footholds: [
+        { id: 1, x1: 0, z1: 0, x2: 800, z2: 0, oneWay: false },
+        { id: 2, x1: 400, z1: 0, x2: 400, z2: 60, oneWay: false },
+      ],
+      ropes: [],
+    });
+    const walker = mover({ x: 200, y: 100 });
+    api.setSpeed(walker.e, 200);
+    // 200 px/s for the time 150 px takes: it goes the whole way.
+    const free = api.walk(walker.e, 150);
+    expect(free.x).toBeGreaterThan(340);
+    expect(free.x).toBeLessThan(360);
+    expect(free.blocked).toBe(false);
+    // Into the wall at x 400: it stops at it, and says it was stopped.
+    const walled = api.walk(walker.e, 200);
+    expect(walled.x).toBeLessThanOrEqual(400);
+    expect(walled.blocked).toBe(true);
+    expect(worldApi.position(walker.e)!.x).toBeCloseTo(walled.x, 5);
+    // It never leaves the lane's depth: walking moves x, not y.
+    expect(worldApi.position(walker.e)!.y).toBe(100);
+  });
+
   it('keeps 250 ms of positions and rewinds between ticks', () => {
     const { e, conn } = mover({ x: 100, y: 100 });
     // Ten ticks of 50 ms (the input the slack allows at once), 7.5 px each: after tick k,

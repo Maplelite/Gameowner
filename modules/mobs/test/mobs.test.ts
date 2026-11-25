@@ -398,7 +398,8 @@ describe('sleeping maps (the done-when)', () => {
     const decided = sniffed.length;
     const walker = ms[0]!;
     const m = api.mobOf(walker)!;
-    api.walk(m, { x: xy(walker).x, y: 600 });
+    // A lane: the walk that was chosen goes on along it, whatever the scheduler sheds.
+    api.walk(m, { x: xy(walker).x + 300, y: xy(walker).y });
     m.state = 'wander';
     const from = xy(walker);
     tick(20);
@@ -1171,74 +1172,56 @@ describe('steering (monsters only)', () => {
     until(() => hp(pat.entity) < 1000, 40, 'a hit on pat');
   });
 
-  it('walks round a cliff (p2d) instead of up it, and back home round it', async () => {
+  it('walks the lane to a player and is stopped by a wall on it', async () => {
     await setUp(async (c) => {
       await c.saveDraft(
         mobDefs,
-        mob(2, { leash: 0, aggro: 'aggressive', aggro_radius: 300, speed: 160 }),
+        mob(2, { leash: 0, aggro: 'aggressive', aggro_radius: 900, speed: 160 }),
         a,
       );
     });
-    const pat = await player('pat@example.com', 3, PLATEAU.x1 + 80, 320);
-    // Sam keeps the map awake, out of its sight.
-    await player('sam@example.com', 3, 780, 620);
-    const imp = api.spawn(field(3), 2, { x: PLATEAU.x0 - 80, y: 320 })!;
-    let onTop = false;
-    until(
-      () => {
-        const p = xy(imp);
-        if (p.x > PLATEAU.x0 && p.x < PLATEAU.x1 && p.y > PLATEAU.y0 && p.y < PLATEAU.y1)
-          onTop = true;
-        return state(imp) === 'attack';
-      },
-      800,
-      'reaching pat',
-    );
-    expect(onTop).toBe(false);
-    // Pat goes: it walks home round the plateau.
-    worldApi.moveTo(pat.entity, field(1), { x: 100, y: 100 });
-    until(() => state(imp) === 'return', 20, 'giving up');
-    // It walks all the way, a step at a time (8 px a tick at 160 px/s): never put home by
-    // the stuck fallback or `returnMs`, never over the plateau.
-    let last = xy(imp);
-    let longest = 0;
-    until(
-      () => {
-        const p = xy(imp);
-        if (p.x > PLATEAU.x0 && p.x < PLATEAU.x1 && p.y > PLATEAU.y0 && p.y < PLATEAU.y1)
-          onTop = true;
-        longest = Math.max(longest, Math.hypot(p.x - last.x, p.y - last.y));
-        last = p;
-        return state(imp) === 'idle';
-      },
-      800,
-      'home',
-    );
-    expect(dist(imp, { x: PLATEAU.x0 - 80, y: 320 })).toBeLessThanOrEqual(4);
-    expect(longest).toBeLessThanOrEqual(8.5);
-    expect(onTop).toBe(false);
+    // A lane: flat ground the whole way, and a wall at 640 rising from it. A body walks
+    // along x; z is the height gravity holds it at.
+    mv.setPlatformerMap(field(1), {
+      width: 1200,
+      height: 300,
+      ropes: [],
+      footholds: [
+        { id: 1, x1: 0, z1: 0, x2: 1200, z2: 0, oneWay: false },
+        { id: 2, x1: 640, z1: 0, x2: 640, z2: 64, oneWay: false },
+      ],
+    });
+    const pat = await player('pat@example.com', 1, 800, 0);
+    const imp = api.spawn(field(1), 2, { x: 400, y: 0 })!;
+    until(() => api.mobOf(imp)!.target === pat.entity, 40, 'the chase');
+    tick(120);
+    // It walked up to the wall and no further, so it never reaches Pat behind it.
+    expect(xy(imp).x).toBeLessThan(641);
+    expect(hp(pat.entity)).toBe(1000);
   });
 
-  it('a monster that cannot reach its target gives up instead of circling it forever', async () => {
+  it('a monster that cannot reach its target gives up instead of pushing at the wall for ever', async () => {
     await setUp(async (c) => {
-      await c.saveDraft(mobDefs, mob(2, { leash: 0, aggro_radius: 600 }), a);
+      await c.saveDraft(mobDefs, mob(2, { leash: 0, aggro_radius: 900 }), a);
     });
-    // Pat stands inside a closed box: no way in.
-    const pat = await player('pat@example.com', 2, 512, 128);
-    const imp = api.spawn(field(2), 2, { x: 300, y: 128 })!;
-    until(() => api.mobOf(imp)!.target === pat.entity, 20, 'the chase');
+    // The same lane, walled: the target is on the far side and there is no way round it.
+    mv.setPlatformerMap(field(2), {
+      width: 1200,
+      height: 300,
+      ropes: [],
+      footholds: [
+        { id: 1, x1: 0, z1: 0, x2: 1200, z2: 0, oneWay: false },
+        { id: 2, x1: 600, z1: 0, x2: 600, z2: 400, oneWay: false },
+      ],
+    });
+    const pat = await player('pat@example.com', 2, 800, 0);
+    const imp = api.spawn(field(2), 2, { x: 300, y: 0 })!;
+    until(() => api.mobOf(imp)!.target === pat.entity, 40, 'the chase');
+    // Stuck against the wall, it gives up rather than pushing for ever.
     until(() => state(imp) === 'return', 1200, 'giving up');
-    const p = xy(imp);
-    expect(p.x > 464 && p.x < 560 && p.y > 80 && p.y < 176).toBe(false);
-    // Home, it leaves Pat be while Pat stays in the box, though it is aggressive here.
-    until(() => state(imp) === 'idle', 400, 'home');
-    for (let i = 0; i < 300; i++) {
-      tick();
-      expect(state(imp)).toBe('idle');
-    }
-    // Pat walks out of the box: it is after Pat again.
-    mv.teleport(pat.entity, 400, 300);
-    until(() => api.mobOf(imp)!.target === pat.entity, 20, 'a new chase');
+    expect(xy(imp).x).toBeLessThan(601);
+    // Home again, it leaves Pat be while Pat stays behind the wall.
+    until(() => state(imp) === 'idle', 600, 'home');
   });
 
   it('pinned at the end of a dead end it tries the other way after stuckMs, then gives up', async () => {

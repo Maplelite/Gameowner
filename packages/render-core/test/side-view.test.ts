@@ -1,0 +1,104 @@
+import { describe, expect, it } from 'vitest';
+import { starterPlatformerMap, STARTER_LEVEL_SPAWN } from '@mmorpg/shared';
+import { PLATFORMER_CAMERA, PlatformerCamera, SideMapView } from '../src/index.js';
+
+/**
+ * The side view: the camera that looks at the lane from low down, and the map drawn as the
+ * cross-section a body walks in front of. The level is the starter map, so the numbers here
+ * are its own.
+ */
+
+const level = starterPlatformerMap();
+
+describe('the platformer camera', () => {
+  it('looks at the lane from low down, with the map’s two-tile lane', () => {
+    const camera = new PlatformerCamera();
+    expect(camera.platformer.pitch).toBe(12);
+    expect(camera.platformer.pitch).toBeLessThan(PLATFORMER_CAMERA.fov);
+    expect(camera.lane).toBe(64);
+    expect(camera.settings.pitch).toBe(12);
+  });
+
+  it('puts the feet low in the frame and the head above them', () => {
+    const camera = new PlatformerCamera();
+    camera.setAspect(960, 600);
+    camera.snapToBody({ x: 600, y: 32 }, STARTER_LEVEL_SPAWN.z);
+    const feet = camera.project({ x: 600, y: 32 }, STARTER_LEVEL_SPAWN.z);
+    const head = camera.project({ x: 600, y: 32 }, STARTER_LEVEL_SPAWN.z + 64);
+    // Below the middle of the screen, and the body up from there.
+    expect(feet.y).toBeLessThan(0);
+    expect(head.y).toBeGreaterThan(feet.y);
+    expect(Math.abs(feet.x)).toBeLessThan(0.05);
+  });
+
+  it('leads the view the way the body runs, and settles where it looks', () => {
+    const camera = new PlatformerCamera();
+    camera.snapToBody({ x: 400, y: 32 }, 320);
+    camera.followBody({ x: 400, y: 32 }, 320, 200);
+    expect(camera.goal.x).toBeCloseTo(400 + 200 * PLATFORMER_CAMERA.lead, 6);
+    // The look target sits above the feet by lookUp.
+    expect(camera.goal.z - 320).toBeCloseTo(PLATFORMER_CAMERA.lookUp, 6);
+  });
+
+  it('catches up smoothly instead of jumping to the body', () => {
+    const camera = new PlatformerCamera();
+    camera.snapToBody({ x: 0, y: 0 }, 320);
+    camera.followBody({ x: 500, y: 0 }, 320, 0);
+    camera.update(1 / 60);
+    expect(camera.focus.x).toBeGreaterThan(0);
+    expect(camera.focus.x).toBeLessThan(500);
+  });
+});
+
+describe('the side-view map', () => {
+  it('draws one face a tile across for every foothold, and the wall', () => {
+    const view = new SideMapView(level, null);
+    // The starter map's surfaces: 520 + 680 + 220 + 280 + 150 px, in 32 px tiles.
+    expect(view.quads.front).toBe(17 + 22 + 7 + 9 + 5);
+    expect(view.quads.walls).toBe(1);
+    // The lane's back edge, a shade darker, for depth.
+    expect(view.quads.back).toBe(view.quads.front);
+    view.dispose();
+  });
+
+  it('puts a platform’s face at its surface height, over the lane’s depth', () => {
+    const view = new SideMapView(level, null);
+    const heights: number[] = [];
+    view.group.traverse((o) => {
+      if (!(o instanceof Object) || !('isMesh' in o)) return;
+      const mesh = o as { geometry?: { getAttribute(name: string): { array: Float32Array } } };
+      const position = mesh.geometry?.getAttribute('position');
+      if (!position) return;
+      for (let i = 2; i < position.array.length; i += 3) heights.push(position.array[i]!);
+    });
+    expect(heights.length).toBeGreaterThan(0);
+    // The highest edge of the level is the wall's top (520); the plate above the ground, a
+    // platform's surface, is 500.
+    expect(Math.max(...heights)).toBe(520);
+    expect(heights.filter((z) => z === 500).length).toBeGreaterThan(0);
+    view.dispose();
+  });
+
+  it('scrolls the background slower than the level', () => {
+    const view = new SideMapView(level, null, {
+      background: [
+        { color: 0x88aacc, parallax: 0.2, distance: 400 },
+        { color: 0x557799, parallax: 0, distance: 800 },
+      ],
+    });
+    const far = view.backgroundMesh!;
+    view.update(600, 320);
+    const before = far.position.x;
+    view.update(1000, 320);
+    // A fifth of the move: 400 px of level takes the far hill 80 px.
+    expect(far.position.x - before).toBeCloseTo(400 * 0.2, 6);
+    view.dispose();
+  });
+
+  it('keeps the lane’s front at the body’s depth when art is drawn', () => {
+    const view = new SideMapView(level, null, { lane: 64, back: false });
+    expect(view.quads.back).toBe(0);
+    expect(view.lane).toBe(64);
+    view.dispose();
+  });
+});

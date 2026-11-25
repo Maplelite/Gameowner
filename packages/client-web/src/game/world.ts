@@ -18,6 +18,7 @@ import {
   ObjectLayer,
   objectAtlasFromData,
   NodeLayer,
+  PLATFORMER_CAMERA,
   PortalLayer,
   SheetLayer,
   tilesetFromData,
@@ -32,10 +33,13 @@ import {
 } from '@mmorpg/render-core';
 import {
   decodeChunks,
+  starterPlatformerMap,
+  surfaceAt,
   surfaceZ,
   type LayerName,
   type MapGrid,
   type Obstacle,
+  type PlatformerMap,
   type UpdatedPayload,
 } from '@mmorpg/shared';
 import { AudioClient, type AudioOut, type ClientAudioDef } from '@mmorpg/module-audio/client';
@@ -357,6 +361,11 @@ export class LiveWorld implements WorldRunner {
   private map: MapView | undefined;
   /** The map on screen: its id, its hash and its grid. */
   private current: { mapId: number; hash: string; grid: MapGrid } | undefined;
+  /**
+   * The level the game runs on: the side view's footholds. Maps carry their own once the map
+   * editor paints them; until then every map runs on the starter level.
+   */
+  private sideLevel: PlatformerMap = starterPlatformerMap();
   /** The map behind the menus (core-world's title map), while it is the one on screen. */
   private titleScene: { mapId: number; width: number; height: number } | undefined;
   private title: Screens['title'] = null;
@@ -958,7 +967,7 @@ export class LiveWorld implements WorldRunner {
       this.deps.backdrop.visible = false;
       this.makeCharacters(preset);
       this.bind(link, e);
-      this.deps.stage.view.snap({ x: e.x, y: e.y });
+      this.snapCamera(e);
       // The rebindable `interact` action (B2.19b); keys typed in a text box do nothing.
       this.stopInteract?.();
       // The context key speaks to the nearest NPC when it is nearer than the portal (B6.6).
@@ -1628,6 +1637,21 @@ export class LiveWorld implements WorldRunner {
     }
   }
 
+  /** The lane's ground at x: the highest foothold there (0 when there is none). */
+  private laneZ(x: number): number {
+    let z = 0;
+    for (const f of this.sideLevel.footholds) {
+      const surface = surfaceAt(f, x);
+      if (surface !== null && surface > z) z = surface;
+    }
+    return z;
+  }
+
+  /** Puts the camera on a body at once (a map change, a teleport). */
+  private snapCamera(at: { x: number; y: number }): void {
+    this.deps.stage.view.snap({ x: at.x, y: at.y }, this.laneZ(at.x) + PLATFORMER_CAMERA.lookUp);
+  }
+
   private disposeTextures(scene: LoadedMap): void {
     for (const tex of scene.textures) tex.dispose();
   }
@@ -1639,6 +1663,9 @@ export class LiveWorld implements WorldRunner {
     this.textures.push(...scene.textures);
     this.map = new MapView(scene.grid, scene.tileset, scene.tiles);
     stage.scene.add(this.map.group);
+    // The side view of the lane, drawn in front of the map's tiles: what a body walks in
+    // front of, seen by the low-offset platformer camera.
+    stage.setSideView(this.sideLevel);
     this.placeObjects(scene);
     this.portals = withPortals ? (scene.payload.portals ?? []) : [];
     this.portalLayer = new PortalLayer(
@@ -2178,7 +2205,8 @@ export class LiveWorld implements WorldRunner {
       was.y = at.y;
       was.z = at.z;
       if (own) {
-        this.deps.stage.view.follow(at);
+        // The camera looks up from the feet, so the lane sits low in the frame.
+        this.deps.stage.view.follow(at, this.laneZ(at.x) + PLATFORMER_CAMERA.lookUp);
         // A building between the camera and the player is cut away (B2.18); a flat
         // overhead roof over the player fades (design 3.2).
         this.map?.updateCutaway(at, at.z, this.deps.stage.view.settings.pitch, dtMs / 1000);

@@ -433,6 +433,40 @@ export class MovementService {
   }
 
   /**
+   * Walks an entity along the lane through the platformer, as a body walks: a wall or the
+   * map's edge stops it, and gravity keeps it on the footholds (monsters walk with this, so
+   * they stand on the same ledges a player does). Returns where it got to; `blocked` when it
+   * went less than half the way asked. Walking is along x only: the lane's depth is not a
+   * direction a body moves in.
+   */
+  walk(entity: EntityId, dx: number): { x: number; y: number; blocked: boolean } {
+    const space = this.world().spaceOf(entity);
+    const m = space?.world.get(entity, this.movers);
+    const position = this.world().position(entity);
+    if (!space || !m || !position || dx === 0) {
+      return { x: position?.x ?? 0, y: position?.y ?? 0, blocked: false };
+    }
+    const map = this.platformerMap(space.id);
+    const input = { moveX: Math.sign(dx), up: false, down: false, jump: false };
+    const settings = this.physics(m);
+    // Walking time for that distance, in slices: the platformer takes at most 250 ms a
+    // call (a frame's worth), and a walk may be longer than that.
+    let left = (Math.abs(dx) / Math.max(1, m.speed)) * 1000;
+    let next = { ...m.body, x: position.x };
+    do {
+      next = stepPlatformer(map, next, input, Math.min(left, 250), settings);
+      left -= 250;
+    } while (left > 0);
+    m.body = next;
+    this.world().moveTo(entity, space.id, { x: next.x, y: position.y, z: next.z });
+    return {
+      x: next.x,
+      y: position.y,
+      blocked: Math.abs(next.x - position.x) < Math.abs(dx) * 0.5,
+    };
+  }
+
+  /**
    * Moves an entity by an offset with collision (dashes, knockback): it stops at walls and
    * cliffs and slides along them. `radius` sizes an entity that is not a mover (a mover
    * uses its own); `radius` in the settings when neither is given.

@@ -1,13 +1,18 @@
 import * as THREE from 'three';
+import type { PlatformerMap } from '@mmorpg/shared';
 import type { Renderer } from '@mmorpg/client-core';
 import {
   Atmosphere,
   DEFAULT_ATMOSPHERE,
   DEFAULT_TILT_SHIFT,
+  DEFAULT_CAMERA,
   P2DCamera,
+  PLATFORMER_CAMERA,
   PostPipeline,
+  SideMapView,
   type AtmosphereMap,
   type AtmosphereSettings,
+  type SideMapArt,
   type TiltShiftSettings,
 } from '@mmorpg/render-core';
 import type { Resolution } from '../settings.js';
@@ -50,6 +55,8 @@ export class Stage implements Renderer {
   readonly renderer: THREE.WebGLRenderer;
   readonly scene = new THREE.Scene();
   readonly view = new P2DCamera();
+  /** The side view of a platformer level, when one is on screen. */
+  private sideView: SideMapView | undefined;
   /** The map's fog, sun, shadows, glow and particles. */
   readonly atmosphere = new Atmosphere(1024, BACKGROUND);
   /** Depth of field (or tilt-shift), bloom and light shafts. */
@@ -240,6 +247,8 @@ export class Stage implements Renderer {
       const dt = since * this.timeScale;
       for (const fn of this.onFrame) fn(dt);
       this.view.update(dt / 1000);
+      // The level's background scrolls slower than the camera looks (parallax).
+      this.sideView?.update(this.view.focus.x, this.view.focus.z);
       // Draw calls are counted over the drawn frame's passes, so only drawn frames reset them.
       this.renderer.info.reset();
       this.drawStart = performance.now();
@@ -254,6 +263,27 @@ export class Stage implements Renderer {
       queueMicrotask(this.settle);
     };
     this.frame = requestAnimationFrame(loop);
+  }
+
+  /**
+   * Puts a platformer level on screen as its side view: the cross-section a body walks in
+   * front of, seen by the low-offset camera. `undefined` takes it away and puts the camera
+   * back to its map tilt.
+   */
+  setSideView(level: PlatformerMap | undefined, art: SideMapArt | null = null): void {
+    if (this.sideView) {
+      this.scene.remove(this.sideView.group);
+      this.sideView.dispose();
+      this.sideView = undefined;
+    }
+    if (!level) {
+      this.view.setPitch(DEFAULT_CAMERA.pitch);
+      return;
+    }
+    this.sideView = new SideMapView(level, art);
+    this.scene.add(this.sideView.group);
+    this.view.setPitch(PLATFORMER_CAMERA.pitch);
+    this.view.bounds = { width: level.width, height: level.height };
   }
 
   private sendStats(now: number): void {
