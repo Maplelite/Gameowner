@@ -22,10 +22,7 @@ afterEach(async () => {
 
 describe('pvp lines in chat', () => {
   it('a player walking onto a PvP map reads the warning, and another on leaving', async () => {
-    ts = await start(
-      [...MODULES, pvp, probe],
-      [...content(), [pvpZones, { map: 2, rule: 'normal' }]],
-    );
+    ts = await start([...MODULES, pvp, probe], [...content(), [pvpZones, { map: 2, rule: 'pvp' }]]);
     const ana = await join(ts, 'ana@example.com', clients);
     const bob = await join(ts, 'bob@example.com', clients);
     reach.world.moveTo(ana.entity, reach.world.field(2).id, { x: 100, y: 100 });
@@ -49,10 +46,7 @@ describe('pvp lines in chat', () => {
   });
 
   it('the PvP window hears a kill: who defeated whom, on both sides, and the warning shows on screen', async () => {
-    ts = await start(
-      [...MODULES, pvp, probe],
-      [...content(), [pvpZones, { map: 2, rule: 'normal' }]],
-    );
+    ts = await start([...MODULES, pvp, probe], [...content(), [pvpZones, { map: 2, rule: 'pvp' }]]);
     const ana = await join(ts, 'ana@example.com', clients);
     const bob = await join(ts, 'bob@example.com', clients);
     const states = new Map<string, PvpStateView[]>([

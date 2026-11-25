@@ -14,51 +14,29 @@ import {
 } from '../src/colours.js';
 
 /**
- * Who may attack whom on a map, and how names change colour: the owner's rules of 16 November
- * (docs/issues-own-game.md, item 9).
+ * Who may attack whom on a map, and how names change colour: a map is a PvP map or it is not
+ * (owner, 24 November), with the name effects kept from the owner's rules of 16 November.
  */
 
-const zone = (rule: Zone['rule'], side: number | null = null): Zone => ({ rule, side });
+const zone = (rule: Zone['rule']): Zone => ({ rule });
 
 describe('relationIn', () => {
-  it('safe: nobody, whatever the sides', () => {
+  it('safe: nobody, and a player is never its own enemy', () => {
     expect(relationIn(zone('safe'), 1, 1)).toBe('friendly');
     expect(relationIn(zone('safe'), 1, 2)).toBe('friendly');
-    expect(relationIn(zone('safe'), null, null)).toBe('friendly');
   });
 
-  for (const rule of ['normal', 'contested', 'lawless'] as const) {
-    it(`${rule}: only the other side; your own side is always safe`, () => {
-      expect(relationIn(zone(rule), 1, 2)).toBe('enemy');
-      expect(relationIn(zone(rule), 2, 1)).toBe('enemy');
-      expect(relationIn(zone(rule), 1, 1)).toBe('friendly');
-    });
-
-    it(`${rule}: a player with no side is neither fought nor healed (design 11.1)`, () => {
-      expect(relationIn(zone(rule), 1, null)).toBe('neutral');
-      expect(relationIn(zone(rule), null, 2)).toBe('neutral');
-      expect(relationIn(zone(rule), null, null)).toBe('neutral');
-    });
-  }
-
-  it('home of side 1: its players attack intruders, who cannot attack back', () => {
-    const home = zone('home', 1);
-    expect(relationIn(home, 1, 2)).toBe('enemy');
-    expect(relationIn(home, 2, 1)).toBe('neutral');
-    expect(relationIn(home, 1, 1)).toBe('friendly');
-    expect(relationIn(home, 2, 2)).toBe('friendly');
-    expect(relationIn(home, null, 2)).toBe('neutral');
+  it('pvp: any other player is an enemy, whatever their class or side would have been', () => {
+    expect(relationIn(zone('pvp'), 1, 2)).toBe('enemy');
+    expect(relationIn(zone('pvp'), 2, 1)).toBe('enemy');
+    expect(relationIn(zone('pvp'), 1, 1)).toBe('friendly');
   });
 });
 
 describe('where names change colour', () => {
-  it('normal zones always; contested zones for the side that does not control them; never elsewhere', () => {
-    expect(coloursApply(zone('normal'), 1, null)).toBe(true);
-    expect(coloursApply(zone('contested'), 1, 2)).toBe(true);
-    expect(coloursApply(zone('contested'), 1, 1)).toBe(false);
-    for (const rule of ['safe', 'home', 'lawless'] as const) {
-      expect(coloursApply(zone(rule, 1), 1, null), rule).toBe(false);
-    }
+  it('only on PvP maps', () => {
+    expect(coloursApply(zone('pvp'))).toBe(true);
+    expect(coloursApply(zone('safe'))).toBe(false);
   });
 });
 
@@ -116,17 +94,25 @@ describe('name colours', () => {
 });
 
 describe('pvp.zone', () => {
-  it('names a map and a side, so the editor and the reference checks follow both', () => {
+  it('names a map and nothing else: the side is gone', () => {
     const targets = refTargets(pvpZones.schema);
     expect(targets.has('core-world.map')).toBe(true);
-    expect(targets.has('factions.faction')).toBe(true);
+    expect(targets.has('factions.faction')).toBe(false);
+    expect(pvpZones.schema.parse({ map: 1 }).rule).toBe('safe');
+    expect(pvpZones.schema.parse({ map: 1, rule: 'pvp' }).rule).toBe('pvp');
   });
 
-  it('reads the first names as the new ones: open and guarded are normal, free is lawless', () => {
-    const up = pvpZones.migrations![1]!;
-    expect(up({ map: 1, rule: 'open' })).toMatchObject({ rule: 'normal' });
-    expect(up({ map: 1, rule: 'guarded' })).toMatchObject({ rule: 'normal' });
-    expect(up({ map: 1, rule: 'free' })).toMatchObject({ rule: 'lawless' });
-    expect(up({ map: 1, rule: 'home', side: 1 })).toMatchObject({ rule: 'home' });
+  it('reads the first names as fights, then turns every fight into the map flag', () => {
+    const v1 = pvpZones.migrations![1]!;
+    expect(v1({ map: 1, rule: 'open' })).toMatchObject({ rule: 'normal' });
+    expect(v1({ map: 1, rule: 'guarded' })).toMatchObject({ rule: 'normal' });
+    expect(v1({ map: 1, rule: 'free' })).toMatchObject({ rule: 'lawless' });
+    expect(v1({ map: 1, rule: 'home', side: 1 })).toMatchObject({ rule: 'home' });
+
+    const v2 = pvpZones.migrations![2]!;
+    expect(v2({ map: 1, rule: 'safe' })).toEqual({ map: 1, rule: 'safe' });
+    for (const rule of ['home', 'normal', 'contested', 'lawless']) {
+      expect(v2({ map: 2, rule, side: 3 })).toEqual({ map: 2, rule: 'pvp' });
+    }
   });
 });

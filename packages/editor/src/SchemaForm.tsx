@@ -84,7 +84,6 @@ const LABELS: Record<string, string> = {
   honorPerKill: 'Honor for defeating a player (at full share)',
   honorLossPercent: 'Honor the defeated player loses (% of what the winner gains)',
   redHonorLossPercent: 'Honor a defeated red name loses (% of what the winner gains)',
-  contestHours: 'Hours between changes of control on contested land',
 };
 
 export function fieldWords(key: string): string {

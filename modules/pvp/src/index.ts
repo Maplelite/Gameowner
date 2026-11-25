@@ -1,9 +1,8 @@
 import { defineModule, standardEvents, type ModuleContext } from '@mmorpg/sdk';
 import type { CharactersApi } from '@mmorpg/module-characters';
-import type { LootApi } from '@mmorpg/module-loot';
 import type { MobsApi } from '@mmorpg/module-mobs';
+import type { NpcsApi } from '@mmorpg/module-npcs';
 import { maps, regions, type WorldApi } from '@mmorpg/module-core-world';
-import { factionDefs, type FactionsApi } from '@mmorpg/module-factions';
 import { honorRanks, pvpZones, ZONE_RULES, type ZoneRule } from './content.js';
 import { honorOfKill, rankOf } from './honor.js';
 import { PVP_STRINGS } from './strings.js';
@@ -51,15 +50,6 @@ export interface PvpApi {
   onChange(fn: () => void): () => void;
   /** The PvP rule where a character in the world stands: its region's, else its map's. */
   zoneOf(characterId: number): Zone | undefined;
-  /** The side that controls a contested map, or null. */
-  controllerOf(mapId: number): number | null;
-  /**
-   * Decides the contested maps from the EXP earned before a time (default: now, so the current
-   * window too). The 4-hour job calls it as each window ends; staff tools and tests may too.
-   */
-  decideContests(before?: number): Promise<void>;
-  /** The EXP multiplier a character earns now from its side controlling its contested map. */
-  expBonus(characterId: number): number;
   /** A boss or mini-boss killed: honor for everyone with a share (mobs calls it; tests may). */
   bossKilled(kill: BossKill): Promise<void>;
   /** A character's honor (B8.1b). */
@@ -139,12 +129,6 @@ interface Runtime {
   notices: Set<Notice>;
   /** Gives a boss kill's honor (set at start). */
   bossKilled: (kill: BossKill) => Promise<void>;
-  /** The contested-map EXP multiplier of a character (set at start; 1 before). */
-  expBonus: (characterId: number) => number;
-  /** Who controls each contested map (its id: the side). */
-  control: Map<number, number | null>;
-  /** Decides the contested maps for every window before a time (set at start). */
-  decide: (before: number) => Promise<void>;
   /** Ask the world for a character's PvP rule (set at start). */
   zoneOf: (id: number) => Zone | undefined;
 }
@@ -203,10 +187,7 @@ const runtimeOf = (ctx: ModuleContext): Runtime => {
       honor: new Map(),
       zoneOf: () => undefined,
       notices: new Set(),
-      control: new Map(),
-      expBonus: () => 1,
       bossKilled: async () => {},
-      decide: async () => undefined,
     };
     runtimes.set(ctx, r);
   }
@@ -214,10 +195,11 @@ const runtimeOf = (ctx: ModuleContext): Runtime => {
 };
 
 /**
- * pvp (B8.2): each map's PvP rule (`pvp.zone`: safe, open, guarded, home, free for all) and
- * who may attack whom there, answered into characters' relations registry, which every attack
- * and every target choice asks. Off, or anywhere it has no answer, the Characters relations
- * setting decides as before.
+ * pvp (B8.2; owner, 24 November): a map is a PvP map or it is not (`pvp.zone`: safe or pvp),
+ * answered into characters' relations registry, which every attack and every target choice
+ * asks. Attacks turn names pink and killing a player who was not fighting turns them red; a red
+ * name is registered as an outlaw so town guards attack it. Off, or anywhere it has no answer,
+ * the Characters relations setting decides as before.
  */
 export default defineModule<PvpApi, PvpState>({
   manifest: {
@@ -225,8 +207,8 @@ export default defineModule<PvpApi, PvpState>({
     version: '0.1.0',
     layer: 'gameplay',
     requires: { characters: '^0.1.0', 'core-world': '^0.1.0' },
-    // loot: the controlling side's EXP bonus on a contested map (a rate source).
-    optional: { factions: '^0.1.0', loot: '^0.1.0', mobs: '^0.1.0' },
+    // npcs: town guards attack the red names this module registers; mobs: honor from bosses.
+    optional: { mobs: '^0.1.0', npcs: '^0.1.0' },
     tables: TABLES,
     stateVersion: 1,
   },
@@ -271,58 +253,22 @@ export default defineModule<PvpApi, PvpState>({
     });
     ctx.content.addValidator('pvp.checks', (v) => {
       const mapIds = new Set(v.rows(maps).map((m) => m.id));
-      const withSides = ctx.modules.has('factions');
-      const sides = withSides ? new Set(v.rows(factionDefs).map((d) => d.id)) : new Set<number>();
-      for (const rank of v.rows(honorRanks)) {
-        if (withSides && rank.faction !== null && !sides.has(rank.faction)) {
-          v.error(
-            `Honor rank ${rank.id}: there is no side ${rank.faction}`,
-            String(rank.id),
-            honorRanks.id,
-          );
-        }
-      }
-      // A region of kind pvp carries its own rule (b82f), in its data: rule and side.
+      // A region of kind pvp carries its own rule (b82f) in its data, for a safe corner of a
+      // PvP map or a marked area in a village.
       for (const reg of v.rows(regions)) {
         if (reg.kind !== 'pvp') continue;
-        const say = (text: string) => `PvP region ${reg.id} of map ${reg.map}: ${text}`;
         const rule = reg.data.rule;
         if (typeof rule !== 'string' || !(ZONE_RULES as readonly string[]).includes(rule)) {
           v.error(
-            say(`its data needs a rule: one of ${ZONE_RULES.join(', ')}`),
+            `PvP region ${reg.id} of map ${reg.map}: its data needs a rule: one of ${ZONE_RULES.join(', ')}`,
             String(reg.id),
             regions.id,
           );
-          continue;
-        }
-        const side = reg.data.side;
-        if (rule === 'home' && typeof side !== 'number') {
-          v.error(
-            say('a home needs the side whose home it is (data side)'),
-            String(reg.id),
-            regions.id,
-          );
-        }
-        if (withSides && typeof side === 'number' && !sides.has(side)) {
-          v.error(say(`there is no side ${side}`), String(reg.id), regions.id);
         }
       }
       for (const z of v.rows(pvpZones)) {
-        const key = String(z.map);
-        const say = (text: string) => `PvP rule for map ${z.map}: ${text}`;
-        if (!mapIds.has(z.map)) v.error(say('there is no such map'), key, pvpZones.id);
-        if (z.rule === 'home' && z.side === null) {
-          v.error(say('a home needs the side whose home it is'), key, pvpZones.id);
-        }
-        if (withSides && z.side !== null && !sides.has(z.side)) {
-          v.error(say(`there is no side ${z.side}`), key, pvpZones.id);
-        }
-        if (!withSides && z.rule !== 'safe') {
-          v.warning(
-            say('without the factions module no player has a side, so nobody fights here'),
-            key,
-            pvpZones.id,
-          );
+        if (!mapIds.has(z.map)) {
+          v.error(`PvP rule for map ${z.map}: there is no such map`, String(z.map), pvpZones.id);
         }
       }
     });
@@ -333,9 +279,6 @@ export default defineModule<PvpApi, PvpState>({
     return {
       colourOf: (id) => colourOf(r.marks.get(id) ?? NONE, Date.now()),
       zoneOf: (id) => r.zoneOf(id),
-      controllerOf: (mapId) => r.control.get(mapId) ?? null,
-      decideContests: (before = Date.now() + 1) => r.decide(before),
-      expBonus: (id) => r.expBonus(id),
       bossKilled: (k) => r.bossKilled(k),
       onNotice: (fn) => {
         r.notices.add(fn);
@@ -345,9 +288,8 @@ export default defineModule<PvpApi, PvpState>({
       badgeOf: (id) => {
         const honor = r.honor.get(id);
         if (honor === undefined) return undefined;
-        const side = ctx.modules.api<FactionsApi>('factions')?.sideOf(id) ?? null;
         const ranks = [...ctx.content.snapshot().all(honorRanks).values()];
-        const rank = rankOf(ranks, side, honor);
+        const rank = rankOf(ranks, honor);
         return rank ? `honor.${rank.id}` : undefined;
       },
       killLog: (id, limit = 50) => readKillLog(ctx, id, limit),
@@ -399,8 +341,6 @@ export default defineModule<PvpApi, PvpState>({
     ctx.settings.watch(load);
     const chars = ctx.modules.api<CharactersApi>('characters')!;
     const world = ctx.modules.api<WorldApi>('core-world')!;
-    // Resolved once: the api survives a reload of factions.
-    const factions = ctx.modules.api<FactionsApi>('factions');
     const { where } = runtime;
     // The world is the truth: a player who changed map while this module reloaded is where the
     // world has them, not where the old module last heard.
@@ -430,7 +370,7 @@ export default defineModule<PvpApi, PvpState>({
     const tell = (id: number, key: string, params: Record<string, string | number> = {}) => {
       for (const fn of runtime.notices) fn(id, key, params);
       // The warning and control news show on screen too, not only in chat.
-      if (key.startsWith('pvp.warning.') || key.startsWith('pvp.contest.')) {
+      if (key.startsWith('pvp.warning.')) {
         connectionOf(id)?.send(pvpNoticeMessage, {
           messageKey: key,
           params: Object.entries(params).map(([k, v]) => ({ key: k, value: String(v) })),
@@ -449,7 +389,7 @@ export default defineModule<PvpApi, PvpState>({
         }
       }
       const ranks = [...ctx.content.snapshot().all(honorRanks).values()];
-      const rank = rankOf(ranks, factions?.sideOf(id) ?? null, honor);
+      const rank = rankOf(ranks, honor);
       conn.send(pvpStateMessage, {
         honor,
         rank: rank?.name ?? '',
@@ -531,14 +471,14 @@ export default defineModule<PvpApi, PvpState>({
     const lastZone = new Map<number, ZoneRule>();
     /** Characters whose PvP window was sent since they entered. */
     const sent = new Set<number>();
-    const open = (z: ZoneRule | undefined) => z !== undefined && z !== 'safe' && z !== 'home';
+    const open = (z: ZoneRule | undefined) => z === 'pvp';
     const warn = (id: number) => {
       const zone = zoneOf(id);
       const before = lastZone.get(id);
       if (zone) lastZone.set(id, zone.rule);
       if (!runtime.settings.enabled || !runtime.settings.warnOnEnter || !zone) return;
       if (open(zone.rule) && !open(before)) {
-        tell(id, zone.rule === 'lawless' ? 'pvp.warning.lawless' : 'pvp.warning.enter');
+        tell(id, 'pvp.warning.enter');
       } else if (!open(zone.rule) && open(before)) {
         tell(id, 'pvp.warning.leave');
       }
@@ -564,44 +504,17 @@ export default defineModule<PvpApi, PvpState>({
       if (id === undefined) return undefined;
       return { id, zone: zoneOf(id) ?? SAFE };
     };
-    const counts = (spaceId: string, attacker: number, zone: Parameters<typeof coloursApply>[0]) =>
-      runtime.settings.enabled &&
-      coloursApply(
-        zone,
-        factions?.sideOf(attacker) ?? null,
-        runtime.control.get(world.instance(spaceId)?.mapId ?? 0) ?? null,
-      ) &&
-      where.get(attacker) === spaceId;
-    // --- contested maps (the owner's rules of 16 November): every 4 hours the side whose
-    // players earned the most EXP on the map in those hours takes control; a tie or no EXP keeps
-    // the controller. EXP is counted in memory and written each minute.
-    const pending = new Map<string, number>();
-    runtime.undo.push(
-      chars.progress.onExp((id, amount) => {
-        if (amount <= 0 || !runtime.settings.enabled) return;
-        const side = factions?.sideOf(id) ?? null;
-        const space = where.get(id);
-        const inst = space === undefined ? undefined : world.instance(space);
-        if (side === null || !inst || zoneOf(id)?.rule !== 'contested') return;
-        const key = `${inst.mapId}:${side}`;
-        pending.set(key, (pending.get(key) ?? 0) + amount);
-      }),
-    );
-    // The side that controls a contested map earns more monster EXP on it (owner, 18 November).
-    runtime.expBonus = (id) => {
-      const bonus = runtime.settings.contestBonusPercent;
-      if (bonus <= 0 || !runtime.settings.enabled) return 1;
-      const side = factions?.sideOf(id) ?? null;
-      const space = where.get(id);
-      const inst = space === undefined ? undefined : world.instance(space);
-      if (side === null || !inst || zoneOf(id)?.rule !== 'contested') return 1;
-      return runtime.control.get(inst.mapId) === side ? 1 + bonus / 100 : 1;
-    };
-    const loot = ctx.modules.api<LootApi>('loot');
-    if (loot) {
+    const counts = (spaceId: string, attacker: number, zone: Zone) =>
+      runtime.settings.enabled && coloursApply(zone) && where.get(attacker) === spaceId;
+    // A red name is an outlaw, so town guards attack it on sight (B8.2b; owner, 24 November).
+    // The check reads the name colours kept above: a killer turns red there, and a guard asks
+    // this registry whether the player it sees is one.
+    const npcs = ctx.modules.api<NpcsApi>('npcs');
+    if (npcs) {
       runtime.undo.push(
-        loot.rates.sources.register('pvp.contested', (id, kind) =>
-          kind === 'exp' && runtime.expBonus(id) !== 1 ? runtime.expBonus(id) : undefined,
+        npcs.fighting.outlaws.register(
+          'pvp.red-names',
+          (characterId) => colourOf(marks.get(characterId) ?? NONE, Date.now()) === 'red',
         ),
       );
     }
@@ -629,78 +542,6 @@ export default defineModule<PvpApi, PvpState>({
       runtime.undo.push(() => void mobs.onKilled.delete(onBoss));
     }
     runtime.bossKilled = onBoss;
-    const windowOf = (t: number) => {
-      const ms = runtime.settings.contestHours * 3_600_000;
-      return Math.floor(t / ms) * ms;
-    };
-    const flush = async () => {
-      const window = new Date(windowOf(Date.now()));
-      const rows = [...pending];
-      pending.clear();
-      for (const [key, exp] of rows) {
-        const [map, side] = key.split(':').map(Number);
-        await ctx.db.query(
-          `INSERT INTO pvp_contest_exp (map_id, side, window_start, exp) VALUES ($1, $2, $3, $4)
-           ON CONFLICT (map_id, side, window_start) DO UPDATE
-           SET exp = pvp_contest_exp.exp + EXCLUDED.exp`,
-          [map, side, window, exp],
-        );
-      }
-    };
-    const decide = async (before: number) => {
-      await flush();
-      const rows = await ctx.db.query<{ map_id: number; side: number; exp: string }>(
-        `SELECT map_id, side, sum(exp)::text AS exp FROM pvp_contest_exp
-         WHERE window_start < $1 GROUP BY map_id, side`,
-        [new Date(before)],
-      );
-      const best = new Map<number, { side: number | null; exp: number }>();
-      for (const r of rows) {
-        const exp = Number(r.exp);
-        const b = best.get(r.map_id);
-        if (!b || exp > b.exp) best.set(r.map_id, { side: r.side, exp });
-        else if (exp === b.exp) best.set(r.map_id, { side: null, exp });
-      }
-      await ctx.db.query('DELETE FROM pvp_contest_exp WHERE window_start < $1', [new Date(before)]);
-      for (const [mapId, b] of best) {
-        const kept = b.side === null || b.exp <= 0 || b.side === runtime.control.get(mapId);
-        if (!kept) {
-          runtime.control.set(mapId, b.side);
-          await ctx.db.query(
-            `INSERT INTO pvp_control (map_id, side) VALUES ($1, $2)
-             ON CONFLICT (map_id) DO UPDATE SET side = EXCLUDED.side, since = now()`,
-            [mapId, b.side],
-          );
-        }
-        const side = runtime.control.get(mapId) ?? null;
-        const name = side === null ? '' : (factions?.def(side)?.name ?? String(side));
-        for (const [id, space] of where) {
-          if (world.instance(space)?.mapId !== mapId) continue;
-          if (side !== null) {
-            tell(id, kept ? 'pvp.contest.kept' : 'pvp.contest.taken', { side: name });
-          }
-        }
-      }
-      changed();
-    };
-    runtime.decide = decide;
-    for (const row of await ctx.db.query<{ map_id: number; side: number | null }>(
-      'SELECT map_id, side FROM pvp_control',
-    )) {
-      runtime.control.set(row.map_id, row.side);
-    }
-    // Windows that ended while the server was down are decided now.
-    await decide(windowOf(Date.now()));
-    let window = windowOf(Date.now());
-    runtime.undo.push(
-      ctx.jobs.every('pvp.contested', 60_000, async () => {
-        const now = windowOf(Date.now());
-        if (now !== window) {
-          window = now;
-          await decide(now);
-        } else await flush();
-      }),
-    );
     runtime.undo.push(
       ctx.events.on(standardEvents.entityDamaged, ({ spaceId, source, target, amount }) => {
         if (!source || amount <= 0) return;
@@ -848,11 +689,7 @@ export default defineModule<PvpApi, PvpState>({
         const za = zoneOf(a.id);
         const zb = zoneOf(b.id);
         if (!za || !zb) return undefined;
-        if (za.rule === 'safe' || zb.rule === 'safe') return 'friendly';
-        const sa = factions?.sideOf(a.id) ?? null;
-        const sb = factions?.sideOf(b.id) ?? null;
-        const ra = relationIn(za, sa, sb);
-        return za === zb ? ra : strictest(ra, relationIn(zb, sa, sb));
+        return strictest(relationIn(za, a.id, b.id), relationIn(zb, a.id, b.id));
       }),
     );
   },

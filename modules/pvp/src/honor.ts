@@ -24,22 +24,14 @@ export function honorOfKill(
 /** A rank of the honor table, as the module reads it. */
 export interface Rank {
   id: number;
-  faction: number | null;
   honor: number;
 }
 
-/**
- * A character's rank: the rank needing the most honor that it has, among its side's ranks and
- * the ranks for every side (no faction). Ranks are lost when honor falls below them.
- */
-export function rankOf<R extends Rank>(
-  ranks: readonly R[],
-  side: number | null,
-  honor: number,
-): R | undefined {
+/** A character's rank: the rank needing the most honor that it has. Ranks are lost when honor
+ * falls below them. */
+export function rankOf<R extends Rank>(ranks: readonly R[], honor: number): R | undefined {
   let best: R | undefined;
   for (const r of ranks) {
-    if (r.faction !== null && r.faction !== side) continue;
     if (honor < r.honor) continue;
     if (!best || r.honor > best.honor) best = r;
   }

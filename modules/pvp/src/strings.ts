@@ -4,12 +4,8 @@ export const PVP_STRINGS: Record<string, string> = {
   'pvp.kill.defeated_by': '{name} defeated you.',
   'pvp.honor.gained': 'You gained {honor} honor.',
   'pvp.honor.lost': 'You lost {honor} honor.',
-  'pvp.warning.enter': 'You are entering PvP land: players of the other side can attack you here.',
-  'pvp.warning.lawless':
-    'You are entering lawless land: players of the other side can attack you here, and no name changes colour.',
+  'pvp.warning.enter': 'You are entering PvP land: any player can attack you here.',
   'pvp.warning.leave': 'You are leaving PvP land.',
-  'pvp.contest.taken': '{side} earned the most EXP here and now controls this land.',
-  'pvp.contest.kept': '{side} keeps control of this land.',
   'pvp.ui.title': 'PvP',
   'pvp.ui.button': 'PvP',
   'pvp.ui.honor': 'Honor',

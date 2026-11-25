@@ -2,7 +2,6 @@ import { expect } from 'vitest';
 import {
   defineModule,
   MapGrid,
-  type Caller,
   type ContentRow,
   type ContentTypeDef,
   type EntityId,
@@ -19,8 +18,8 @@ import characters, {
 import classes, { jobs } from '@mmorpg/module-classes';
 import combat, { weaponTypes, type CombatApi } from '@mmorpg/module-combat';
 import world, { chunkRows, mapChunks, maps, type WorldApi } from '@mmorpg/module-core-world';
-import factions, { factionDefs, type FactionsApi } from '@mmorpg/module-factions';
 import movement from '@mmorpg/module-movement';
+import npcs, { type NpcsApi } from '@mmorpg/module-npcs';
 import parties, { type PartiesApi } from '@mmorpg/module-parties';
 import players, { type PlayersApi } from '@mmorpg/module-players';
 import pvp, { pvpZones, type PvpApi } from '../src/index.js';
@@ -35,7 +34,7 @@ export interface Reach {
   world: WorldApi;
   combat: CombatApi;
   parties: PartiesApi;
-  factions: FactionsApi;
+  npcs: NpcsApi;
   pvp: PvpApi;
   players: PlayersApi;
 }
@@ -53,7 +52,7 @@ export function probe(onStart: (r: Reach) => void): ModuleDefinition {
         combat: '^0.1.0',
         parties: '^0.1.0',
       },
-      optional: { factions: '^0.1.0', pvp: '^0.1.0', players: '^0.1.0' },
+      optional: { npcs: '^0.1.0', pvp: '^0.1.0', players: '^0.1.0' },
     },
     start(c) {
       onStart({
@@ -62,7 +61,7 @@ export function probe(onStart: (r: Reach) => void): ModuleDefinition {
         world: c.modules.api<WorldApi>('core-world')!,
         combat: c.modules.api<CombatApi>('combat')!,
         parties: c.modules.api<PartiesApi>('parties')!,
-        factions: c.modules.api<FactionsApi>('factions')!,
+        npcs: c.modules.api<NpcsApi>('npcs')!,
         pvp: c.modules.api<PvpApi>('pvp')!,
         players: c.modules.api<PlayersApi>('players')!,
       });
@@ -77,23 +76,17 @@ export const MODULES: ModuleDefinition[] = [
   world,
   movement,
   combat,
+  npcs,
   parties,
-  factions,
   players,
   pvp,
 ];
 
-/** The two sides. */
-export const SIDE_1 = 1;
-export const SIDE_2 = 2;
-/** The maps, one for each rule; the safe one has no row. */
+/** The maps, one safe and two PvP; the safe one has no row. */
 export const MAP = {
   safe: 1,
-  open: 2,
-  guarded: 3,
-  home: 4,
-  free: 5,
-  open2: 6,
+  pvp: 2,
+  pvp2: 3,
 } as const;
 
 const parse = <D extends ContentTypeDef>(def: D, row: Record<string, unknown>) =>
@@ -104,16 +97,13 @@ export type Row = [ContentTypeDef, Record<string, unknown>];
 /** The rules of the test world's maps (the safe map has none). */
 export function zoneRows(): Row[] {
   return [
-    [pvpZones, { map: MAP.open, rule: 'normal' }],
-    [pvpZones, { map: MAP.guarded, rule: 'contested' }],
-    [pvpZones, { map: MAP.home, rule: 'home', side: SIDE_1 }],
-    [pvpZones, { map: MAP.free, rule: 'lawless' }],
-    [pvpZones, { map: MAP.open2, rule: 'normal' }],
+    [pvpZones, { map: MAP.pvp, rule: 'pvp' }],
+    [pvpZones, { map: MAP.pvp2, rule: 'pvp' }],
   ];
 }
 
 /**
- * The test game: a map for each rule, two sides, and a bare-handed attack with no wait and no
+ * The test game: a safe map and two PvP maps, and a bare-handed attack with no wait and no
  * knockback, so attacks can be made one after another from where the players stand.
  */
 export function content(zones: Row[] = zoneRows()): Row[] {
@@ -126,8 +116,6 @@ export function content(zones: Row[] = zoneRows()): Row[] {
     [jobs, { id: 0, tier: 0 }],
     [weaponTypes, { key: 'bare_hands', hands: 0, damage_max: '5', attack_ms: 1, range: 60 }],
     [startingKits, { key: 'default', map_id: MAP.safe, x: 100, y: 100 }],
-    [factionDefs, { id: SIDE_1, name: 'test.side1', color: '#2fa39a' }],
-    [factionDefs, { id: SIDE_2, name: 'test.side2', color: '#e0aa2e' }],
   ];
   for (const id of Object.values(MAP)) {
     rows.push([maps, { id, width: 30, height: 30, spawn_x: 100, spawn_y: 100 }]);
@@ -160,12 +148,12 @@ export interface Player {
   name: string;
 }
 
-/** A level 10 character standing on a map with no client, in a side when one is given. */
+/** A level 10 character standing on a map with no client. */
 export async function player(
   ts: TestServer,
   r: Reach,
   email: string,
-  options: { map: number; at: { x: number; y: number }; side?: number },
+  options: { map: number; at: { x: number; y: number } },
 ): Promise<Player> {
   const cookie = await signUp(ts, email);
   const name = email.split('@')[0]!.replace(/^./, (ch) => ch.toUpperCase());
@@ -178,19 +166,8 @@ export async function player(
   await r.chars.stats.load(character.id);
   await r.chars.progress.setLevel(character.id, 10);
   const entity = r.world.spawn(r.world.field(options.map).id, options.at, character.id);
-  const p = { id: character.id, entity, name };
-  if (options.side !== undefined) {
-    await ts.server.commands.execute('faction.choose', { faction: options.side }, scriptOf(p));
-  }
-  return p;
+  return { id: character.id, entity, name };
 }
-
-/** An event command's caller: the player's own character. */
-export const scriptOf = (p: Player): Caller => ({
-  kind: 'script',
-  roles: [],
-  script: { runId: 'run', source: 'test', characterId: p.id, entity: p.entity, spaceId: null },
-});
 
 /** Runs a few ticks, so the interest index knows who stands where. */
 export async function settle(ts: TestServer, n = 3) {

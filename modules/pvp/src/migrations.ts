@@ -1,21 +1,13 @@
 import { contentTableSql, type Migration } from '@mmorpg/sdk';
 
-export const TABLES = [
-  'pvp_zones',
-  'pvp_marks',
-  'pvp_kills',
-  'pvp_honor',
-  'pvp_honor_ranks',
-  'pvp_contest_exp',
-  'pvp_control',
-];
+export const TABLES = ['pvp_zones', 'pvp_marks', 'pvp_kills', 'pvp_honor', 'pvp_honor_ranks'];
 
 export const migrations: Migration[] = [
   {
     id: '0001_pvp',
     sql: `
--- B8.2: each map's PvP rule. Content.
-${contentTableSql('pvp_zones', `map integer NOT NULL, rule text NOT NULL, side integer`, 'map')}
+-- B8.2: each map's PvP rule (a map is a PvP map or it is not). Content.
+${contentTableSql('pvp_zones', `map integer NOT NULL, rule text NOT NULL`, 'map')}
 `,
   },
   {
@@ -54,25 +46,7 @@ CREATE TABLE pvp_honor (
   honor integer NOT NULL DEFAULT 0 CHECK (honor >= 0),
   updated_at timestamptz NOT NULL DEFAULT now()
 );
-${contentTableSql('pvp_honor_ranks', `id integer NOT NULL, faction integer, name text NOT NULL, honor integer NOT NULL`, 'id')}
-`,
-  },
-  {
-    id: '0004_contested',
-    sql: `
--- Contested maps: the EXP each side earned on a map in each window, and who controls it.
-CREATE TABLE pvp_contest_exp (
-  map_id integer NOT NULL,
-  side integer NOT NULL,
-  window_start timestamptz NOT NULL,
-  exp bigint NOT NULL DEFAULT 0,
-  PRIMARY KEY (map_id, side, window_start)
-);
-CREATE TABLE pvp_control (
-  map_id integer PRIMARY KEY,
-  side integer,
-  since timestamptz NOT NULL DEFAULT now()
-);
+${contentTableSql('pvp_honor_ranks', `id integer NOT NULL, name text NOT NULL, honor integer NOT NULL`, 'id')}
 `,
   },
 ];

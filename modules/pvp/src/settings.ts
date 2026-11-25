@@ -6,30 +6,10 @@ export const settingsSchema = z.object({
     .boolean()
     .default(true)
     .describe(
-      "Players can fight each other where a map's PvP rule allows it. Off: no player can attack " +
-        'another anywhere, whatever the maps say (the Characters relations setting decides, ' +
-        'friendly by default). On, the Characters playerPlayer relation no longer applies between ' +
-        "two players on one map: the map's rule decides, and a map with no rule is safe.",
-    ),
-  contestHours: z
-    .number()
-    .int()
-    .min(1)
-    .max(48)
-    .default(4)
-    .describe(
-      'How often a contested map changes hands: the side whose players earned the most EXP there ' +
-        'in that time takes control (a tie or no EXP keeps the controller).',
-    ),
-  contestBonusPercent: z
-    .number()
-    .int()
-    .min(0)
-    .max(500)
-    .default(10)
-    .describe(
-      'Extra monster EXP, in percent, for the side that controls a contested map while its ' +
-        'players are on it (owner, 18 November: both sides earn EXP there, the owner side more).',
+      'Players can fight each other on a map marked PvP. Off: no player can attack another ' +
+        'anywhere, whatever the maps say (the Characters relations setting decides, friendly by ' +
+        'default). On, the Characters playerPlayer relation no longer applies between two players ' +
+        "on one map: the map's flag decides, and a map with no rule is safe.",
     ),
   bossHonor: z
     .number()
@@ -51,7 +31,7 @@ export const settingsSchema = z.object({
     .max(100)
     .default(0)
     .describe(
-      'A death to another player in PvP land costs this percent of the usual death EXP loss ' +
+      'A death to another player on a PvP map costs this percent of the usual death EXP loss ' +
         '(Characters, deathExpLossPercent). 0: no EXP is lost to a player.',
     ),
   redDeathExpPercent: z
@@ -66,7 +46,7 @@ export const settingsSchema = z.object({
   warnOnEnter: z
     .boolean()
     .default(true)
-    .describe('Tell a player in chat when they walk or travel into PvP land, and out of it.'),
+    .describe('Tell a player in chat when they walk or travel onto a PvP map, and off it.'),
   honorPerKill: z
     .number()
     .int()

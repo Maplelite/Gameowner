@@ -2,7 +2,7 @@
   "name": "@mmorpg/module-pvp",
   "version": "0.1.0",
   "private": true,
-  "description": "pvp: each map's PvP rule (safe, open, guarded, home, free for all) and who may attack whom there, answered into the characters relations registry that combat and targeting ask (design 11, B8.2).",
+  "description": "pvp: whether a map is a PvP map, who may attack whom there, the pink and red name effects, honor and the kill log, answered into the characters relations registry that combat and targeting ask (design 11, B8.2).",
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
@@ -14,9 +14,8 @@
   "dependencies": {
     "@mmorpg/module-characters": "workspace:*",
     "@mmorpg/module-core-world": "workspace:*",
-    "@mmorpg/module-factions": "workspace:*",
-    "@mmorpg/module-loot": "workspace:*",
     "@mmorpg/module-mobs": "workspace:*",
+    "@mmorpg/module-npcs": "workspace:*",
     "@mmorpg/sdk": "workspace:*"
   },
   "devDependencies": {

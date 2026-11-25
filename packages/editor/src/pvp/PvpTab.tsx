@@ -2,18 +2,17 @@ import { useEffect, useState } from 'react';
 import { editorApi, errorText } from '../api.js';
 
 /**
- * The PvP tab (B8.1b): the honor ranks in plain words. Each rank has a name, the side it is
- * for (or every side) and the honor needed; a player holds the highest its honor reaches and
- * loses it when honor falls. Each rank's badge beside the name is `honor.<number>`, whose look
- * is set in Settings, players, Badges. The PvP numbers (honor per kill, EXP lost to a player)
- * are in Settings, pvp; each map's PvP rule is in Map properties.
+ * The PvP tab (B8.1b): the honor ranks in plain words. Each rank has a name and the honor it
+ * needs; a player holds the highest its honor reaches and loses it when honor falls. Each
+ * rank's badge beside the name is `honor.<number>`, whose look is set in Settings, players,
+ * Badges. The PvP numbers (honor per kill, EXP lost to a player) are in Settings, pvp; whether
+ * a map is a PvP map is in Map properties.
  */
 
 const TYPE = 'pvp.honor_rank';
 
 interface Rank {
   id: number;
-  faction: number | null;
   name: string;
   honor: number;
 }
@@ -30,23 +29,16 @@ interface Edited {
 
 export function PvpTab({ canEdit }: { canEdit: boolean }) {
   const [ranks, setRanks] = useState<Edited[] | null>(null);
-  const [sides, setSides] = useState<{ id: number; name: string }[]>([]);
   const [message, setMessage] = useState<{ kind: 'ok' | 'error'; text: string } | null>(null);
   const [busy, setBusy] = useState(false);
 
   const load = async () => {
-    const [r, f] = await Promise.all([
-      editorApi.get<{ rows: Stored[] }>(`/content/${TYPE}`),
-      editorApi
-        .get<{ rows: { row: { id: number; name: string } }[] }>('/content/factions.faction')
-        .catch(() => ({ rows: [] })),
-    ]);
+    const r = await editorApi.get<{ rows: Stored[] }>(`/content/${TYPE}`);
     setRanks(
       r.rows
         .map((s) => ({ row: s.row, revision: s.revision, dirty: false }))
         .sort((a, b) => a.row.honor - b.row.honor || a.row.id - b.row.id),
     );
-    setSides(f.rows.map((s) => s.row));
   };
   useEffect(() => {
     load().catch((err: unknown) => setMessage({ kind: 'error', text: errorText(err) }));
@@ -62,10 +54,7 @@ export function PvpTab({ canEdit }: { canEdit: boolean }) {
   const add = () => {
     const id = Math.max(0, ...ranks.map((r) => r.row.id)) + 1;
     const top = Math.max(0, ...ranks.map((r) => r.row.honor));
-    setRanks([
-      ...ranks,
-      { row: { id, faction: null, name: '', honor: top + 100 }, revision: 0, dirty: true },
-    ]);
+    setRanks([...ranks, { row: { id, name: '', honor: top + 100 }, revision: 0, dirty: true }]);
   };
   const remove = async (i: number) => {
     const r = ranks[i]!;
@@ -112,7 +101,7 @@ export function PvpTab({ canEdit }: { canEdit: boolean }) {
     <section id="pvp-tab" className="pvp-tab" aria-label="PvP">
       <h3>Honor ranks</h3>
       <p className="hint">
-        Players earn honor by defeating players of the other side and lose it when defeated. A
+        Players earn honor by defeating other players on PvP maps and lose it when defeated. A
         player holds the highest rank its honor reaches, and loses it when its honor falls below. A
         rank shows as a badge beside the name: set how each badge looks in Settings, players,
         Badges, under the badge id shown here. Honor per kill and what a death costs are in
@@ -146,25 +135,6 @@ export function PvpTab({ canEdit }: { canEdit: boolean }) {
                   style={{ minWidth: 0 }}
                   onChange={(e) => change(i, { name: e.target.value })}
                 />
-              </label>
-              <label style={{ display: 'grid', gap: 2, minWidth: 0 }}>
-                For side
-                <select
-                  aria-label={`Side of rank ${r.row.id}`}
-                  value={r.row.faction ?? ''}
-                  disabled={!canEdit}
-                  style={{ minWidth: 0 }}
-                  onChange={(e) =>
-                    change(i, { faction: e.target.value === '' ? null : Number(e.target.value) })
-                  }
-                >
-                  <option value="">Every side</option>
-                  {sides.map((s) => (
-                    <option key={s.id} value={s.id}>
-                      {`Side ${s.id}${s.name ? ` (${s.name})` : ''}`}
-                    </option>
-                  ))}
-                </select>
               </label>
               <label style={{ display: 'grid', gap: 2, minWidth: 0 }}>
                 Honor needed

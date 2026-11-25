@@ -31,17 +31,13 @@ interface MapRow {
 
 interface ZoneRow {
   map: number;
-  rule: 'safe' | 'home' | 'normal' | 'contested' | 'lawless';
-  side: number | null;
+  rule: 'safe' | 'pvp';
 }
 
-/** The PvP rules in plain words (the owner's rules of 16 November). */
+/** The PvP rules in plain words (owner, 24 November: a map is a PvP map or it is not). */
 const ZONE_TEXT: Record<ZoneRow['rule'], string> = {
-  safe: 'Safe (nobody fights)',
-  home: "Home (a side's own ground: its players may attack intruders)",
-  normal: 'Normal (the other side; attackers turn pink, killers red)',
-  contested: 'Contested (held by the side that earns the most EXP here)',
-  lawless: 'Lawless (the other side; no pink or red)',
+  safe: 'Safe (nobody fights: a village, a town)',
+  pvp: 'PvP (any player may attack; attackers turn pink, killers red)',
 };
 
 export function mapLabel(m: MapSummary, textOf: (key: string) => string | undefined): string {
@@ -89,8 +85,6 @@ export function MapProperties({
   const [zone, setZone] = useState<ZoneRow | null>(null);
   const [zoneRev, setZoneRev] = useState(0);
   const [zoneRule, setZoneRule] = useState<ZoneRow['rule']>('safe');
-  const [zoneSide, setZoneSide] = useState<number | null>(null);
-  const [sides, setSides] = useState<{ id: number; name: string }[]>([]);
   const [busy, setBusy] = useState(false);
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -107,22 +101,15 @@ export function MapProperties({
             )
             .catch(() => ({ rows: [] })),
         ]);
-        const [zones, factions] = await Promise.all([
-          editorApi
-            .get<{ rows: { key: string; row: ZoneRow; revision: number }[] }>('/content/pvp.zone')
-            .catch(() => null),
-          editorApi
-            .get<{ rows: { row: { id: number; name: string } }[] }>('/content/factions.faction')
-            .catch(() => ({ rows: [] })),
-        ]);
+        const zones = await editorApi
+          .get<{ rows: { key: string; row: ZoneRow; revision: number }[] }>('/content/pvp.zone')
+          .catch(() => null);
         if (!live) return;
         if (zones) {
           const z = zones.rows.find((x) => x.row.map === mapId);
-          setZone(z?.row ?? { map: mapId, rule: 'safe', side: null });
+          setZone(z?.row ?? { map: mapId, rule: 'safe' });
           setZoneRev(z?.revision ?? 0);
           setZoneRule(z?.row.rule ?? 'safe');
-          setZoneSide(z?.row.side ?? null);
-          setSides(factions.rows.map((f) => f.row));
         }
         const m = r.row;
         setRow(m);
@@ -202,11 +189,8 @@ export function MapProperties({
         tilt_shift: tilt,
         background: sky,
       };
-      if (zone && zoneRule === 'home' && zoneSide === null) {
-        throw new Error('A home zone needs the side whose home it is.');
-      }
-      const z: ZoneRow = { map: mapId, rule: zoneRule, side: zoneSide };
-      const zoneChanged = zone && (z.rule !== zone.rule || z.side !== zone.side);
+      const z: ZoneRow = { map: mapId, rule: zoneRule };
+      const zoneChanged = zone && z.rule !== zone.rule;
       // The PvP rule is keyed by the map, so it is saved under the same edit lock.
       const out = await withLeases([mapId], openMap, async () => {
         const saved = await editorApi.put<{ revision: number }>(
@@ -454,7 +438,7 @@ export function MapProperties({
             {zone && (
               <div className="item-row">
                 <label>
-                  PvP zone
+                  PvP map
                   <select
                     value={zoneRule}
                     onChange={(e) => setZoneRule(e.target.value as ZoneRow['rule'])}
@@ -462,22 +446,6 @@ export function MapProperties({
                     {Object.entries(ZONE_TEXT).map(([v, t]) => (
                       <option key={v} value={v}>
                         {t}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                <label>
-                  Side
-                  <select
-                    value={zoneSide ?? ''}
-                    onChange={(e) =>
-                      setZoneSide(e.target.value === '' ? null : Number(e.target.value))
-                    }
-                  >
-                    <option value="">None</option>
-                    {sides.map((f) => (
-                      <option key={f.id} value={f.id}>
-                        {strings.textOf(f.name) ?? f.name} (#{f.id})
                       </option>
                     ))}
                   </select>

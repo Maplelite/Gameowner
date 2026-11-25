@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   honorOfKill,
+  honorRanks,
   honorShare,
   rankOf,
   regionZone,
@@ -26,19 +27,30 @@ describe('honor from a kill (owner, 16 November)', () => {
 
 describe('honor ranks', () => {
   const ranks = [
-    { id: 1, faction: null, honor: 0 },
-    { id: 2, faction: 1, honor: 100 },
-    { id: 3, faction: 2, honor: 100 },
-    { id: 4, faction: 1, honor: 500 },
+    { id: 1, honor: 0 },
+    { id: 2, honor: 100 },
+    { id: 4, honor: 500 },
   ];
-  it('the highest rank of its side (or every side) its honor reaches; lost when it falls', () => {
-    expect(rankOf(ranks, 1, 50)?.id).toBe(1);
-    expect(rankOf(ranks, 1, 100)?.id).toBe(2);
-    expect(rankOf(ranks, 2, 100)?.id).toBe(3);
-    expect(rankOf(ranks, 1, 900)?.id).toBe(4);
-    expect(rankOf(ranks, 2, 900)?.id).toBe(3);
-    expect(rankOf(ranks, 1, 99)?.id).toBe(1);
-    expect(rankOf([], 1, 99)).toBeUndefined();
+  it('the highest rank its honor reaches; lost when it falls', () => {
+    expect(rankOf(ranks, 50)?.id).toBe(1);
+    expect(rankOf(ranks, 100)?.id).toBe(2);
+    expect(rankOf(ranks, 900)?.id).toBe(4);
+    expect(rankOf(ranks, 99)?.id).toBe(1);
+    expect(rankOf([], 99)).toBeUndefined();
+  });
+
+  it('has no side any more: a rank from before the change loses it', () => {
+    expect(honorRanks.schema.parse({ id: 1, name: 'Sentinel', honor: 10 })).toEqual({
+      id: 1,
+      name: 'Sentinel',
+      honor: 10,
+    });
+    const up = honorRanks.migrations![1]!;
+    expect(up({ id: 1, faction: 2, name: 'Sentinel', honor: 10 })).toEqual({
+      id: 1,
+      name: 'Sentinel',
+      honor: 10,
+    });
   });
 });
 
@@ -46,11 +58,9 @@ describe('a region of a map with its own rule (b82f)', () => {
   it('only a pvp region with a known rule has one', () => {
     expect(regionZone({ kind: 'pvp', data: { rule: 'safe' } }, ZONE_RULES)).toEqual({
       rule: 'safe',
-      side: null,
     });
-    expect(regionZone({ kind: 'pvp', data: { rule: 'home', side: 2 } }, ZONE_RULES)).toEqual({
-      rule: 'home',
-      side: 2,
+    expect(regionZone({ kind: 'pvp', data: { rule: 'pvp' } }, ZONE_RULES)).toEqual({
+      rule: 'pvp',
     });
     expect(regionZone({ kind: 'music', data: { rule: 'safe' } }, ZONE_RULES)).toBeUndefined();
     expect(regionZone({ kind: 'pvp', data: { rule: 'war' } }, ZONE_RULES)).toBeUndefined();
