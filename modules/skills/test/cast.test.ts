@@ -663,7 +663,9 @@ describe('casting with status-effects (B5.4b)', () => {
     const conn = fakeConnection();
     moves.attach(conn, entity);
     const walk = (seq: number) =>
-      moves.receive(conn, [{ seq, moveX: 1, moveY: 0, dtMs: 50, facing: 3, actions: 0 }]);
+      moves.receive(conn, [
+        { seq, moveX: 1, moveY: 0, dtMs: 50, facing: 3, actions: 0, jump: 0, up: 0, down: 0 },
+      ]);
     walk(1);
     expect(await api.cast(id, 6, { facing: RIGHT })).toEqual({ ok: true });
     ts.server.runTick();

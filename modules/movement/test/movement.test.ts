@@ -87,7 +87,30 @@ function fakeConnection(): Connection & { violations: string[] } {
 
 let seq = 0;
 const cmds = (n: number, moveX: number, moveY: number, dtMs = 50): MoveCommand[] =>
-  Array.from({ length: n }, () => ({ seq: ++seq, moveX, moveY, dtMs, facing: 3, actions: 0 }));
+  Array.from({ length: n }, () => ({
+    seq: ++seq,
+    moveX,
+    moveY,
+    dtMs,
+    facing: 3,
+    actions: 0,
+    jump: 0,
+    up: 0,
+    down: 0,
+  }));
+
+/** One frame with the jump pressed. */
+const jump = (dtMs = 50): MoveCommand => ({
+  seq: ++seq,
+  moveX: 0,
+  moveY: 0,
+  dtMs,
+  facing: 3,
+  actions: 0,
+  jump: 1,
+  up: 0,
+  down: 0,
+});
 
 function mover(at: { x: number; y: number }) {
   const e = worldApi.spawn(worldApi.field(1).id, at);
@@ -128,7 +151,9 @@ describe('server movement', () => {
       'movement: input faster than real time',
     ]);
     // Replayed or old sequence numbers do nothing.
-    api.receive(conn, [{ seq: 1, moveX: 1, moveY: 0, dtMs: 50, facing: 0, actions: 0 }]);
+    api.receive(conn, [
+      { seq: 1, moveX: 1, moveY: 0, dtMs: 50, facing: 0, actions: 0, jump: 0, up: 0, down: 0 },
+    ]);
     tick(1050);
     expect(worldApi.position(e)!.x).toBe(x);
   });
@@ -189,26 +214,42 @@ describe('server movement', () => {
     expect(api.mover(e)!.queue.map((c) => c.seq)).toEqual(input.slice(-32).map((c) => c.seq));
   });
 
-  it('stops at walls and cliffs, and climbs the stairs with the ground height', () => {
-    const wall = mover({ x: 300, y: 100 });
+  it('walks a side view: a wall stops it, a ledge drops it, a jump carries it up', () => {
+    const spaceId = worldApi.field(1).id;
+    api.setPlatformerMap(spaceId, {
+      width: 800,
+      height: 400,
+      footholds: [
+        { id: 1, x1: 0, z1: 0, x2: 400, z2: 0, oneWay: false },
+        { id: 2, x1: 0, z1: 100, x2: 100, z2: 100, oneWay: false },
+        { id: 3, x1: 200, z1: 0, x2: 200, z2: 60, oneWay: false },
+      ],
+      ropes: [],
+    });
+
+    // A wall at x = 200 stops the walk.
+    const wall = mover({ x: 150, y: 100 });
     api.setSpeed(wall.e, 400);
     api.receive(wall.conn, cmds(5, 1, 0));
     tick(1000);
-    expect(worldApi.position(wall.e)!.x).toBeLessThanOrEqual(312);
+    expect(worldApi.position(wall.e)!.x).toBeLessThanOrEqual(200);
 
-    const cliff = mover({ x: 520, y: 260 }); // low ground north of the plateau's edge (row 10)
-    api.setSpeed(cliff.e, 400);
-    api.receive(cliff.conn, cmds(5, 0, 1));
-    tick(1000);
-    expect(worldApi.position(cliff.e)!.y).toBeLessThan(320);
-    expect(worldApi.position(cliff.e)!.z).toBe(0);
+    // Standing on the ledge (z 100), walking past its east end (x 100) drops to the ground.
+    const ledge = mover({ x: 90, y: 100 });
+    const body = api.mover(ledge.e)!;
+    api.setSpeed(ledge.e, 400);
+    body.body = { ...body.body, z: 100, vz: 0, grounded: true };
+    api.receive(ledge.conn, cmds(3, 1, 0)); // 150 ms: 60 px east, off the end
+    tick(2000);
+    for (let i = 0; i < 12; i++) tick(2050 + i * 50);
+    expect(worldApi.position(ledge.e)!.z).toBe(0);
 
-    const stairs = mover({ x: 380, y: 15.5 * 32 });
-    api.setSpeed(stairs.e, 400);
-    api.receive(stairs.conn, cmds(5, 1, 0)); // 100 px east, up the stairs
-    tick(1000);
-    expect(worldApi.position(stairs.e)!.x).toBeCloseTo(480, 5);
-    expect(worldApi.position(stairs.e)!.z).toBe(64);
+    // A jump from the ground under the ledge lands on it: gravity owns z now.
+    const hopper = mover({ x: 50, y: 100 });
+    tick(4000); // settle on the ground first, so the jump is allowed
+    api.receive(hopper.conn, [jump()]);
+    for (let i = 0; i < 20; i++) tick(4050 + i * 50);
+    expect(worldApi.position(hopper.e)!.z).toBe(100);
   });
 
   it('keeps 250 ms of positions and rewinds between ticks', () => {
@@ -256,7 +297,7 @@ describe('over the network', () => {
       await cheat.connect({ url: ts.server.wsUrl(), clientBuild: 1 });
       await until(() => players.size === 2);
       const [honestEntity, cheatEntity] = [...players.values()];
-      honest.send(moveInput, { ack: 0, commands: cmds(4, 0, 1) });
+      honest.send(moveInput, { ack: 0, commands: cmds(4, 1, 0) });
       honest.flush();
       // Message after message of three seconds of input each: one violation per message,
       // then disconnected.
@@ -268,7 +309,7 @@ describe('over the network', () => {
       }
       await new Promise((r) => setTimeout(r, 100));
       tick(Date.now());
-      expect(worldApi.position(honestEntity!)!.y).toBeCloseTo(100 + 30, 5);
+      expect(worldApi.position(honestEntity!)!.x).toBeCloseTo(100 + 30, 5);
       expect(await closed).toBe('protocol_violation');
       expect(worldApi.position(cheatEntity!)!.x - 100).toBeLessThan(150 * 0.7);
     } finally {

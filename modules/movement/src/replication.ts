@@ -82,6 +82,10 @@ export class Replication {
       you,
       speed: me?.speed ?? 0,
       teleports: (me?.teleports ?? 0) % 256,
+      // The body, so the client's replay of a jump starts where the server's was.
+      vz: me?.body.vz ?? 0,
+      grounded: me?.body.grounded ? 1 : 0,
+      rope: me?.body.rope === null || me?.body.rope === undefined ? 255 : me.body.rope & 255,
       entities: [...current.values()].filter((s) => !same(base?.get(s.id), s)),
       removed: base ? [...base.keys()].filter((id) => !current.has(id)) : [],
     });

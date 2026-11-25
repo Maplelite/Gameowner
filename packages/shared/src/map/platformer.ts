@@ -99,11 +99,22 @@ function heldRope(map: PlatformerMap, body: PlatformerBody): Rope | null {
 }
 
 /**
+ * The longest slice of time one integration may cover, in milliseconds. Gravity integrates
+ * once per slice, so a slice that is too long loses arc height: at the server's 50 ms tick a
+ * jump peaked 15 px lower than the 111 px it promises, and the client's 16 ms frames would
+ * have computed a different arc again. Every caller gets the same answer at any frame size.
+ */
+const MAX_STEP_MS = 8;
+
+/**
  * One frame of a body's motion: `dtMs` of intent, resolved against the map.
  *
- * The order is the one that makes the reference's tricks work: a jump on a rope lets go,
- * holding up or down near a rope takes hold, a jump is spent only when standing, a one-way
- * foothold is passed going up and caught coming down, and down with jump drops through it.
+ * The time is cut into slices of at most `MAX_STEP_MS` and each is integrated on its own, so
+ * a 50 ms server tick, a 16 ms client frame and a catch-up of 250 ms all follow the same arc
+ * (within a fraction of a pixel). The order of the rules is what makes the reference's
+ * tricks work: a jump on a rope lets go, holding up or down near a rope takes hold, a jump is
+ * spent only when standing, a one-way foothold is passed going up and caught coming down,
+ * and down with jump drops through it.
  */
 export function stepPlatformer(
   map: PlatformerMap,
@@ -112,7 +123,25 @@ export function stepPlatformer(
   dtMs: number,
   settings: PlatformerSettings = PLATFORMER_DEFAULTS,
 ): PlatformerBody {
-  const dt = Math.max(0, Math.min(dtMs, 250)) / 1000;
+  let out = body;
+  let left = Math.max(0, Math.min(dtMs, 250));
+  while (left > 0) {
+    const slice = Math.min(MAX_STEP_MS, left);
+    out = stepOnce(map, out, input, slice, settings);
+    left -= slice;
+  }
+  return out;
+}
+
+/** One slice of a body's motion: the whole rule set, over at most `MAX_STEP_MS` of time. */
+function stepOnce(
+  map: PlatformerMap,
+  body: PlatformerBody,
+  input: PlatformerInput,
+  dtMs: number,
+  settings: PlatformerSettings,
+): PlatformerBody {
+  const dt = Math.max(0, dtMs) / 1000;
   const moveX = Math.max(-1, Math.min(1, Number.isFinite(input.moveX) ? input.moveX : 0));
   const next: PlatformerBody = { ...body };
 

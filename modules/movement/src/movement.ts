@@ -1,11 +1,18 @@
 import {
   moveCircle,
+  newBody,
+  stepPlatformer,
+  starterPlatformerMap,
   type ComponentType,
   type Connection,
   type EntityId,
   type MapGrid,
   type ModuleContext,
   type Obstacle,
+  type PlatformerBody,
+  type PlatformerInput,
+  type PlatformerMap,
+  type PlatformerSettings,
   type Space,
   type TickInfo,
 } from '@mmorpg/sdk';
@@ -35,6 +42,8 @@ export interface Mover {
    * once. targeting tells the player's own walking from a push or a teleport (B5.5).
    */
   walks: number;
+  /** The platformer's simulated state: position, velocity, ground, rope and drop. */
+  body: PlatformerBody;
 }
 
 interface Sample {
@@ -84,6 +93,8 @@ export class MovementService {
   private blockers = new Set<Blocker>();
   private latest = 0;
   cliffs: CliffRule = () => false;
+  /** The footholds each map space runs on, and the ones content supplied for it. */
+  private readonly platformerMaps = new Map<string, PlatformerMap>();
 
   constructor(
     private readonly ctx: ModuleContext,
@@ -114,7 +125,7 @@ export class MovementService {
     entity: EntityId,
     options: { speed?: number; radius?: number; lastInputAt?: number } = {},
   ): void {
-    const { space } = this.located(entity);
+    const { space, position } = this.located(entity);
     const s = this.settings();
     space.world.add(entity, this.movers, {
       speed: options.speed ?? s.baseSpeed,
@@ -128,12 +139,43 @@ export class MovementService {
       teleports: 0,
       lastInputAt: options.lastInputAt ?? this.now(),
       walks: 0,
+      body: newBody(position.x, position.z),
     });
     space.world.add(entity, this.history, []);
   }
 
   mover(entity: EntityId): Mover | undefined {
     return this.world().spaceOf(entity)?.world.get(entity, this.movers);
+  }
+
+  /**
+   * The footholds a map space runs on. Content supplies a map's own; until a map has any
+   * (the map editor paints them), the starter level keeps the space standable.
+   */
+  platformerMap(spaceId: string): PlatformerMap {
+    let map = this.platformerMaps.get(spaceId);
+    if (!map) this.platformerMaps.set(spaceId, (map = starterPlatformerMap()));
+    return map;
+  }
+
+  /** Sets a space's footholds (content, or the editor's Play from here). */
+  setPlatformerMap(spaceId: string, map: PlatformerMap): void {
+    this.platformerMaps.set(spaceId, map);
+  }
+
+  /** The physics a mover walks with: its own speed, the game's gravity and jump. */
+  private physics(m: Mover): PlatformerSettings {
+    const s = this.settings();
+    return {
+      gravity: s.gravity,
+      walkSpeed: m.speed,
+      jumpSpeed: s.jumpSpeed,
+      maxFall: s.maxFall,
+      climbSpeed: s.climbSpeed,
+      grabRange: s.grabRange,
+      footEpsilon: 0.5,
+      dropClearance: s.dropClearance,
+    };
   }
 
   /** Sets a mover's speed (characters' move_speed stat, slows and hastes). */
@@ -275,37 +317,102 @@ export class MovementService {
     }
   }
 
-  /** Applies queued input for every mover of a space (the simulate phase). */
-  simulate(space: Space): void {
+  /**
+   * Applies queued input for every mover of a space (the simulate phase). `tickMs` is the
+   * time this tick covers: input frames spend it, and the rest runs as no input at all, so a
+   * jump keeps its arc and a fall keeps falling while the client sends nothing.
+   */
+  simulate(space: Space, tickMs = 0): void {
     const instance = this.world().instance(space.id);
     if (!instance) return;
+    const s = this.settings();
     // Stuns and roots (status-effects), a hit's flinch (combat, B5.1c) and death (combat,
     // B5.9) hold an entity still; without those modules, nothing does.
     const holds = HOLDS.filter((h) => this.ctx.conditions.has(h.condition));
+    const platformer = s.mode === 'platformer';
+    const map = platformer ? this.platformerMap(space.id) : undefined;
     for (const entity of space.world.query(this.movers)) {
       const m = space.world.get(entity, this.movers)!;
       // Nothing queued (a monster, which mobs walks, or a player standing still): no input
       // to hold, so the hold conditions are not asked.
-      if (m.queue.length === 0) continue;
-      const still = holds.some((h) => this.ctx.conditions.evaluate(h, entity));
+      const still =
+        m.queue.length > 0 && holds.some((h) => this.ctx.conditions.evaluate(h, entity));
+      let covered = 0;
       for (const cmd of m.queue.splice(0)) {
         if (still) {
           // The input is used up and acked, so the client snaps back to where it stands.
           m.seq = Math.max(m.seq, cmd.seq);
+          covered += cmd.dtMs;
           continue;
         }
-        if (cmd.moveX !== 0 || cmd.moveY !== 0) {
-          const d = (m.speed * cmd.dtMs) / 1000;
-          this.step(entity, cmd.moveX * d, cmd.moveY * d);
-          m.walks++;
+        if (platformer && map) {
+          this.stepBody(
+            entity,
+            space,
+            m,
+            { moveX: cmd.moveX, up: cmd.up !== 0, down: cmd.down !== 0, jump: cmd.jump !== 0 },
+            cmd.dtMs,
+            map,
+          );
+          m.actions = cmd.actions;
+          if (cmd.moveX !== 0) {
+            m.walks++;
+            m.facing = cmd.moveX > 0 ? 3 : 1;
+          }
+        } else {
+          if (cmd.moveX !== 0 || cmd.moveY !== 0) {
+            const d = (m.speed * cmd.dtMs) / 1000;
+            this.step(entity, cmd.moveX * d, cmd.moveY * d);
+            m.walks++;
+          }
+          m.facing = cmd.facing;
+          m.actions = cmd.actions;
         }
-        m.facing = cmd.facing;
-        m.actions = cmd.actions;
+        covered += cmd.dtMs;
         // Never back past a refused command (receive moved m.seq past it): the ack would go
         // back and the client would resend input the server already refused.
         m.seq = Math.max(m.seq, cmd.seq);
       }
+      // Gravity does not wait for input: the rest of the tick keeps a jump in the air and
+      // lands a fall, so a client that sends nothing mid-air does not freeze there.
+      if (platformer && map && tickMs - covered > 0.1) {
+        this.stepBody(
+          entity,
+          space,
+          m,
+          { moveX: 0, up: false, down: false, jump: false },
+          tickMs - covered,
+          map,
+        );
+      }
     }
+  }
+
+  /**
+   * One command through the platformer (gravity, jump, walls, ropes), with the result
+   * written as the entity's position: x and z are its own now, not the ground's height.
+   */
+  private stepBody(
+    entity: EntityId,
+    space: Space,
+    m: Mover,
+    input: PlatformerInput,
+    dtMs: number,
+    map: PlatformerMap,
+  ): void {
+    const position = this.world().position(entity);
+    if (!position) return;
+    const next = stepPlatformer(
+      map,
+      // The position is authoritative for x (a teleport or a dash moves it); the body
+      // carries the velocity, the ground and the rope.
+      { ...m.body, x: position.x },
+      input,
+      dtMs,
+      this.physics(m),
+    );
+    m.body = next;
+    this.world().moveTo(entity, space.id, { x: next.x, y: position.y, z: next.z });
   }
 
   private step(
@@ -349,6 +456,8 @@ export class MovementService {
     if (!space || !m) return;
     m.queue.length = 0;
     m.teleports++;
+    const p = this.world().position(entity);
+    if (p) m.body = newBody(p.x, p.z);
     space.world.add(entity, this.history, []);
   }
 
@@ -360,6 +469,8 @@ export class MovementService {
     if (m) {
       m.queue.length = 0;
       m.teleports++;
+      const p = this.world().position(entity);
+      if (p) m.body = newBody(p.x, p.z);
     }
     space.world.add(entity, this.history, []);
   }

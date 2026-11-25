@@ -234,6 +234,9 @@ const walk = (n: number, moveX: number): MoveCommand[] =>
     moveY: 0,
     dtMs: 50,
     facing: 3,
+    jump: 0,
+    up: 0,
+    down: 0,
     actions: 0,
   }));
 

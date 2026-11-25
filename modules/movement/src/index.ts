@@ -9,7 +9,12 @@ export { moveInput, moveSnapshot } from './messages.js';
 export type { EntityState, MoveCommand, MoveSnapshot } from './messages.js';
 export { MovementService, type Blocker, type Mover, type MovementState } from './movement.js';
 export { Replication } from './replication.js';
-export { MovementClient, type MovementClientOptions } from './client.js';
+export {
+  MovementClient,
+  predictedBody,
+  type MovementClientOptions,
+  type MovementInputActions,
+} from './client.js';
 export { settingsSchema as movementSettingsSchema } from './settings.js';
 
 export type MovementApi = MovementService;
@@ -77,8 +82,8 @@ export default defineModule<MovementApi, MovementState>({
       name: 'movement.simulate',
       phase: 'simulate',
       spaceKinds: [MAP_SPACE],
-      run: (_tick, space) => {
-        if (space) service.simulate(space);
+      run: (tick, space) => {
+        if (space) service.simulate(space, tick.dt * 1000);
       },
     });
     ctx.scheduler.addSystem({

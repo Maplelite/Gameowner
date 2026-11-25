@@ -395,13 +395,20 @@ export class WorldService {
     this.lastRegion.delete(entity);
   }
 
-  /** Moves an entity to a point of another map space (portals, warps), keeping its id. */
-  moveTo(entity: EntityId, toSpaceId: string, at: { x: number; y: number }): void {
+  /**
+   * Moves an entity to a point of another map space (portals, warps), keeping its id. `z` is
+   * the height the caller owns (the platformer's jump); without it, the ground's height.
+   */
+  moveTo(entity: EntityId, toSpaceId: string, at: { x: number; y: number; z?: number }): void {
     const from = this.spaceOf(entity);
     if (!from) throw new Error(`entity ${entity} is not on a map`);
     const to = this.must(toSpaceId);
     if (from.id !== toSpaceId) from.world.moveTo(entity, to.space.world);
-    to.space.world.add(entity, this.positions, { ...at, z: this.ground(to.grid, at.x, at.y) });
+    to.space.world.add(entity, this.positions, {
+      x: at.x,
+      y: at.y,
+      z: at.z ?? this.ground(to.grid, at.x, at.y),
+    });
     this.located.set(entity, toSpaceId);
     const characterId = to.space.world.get(entity, this.characters);
     if (from.id !== toSpaceId) {

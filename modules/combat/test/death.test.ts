@@ -289,7 +289,9 @@ describe('death, respawn and EXP loss (B5.9)', () => {
       seq++;
       p.send(moveInput, {
         ack: 0,
-        commands: [{ seq, moveX: 1, moveY: 0, dtMs: 50, facing: 3, actions: 0 }],
+        commands: [
+          { seq, moveX: 1, moveY: 0, dtMs: 50, facing: 3, actions: 0, jump: 0, up: 0, down: 0 },
+        ],
       });
       await tick(() => p.seen.ack >= seq, `input ${seq} used`);
     };

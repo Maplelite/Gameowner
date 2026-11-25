@@ -93,6 +93,32 @@ export {
   type TerrainOp,
   type TerrainTile,
 } from '@mmorpg/shared';
+// The platformer's footholds and physics (design 3.2, side view), shared with the client.
+export {
+  bodyAt,
+  emptyPlatformerMap,
+  footholdMax,
+  footholdMin,
+  groundBetween,
+  isWall,
+  jumpArc,
+  newBody,
+  PLATFORMER_DEFAULTS,
+  ropeNear,
+  starterPlatformerMap,
+  STARTER_LEVEL_SPAWN,
+  stepPlatformer,
+  supportAt,
+  surfaceAt,
+  wallBetween,
+  type Foothold,
+  type Ground,
+  type PlatformerBody,
+  type PlatformerInput,
+  type PlatformerMap,
+  type PlatformerSettings,
+  type Rope,
+} from '@mmorpg/shared';
 export * from './manifest.js';
 export * from './events.js';
 export * from './ecs.js';

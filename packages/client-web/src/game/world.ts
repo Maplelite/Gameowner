@@ -2100,7 +2100,12 @@ export class LiveWorld implements WorldRunner {
     const move = still ? STILL : this.deps.input.move();
     if (move.x !== 0 || move.y !== 0) {
       this.facing = facingOf(move.x, move.y);
-      movement.input(move.x, move.y, this.facing, dtMs);
+      // Side view: x walks, up/down take hold of a rope and drop through a plate. The jump
+      // button is wired in the next step; until then the body only falls.
+      movement.input(move.x, this.facing, dtMs, {
+        up: move.y < -0.5,
+        down: move.y > 0.5,
+      });
     }
     this.sinceFlush += dtMs;
     if (this.sinceFlush >= this.tickMs) {

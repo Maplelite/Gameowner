@@ -1,4 +1,17 @@
-import { moveCircle, surfaceZ, type MapGrid, type MessageDef, type Obstacle } from '@mmorpg/sdk';
+import {
+  moveCircle,
+  newBody,
+  PLATFORMER_DEFAULTS,
+  starterPlatformerMap,
+  stepPlatformer,
+  surfaceZ,
+  type MapGrid,
+  type MessageDef,
+  type Obstacle,
+  type PlatformerBody,
+  type PlatformerMap,
+  type PlatformerSettings,
+} from '@mmorpg/sdk';
 import {
   moveInput,
   moveSnapshot,
@@ -16,6 +29,13 @@ export interface MovementNet {
   flush(): void;
 }
 
+/** Input held this frame beyond the direction: jump, and up/down (ropes, dropping). */
+export interface MovementInputActions {
+  jump?: boolean;
+  up?: boolean;
+  down?: boolean;
+}
+
 export interface MovementClientOptions {
   /** The map the player is on, as the server has it. */
   grid: MapGrid;
@@ -28,15 +48,28 @@ export interface MovementClientOptions {
   /** The server's tick length. */
   tickMs?: number;
   now?: () => number;
+  /** `platformer` predicts gravity and jumps; `p2d` predicts the older flat plane. */
+  mode?: 'platformer' | 'p2d';
+  /** The footholds the player's map runs on, as the server has them. */
+  map?: PlatformerMap;
+  /** Physics agreement with the server's settings. */
+  physics?: PlatformerSettings;
 }
 
 /** Snapshots kept to build deltas on, as the server keeps them. */
 const KEEP_TICKS = 64;
 
+/** A rope id of 255 in a snapshot means the body holds none. */
+const NO_ROPE = 255;
+
 /**
  * The client half of movement (design 2.6): predicts the player's own moves at once,
  * reconciles with the server's acked position, and draws everyone else 100 ms in the past,
  * interpolated between snapshots. Delta snapshots are rebuilt on the snapshot they name.
+ *
+ * In the platformer the prediction runs the very same `stepPlatformer` the server runs, so a
+ * jump lands where it lands on the server; the snapshot carries the velocity, the ground and
+ * the rope the server had, because a replay cannot recover them from a position alone.
  */
 export class MovementClient {
   /** The player's entity, once the first snapshot names it. */
@@ -46,6 +79,10 @@ export class MovementClient {
   private seq = 0;
   private pending: MoveCommand[] = [];
   private predicted: { x: number; y: number } | undefined;
+  /** The platformer's predicted body. */
+  private body: PlatformerBody | undefined;
+  /** The player's depth in the lane, from the server (the platformer only moves x and z). */
+  private depth = 0;
   private speed = 0;
   private teleports = -1;
   private readonly snapshots = new Map<number, Map<number, EntityState>>();
@@ -67,6 +104,9 @@ export class MovementClient {
       interpolationMs: 100,
       tickMs: 50,
       now: Date.now,
+      mode: 'platformer',
+      map: starterPlatformerMap(),
+      physics: PLATFORMER_DEFAULTS,
       ...options,
     };
     net.on(moveSnapshot, (s) => this.onSnapshot(s));
@@ -80,6 +120,11 @@ export class MovementClient {
     this.opts.grid = grid;
   }
 
+  /** The footholds of the player's new map, as the server has them. */
+  setMap(map: PlatformerMap): void {
+    this.opts.map = map;
+  }
+
   /**
    * What blocks the player beyond the map's walls (B6.8: the events solid for this player),
    * so the prediction stops where the server does.
@@ -89,17 +134,21 @@ export class MovementClient {
   }
 
   /** One client frame of input: applied to the prediction now, sent on the next flush. */
-  input(moveX: number, moveY: number, facing: number, dtMs: number): void {
-    if (this.you === undefined || !this.predicted) return;
-    const len = Math.hypot(moveX, moveY);
+  input(moveX: number, facing: number, dtMs: number, actions: MovementInputActions = {}): void {
+    if (this.you === undefined) return;
+    if (this.opts.mode === 'p2d' ? !this.predicted : !this.body) return;
+    const len = Math.abs(moveX);
     const scale = len > 1 ? 1 / len : 1;
     const cmd: MoveCommand = {
       seq: ++this.seq,
       moveX: Math.fround(moveX * scale),
-      moveY: Math.fround(moveY * scale),
+      moveY: 0,
       dtMs: Math.min(Math.round(dtMs), this.opts.maxInputMs, 255),
       facing,
       actions: 0,
+      jump: actions.jump ? 1 : 0,
+      up: actions.up ? 1 : 0,
+      down: actions.down ? 1 : 0,
     };
     this.pending.push(cmd);
     this.apply(cmd);
@@ -112,6 +161,17 @@ export class MovementClient {
   }
 
   private apply(cmd: MoveCommand): void {
+    if (this.opts.mode === 'platformer') {
+      if (!this.body) return;
+      this.body = stepPlatformer(
+        this.opts.map,
+        this.body,
+        { moveX: cmd.moveX, up: cmd.up !== 0, down: cmd.down !== 0, jump: cmd.jump !== 0 },
+        cmd.dtMs,
+        { ...this.opts.physics, walkSpeed: this.speed || this.opts.physics.walkSpeed },
+      );
+      return;
+    }
     if (!this.predicted || (cmd.moveX === 0 && cmd.moveY === 0)) return;
     // The server cuts the vector after the f32 round trip; do the same so both agree.
     const len = Math.hypot(cmd.moveX, cmd.moveY);
@@ -167,6 +227,18 @@ export class MovementClient {
     this.pending = this.pending.filter((c) => c.seq > s.ack);
     this.seq = Math.max(this.seq, s.ack);
     this.predicted = { x: me.x, y: me.y };
+    this.depth = me.y;
+    if (this.opts.mode === 'platformer') {
+      this.body = {
+        x: me.x,
+        z: me.z,
+        vx: 0,
+        vz: s.vz,
+        grounded: s.grounded !== 0,
+        rope: s.rope === NO_ROPE ? null : s.rope,
+        dropped: null,
+      };
+    }
     for (const c of this.pending) this.apply(c);
   }
 
@@ -177,6 +249,10 @@ export class MovementClient {
 
   /** The player's own position, predicted ahead of the server. */
   self(): { x: number; y: number; z: number } | undefined {
+    if (this.opts.mode === 'platformer') {
+      const body = this.body;
+      return body ? { x: body.x, y: this.depth, z: body.z } : undefined;
+    }
     if (!this.predicted) return undefined;
     const { x, y } = this.predicted;
     const g = this.opts.grid;
@@ -216,4 +292,9 @@ export class MovementClient {
     }
     return last.s;
   }
+}
+
+/** A body standing at a point, for a caller that wants one without a snapshot. */
+export function predictedBody(x: number, z: number): PlatformerBody {
+  return newBody(x, z);
 }

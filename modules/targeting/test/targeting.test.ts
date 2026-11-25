@@ -433,7 +433,17 @@ function walker(client: GameClient) {
   return {
     /** One 50 ms frame walking along (x, y), sent with every earlier command. */
     step(x: number, y: number): void {
-      sent.push({ seq: ++seq, moveX: x, moveY: y, dtMs: 50, facing: x < 0 ? 1 : 3, actions: 0 });
+      sent.push({
+        seq: ++seq,
+        moveX: x,
+        moveY: y,
+        dtMs: 50,
+        facing: x < 0 ? 1 : 3,
+        actions: 0,
+        jump: 0,
+        up: 0,
+        down: 0,
+      });
       this.resend();
     },
     /** The commands sent before, again (a lost ack): applied once already. */

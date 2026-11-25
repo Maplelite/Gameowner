@@ -102,7 +102,7 @@ describe('replication (B3.9)', () => {
         const now = Date.now();
         const dt = now - last;
         last = now;
-        if (now - start < 1500) a.movement.input(1, 0, 3, dt);
+        if (now - start < 1500) a.movement.input(1, 3, dt);
         if (now - lastFlush >= 50) {
           a.movement.flush();
           b.movement.flush();
