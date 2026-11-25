@@ -1,18 +1,15 @@
 import {
-  DEFAULT_PRESET,
-  presetFromData,
+  PIXEL_HEROES_PRESET,
   type Look,
   type PaperdollLayer,
   type PaperdollLibrary,
   type SpritePreset,
 } from '@mmorpg/render-core';
-import type { SpriteDefData } from '@mmorpg/shared';
 import type { LookData } from '@mmorpg/module-paperdoll/client';
 
 /**
- * A synced look as the LPC art can draw it: parts and palettes the art lacks are left off.
- * A part whose parts file is not loaded yet is kept (the library loads it when the look is
- * prepared, and then draws it or nothing). A look with no body is not drawable: null.
+ * A synced look as the character art can draw it: parts the art lacks are left off.
+ * A look with no body is not drawable: null.
  */
 export function fitLook(look: LookData, library: PaperdollLibrary): Look | null {
   const out: Look = {};
@@ -33,12 +30,10 @@ export function fitLook(look: LookData, library: PaperdollLibrary): Look | null 
   return out.body ? out : null;
 }
 
-/** The published sprite definition (B4.6), or the engine default when paperdoll is off. */
-export async function loadPreset(): Promise<SpritePreset> {
-  try {
-    const res = await fetch('/api/paperdoll/sprites/default');
-    return res.ok ? presetFromData((await res.json()) as SpriteDefData) : DEFAULT_PRESET;
-  } catch {
-    return DEFAULT_PRESET;
-  }
+/**
+ * The sprite definition the game draws with: the Pixel Heroes rig's own. The rig is the only
+ * character art, so the definition the server publishes (an LPC sheet layout) is not read.
+ */
+export function loadPreset(): Promise<SpritePreset> {
+  return Promise.resolve(PIXEL_HEROES_PRESET);
 }

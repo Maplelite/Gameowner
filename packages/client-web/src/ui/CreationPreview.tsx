@@ -2,21 +2,22 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   composeFrame,
   needsOversize,
-  createLpcLibrary,
+  createPixelHeroesLibrary,
+  PIXEL_HEROES_PRESET,
   type Direction,
   type Look,
   type PaperdollCatalog,
   type PaperdollLibrary,
+  type PixelHeroesManifest,
   type SpritePreset,
 } from '@mmorpg/render-core';
-import type { LpcManifest } from '@mmorpg/shared';
 import { creationLook } from '@mmorpg/module-paperdoll/client';
 import { fitLook, loadPreset } from '../game/looks.js';
 import type { CreationChoice } from '../game/state.js';
 import { t } from '../game/api.js';
 import { theme } from './theme.js';
 
-const ART = `${import.meta.env.BASE_URL}assets/lpc/`;
+const ART = `${import.meta.env.BASE_URL}assets/pixelheroes/`;
 const SCALE = 5;
 const TILES = `${import.meta.env.BASE_URL}assets/lpc-tiles/`;
 const THUMB = 52;
@@ -29,15 +30,18 @@ interface Art {
 }
 
 let art: Promise<Art | null> | undefined;
-/** The LPC sheets and the published sprite definition, the art the game itself draws with. */
+/** The Pixel Heroes sheets, the art the game itself draws with. */
 function loadArt(): Promise<Art | null> {
   art ??= (async () => {
     try {
-      const res = await fetch(`${ART}manifest.json`);
+      const res = await fetch(`${ART}heroes.json`);
       if (!res.ok) return null;
-      const manifest = (await res.json()) as LpcManifest;
+      const manifest = (await res.json()) as PixelHeroesManifest;
       const preset = await loadPreset();
-      return { preset, library: createLpcLibrary(manifest, preset, { baseUrl: ART }) };
+      return {
+        preset,
+        library: createPixelHeroesLibrary(manifest, PIXEL_HEROES_PRESET, { baseUrl: ART }),
+      };
     } catch {
       return null;
     }

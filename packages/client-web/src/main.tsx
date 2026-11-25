@@ -4,24 +4,20 @@ import * as THREE from 'three';
 import {
   atmosphereFromData,
   CharacterLayer,
-  createLpcLibrary,
-  DEFAULT_PRESET,
+  createPixelHeroesLibrary,
+  PIXEL_HEROES_PRESET,
   PLATFORMER_CAMERA,
   starterTileset,
   type AtmosphereData,
   type PaperdollLibrary,
+  type PixelHeroesManifest,
   type SideMapView,
   type SpritePreset,
 } from '@mmorpg/render-core';
-import {
-  floorAt,
-  starterPlatformerMap,
-  type LpcManifest,
-  type PlatformerMap,
-} from '@mmorpg/shared';
+import { floorAt, starterPlatformerMap, type PlatformerMap } from '@mmorpg/shared';
 import type { AudioCategory } from '@mmorpg/client-core';
 import { DemoCrowd, type DemoLooks } from './demo/crowd.js';
-import { lpcDemoLooks } from './demo/lpc-looks.js';
+import { heroDemoLooks } from './demo/hero-looks.js';
 import { boot, contentChanged, setWorldRunner, worldEnded } from './game/actions.js';
 import { chooseLanguage, loadStrings, t } from './game/api.js';
 import { DeviceContent } from './game/content.js';
@@ -99,8 +95,9 @@ const CLIENT_BUILD = Math.max(1, Math.floor(Number(import.meta.env.VITE_CLIENT_B
 class MissingArt extends Error {}
 
 /**
- * The game's character art: the imported LPC sprites (B2.10), the only art it draws (owner,
- * 30 October). The demo crowd wears LPC looks too.
+ * The game's character art: the imported Pixel Heroes rig (`pnpm heroes:build`), the only
+ * character art it draws. The rig has its own sprite definition, so `libraryFor` hands the
+ * same art out whatever the server publishes. The demo crowd wears hero looks too.
  */
 async function loadArt(): Promise<{
   library: PaperdollLibrary;
@@ -108,15 +105,17 @@ async function loadArt(): Promise<{
   libraryFor(preset: SpritePreset): PaperdollLibrary;
   looks: DemoLooks;
 }> {
-  const base = `${ART}lpc/`;
-  const res = await fetch(`${base}manifest.json`).catch(() => undefined);
-  if (!res?.ok) throw new MissingArt('The LPC sprites are missing. Run pnpm lpc:import.');
-  const manifest = (await res.json()) as LpcManifest;
-  const library = createLpcLibrary(manifest, DEFAULT_PRESET, { baseUrl: base });
+  const base = `${ART}pixelheroes/`;
+  const res = await fetch(`${base}heroes.json`).catch(() => undefined);
+  if (!res?.ok)
+    throw new MissingArt('The Pixel Heroes sprites are missing. Run pnpm heroes:build.');
+  const manifest = (await res.json()) as PixelHeroesManifest;
+  const library = createPixelHeroesLibrary(manifest, PIXEL_HEROES_PRESET, { baseUrl: base });
   return {
     library,
-    libraryFor: (preset: SpritePreset) => createLpcLibrary(manifest, preset, { baseUrl: base }),
-    looks: lpcDemoLooks(library),
+    libraryFor: (_preset: SpritePreset) =>
+      createPixelHeroesLibrary(manifest, PIXEL_HEROES_PRESET, { baseUrl: base }),
+    looks: heroDemoLooks(library),
   };
 }
 
@@ -141,7 +140,7 @@ function runDemo(
   count: number,
   player?: { x: number; y: number },
 ) {
-  const characters = new CharacterLayer(DEFAULT_PRESET, art.library, {
+  const characters = new CharacterLayer(PIXEL_HEROES_PRESET, art.library, {
     pitch: stage.view.settings.pitch,
   });
   stage.scene.add(characters.group);

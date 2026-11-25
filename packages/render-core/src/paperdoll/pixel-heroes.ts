@@ -153,6 +153,57 @@ export function parseHeroPart(id: string): { layer: string; key: string } | unde
   return { layer, key: rest.join('.') };
 }
 
+/**
+ * The layer a legacy LPC part id is worn on (`lpc.<body>.<definition>`). Definitions the pack
+ * draws as part of the body — legs, feet, belts, bracers, gloves — are left off: this rig has
+ * no art for them, so the body sheet draws them.
+ */
+function legacyLayer(id: string): PaperdollLayer | undefined {
+  const definition = id.split('.')[2] ?? '';
+  if (definition === 'body') return 'body';
+  for (const [prefix, layer] of [
+    ['heads_', 'head'],
+    ['hair_', 'hair_front'],
+    ['shirt_', 'torso'],
+    ['hat_', 'hat'],
+    ['weapon_', 'weapon_main'],
+    ['shield_', 'shield'],
+    ['cape_', 'cape_back'],
+  ] as const) {
+    if (definition.startsWith(prefix)) return layer;
+  }
+  return undefined;
+}
+
+/** A stable index from an id: a legacy part always lands on the same part of this rig. */
+function steady(id: string, count: number): number {
+  let hash = 2166136261;
+  for (let i = 0; i < id.length; i++) hash = Math.imul(hash ^ id.charCodeAt(i), 16777619);
+  return (hash >>> 0) % count;
+}
+
+/**
+ * The part of this rig a legacy LPC id stands for, or undefined when the rig has no art for
+ * its layer. Content and saved looks still name parts the old way (`lpc.male.hair_plain`);
+ * the rig reads those ids so a look built before the pack changed keeps drawing, and it
+ * keeps one look per id: a body or head whose name the rig knows takes that key, and any
+ * other definition is picked from its layer by the id itself, which never changes.
+ */
+export function fromLpcPart(
+  id: string,
+  parts: ReadonlyMap<string, readonly string[]>,
+): string | undefined {
+  const layer = legacyLayer(id);
+  const ids = layer ? parts.get(layer) : undefined;
+  if (!ids || ids.length === 0) return undefined;
+  const lower = id.toLowerCase();
+  const named = ids.find((part) => {
+    const key = parseHeroPart(part)?.key;
+    return key !== undefined && lower.includes(key.toLowerCase());
+  });
+  return named ?? ids[steady(id, ids.length)];
+}
+
 export interface PixelHeroesLibrary extends PaperdollLibrary, PaperdollCatalog {
   /** Every part the rig has, by layer. */
   readonly manifest: PixelHeroesManifest;
@@ -238,21 +289,33 @@ export function createPixelHeroesLibrary(
     return source;
   };
 
+  /** The rig's id a look's part id names, reading legacy LPC ids too (see `fromLpcPart`). */
+  const resolve = (id: string): string | undefined =>
+    parts.has(id) ? id : id.startsWith('lpc.') ? fromLpcPart(id, byLayer) : undefined;
+
   const lookIds = (look: Look): string[] =>
     Object.values(look)
-      .map((worn) => worn?.part)
-      .filter((id): id is string => id !== undefined && parts.has(id));
+      .map((worn) => (worn ? resolve(worn.part) : undefined))
+      .filter((id): id is string => id !== undefined);
 
   return {
     manifest,
-    part,
+    part: (id) => part(resolve(id) ?? id),
     palette: () => undefined,
-    has: (layer, id) => (parts.get(id) ? parseHeroPart(id)?.layer === layer : false),
+    has: (layer, id) => {
+      const found = resolve(id);
+      return found !== undefined && parseHeroPart(found)?.layer === layer;
+    },
     partsFor: (layer) => [...(byLayer.get(layer) ?? [])],
     palettesFor: () => [],
-    ready: (look) => lookIds(look).every((id) => images.has(parts.get(id)!.file)),
+    ready: (look) => lookIds(look).every((id) => images.has(parts.get(id)?.file ?? '\u0000')),
     prepare: async (look) => {
-      await Promise.all(lookIds(look).map((id) => loadImage(parts.get(id)!.file)));
+      await Promise.all(
+        lookIds(look).flatMap((id) => {
+          const file = parts.get(id)?.file;
+          return file === undefined ? [] : [loadImage(file)];
+        }),
+      );
     },
   };
 }
