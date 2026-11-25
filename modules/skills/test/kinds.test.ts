@@ -9,6 +9,7 @@ import {
   type EntityId,
   type MessageDef,
   type ModuleContext,
+  type PlatformerMap,
 } from '@mmorpg/sdk';
 import accounts from '@mmorpg/module-accounts';
 import characters, {
@@ -371,8 +372,26 @@ const STATUSES = [
 const NO_REACTIONS = { knockback: 0, flinchMs: 0, blinkMs: 0, reviveBlinkMs: 0 };
 /** A wall of collision cells from top to bottom at x 400 to 416. */
 const WALL_X = 400;
-/** A plateau 64 high from x 640 east: its edge is a cliff (p2d). */
+/** A plateau 64 high from x 640 east: its edge is a cliff. */
 const CLIFF_X = 640;
+const CLIFF_MAP_WIDTH = 30 * 32;
+const CLIFF_MAP_HEIGHT = 20 * 32;
+/**
+ * The lane the cliff test stands on. Movement walks the platformer by default and a map
+ * with no footholds of its own falls back to the starter level, so a cliff painted only in
+ * the top-down grid is not a cliff to a body. Ground to 640, the plateau east of it, and
+ * the cliff face itself.
+ */
+const CLIFF_LANE: PlatformerMap = {
+  width: CLIFF_MAP_WIDTH,
+  height: CLIFF_MAP_HEIGHT,
+  footholds: [
+    { id: 1, x1: 0, z1: 0, x2: CLIFF_X, z2: 0, oneWay: false },
+    { id: 2, x1: CLIFF_X, z1: 64, x2: CLIFF_MAP_WIDTH, z2: 64, oneWay: false },
+    { id: 3, x1: CLIFF_X, z1: 0, x2: CLIFF_X, z2: 64, oneWay: false },
+  ],
+  ropes: [],
+};
 
 async function start(withStatus: boolean) {
   await resetDatabase();
@@ -941,6 +960,8 @@ describe('skill kinds (B5.4c)', () => {
 
   it('a dash and a teleport stop at a cliff, from below and from above', async () => {
     const { id, entity } = await player('pat@example.com', [7, 8], 560, 200);
+    moves.setPlatformerMap(worldApi.spaceOf(entity)!.id, CLIFF_LANE);
+    moves.teleport(entity, 560, 200);
     moves.makeMover(entity);
     settle();
     // 120 px would climb the plateau at x 640: it stops at the cliff's foot.
