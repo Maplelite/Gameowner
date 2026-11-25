@@ -1,0 +1,52 @@
+# The game's page on GitHub Pages: the client built as a static site, with the server-free
+# playground at ?play (real platformer physics and side view, no login). Everything that
+# needs the server — accounts, maps from the database, movement over the network — is not on
+# Pages; run the game against a server for that.
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.28.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Build the client for /<repo>/
+        run: pnpm --filter @mmorpg/client-web build
+        env:
+          VITE_BASE: /${{ github.event.repository.name }}/
+          # No service worker on Pages: its scope and the server's shell do not apply there.
+          VITE_SERVICE_WORKER: 'off'
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: packages/client-web/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

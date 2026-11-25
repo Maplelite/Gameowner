@@ -20,7 +20,9 @@ export type KeysPage = 'keyboard' | 'controller';
 
 /** The player's settings are kept on this device (localStorage, when the browser allows it). */
 const storage = new BrowserStorage();
-const mode = new URLSearchParams(location.search).has('demo') ? 'demo' : 'game';
+const params = new URLSearchParams(location.search);
+// `?play` is the server-free playground: it shows the game's own view, with no login.
+const mode = params.has('demo') || params.has('play') ? 'demo' : 'game';
 const saved = loadSettings(storage);
 
 /**

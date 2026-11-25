@@ -30,6 +30,7 @@ import { startThemes } from './game/theme.js';
 import { loadGameLayout, padName, padStyle, usePad } from './game/pad.js';
 import { Inputs, Pinch, touchInput } from './game/touch.js';
 import { LiveWorld } from './game/world.js';
+import { runPlayground } from './game/playground.js';
 import { HowlerAudio } from './platform/audio.js';
 import { BrowserStorage, isTouchDevice, KeyboardInput, onPhone } from './platform/browser.js';
 import { deviceStore } from './platform/device-store.js';
@@ -345,7 +346,10 @@ if (!hasWebGL2(canvas)) {
       : { x: level.width / 2, y: 32 };
   stage.view.snap(at, (floorAt(level, at.x) ?? 0) + PLATFORMER_CAMERA.lookUp);
   let debug: Record<string, unknown>;
-  if (ui.mode === 'demo') {
+  if (params.has('play')) {
+    // The real physics and side view, with no server: what a static page can host.
+    debug = { ...runPlayground(stage, art, input) };
+  } else if (ui.mode === 'demo') {
     // ?crowd=n sets the crowd's size.
     const crowd = Number(params.get('crowd') ?? 100);
     debug = { ...runDemo(stage, level, art, input, Number.isInteger(crowd) ? crowd : 100, at) };

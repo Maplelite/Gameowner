@@ -9,6 +9,8 @@ const server = process.env.MMORPG_SERVER ?? 'http://localhost:3000';
 export default defineConfig(({ command }) => {
   const build = buildNumber(command);
   return {
+    // A GitHub Pages project site is served under /<repo>/; a user site at the root.
+    base: process.env.VITE_BASE ?? '/',
     plugins: [
       react(),
       // The loading screen is in index.html, Kichi walking over the bar (B3.10c); the game's
