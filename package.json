@@ -29,6 +29,7 @@
     "lpc:objects": "tsx tools/lpc/objects-cli.ts",
     "lpc:index": "tsx tools/lpc/index-cli.ts",
     "monsters:build": "tsx tools/monsters/cli.ts",
+    "heroes:build": "tsx tools/pixelheroes/cli.ts",
     "server-app:build": "node tools/server-app/build.mjs",
     "server-app:start": "tsx packages/server-app/src/main.ts",
     "site:build": "tsx site/build.ts"
