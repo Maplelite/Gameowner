@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GameOwner Online</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f6d488'/%3E%3Cpath d='M8 23V9h4.6l3.4 6.6L19.4 9H24v14h-4.2v-8L16.6 22h-1.2l-3.2-7v8z' fill='%235f4325'/%3E%3C/svg%3E"
+    />
+    <meta name="theme-color" content="#10131a" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div id="game">
+      <canvas id="scene"></canvas>
+
+      <div id="hud" class="hidden">
+        <div class="plate">
+          <div class="portrait" id="portrait">B</div>
+          <div class="pmeta">
+            <div class="pline">
+              <span id="hud-name">Hero</span>
+              <span class="lvl" id="hud-level">Lv.1</span>
+            </div>
+            <div class="pclass" id="hud-job">Beginner</div>
+            <div class="bar hp"><i id="hp-fill"></i><b id="hp-text">0 / 0</b></div>
+            <div class="bar mp"><i id="mp-fill"></i><b id="mp-text">0 / 0</b></div>
+          </div>
+        </div>
+
+        <div class="mapbox">
+          <canvas id="minimap" width="200" height="86"></canvas>
+          <div class="mapline">
+            <span id="map-name">Amherst</span>
+            <span class="mesos">◈ <span id="hud-mesos">0</span></span>
+          </div>
+        </div>
+
+        <div id="chatlog"></div>
+        <div id="chat-entry" class="hidden">
+          <span>Say</span>
+          <input id="chat-input" maxlength="120" autocomplete="off" spellcheck="false" />
+        </div>
+
+        <div id="potions">
+          <button class="slot" type="button" data-item="red" title="Red Potion (+50 HP) — Q">
+            <kbd>Q</kbd><i class="potion-dot" style="background: #e05252"></i><span id="pot-red">0</span>
+          </button>
+          <button class="slot" type="button" data-item="blue" title="Blue Potion (+50 MP) — E">
+            <kbd>E</kbd><i class="potion-dot" style="background: #4f7fdd"></i><span id="pot-blue">0</span>
+          </button>
+          <button class="slot" type="button" data-item="orange" title="Orange Potion (+150 HP) — R">
+            <kbd>R</kbd><i class="potion-dot" style="background: #e59b3a"></i><span id="pot-orange">0</span>
+          </button>
+        </div>
+
+        <div id="prompt" class="hidden"></div>
+
+        <div id="hints">
+          <kbd>←</kbd><kbd>→</kbd> move · <kbd>Z</kbd> jump · <kbd>X</kbd> attack · <kbd>↑</kbd> portal / talk ·
+          <kbd>↓</kbd>+<kbd>Z</kbd> drop · <kbd>S</kbd> stats · <kbd>K</kbd> skills · <kbd>I</kbd> bag · <kbd>Enter</kbd> chat
+        </div>
+
+        <div id="expbar"><i id="exp-fill"></i><span id="exp-text">0.00%</span></div>
+
+        <div id="toasts"></div>
+        <div id="banner"></div>
+      </div>
+
+      <div id="login">
+        <div class="login-card">
+          <div class="logo">GAMEOWNER <span>ONLINE</span></div>
+          <p class="tagline">An old-school 2D MMORPG, in your browser.</p>
+          <p class="subtag">
+            Every character starts as a <b>Beginner</b>. Grind to level 10, then pick one of five first jobs. Steep
+            EXP curve, STR/DEX/INT/LUK, AP and SP.
+          </p>
+          <label class="field">
+            <span>Character name</span>
+            <input id="name-input" maxlength="12" autocomplete="off" spellcheck="false" placeholder="2-12 letters" />
+          </label>
+          <div id="job-preview" class="jobs"></div>
+          <button id="play-btn">Enter the world</button>
+          <p id="login-error"></p>
+          <p class="footnote">Server-authoritative · TypeScript + Node · WebSocket</p>
+        </div>
+      </div>
+
+      <div id="touch" class="hidden">
+        <div class="touch-pad touch-left">
+          <button type="button" class="tbtn" data-key="ArrowLeft" aria-label="Move left">◀</button>
+          <button type="button" class="tbtn" data-key="ArrowRight" aria-label="Move right">▶</button>
+        </div>
+        <div class="touch-pad touch-right">
+          <button type="button" class="tbtn tiny" data-key="ArrowDown" aria-label="Down">▼</button>
+          <button type="button" class="tbtn tiny" data-key="ArrowUp" aria-label="Up, portal, talk">▲</button>
+          <button type="button" class="tbtn jump" data-key="KeyZ" aria-label="Jump">⤒</button>
+          <button type="button" class="tbtn attack" data-key="KeyX" aria-label="Attack">✕</button>
+        </div>
+        <div class="touch-menu">
+          <button type="button" class="tbtn" data-act="stat" aria-label="Character stats">S</button>
+          <button type="button" class="tbtn" data-act="skill" aria-label="Skills">K</button>
+          <button type="button" class="tbtn" data-act="inv" aria-label="Inventory">▦</button>
+        </div>
+      </div>
+
+      <div id="windows"></div>
+      <div id="status" class="hidden"></div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
