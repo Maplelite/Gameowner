@@ -102,15 +102,55 @@ def entries():
         pos += 46 + nlen + elen + clen
 
 
+_stub = None
+
+
+def stub_offset():
+    """Offset of the zip data inside the self-extracting first part.
+
+    The first part is an .exe, so every offset the central directory stores for
+    entries that live in it is relative to where its zip stream starts, after
+    the stub. Find that by locating the first local header whose name is one of
+    the archive's entries.
+    """
+    global _stub
+    if _stub is not None:
+        return _stub
+    all_entries = {entry[0]: entry for entry in entries()}
+    step = 512 * 1024
+    base = 0
+    while base < 8 * 1024 * 1024:
+        blob = fetch(base, step + 64)
+        at = blob.find(b"PK\x03\x04")
+        while at >= 0:
+            off = base + at
+            try:
+                header = fetch(off, 30)
+                nlen = struct.unpack_from("<H", header, 26)[0]
+                if 0 < nlen < 200:
+                    found = fetch(off + 30, nlen).decode("cp437", "replace")
+                    if found in all_entries:
+                        _stub = off - all_entries[found][4]
+                        return _stub
+            except SystemExit:
+                pass
+            at = blob.find(b"PK\x03\x04", at + 4)
+        base += step
+    raise SystemExit("zip data start not found")
+
+
 def absolute_header(entry):
     """Find where a split archive's local header really starts."""
     name, method, csize, usize, lho = entry
-    for start, (part, size) in zip(STARTS, PARTS):
-        if lho >= size:
+    candidates = [stub_offset() + lho]
+    candidates += [start + lho for start in STARTS[1:]]
+    for off in candidates:
+        header = fetch(off, 30)
+        if header[:4] != b"PK\x03\x04":
             continue
-        probe = fetch(start + lho, 4)
-        if probe == b"PK\x03\x04":
-            return start + lho
+        nlen = struct.unpack_from("<H", header, 26)[0]
+        if fetch(off + 30, nlen).decode("cp437", "replace") == name:
+            return off
     raise SystemExit("local header not found for " + name)
 
 

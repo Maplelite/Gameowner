@@ -101,12 +101,47 @@ archive: the `.exe` plus `.z01`–`.z04` parts. The archives are a ZIP stream, s
 individual `.wz` files can be pulled out of the part that holds them without
 extracting the whole client.
 
-Use the game archives (Base, Character, Effect, Etc, Item, Map, Mob, Morph, Npc,
-Quest, Reactor, Skill, Sound, String, TamingMob) from v83 and only `UI.wz` from a
-newer client. `UI.wz` must be **v154–v168**: v153 has no
+The minimum is the game archives (Base, Character, Effect, Etc, Item, Map, Mob,
+Morph, Npc, Quest, Reactor, Skill, Sound, String, TamingMob) from v83 plus one
+newer `UI.wz`. `UI.wz` must be **v154–v168**: v153 has no
 `Login.img/WorldSelect/BtChannel/layer:bg` node (the client logs a warning and
 stops after login), and v169+ crashes the client with `length_error: vector`
 when logging in. The v170–v178 packages do not contain `UI.wz` at all.
+
+The whole set can also be a modern one; see the next section.
+
+## Modern (v154) assets
+
+`deploy/import-v154.sh` replaces the client's assets with a full GMS v154 set,
+so every map, mob, NPC, item, skill and song the client draws is modern data:
+
+```bash
+deploy/import-v154.sh               # downloads, converts and installs into web-client/assets
+cd web-client && ./scripts/build_wasm.sh -j4
+```
+
+It pulls each `.wz` out of `GMSSetup146-157/GMS0154` on the Internet Archive with
+HTTP range requests (`scripts/wzpick.py`), converts it with the same
+`NoLifeWzToNx` build `deploy/nx.sh` uses, deletes the `.wz` again and moves the
+`.nx` into `web-client/assets/`. Sound comes last because it is the largest
+archive. Sizes on disk after a full import: Map 3.4 GB, Mob 2.7 GB, Skill 1 GB,
+Character 0.9 GB, Effect 0.7 GB, Npc 0.5 GB, UI 0.4 GB, Sound ~0.3 GB, the rest
+under 0.2 GB each.
+
+Two things make modern ids work in the v83 client:
+
+* `scripts/wzpick.py` resolves entry offsets inside the self-extracting first
+  part: they are relative to the zip stream after the `.exe` stub, not to the
+  file, so it locates a real local header first and derives the base from it.
+* `SkillData` reads a skill from the image of `id / 10000` rather than the first
+  three digits, which is the same thing for 7 digit v83 ids (1001004 →
+  `100.img`) and the only thing that works for 8 digit modern ids (23101001 →
+  `2310.img`).
+
+The v83 server keeps its own `cosmic/wz` XML, so gameplay stays v83: the modern
+id range is bigger than the server's data, and modern-only stances, weapons and
+body layers log `Unhandled ...` warnings while everything v83 knows renders. The
+asset list is fine as-is; only the server-side data is a v83 subset.
 
 ## Mobile UI
 
