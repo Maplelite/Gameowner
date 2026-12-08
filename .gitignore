@@ -12,3 +12,6 @@ cosmic/target/
 
 # build tool cache (emsdk, wz converter)
 .cache/
+
+# downloaded WZ archives and converted NX output
+downloads/

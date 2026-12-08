@@ -44,6 +44,55 @@ if [[ ! -x "$BIN" ]]; then
   if grep -q "std::experimental::filesystem" "$SRC/NoLifeWzToNx.cpp"; then
     sed -i 's/std::experimental::filesystem/std::filesystem/g' "$SRC/NoLifeWzToNx.cpp"
   fi
+  # codecvt_utf8_utf16<wchar_t> cannot convert a u16string where wchar_t is 32
+  # bits wide (Linux): the buffer reinterpretation turns every two UTF-16 units
+  # into one bogus code point and conversion throws range_error on every archive
+  # that contains strings. Swap in a plain UTF-16 -> UTF-8 conversion.
+  python3 - "$SRC/NoLifeWzToNx.cpp" <<'PATCH'
+import sys
+
+path = sys.argv[1]
+with open(path, encoding="utf-8") as handle:
+    source = handle.read()
+
+start = source.find("    std::string convert_str(std::u16string const & p_str) {")
+end = source.find("    id_t add_string(std::string str) {", start)
+if start != -1 and end != -1:
+    replacement = '''    std::string convert_str(std::u16string const & p_str) {
+        std::string out;
+        out.reserve(p_str.size());
+        for (std::size_t i = 0; i < p_str.size(); ++i) {
+            char32_t cp = p_str[i];
+            if (cp >= 0xD800 && cp <= 0xDBFF && i + 1 < p_str.size()) {
+                char32_t lo = p_str[i + 1];
+                if (lo >= 0xDC00 && lo <= 0xDFFF) {
+                    cp = 0x10000 + ((cp - 0xD800) << 10) + (lo - 0xDC00);
+                    ++i;
+                }
+            }
+            if (cp < 0x80) {
+                out.push_back(static_cast<char>(cp));
+            } else if (cp < 0x800) {
+                out.push_back(static_cast<char>(0xC0 | (cp >> 6)));
+                out.push_back(static_cast<char>(0x80 | (cp & 0x3F)));
+            } else if (cp < 0x10000) {
+                out.push_back(static_cast<char>(0xE0 | (cp >> 12)));
+                out.push_back(static_cast<char>(0x80 | ((cp >> 6) & 0x3F)));
+                out.push_back(static_cast<char>(0x80 | (cp & 0x3F)));
+            } else {
+                out.push_back(static_cast<char>(0xF0 | (cp >> 18)));
+                out.push_back(static_cast<char>(0x80 | ((cp >> 12) & 0x3F)));
+                out.push_back(static_cast<char>(0x80 | ((cp >> 6) & 0x3F)));
+                out.push_back(static_cast<char>(0x80 | (cp & 0x3F)));
+            }
+        }
+        return out;
+    }
+'''
+    source = source[:start] + replacement + source[end:]
+    with open(path, "w", encoding="utf-8") as handle:
+        handle.write(source)
+PATCH
   ( cd "$SRC" && g++ -std=c++17 -O2 -Iincludes/libsquish -I"$ZLIB/include" -I"$LZ4/include" \
       NoLifeWzToNx.cpp Keys.cpp includes/libsquish/*.cpp "$ZLIB/lib/libz.a" \
       -L"$LZ4/lib" -Wl,-rpath,"$LZ4/lib" -llz4 -o "$BIN" )
