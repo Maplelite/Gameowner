@@ -147,9 +147,19 @@ body layers log `Unhandled ...` warnings while everything v83 knows renders. The
 asset list is fine as-is; only the server-side data is a v83 subset.
 
 Verified against a running stack (Cosmic + the WASM client in headless Chromium):
-login, world and channel select, character select and entering the field render
-from the v154 set, and the character walks. Combat and mob spawning were not
-exercised.
+login, world and channel select, character select and entering a field render
+from the v154 set, the character walks, and a mob fight works. Fields checked:
+101020000 (modern tiles plus its Slime mobs) and 101010102 "The Tree That Grew
+III", where a Dark Stump next to the spawn portal showed its HP bar and a damage
+number when the character attacked. The custom mobile page (`/web/mobile/`) boots
+on the same assets, logs in and reaches the world select with its stick and pads.
+
+One real limitation of a v154 `Map.nx`: the server's 5262 maps are not all in it
+(2252 are), and the client draws a field from `Map.nx` alone, so the other ~3000
+come up black — 101030404 "East Rocky Mountain V" renders as an empty screen.
+Maps that exist in both versions render normally. Merging the missing v83 map
+images back into `Map.nx` would need an NX writer, which this repository does
+not have yet.
 
 ## Mobile UI
 
