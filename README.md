@@ -1,0 +1,89 @@
+# v83 stack (Cosmic server + browser client)
+
+This repo runs a Global MapleStory v83 server and plays it in a browser. Both
+halves are upstream projects, added here as pinned submodules:
+
+| Path | Upstream | What it is |
+| --- | --- | --- |
+| `cosmic/` | [P0nk/Cosmic](https://github.com/P0nk/Cosmic) | v83 server emulator (Java 21 + MySQL, AGPL-3.0) |
+| `web-client/` | [nmnsnv/maplestory-wasm](https://github.com/nmnsnv/maplestory-wasm) | v83 client compiled to WebAssembly, serves the page and bridges WebSockets to the server's TCP ports (AGPL-3.0) |
+
+Clone with submodules:
+
+```bash
+git clone --recurse-submodules <repo-url> gameowner
+cd gameowner
+```
+
+## Ports
+
+| Port | Service |
+| --- | --- |
+| 8000 | browser client page (`web-client/web/server.py`) |
+| 8080 | WebSocket → TCP proxy (`web-client/web/ws_proxy.py` → `127.0.0.1:8484`) |
+| 8765 | asset streaming for the client (`web-client/web/assets_server.py`) |
+| 8484 | Cosmic login server |
+| 7575-7577 | Cosmic channels (world 0) |
+
+## Run it with Docker (recommended)
+
+```bash
+docker compose -f deploy/docker-compose.yml up -d --build
+```
+
+Then open <http://localhost:8000/web/index.html>. The database is created
+automatically (`cosmic`), schema and seed data are applied by Cosmic on first
+start.
+
+## Run it natively on Linux
+
+Requirements: Java 21, MySQL 8 (empty root password, database `cosmic`), Python 3.9+.
+
+```bash
+# 1. database
+mysql -uroot -e "CREATE DATABASE IF NOT EXISTS cosmic CHARACTER SET utf8mb4;"
+
+# 2. server (first build takes a few minutes)
+cd cosmic
+JAVA_HOME=/path/to/jdk-21 ./mvnw -Dmaven.test.skip clean package
+JAVA_HOME=/path/to/jdk-21 java -Dwz-path=./wz -jar target/Cosmic.jar
+
+# 3. client services (page, proxy, asset streaming)
+deploy/web.sh up     # creates deploy/.venv and starts all three
+# or by hand: python3 web-client/web/server.py, web/ws_proxy.py --ws-port 8080,
+#             web/assets_server.py --port 8765 --directory .
+```
+
+`web-client/web/config.json` may be left as-is (all `null`): the page then talks
+to the assets server on `8765` and the proxy on `8080` of the same host.
+
+## Game assets are not included
+
+The WASM client renders from `.nx` files that cannot be redistributed. To play,
+put your own v83 `.nx` set in `web-client/assets/` and build the client once:
+
+```bash
+cd web-client
+./scripts/docker_build_wasm.sh      # or ./scripts/build_wasm.sh with Emscripten + CMake
+```
+
+The upstream README explains how to convert v83 `.wz` files to `.nx`
+(`./scripts/wz-converter/convert.sh`). Server-side data (`cosmic/wz/`) ships with
+Cosmic, so the server runs without any extra download.
+
+## Logging in
+
+Automatic registration is on: type any new username/password at the login
+screen to create an account. The seeded admin account is `admin` / `admin`,
+PIN `0000`, PIC `000000`.
+
+## Configuration
+
+Server rates, worlds, channels and features live in `cosmic/config.yaml`
+(`exp_rate`, `meso_rate`, `drop_rate`, `channels`, ...). Restart the server
+after editing it.
+
+## Legacy game
+
+`legacy-game/` holds the earlier hand-written TypeScript game. Nothing in the
+v83 stack uses it; it is kept only for reference.

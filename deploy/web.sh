@@ -1,0 +1,63 @@
+#!/usr/bin/env bash
+# Start the browser client services on Linux (no Docker).
+#
+#   deploy/web.sh up      # start page + proxy + asset server
+#   deploy/web.sh down    # stop them again
+#
+# Assumes Cosmic is already listening on 127.0.0.1:8484.
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+CLIENT="$ROOT/web-client"
+VENV="$ROOT/deploy/.venv"
+PY="$VENV/bin/python"
+LOGS="$ROOT/deploy/logs"
+TARGET_HOST="${GAME_HOST:-127.0.0.1}"
+TARGET_PORT="${GAME_PORT:-8484}"
+
+if [[ ! -x "$PY" ]]; then
+  echo "creating virtualenv in deploy/.venv"
+  python3 -m venv "$VENV"
+  "$VENV/bin/pip" install -q -r "$CLIENT/web/requirements.txt"
+fi
+mkdir -p "$LOGS"
+
+start() {
+  local name=$1
+  shift
+  if [[ -f "$LOGS/$name.pid" ]] && kill -0 "$(cat "$LOGS/$name.pid")" 2>/dev/null; then
+    echo "$name: already running (pid $(cat "$LOGS/$name.pid"))"
+    return
+  fi
+  (cd "$CLIENT" && setsid nohup "$@" > "$LOGS/$name.log" 2>&1 < /dev/null & echo $! > "$LOGS/$name.pid")
+  echo "$name: started (pid $(cat "$LOGS/$name.pid"), log $LOGS/$name.log)"
+}
+
+stop() {
+  local name=$1
+  if [[ -f "$LOGS/$name.pid" ]]; then
+    kill "$(cat "$LOGS/$name.pid")" 2>/dev/null || true
+    rm -f "$LOGS/$name.pid"
+    echo "$name: stopped"
+  fi
+}
+
+case "${1:-up}" in
+  up)
+    start http   "$PY" web/server.py
+    start proxy  "$PY" web/ws_proxy.py --ws-port 8080
+    start assets "$PY" web/assets_server.py --port 8765 --directory .
+    echo
+    echo "client: http://localhost:8000/web/index.html"
+    echo "proxy target is chosen by the client; point it at $TARGET_HOST:$TARGET_PORT"
+    ;;
+  down)
+    stop http
+    stop proxy
+    stop assets
+    ;;
+  *)
+    echo "usage: $0 [up|down]" >&2
+    exit 1
+    ;;
+esac

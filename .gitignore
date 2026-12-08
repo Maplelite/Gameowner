@@ -1,5 +1,11 @@
 node_modules/
-client/dist/
+legacy-game/node_modules/
+legacy-game/client/dist/
 data/
 *.log
 .DS_Store
+deploy/.venv/
+deploy/logs/
+web-client/build/
+web-client/assets/
+cosmic/target/

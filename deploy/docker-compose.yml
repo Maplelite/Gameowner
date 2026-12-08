@@ -1,0 +1,86 @@
+# v83 stack: Cosmic game server + MySQL, browser client services.
+#
+#   docker compose -f deploy/docker-compose.yml up -d --build
+#
+# Ports
+#   8000  browser client        (web-client/web/server.py -> /web/index.html)
+#   8080  websocket -> TCP proxy (web-client/web/ws_proxy.py -> cosmic:8484)
+#   8765  asset streaming        (web-client/web/assets_server.py)
+#   8484  Cosmic login server    (only needed if you bypass the proxy)
+#
+# The browser client needs the .nx asset set in web-client/assets/ (see README).
+
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: cosmic
+      MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_general_ci"]
+    volumes:
+      - db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+
+  cosmic:
+    build:
+      context: ../cosmic
+      dockerfile: Dockerfile
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+    volumes:
+      - ../cosmic/config.yaml:/opt/server/config.yaml:ro
+      - ../cosmic/scripts:/opt/server/scripts:ro
+      - ../cosmic/wz:/opt/server/wz:ro
+    ports:
+      - "8484:8484"
+      - "7575-7577:7575-7577"
+    restart: unless-stopped
+
+  html-server:
+    build:
+      context: ../web-client
+      dockerfile: docker/web.Dockerfile
+    command: python web/server.py
+    ports:
+      - "8000:8000"
+    volumes:
+      - ../web-client:/app
+    restart: unless-stopped
+
+  ws-proxy:
+    build:
+      context: ../web-client
+      dockerfile: docker/web.Dockerfile
+    # The client tells the proxy which TCP host/port to bridge to on connect.
+    command: python -u web/ws_proxy.py --ws-port 8080
+    environment:
+      IS_DOCKER: "true"
+    ports:
+      - "8080:8080"
+    volumes:
+      - ../web-client:/app
+    depends_on:
+      - cosmic
+    restart: unless-stopped
+
+  assets-server:
+    build:
+      context: ../web-client
+      dockerfile: docker/web.Dockerfile
+    command: python web/assets_server.py --port 8765 --directory .
+    ports:
+      - "8765:8765"
+    volumes:
+      - ../web-client:/app
+    restart: unless-stopped
+
+volumes:
+  db-data:

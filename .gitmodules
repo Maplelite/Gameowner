@@ -1,0 +1,6 @@
+[submodule "cosmic"]
+	path = cosmic
+	url = https://github.com/P0nk/Cosmic
+[submodule "web-client"]
+	path = web-client
+	url = https://github.com/nmnsnv/maplestory-wasm
