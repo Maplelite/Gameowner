@@ -83,6 +83,7 @@ rendered from it.
 deploy/nx.sh /path/to/v83/Client     # builds NoLifeWzToNx, writes web-client/assets/*.nx
 
 # 2. build the WASM client (Emscripten 4.0.21, as in web-client/docker/builder.Dockerfile)
+./deploy/patch-client.sh                        # our mobile hooks (idempotent)
 cd web-client && ./scripts/build_wasm.sh -j4     # writes build/JourneyClient.{js,wasm}
 ```
 
@@ -120,11 +121,18 @@ hint in portrait.
 
 The nine pads are configurable: the sliders button in the top bar opens **Key
 config**, where you pick a slot and then the key it sends (arrows, Alt/Ctrl/Shift,
-Enter/Esc/Space/Tab/Backspace, A-Z, 0-9). Long-pressing a pad opens the same
-sheet on that slot. Layouts are stored per device in `localStorage`, default to
-JUMP/ATK/MENU/CHAT plus five empty slots, and Reset restores that. Taps are forwarded to the game as mouse presses, and
-the dock replays typed text as the `keydown`/`keypress` events GLFW expects. On a
-desktop it hides the pads and shows the keyboard legend instead.
+Enter/Esc/Space/Tab/Backspace, A-Z, 0-9). Layouts are stored per device in
+`localStorage`, default to JUMP/ATK/MENU/CHAT plus five empty slots, and Reset
+restores that. Taps are forwarded to the game as mouse presses, and the dock
+replays typed text as the `keydown`/`keypress` events GLFW expects. On a desktop
+it hides the pads and shows the keyboard legend instead.
+
+A pad is a real held key: keep your finger down and the client keeps receiving
+the key down, which is how you hold an arrow to walk or keep attacking. To fire a
+skill or use an item from a pad, drag it out of the in-game skill book or
+inventory and drop it on the pad. The pad then shows `SKILL` or `ITEM` and the
+dropped id in **Key config**, and pressing it triggers exactly that action; an
+empty pad picks up a key from the number row so it is usable straight away.
 
 The game still renders at 800x600; the shell only scales the canvas. Two
 quirks are baked in because the client depends on them: touch has to send a

@@ -821,7 +821,14 @@
                     const saved = JSON.parse(localStorage.getItem(PAD_STORAGE));
                     if (Array.isArray(saved) && saved.length === SLOT_COUNT) {
                         return saved.map(entry => (entry && entry.key)
-                            ? { label: String(entry.label || entry.key), key: String(entry.key), code: Number(entry.code) }
+                            ? {
+                                label: String(entry.label || entry.key),
+                                key: String(entry.key),
+                                code: Number(entry.code),
+                                action: (entry.action && entry.action.id)
+                                    ? { kind: Number(entry.action.kind), id: Number(entry.action.id) }
+                                    : null
+                            }
                             : null);
                     }
                 } catch (err) { /* a broken or blocked store falls back to defaults */ }
@@ -855,7 +862,6 @@
              * opens the config for that slot, which is the shortcut a player
              * finds without hunting for the settings button. */
             const heldPads = new Map();
-            let longPressTimer = null;
 
             function pressPad(element) {
                 const pad = pads[Number(element.dataset.slot)];
@@ -879,22 +885,75 @@
                 if (!element) return;
                 e.preventDefault();
                 element.setPointerCapture(e.pointerId);
+                // Held down for as long as the finger stays on it: a long press
+                // keeps the key down instead of opening anything.
                 pressPad(element);
-                clearTimeout(longPressTimer);
-                longPressTimer = setTimeout(() => {
-                    releasePad(element);
-                    openKeyPanel(Number(element.dataset.slot));
-                }, 520);
             });
             ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(name => {
                 actionsEl.addEventListener(name, e => {
                     const element = e.target.closest('.pad');
                     if (!element) return;
                     e.preventDefault();
-                    clearTimeout(longPressTimer);
                     releasePad(element);
                 });
             });
+
+            /* A skill or item dragged out of the in-game menus lands here. The
+             * client publishes what is being dragged, so the pad can bind that
+             * action to its key and the press will fire it. */
+            function bindDrop(element) {
+                const drag = window.mapleDrag || window.mapleDropCandidate;
+                if (!drag || !drag.id) return false;
+
+                const index = Number(element.dataset.slot);
+                const existing = pads[index];
+                const base = (existing && existing.key)
+                    ? existing
+                    : { label: String(index + 1), key: String(index + 1), code: 48 + index + 1 };
+
+                pads[index] = {
+                    label: drag.kind === 1 ? 'SKILL' : 'ITEM',
+                    key: base.key,
+                    code: base.code,
+                    action: { kind: drag.kind, id: drag.id }
+                };
+                savePads();
+                renderPads();
+
+                if (typeof Module !== 'undefined' && typeof Module._mobile_bind_key === 'function') {
+                    Module._mobile_bind_key(base.code, drag.kind, drag.id);
+                }
+                if (typeof Module !== 'undefined' && typeof Module._mobile_cancel_drag === 'function') {
+                    Module._mobile_cancel_drag();
+                }
+                window.mapleDrag = null;
+                window.mapleDropCandidate = null;
+                return true;
+            }
+
+            /* Touch drags keep the pointer captured by the canvas, so the pad
+             * never sees the release: hit-test the release point ourselves.
+             * The client clears its own drag the moment the finger lifts, which
+             * is why the payload is remembered while the finger moves. */
+            function rememberDrag() {
+                if (window.mapleDrag) window.mapleDropCandidate = window.mapleDrag;
+            }
+            window.addEventListener('pointermove', rememberDrag, true);
+            window.addEventListener('touchmove', rememberDrag, true);
+
+            function dropAt(x, y) {
+                if (typeof x !== 'number' || typeof y !== 'number') return;
+                const element = document.elementFromPoint(x, y);
+                const pad = element && element.closest('.pad');
+                if (pad && bindDrop(pad)) {
+                    window.mapleDropCandidate = null;
+                }
+            }
+            window.addEventListener('pointerup', e => dropAt(e.clientX, e.clientY), true);
+            window.addEventListener('touchend', e => {
+                const touch = e.changedTouches && e.changedTouches[0];
+                if (touch) dropAt(touch.clientX, touch.clientY);
+            }, true);
 
             /* ------------------------------------------------------------------
              * Key config sheet: pick a slot, then pick the key it should send.
@@ -918,7 +977,9 @@
                     const title = document.createElement('b');
                     title.textContent = (index + 1) + (pad ? ' ' + pad.label : '');
                     const detail = document.createElement('small');
-                    detail.textContent = pad ? pad.key : 'empty';
+                    detail.textContent = pad
+                        ? (pad.action ? pad.key + ' · #' + pad.action.id : pad.key)
+                        : 'empty';
                     cell.appendChild(title);
                     cell.appendChild(detail);
                     cell.addEventListener('click', () => {
@@ -953,11 +1014,22 @@
                         button.textContent = label;
                         if (current && current.code === code) button.classList.add('active');
                         button.addEventListener('click', () => {
-                            pads[editingSlot] = { label: label, key: key, code: code };
+                            const previous = pads[editingSlot];
+                            const bound = previous && previous.action ? previous.action : null;
+                            pads[editingSlot] = {
+                                label: bound ? previous.label : label,
+                                key: key,
+                                code: code,
+                                action: bound
+                            };
                             savePads();
                             renderPads();
                             renderSlotList();
                             renderKeyGrid();
+                            // rebind the dropped skill/item to the new key
+                            if (bound && typeof Module !== 'undefined' && typeof Module._mobile_bind_key === 'function') {
+                                Module._mobile_bind_key(code, bound.kind, bound.id);
+                            }
                         });
                         row.appendChild(button);
                     });
