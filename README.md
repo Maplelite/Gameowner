@@ -92,6 +92,21 @@ loads `/build/JourneyClient.js` and streams the `.nx` files from
 `web-client/assets/` through the asset server, so both steps are required before
 the client can show a login screen.
 
+Where the archives come from: the Internet Archive keeps the GMS setups by
+version range (`GMSSetup93-133`, `GMSSetup146-157`, `GMSSetup158-169`,
+`GMSSetup170-178`, `GMSSetup179-183`) and the v83 client set (`wzData`, or
+`GMSSetup146-157/GMS0153` for a full v153 client). Each setup is a WinZip split
+archive: the `.exe` plus `.z01`–`.z04` parts. The archives are a ZIP stream, so
+individual `.wz` files can be pulled out of the part that holds them without
+extracting the whole client.
+
+Use the game archives (Base, Character, Effect, Etc, Item, Map, Mob, Morph, Npc,
+Quest, Reactor, Skill, Sound, String, TamingMob) from v83 and only `UI.wz` from a
+newer client. `UI.wz` must be **v154–v168**: v153 has no
+`Login.img/WorldSelect/BtChannel/layer:bg` node (the client logs a warning and
+stops after login), and v169+ crashes the client with `length_error: vector`
+when logging in. The v170–v178 packages do not contain `UI.wz` at all.
+
 ## Hosting on a Linux server
 
 Run the stack on the server (Docker or native, as above), then point the client
