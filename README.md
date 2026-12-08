@@ -140,6 +140,36 @@ mouse move before the press (otherwise every tap lands at the cursor's last
 position), and the boot loader listens to `console.log` because the asset layer
 reports progress there rather than through `Module.print`.
 
+## Classes
+
+`data/classes/` holds the class definitions we add on top of v83, one file per
+class. Each file lists the class's job tiers and every skill with the numbers we
+want (damage per line, lines, targets, MP, range, duration, cooldown) plus the
+modern skill id the name and icon come from. `scripts/classdata.py check` guards
+the file and `scripts/classdata.py icons` pulls the skill icons out of a modern
+`Skill.nx`:
+
+```bash
+python3 scripts/classdata.py check data/classes/mercedes.json
+python3 scripts/classdata.py icons data/classes/mercedes.json \
+    downloads/v154full/Skill.nx data/classes/icons
+```
+
+The modern wz data itself is not in the repository (see above). `scripts/wzpick.py`
+pulls a single `.wz` out of a split GMS setup on the Internet Archive without
+downloading the whole client, and `scripts/nxread.py` reads the converted `.nx`
+so names, ids and icons can be inspected:
+
+```bash
+python3 scripts/wzpick.py list Skill String          # central directory of GMS0154
+python3 scripts/wzpick.py get String.wz String.wz    # one file, over HTTP ranges
+python3 scripts/nxread.py list downloads/v154full/String.nx Skill.img
+```
+
+Skill ids follow the v83 layout: a skill lives in `<id / 10000>.img`, so
+`23101001` belongs to job `2310`. `wzId` keeps the id the icon and name were
+taken from when the two differ.
+
 ## Hosting on a Linux server
 
 ### PIC must be off while using the browser client

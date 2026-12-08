@@ -1,0 +1,227 @@
+{
+  "class": "Mercedes",
+  "jobName": "Mercedes",
+  "baseJob": 2300,
+  "weapon": "Dual Bowgun",
+  "primary": "dex",
+  "secondary": "str",
+  "values": "maplestory_v83_conversion.xlsx (Skills sheet, Mercedes rows)",
+  "wz": "GMS v154 Skill.wz + String.wz (skill ids, names, icons)",
+  "note": "Skill ids are re-based onto this class's own job ids so the v83 client finds them (job img = id / 10000). wzId keeps the id the icon and name came from; a skill the modern wz does not have borrows the closest Mercedes icon and says so in iconFrom.",
+  "tiers": [
+    {
+      "jobId": 2310,
+      "name": "Mercedes I",
+      "level": 10,
+      "sp": 3,
+      "skills": [
+        {
+          "id": 23101001,
+          "wzId": 23111000,
+          "name": "Stunning Strikes",
+          "type": "attack",
+          "maxLevel": 20,
+          "lines": 2,
+          "mobs": 1,
+          "damage": [95, 145],
+          "mp": [4, 8],
+          "range": 380,
+          "effect": "Stun chance 0.5% -> 10%"
+        },
+        {
+          "id": 23101002,
+          "wzId": 23000004,
+          "name": "Elven Grace",
+          "type": "passive",
+          "maxLevel": 5,
+          "effect": "+2 Speed +3 Jump -> +10 Speed +15 Jump",
+          "iconFrom": "Nature's Balance"
+        },
+        {
+          "id": 23101003,
+          "wzId": 23101002,
+          "name": "Dual Bowgun Acceleration",
+          "type": "buff",
+          "maxLevel": 10,
+          "mp": [10, 5],
+          "duration": [20, 200],
+          "effect": "Attack speed 2 steps faster",
+          "iconFrom": "Dual Bowguns Boost"
+        },
+        {
+          "id": 23101004,
+          "wzId": 23000001,
+          "name": "Potential Power",
+          "type": "passive",
+          "maxLevel": 5,
+          "effect": "+2% -> +10% critical rate"
+        }
+      ]
+    },
+    {
+      "jobId": 2311,
+      "name": "Mercedes II",
+      "level": 30,
+      "sp": 3,
+      "skills": [
+        {
+          "id": 23111001,
+          "wzId": 23111002,
+          "name": "Unicorn Spike",
+          "type": "attack",
+          "maxLevel": 30,
+          "lines": 3,
+          "mobs": 1,
+          "damage": [80, 150],
+          "mp": [14, 14],
+          "range": 400
+        },
+        {
+          "id": 23111002,
+          "wzId": 23101001,
+          "name": "Rising Rush",
+          "type": "attack",
+          "maxLevel": 20,
+          "lines": 2,
+          "mobs": 3,
+          "damage": [120, 190],
+          "mp": [16, 16],
+          "range": 330,
+          "effect": "Pulls caster slightly forward"
+        },
+        {
+          "id": 23111003,
+          "wzId": 23101003,
+          "name": "Elven Healing",
+          "type": "heal",
+          "maxLevel": 10,
+          "mp": [40, 60],
+          "duration": [5, 5],
+          "cooldown": [20, 20],
+          "effect": "Heals 20% -> 50% max HP over 5s",
+          "iconFrom": "Spirit Surge"
+        },
+        {
+          "id": 23111004,
+          "wzId": 23100005,
+          "name": "Bowgun Mastery",
+          "type": "passive",
+          "maxLevel": 20,
+          "effect": "Mastery 15% -> 60%, +1 -> +5 Attack"
+        }
+      ]
+    },
+    {
+      "jobId": 2312,
+      "name": "Mercedes III",
+      "level": 60,
+      "sp": 3,
+      "skills": [
+        {
+          "id": 23121001,
+          "wzId": 23111001,
+          "name": "Leaping Tornado",
+          "type": "attack",
+          "maxLevel": 30,
+          "lines": 3,
+          "mobs": 4,
+          "damage": [125, 205],
+          "mp": [24, 24],
+          "range": 340
+        },
+        {
+          "id": 23121002,
+          "wzId": 23111003,
+          "name": "Gust Dive",
+          "type": "attack",
+          "maxLevel": 30,
+          "lines": 4,
+          "mobs": 1,
+          "damage": [140, 220],
+          "mp": [28, 28],
+          "range": 420,
+          "effect": "Single-target boss skill"
+        },
+        {
+          "id": 23121003,
+          "wzId": 23121000,
+          "name": "Ishtar's Ring",
+          "type": "attack",
+          "maxLevel": 20,
+          "lines": 2,
+          "mobs": 1,
+          "damage": [60, 100],
+          "mp": [30, 30],
+          "range": 400,
+          "effect": "Bind 0.2s -> 3s"
+        },
+        {
+          "id": 23121004,
+          "wzId": 23121004,
+          "name": "Ancient Warding",
+          "type": "partyBuff",
+          "maxLevel": 20,
+          "mp": [30, 45],
+          "duration": [10, 200],
+          "effect": "+30 -> +100 Weapon DEF and Magic DEF"
+        }
+      ]
+    },
+    {
+      "jobId": 2313,
+      "name": "Mercedes IV",
+      "level": 100,
+      "sp": 3,
+      "skills": [
+        {
+          "id": 23131001,
+          "wzId": 23121002,
+          "name": "Spikes Royale",
+          "type": "attack",
+          "maxLevel": 30,
+          "lines": 3,
+          "mobs": 5,
+          "damage": [210, 310],
+          "mp": [40, 40],
+          "range": 360
+        },
+        {
+          "id": 23131002,
+          "wzId": 23111008,
+          "name": "Elemental Knights",
+          "type": "summon",
+          "maxLevel": 30,
+          "lines": 1,
+          "mobs": 2,
+          "damage": [114, 375],
+          "mp": [60, 110],
+          "duration": [76, 300],
+          "effect": "2 knights, each attacks every 3s"
+        },
+        {
+          "id": 23131003,
+          "wzId": 23121052,
+          "name": "Wrath of Enlil",
+          "type": "attack",
+          "maxLevel": 30,
+          "lines": 6,
+          "mobs": 1,
+          "damage": [180, 260],
+          "mp": [60, 60],
+          "range": 450,
+          "cooldown": [40, 40]
+        },
+        {
+          "id": 23131004,
+          "wzId": 23121054,
+          "name": "Elven Blessing",
+          "type": "partyBuff",
+          "maxLevel": 15,
+          "mp": [35, 50],
+          "duration": [10, 200],
+          "effect": "+8 -> +20 Attack, +5 -> +20 Accuracy"
+        }
+      ]
+    }
+  ]
+}

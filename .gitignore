@@ -1,7 +1,8 @@
 node_modules/
 legacy-game/node_modules/
 legacy-game/client/dist/
-data/
+data/*
+!data/classes/
 *.log
 .DS_Store
 deploy/.venv/
@@ -15,3 +16,5 @@ cosmic/target/
 
 # downloaded WZ archives and converted NX output
 downloads/
+
+__pycache__/
