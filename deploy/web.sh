@@ -42,8 +42,21 @@ stop() {
   fi
 }
 
+sync_ui() {
+  # ui/mobile/ is ours; the wasm client serves everything under web-client/,
+  # so mirror the custom page there instead of editing the submodule.
+  local src="$ROOT/ui/mobile"
+  local dst="$CLIENT/web/mobile"
+  [[ -d "$src" ]] || return 0
+  rm -rf "$dst"
+  mkdir -p "$dst"
+  cp -R "$src/." "$dst/"
+  echo "ui: mirrored $src -> $dst"
+}
+
 case "${1:-up}" in
   up)
+    sync_ui
     # -u keeps the logs line-buffered: the proxy is the only place that shows
     # which TCP server each browser connection asked for, and block buffering
     # hides it until the process exits.
@@ -51,7 +64,8 @@ case "${1:-up}" in
     start proxy  "$PY" -u web/ws_proxy.py --ws-port 8080
     start assets "$PY" -u web/assets_server.py --port 8765 --directory .
     echo
-    echo "client: http://localhost:8000/web/index.html"
+    echo "client: http://localhost:8000/web/mobile/   (custom mobile UI)"
+    echo "stock:  http://localhost:8000/web/index.html"
     echo "proxy target is chosen by the client; point it at $TARGET_HOST:$TARGET_PORT"
     ;;
   down)

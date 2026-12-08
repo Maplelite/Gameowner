@@ -107,6 +107,25 @@ newer client. `UI.wz` must be **v154–v168**: v153 has no
 stops after login), and v169+ crashes the client with `length_error: vector`
 when logging in. The v170–v178 packages do not contain `UI.wz` at all.
 
+## Mobile UI
+
+`ui/mobile/index.html` is our own game shell. `deploy/web.sh up` mirrors it into
+`web-client/web/mobile/`, so it is served at
+`http://localhost:8000/web/mobile/` next to the stock page at `/web/index.html`.
+It is a single self-contained file: no build step and no extra dependencies.
+
+On a phone it gives you a virtual stick (left/right walk, up/down climb), JUMP,
+ATK and MENU pads, a text dock for the login form and chat, fullscreen, and a
+rotate hint in portrait. Taps are forwarded to the game as mouse presses, and
+the dock replays typed text as the `keydown`/`keypress` events GLFW expects. On a
+desktop it hides the pads and shows the keyboard legend instead.
+
+The game still renders at 800x600; the shell only scales the canvas. Two
+quirks are baked in because the client depends on them: touch has to send a
+mouse move before the press (otherwise every tap lands at the cursor's last
+position), and the boot loader listens to `console.log` because the asset layer
+reports progress there rather than through `Module.print`.
+
 ## Hosting on a Linux server
 
 ### PIC must be off while using the browser client
