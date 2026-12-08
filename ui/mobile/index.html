@@ -663,6 +663,13 @@
         (function () {
             'use strict';
 
+            // Touch controls need body.touch (pointer:coarse). A phone in a
+            // narrow or embedded browser, or an explicit ?touch=1, wants them too.
+            if (!window.matchMedia('(pointer: coarse)').matches &&
+                (window.innerWidth < 700 || new URLSearchParams(location.search).has('touch'))) {
+                document.body.classList.add('touch');
+            }
+
             const GAME_WIDTH = 800;
             const GAME_HEIGHT = 600;
             const ASSET_COUNT = 17;          // .nx files the client streams on boot
@@ -1398,6 +1405,24 @@
                 console.error('[post-exception status] Exception thrown, see JavaScript console');
             };
 
+            // A hosted preview publishes a single port, so the page, the asset
+            // stream and the game proxy all answer on this page's own origin
+            // (deploy/gateway.py routes between them). When the page is served
+            // over HTTPS and config.json still points at the loopback address,
+            // use that origin for both sockets instead.
+            function previewEndpoints(config) {
+                if (location.protocol !== 'https:') return null;
+                const loopback = ['127.0.0.1', 'localhost', '::1'];
+                if (!loopback.includes(config.AssetsServerIP) && !loopback.includes(config.ProxyIP)) return null;
+                return {
+                    AssetsServerIP: location.hostname,
+                    AssetsServerPort: 443,
+                    ProxyIP: location.hostname,
+                    ProxyPort: 443,
+                    AssetsServerProtocol: 'wss',
+                };
+            }
+
             fetch('/web/config.json')
                 .then(response => {
                     if (!response.ok) throw new Error('HTTP error! status: ' + response.status);
@@ -1415,6 +1440,11 @@
                         });
                         if (Object.keys(lazyConfig).length) {
                             Module.LazyFS = Object.assign(Module.LazyFS || {}, lazyConfig);
+                        }
+                        const published = previewEndpoints(config);
+                        if (published) {
+                            Module.LazyFS = Object.assign(Module.LazyFS || {}, published);
+                            console.log('[config] preview endpoints:', JSON.stringify(published));
                         }
                     }
                     loadWasmClient();

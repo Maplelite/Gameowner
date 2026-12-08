@@ -178,7 +178,20 @@ Enter/Esc/Space/Tab/Backspace, A-Z, 0-9). Layouts are stored per device in
 `localStorage`, default to JUMP/ATK/MENU/CHAT plus five empty slots, and Reset
 restores that. Taps are forwarded to the game as mouse presses, and the dock
 replays typed text as the `keydown`/`keypress` events GLFW expects. On a desktop
-it hides the pads and shows the keyboard legend instead.
+it hides the pads and shows the keyboard legend instead; a window narrower than
+700px, or the page opened with `?touch=1`, keeps the pads so the panel inside the
+Freebuff sidebar is playable.
+
+The game needs three endpoints (the page on 8000, the asset stream on 8765 and
+the game proxy on 8080), but a hosted preview publishes one port per chat.
+`deploy/gateway.py` puts all three behind that port: plain HTTP is forwarded to
+the page server, a WebSocket whose first message is JSON goes to the asset
+server, and any other WebSocket goes to the game proxy. Page and both sockets
+then share the page's own HTTPS origin, and `/` redirects to `/web/mobile/`.
+
+```bash
+deploy/gateway.py --port 3000     # page on 8000 must be up already
+```
 
 A pad is a real held key: keep your finger down and the client keeps receiving
 the key down, which is how you hold an arrow to walk or keep attacking. To fire a
