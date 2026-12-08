@@ -1,0 +1,19 @@
+[Unit]
+Description=Cosmic v83 server (login + channels)
+After=network-online.target mysql.service mariadb.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=gameowner
+Group=gameowner
+WorkingDirectory=/opt/gameowner/cosmic
+Environment=HOME=/opt/gameowner
+EnvironmentFile=-/etc/gameowner/cosmic.env
+ExecStart=/opt/gameowner/jdk-21/bin/java -Xms512m -Xmx2g -Dwz-path=./wz -jar target/Cosmic.jar
+Restart=on-failure
+RestartSec=10
+LimitNOFILE=65535
+
+[Install]
+WantedBy=multi-user.target

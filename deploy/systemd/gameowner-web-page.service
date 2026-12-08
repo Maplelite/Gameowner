@@ -1,0 +1,16 @@
+[Unit]
+Description=MapleStory v83 browser client page (WASM + HTTP on :8000)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=gameowner
+Group=gameowner
+WorkingDirectory=/opt/gameowner/web-client
+ExecStart=/opt/gameowner/deploy/.venv/bin/python web/server.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

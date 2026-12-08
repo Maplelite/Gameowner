@@ -1,0 +1,16 @@
+[Unit]
+Description=MapleStory v83 WebSocket to TCP proxy (:8080 -> Cosmic :8484)
+After=network-online.target gameowner-cosmic.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=gameowner
+Group=gameowner
+WorkingDirectory=/opt/gameowner/web-client
+ExecStart=/opt/gameowner/deploy/.venv/bin/python web/ws_proxy.py --ws-port 8080
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

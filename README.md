@@ -71,6 +71,33 @@ The upstream README explains how to convert v83 `.wz` files to `.nx`
 (`./scripts/wz-converter/convert.sh`). Server-side data (`cosmic/wz/`) ships with
 Cosmic, so the server runs without any extra download.
 
+## Hosting on a Linux server
+
+Run the stack on the server (Docker or native, as above), then point the client
+at the machine's public address:
+
+```bash
+./deploy/host.sh game.example.com          # or a public IP
+./deploy/host.sh game.example.com --tls    # behind a TLS proxy
+```
+
+That writes `web-client/web/config.json` with the proxy and asset-server
+addresses and prints the checklist. Open ports **8000**, **8080** and **8765**
+to players (8484/7575-7577 stay private behind the proxy).
+
+For a permanent install, copy the units to systemd:
+
+```bash
+sudo cp deploy/systemd/*.service /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now gameowner-cosmic gameowner-web-page gameowner-web-proxy gameowner-web-assets
+```
+
+The units assume the repo is at `/opt/gameowner`, the JDK at
+`/opt/gameowner/jdk-21`, the venv at `deploy/.venv` and a `gameowner` user; edit
+the paths if yours differ. `journalctl -u gameowner-cosmic -f` follows the
+server log.
+
 ## Logging in
 
 Automatic registration is on: type any new username/password at the login
