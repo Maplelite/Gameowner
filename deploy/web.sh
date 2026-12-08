@@ -44,9 +44,12 @@ stop() {
 
 case "${1:-up}" in
   up)
-    start http   "$PY" web/server.py
-    start proxy  "$PY" web/ws_proxy.py --ws-port 8080
-    start assets "$PY" web/assets_server.py --port 8765 --directory .
+    # -u keeps the logs line-buffered: the proxy is the only place that shows
+    # which TCP server each browser connection asked for, and block buffering
+    # hides it until the process exits.
+    start http   "$PY" -u web/server.py
+    start proxy  "$PY" -u web/ws_proxy.py --ws-port 8080
+    start assets "$PY" -u web/assets_server.py --port 8765 --directory .
     echo
     echo "client: http://localhost:8000/web/index.html"
     echo "proxy target is chosen by the client; point it at $TARGET_HOST:$TARGET_PORT"

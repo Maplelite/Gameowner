@@ -109,6 +109,15 @@ when logging in. The v170–v178 packages do not contain `UI.wz` at all.
 
 ## Hosting on a Linux server
 
+### PIC must be off while using the browser client
+
+`cosmic/config.yaml` has to run with `ENABLE_PIC: false`. The browser client
+sends a hard-coded PIC of `1010` when a character is selected and offers no way
+to type a different one, so with PIC enabled the login server rejects the
+selection and the client sits on the character screen: the Start button reacts,
+but no channel connection is ever opened. With PIC off the server reports PIC as
+disabled, the client selects the character directly and connects to the channel.
+
 Run the stack on the server (Docker or native, as above), then point the client
 at the machine's public address:
 
