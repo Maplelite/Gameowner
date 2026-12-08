@@ -3,6 +3,7 @@ legacy-game/node_modules/
 legacy-game/client/dist/
 data/*
 !data/classes/
+!data/balance/
 *.log
 .DS_Store
 deploy/.venv/
@@ -18,3 +19,4 @@ cosmic/target/
 downloads/
 
 __pycache__/
+tools/*.class

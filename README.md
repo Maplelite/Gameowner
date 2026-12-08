@@ -186,6 +186,73 @@ String, Character and Reactor miss at most a handful of event-only images (28
 mobs, 3 reactors, 2 Etc images), and merging `Npc` adds 10 images, because the
 v83 client set only covers 1620 of the server's 6962 NPC ids either way.
 
+### Modern maps and mobs on the server, balanced to pre-Big Bang
+
+The client draws the modern set; the server reads its own v83 XML. Modern
+content therefore exists server-side only if it is converted and added, and the
+balance target is v83: a level 30 mob from 2014 must hit, take and reward like a
+level 30 mob from 2009. Two pieces do that.
+
+`scripts/nx2xml.py` writes the XML the server reads for any image in a `.nx`
+file (tree, ints, floats, strings, vectors, canvas sizes; no pixels or audio):
+
+```bash
+python3 scripts/nx2xml.py --nx web-client/assets/Map.nx \
+    --image Map/Map1/100020300.img --out data/server-wz/Map.wz/Map/Map1
+```
+
+`scripts/prebb.py` measures the pre-Big Bang curve from the complete v83 mob set
+(`downloads/wz-v83/83/Mob.nx`) and rewrites converted mobs to it:
+
+```bash
+python3 scripts/prebb.py derive        # writes data/balance/prebb.json
+python3 scripts/prebb.py apply --mobs data/server-wz/Mob.wz
+```
+
+`data/balance/prebb.json` is the balance definition: per-level medians of hp,
+exp, physical and magic damage, both defences, accuracy and avoidance, measured
+from the 431 v83 field mobs at levels 1-141. Expedition bodies (`88xxxxx`) and
+event or PQ content (`9xxxxxx`) are left out of the curve and bosses use a
+measured 5x hp and 2.95x exp over the same-level field mob; anything above
+level 141 gets the top of the table. `apply` keeps the modern level, body,
+attacks, element and drops and moves only those stats. It also repairs what
+later wz versions changed: the `mobType` string (`"1N"`) becomes an int, and
+`maxMP`, `undead`, `eva`, `PDDamage` and `MDDamage` are filled in.
+
+`deploy/import-server-content.sh` does a map at a time: it finds the map image,
+converts it, converts the mobs, npcs and reactors that map spawns when the
+server lacks them, rebalances the new mobs, and copies into `cosmic/wz` only
+what is not there yet.
+
+```bash
+deploy/import-server-content.sh 100020300 100020400
+# restart the server afterwards
+```
+
+A mob the server already has keeps its v83 stats, which is the point: a modern
+map that spawns the level 7 mob `1210100` gets the v83 level 7 mob, and only
+mobs that did not exist in v83 are rebalanced to the curve.
+
+`tools/MapProbe.java` reads the result back through the server's own wz reader
+(run it from `cosmic/`, it needs `config.yaml`):
+
+```bash
+cd cosmic
+javac -nowarn -proc:none -cp target/Cosmic.jar -d ../tools ../tools/MapProbe.java
+java -Dwz-path=./wz -cp target/Cosmic.jar:../tools MapProbe 100020300 2220110
+100020300 (Map/Map1/100020300.img): portals 5, life 30, reactors 0, bgm Bgm00/RestNPeace
+mob 2220110.img: lv 15, hp 250, exp 26, pad 82, mad 0, acc 45, eva 5, boss 0
+```
+
+Rates are the other half of the balance. World 0 (Scania) runs at 1x exp, meso,
+drop, boss drop, quest, fishing and travel in `cosmic/config.yaml` instead of
+Cosmic's 10x defaults.
+
+Still v83 numbers: items, drops, skills, quests and mob attacks come from the
+server's `Item`, `Character`, `Skill`, `Quest` and `Mob` XML, a modern map's
+drops that point at items the server does not have are not imported, and maps
+are added by id list rather than wholesale.
+
 ## Mobile UI
 
 `ui/mobile/index.html` is our own game shell. `deploy/web.sh up` mirrors it into
