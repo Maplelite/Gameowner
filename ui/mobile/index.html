@@ -773,10 +773,19 @@
             document.addEventListener('fullscreenchange', fitCanvas);
 
             /* ------------------------------------------------------------------
-             * Synthetic keyboard events. The GLFW port listens on window with
-             * capture, so dispatching there is enough; keyCode is what it maps.
+             * Synthetic keyboard events. The client only accepts keys while the
+             * game canvas holds focus, so the pads focus it first; dispatching
+             * on the canvas (the events bubble to window) keeps both listeners
+             * happy and keyCode is what the client maps.
              * ------------------------------------------------------------------ */
+            function focusGame() {
+                if (document.activeElement !== canvas) {
+                    canvas.focus({ preventScroll: true });
+                }
+            }
+
             function sendKey(type, key, code) {
+                focusGame();
                 const event = new KeyboardEvent(type, {
                     key: key,
                     code: key.length === 1 ? 'Key' + key.toUpperCase() : key,
@@ -786,7 +795,7 @@
                 });
                 Object.defineProperty(event, 'keyCode', { get: () => code });
                 Object.defineProperty(event, 'which', { get: () => code });
-                window.dispatchEvent(event);
+                canvas.dispatchEvent(event);
             }
 
             function tapKey(key, code) {
@@ -1151,6 +1160,7 @@
             stick.addEventListener('contextmenu', e => e.preventDefault());
             stick.addEventListener('pointerdown', e => {
                 e.preventDefault();
+                focusGame();
                 if (stickPointer !== null) return;
                 stickPointer = e.pointerId;
                 stick.setPointerCapture(e.pointerId);
