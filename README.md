@@ -114,9 +114,15 @@ when logging in. The v170–v178 packages do not contain `UI.wz` at all.
 `http://localhost:8000/web/mobile/` next to the stock page at `/web/index.html`.
 It is a single self-contained file: no build step and no extra dependencies.
 
-On a phone it gives you a virtual stick (left/right walk, up/down climb), JUMP,
-ATK and MENU pads, a text dock for the login form and chat, fullscreen, and a
-rotate hint in portrait. Taps are forwarded to the game as mouse presses, and
+On a phone it gives you a virtual stick (left/right walk, up/down climb), nine
+action pads, a text dock for the login form and chat, fullscreen, and a rotate
+hint in portrait.
+
+The nine pads are configurable: the sliders button in the top bar opens **Key
+config**, where you pick a slot and then the key it sends (arrows, Alt/Ctrl/Shift,
+Enter/Esc/Space/Tab/Backspace, A-Z, 0-9). Long-pressing a pad opens the same
+sheet on that slot. Layouts are stored per device in `localStorage`, default to
+JUMP/ATK/MENU/CHAT plus five empty slots, and Reset restores that. Taps are forwarded to the game as mouse presses, and
 the dock replays typed text as the `keydown`/`keypress` events GLFW expects. On a
 desktop it hides the pads and shows the keyboard legend instead.
 

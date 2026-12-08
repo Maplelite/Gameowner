@@ -26,7 +26,7 @@
             --safe-b: env(safe-area-inset-bottom, 0px);
             --safe-t: env(safe-area-inset-top, 0px);
             --stick-size: 132px;
-            --action-size: 72px;
+            --pad-size: 58px;
         }
 
         * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -221,12 +221,12 @@
 
         #actions {
             position: absolute;
-            right: 18px;
-            bottom: calc(18px + var(--safe-b));
+            right: 16px;
+            bottom: calc(16px + var(--safe-b));
             display: grid;
-            grid-template-columns: repeat(2, var(--action-size));
-            grid-template-rows: repeat(2, var(--action-size));
-            gap: 12px;
+            grid-template-columns: repeat(3, var(--pad-size));
+            grid-template-rows: repeat(3, var(--pad-size));
+            gap: 9px;
             pointer-events: none;
         }
 
@@ -251,30 +251,125 @@
             transition: transform 0.07s ease, background 0.12s ease, border-color 0.12s ease;
         }
 
-        .pad small { font-size: 9px; font-weight: 600; opacity: 0.65; letter-spacing: 0; }
+        .pad small { font-size: 8px; font-weight: 600; opacity: 0.6; letter-spacing: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
 
         .pad.pressed { transform: scale(0.93); background: rgba(245, 160, 44, 0.34); border-color: rgba(245, 160, 44, 0.75); }
 
-        #pad-jump {
-            grid-column: 2;
-            grid-row: 1 / span 2;
-            width: 100%;
-            height: 100%;
-            border-radius: 28px;
-            font-size: 13px;
-            background: linear-gradient(180deg, rgba(245, 160, 44, 0.42), rgba(224, 116, 26, 0.34));
-            border-color: rgba(245, 160, 44, 0.55);
+        .pad.empty {
+            border-style: dashed;
+            border-color: rgba(255, 255, 255, 0.14);
+            background: rgba(255, 255, 255, 0.03);
+            color: rgba(255, 255, 255, 0.35);
+            font-size: 20px;
+            font-weight: 500;
         }
 
-        #pad-attack { grid-column: 1; grid-row: 2; }
-        #pad-menu { grid-column: 1; grid-row: 1; width: 54px; height: 54px; justify-self: end; }
-        #pad-chat { grid-column: 2; grid-row: 2; width: 54px; height: 54px; justify-self: start; display: none; }
+        .pad.empty.pressed { background: rgba(255, 255, 255, 0.1); }
+
+        /* ---------- key config sheet ---------- */
+        #keypanel {
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            display: none;
+            flex-direction: column;
+            background: #0b0d12;
+        }
+
+        #keypanel.open { display: flex; }
+
+        .kp-head {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex: 0 0 auto;
+            padding: calc(10px + var(--safe-t)) 14px 10px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .kp-head h2 { margin: 0; font-size: 14px; font-weight: 800; letter-spacing: 0.3px; }
+        .kp-head .spacer { flex: 1 1 auto; }
+
+        .kp-body {
+            flex: 1 1 auto;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            padding: 12px 14px calc(18px + var(--safe-b));
+        }
+
+        .slotlist { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+
+        .slot {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            padding: 9px 4px;
+            border-radius: 12px;
+            border: 1px solid var(--line);
+            background: var(--panel);
+            color: var(--text);
+            font: inherit;
+            cursor: pointer;
+        }
+
+        .slot b { font-size: 10.5px; font-weight: 800; }
+        .slot small { font-size: 9.5px; color: var(--muted); }
+        .slot.sel { border-color: var(--maple); background: rgba(245, 160, 44, 0.16); }
+
+        .kp-note { margin: 14px 0 4px; font-size: 11.5px; color: var(--muted); }
+
+        .kp-group {
+            margin: 14px 0 6px;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--muted);
+        }
+
+        .keyrow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; }
+
+        .keyrow button {
+            padding: 11px 0;
+            border-radius: 10px;
+            border: 1px solid var(--line);
+            background: var(--panel-solid);
+            color: var(--text);
+            font: inherit;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .keyrow button.active { border-color: var(--maple); background: rgba(245, 160, 44, 0.2); }
+
+        .kp-clear {
+            margin-top: 18px;
+            width: 100%;
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px dashed var(--line);
+            background: transparent;
+            color: var(--muted);
+            font: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .kp-reset {
+            padding: 0 10px;
+            width: auto;
+            height: 32px;
+            font-size: 11px;
+            font-weight: 700;
+        }
 
         /* portrait: put the pads under the picture so they never cover it */
         @media (orientation: portrait) {
             #stage { flex-direction: column; justify-content: flex-start; }
             #viewport { flex: 0 0 auto; height: auto; width: 100%; }
-            #controls { position: relative; inset: auto; width: 100%; flex: 1 1 auto; min-height: 180px; display: none; }
+            #controls { position: relative; inset: auto; width: 100%; flex: 1 1 auto; min-height: 214px; display: none; }
             body.touch #controls { display: block; }
             #stick { bottom: auto; top: 50%; transform: translateY(-50%); left: 16px; right: auto; }
             #actions { bottom: auto; top: 50%; transform: translateY(-50%); right: 14px; left: auto; }
@@ -457,7 +552,7 @@
 
         /* keep the game usable on very short landscape phones */
         @media (orientation: landscape) and (max-height: 420px) {
-            :root { --stick-size: 108px; --action-size: 62px; }
+            :root { --stick-size: 108px; --pad-size: 50px; }
             .topbar { min-height: 38px; padding: 4px 10px; }
             .brand { font-size: 13px; }
             #stick { left: 12px; bottom: calc(10px + var(--safe-b)); }
@@ -474,6 +569,12 @@
                 <span class="dot"></span><span id="statustext">Loading</span>
             </div>
             <div class="spacer"></div>
+            <button class="iconbtn" id="btn-keys" title="Key config" aria-label="Key config">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                    <path d="M4 7h9M19 7h1M4 17h1M11 17h9"/>
+                    <circle cx="16" cy="7" r="2.4"/><circle cx="8" cy="17" r="2.4"/>
+                </svg>
+            </button>
             <button class="iconbtn" id="btn-keyboard" title="Text input" aria-label="Text input">
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
                     <rect x="2.5" y="6" width="19" height="12" rx="2.5"/>
@@ -502,20 +603,8 @@
                     <div id="knob"></div>
                     <span class="hint">MOVE</span>
                 </div>
-                <div id="actions">
-                    <button class="pad" id="pad-menu" data-key="Escape" data-code="27" aria-label="Menu">
-                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                            <path d="M4 7h16M4 12h16M4 17h16"/>
-                        </svg>
-                    </button>
-                    <button class="pad" id="pad-jump" data-key="Alt" data-code="18" aria-label="Jump">JUMP</button>
-                    <button class="pad" id="pad-attack" data-key="Control" data-code="17" aria-label="Attack">ATK</button>
-                    <button class="pad" id="pad-chat" data-key="Enter" data-code="13" aria-label="Chat">
-                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M21 12a8 8 0 0 1-8 8H8l-4 3v-4.6A8 8 0 1 1 21 12z"/>
-                        </svg>
-                    </button>
-                </div>
+                <!-- nine slots, filled in by renderPads() from the saved config -->
+                <div id="actions"></div>
             </div>
         </main>
 
@@ -535,6 +624,24 @@
                 <path d="M6 6l12 12M18 6L6 18"/>
             </svg>
         </button>
+    </div>
+
+    <div id="keypanel" role="dialog" aria-modal="true" aria-label="Key config">
+        <div class="kp-head">
+            <h2>Key config</h2>
+            <span class="spacer"></span>
+            <button class="iconbtn kp-reset" id="kp-reset" aria-label="Reset buttons">Reset</button>
+            <button class="iconbtn" id="kp-close" aria-label="Close key config">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <path d="M6 6l12 12M18 6L6 18"/>
+                </svg>
+            </button>
+        </div>
+        <div class="kp-body">
+            <div class="slotlist" id="slotlist"></div>
+            <p class="kp-note" id="kp-note"></p>
+            <div id="keygrid"></div>
+        </div>
     </div>
 
     <div id="loader">
@@ -661,37 +768,226 @@
             }
 
             /* ------------------------------------------------------------------
-             * On-screen pads: press on pointerdown, release on any kind of lift.
+             * Nine action pads, each bound to a key the player picks in the Key
+             * config sheet. The layout is stored on the device, so a phone keeps
+             * its own buttons without the server knowing anything about it.
              * ------------------------------------------------------------------ */
-            const heldKeys = new Map();
+            const SLOT_COUNT = 9;
+            const PAD_STORAGE = 'maple.mobile.pads.v1';
 
-            function pressPad(pad, key, code) {
-                if (heldKeys.has(pad)) return;
-                heldKeys.set(pad, { key, code, pressed: true });
-                pad.classList.add('pressed');
-                sendKey('keydown', key, code);
+            const DEFAULT_PADS = [
+                { label: 'JUMP', key: 'Alt', code: 18 },
+                { label: 'ATK', key: 'Control', code: 17 },
+                { label: 'MENU', key: 'Escape', code: 27 },
+                { label: 'CHAT', key: 'Enter', code: 13 },
+                null, null, null, null, null
+            ];
+
+            const KEY_CHOICES = [
+                {
+                    group: 'Move', items: [
+                        ['LEFT', 'ArrowLeft', 37], ['UP', 'ArrowUp', 38],
+                        ['RIGHT', 'ArrowRight', 39], ['DOWN', 'ArrowDown', 40]
+                    ]
+                },
+                {
+                    group: 'Actions', items: [
+                        ['JUMP', 'Alt', 18], ['ATK', 'Control', 17], ['SHIFT', 'Shift', 16],
+                        ['ENTER', 'Enter', 13], ['ESC', 'Escape', 27], ['SPACE', 'Space', 32],
+                        ['TAB', 'Tab', 9], ['BKSP', 'Backspace', 8]
+                    ]
+                },
+                {
+                    group: 'Letters',
+                    items: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(c => [c, c.toLowerCase(), c.charCodeAt(0)])
+                },
+                {
+                    group: 'Numbers',
+                    items: '0123456789'.split('').map(c => [c, c, c.charCodeAt(0)])
+                }
+            ];
+
+            const actionsEl = document.getElementById('actions');
+            const keyPanel = document.getElementById('keypanel');
+            const slotList = document.getElementById('slotlist');
+            const keyGrid = document.getElementById('keygrid');
+            const kpNote = document.getElementById('kp-note');
+
+            let pads = loadPads();
+            let editingSlot = 0;
+
+            function loadPads() {
+                try {
+                    const saved = JSON.parse(localStorage.getItem(PAD_STORAGE));
+                    if (Array.isArray(saved) && saved.length === SLOT_COUNT) {
+                        return saved.map(entry => (entry && entry.key)
+                            ? { label: String(entry.label || entry.key), key: String(entry.key), code: Number(entry.code) }
+                            : null);
+                    }
+                } catch (err) { /* a broken or blocked store falls back to defaults */ }
+                return DEFAULT_PADS.slice();
             }
 
-            function releasePad(pad) {
-                const held = heldKeys.get(pad);
-                if (!held || !held.pressed) return;
-                held.pressed = false;
-                pad.classList.remove('pressed');
-                sendKey('keyup', held.key, held.code);
-                heldKeys.delete(pad);
+            function savePads() {
+                try {
+                    localStorage.setItem(PAD_STORAGE, JSON.stringify(pads));
+                } catch (err) { /* private mode: keep the in-memory config */ }
             }
 
-            document.querySelectorAll('.pad').forEach(pad => {
-                pad.addEventListener('contextmenu', e => e.preventDefault());
-                pad.addEventListener('pointerdown', e => {
-                    e.preventDefault();
-                    pad.setPointerCapture(e.pointerId);
-                    pressPad(pad, pad.dataset.key, Number(pad.dataset.code));
+            function renderPads() {
+                actionsEl.innerHTML = '';
+                pads.forEach((pad, index) => {
+                    const button = document.createElement('button');
+                    button.className = 'pad' + (pad ? '' : ' empty');
+                    button.dataset.slot = String(index);
+                    button.setAttribute('aria-label', pad ? pad.label : 'Empty button ' + (index + 1));
+                    button.textContent = pad ? pad.label : '+';
+                    if (pad) {
+                        const cap = document.createElement('small');
+                        cap.textContent = pad.key;
+                        button.appendChild(cap);
+                    }
+                    actionsEl.appendChild(button);
                 });
-                ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(name => {
-                    pad.addEventListener(name, e => { e.preventDefault(); releasePad(pad); });
+            }
+
+            /* Press on pointerdown, release on any kind of lift. A long press
+             * opens the config for that slot, which is the shortcut a player
+             * finds without hunting for the settings button. */
+            const heldPads = new Map();
+            let longPressTimer = null;
+
+            function pressPad(element) {
+                const pad = pads[Number(element.dataset.slot)];
+                if (!pad || heldPads.has(element)) return;
+                heldPads.set(element, pad);
+                element.classList.add('pressed');
+                sendKey('keydown', pad.key, pad.code);
+            }
+
+            function releasePad(element) {
+                const pad = heldPads.get(element);
+                if (!pad) return;
+                heldPads.delete(element);
+                element.classList.remove('pressed');
+                sendKey('keyup', pad.key, pad.code);
+            }
+
+            actionsEl.addEventListener('contextmenu', e => e.preventDefault());
+            actionsEl.addEventListener('pointerdown', e => {
+                const element = e.target.closest('.pad');
+                if (!element) return;
+                e.preventDefault();
+                element.setPointerCapture(e.pointerId);
+                pressPad(element);
+                clearTimeout(longPressTimer);
+                longPressTimer = setTimeout(() => {
+                    releasePad(element);
+                    openKeyPanel(Number(element.dataset.slot));
+                }, 520);
+            });
+            ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(name => {
+                actionsEl.addEventListener(name, e => {
+                    const element = e.target.closest('.pad');
+                    if (!element) return;
+                    e.preventDefault();
+                    clearTimeout(longPressTimer);
+                    releasePad(element);
                 });
             });
+
+            /* ------------------------------------------------------------------
+             * Key config sheet: pick a slot, then pick the key it should send.
+             * ------------------------------------------------------------------ */
+            function openKeyPanel(slot) {
+                editingSlot = Math.min(SLOT_COUNT - 1, Math.max(0, typeof slot === 'number' ? slot : 0));
+                keyPanel.classList.add('open');
+                renderSlotList();
+                renderKeyGrid();
+            }
+
+            function closeKeyPanel() {
+                keyPanel.classList.remove('open');
+            }
+
+            function renderSlotList() {
+                slotList.innerHTML = '';
+                pads.forEach((pad, index) => {
+                    const cell = document.createElement('button');
+                    cell.className = 'slot' + (index === editingSlot ? ' sel' : '');
+                    const title = document.createElement('b');
+                    title.textContent = (index + 1) + (pad ? ' ' + pad.label : '');
+                    const detail = document.createElement('small');
+                    detail.textContent = pad ? pad.key : 'empty';
+                    cell.appendChild(title);
+                    cell.appendChild(detail);
+                    cell.addEventListener('click', () => {
+                        editingSlot = index;
+                        renderSlotList();
+                        renderKeyGrid();
+                    });
+                    slotList.appendChild(cell);
+                });
+            }
+
+            function renderKeyGrid() {
+                const current = pads[editingSlot];
+                kpNote.textContent = current
+                    ? 'Button ' + (editingSlot + 1) + ' sends ' + current.key + '. Pick another key:'
+                    : 'Button ' + (editingSlot + 1) + ' is empty. Pick the key it should send:';
+
+                keyGrid.innerHTML = '';
+                KEY_CHOICES.forEach(group => {
+                    const heading = document.createElement('div');
+                    heading.className = 'kp-group';
+                    heading.textContent = group.group;
+                    keyGrid.appendChild(heading);
+
+                    const row = document.createElement('div');
+                    row.className = 'keyrow';
+                    group.items.forEach(item => {
+                        const label = item[0];
+                        const key = item[1];
+                        const code = item[2];
+                        const button = document.createElement('button');
+                        button.textContent = label;
+                        if (current && current.code === code) button.classList.add('active');
+                        button.addEventListener('click', () => {
+                            pads[editingSlot] = { label: label, key: key, code: code };
+                            savePads();
+                            renderPads();
+                            renderSlotList();
+                            renderKeyGrid();
+                        });
+                        row.appendChild(button);
+                    });
+                    keyGrid.appendChild(row);
+                });
+
+                const clear = document.createElement('button');
+                clear.className = 'kp-clear';
+                clear.textContent = 'Clear this button';
+                clear.addEventListener('click', () => {
+                    pads[editingSlot] = null;
+                    savePads();
+                    renderPads();
+                    renderSlotList();
+                    renderKeyGrid();
+                });
+                keyGrid.appendChild(clear);
+            }
+
+            document.getElementById('btn-keys').addEventListener('click', () => openKeyPanel(editingSlot));
+            document.getElementById('kp-close').addEventListener('click', closeKeyPanel);
+            document.getElementById('kp-reset').addEventListener('click', () => {
+                pads = DEFAULT_PADS.slice();
+                savePads();
+                renderPads();
+                renderSlotList();
+                renderKeyGrid();
+            });
+
+            renderPads();
 
             /* ------------------------------------------------------------------
              * Virtual stick -> arrow keys (left/right walk, up/down climb).
