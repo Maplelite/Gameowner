@@ -1,10 +1,12 @@
 #!/usr/bin/env bash
 # Start the browser client services on Linux (no Docker).
 #
-#   deploy/web.sh up      # start page + proxy + asset server
+#   deploy/web.sh up      # start page + proxy + asset server + gateway
 #   deploy/web.sh down    # stop them again
 #
 # Assumes Cosmic is already listening on 127.0.0.1:8484.
+# The gateway puts all three client endpoints behind one port, which is what a
+# single-port preview needs: http://localhost:${GATEWAY_PORT}/ plays the game.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -14,6 +16,7 @@ PY="$VENV/bin/python"
 LOGS="$ROOT/deploy/logs"
 TARGET_HOST="${GAME_HOST:-127.0.0.1}"
 TARGET_PORT="${GAME_PORT:-8484}"
+GATEWAY_PORT="${GATEWAY_PORT:-3000}"
 
 if [[ ! -x "$PY" ]]; then
   echo "creating virtualenv in deploy/.venv"
@@ -63,12 +66,17 @@ case "${1:-up}" in
     start http   "$PY" -u web/server.py
     start proxy  "$PY" -u web/ws_proxy.py --ws-port 8080
     start assets "$PY" -u web/assets_server.py --port 8765 --directory .
+    # One port for the page, the asset stream and the game socket, so the
+    # preview URL is playable as it is. It forwards to the three above.
+    start gateway "$PY" -u "$ROOT/deploy/gateway.py" --port "$GATEWAY_PORT"
     echo
-    echo "client: http://localhost:8000/web/mobile/   (custom mobile UI)"
-    echo "stock:  http://localhost:8000/web/index.html"
+    echo "preview: http://localhost:$GATEWAY_PORT/            (all endpoints on one port)"
+    echo "client:  http://localhost:8000/web/mobile/           (custom mobile UI)"
+    echo "stock:   http://localhost:8000/web/index.html"
     echo "proxy target is chosen by the client; point it at $TARGET_HOST:$TARGET_PORT"
     ;;
   down)
+    stop gateway
     stop http
     stop proxy
     stop assets

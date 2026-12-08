@@ -10,6 +10,9 @@ so a preview URL can be played:
   * a WebSocket whose first message is JSON goes to the asset server
   * any other WebSocket goes to the game proxy
 
+`/` redirects to `/web/mobile/?preview=1`: the page then points both of its
+sockets at this origin instead of the loopback addresses in config.json.
+
 Usage:
     deploy/gateway.py [--port 3000] [--http-port 8000]
 """
@@ -96,8 +99,10 @@ def main():
             return None
         if path == "/":
             # A preview link has no path, and the page server would answer with a
-            # directory listing; send it to the game instead.
-            return 302, [("Location", "/web/mobile/")], b""
+            # directory listing; send it to the game instead. preview=1 tells the
+            # page that its sockets answer on this origin, which is the whole
+            # point of the gateway, so the switch travels with the redirect.
+            return 302, [("Location", "/web/mobile/?preview=1")], b""
         status, response_headers, body = await asyncio.to_thread(fetch, path, args.http_port)
         return status, response_headers, body
 

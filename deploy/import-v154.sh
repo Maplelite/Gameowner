@@ -50,5 +50,11 @@ for name in "${FILES[@]}"; do
   echo "== $name: done ($(du -h "$nx" | cut -f1)), $(df -h "$OUT_DIR" | tail -1 | awk '{print $4}') free"
 done
 
+# v154 dropped most of the maps and NPCs a v83 server still uses; fold the v83
+# images back in so those fields are not black. No-op when no v83 set is around.
+if [[ -d "${V83_DIR:-$ROOT/downloads/wz-v83/83}" ]] && [[ "$OUT_DIR" == "$ROOT/web-client/assets" ]]; then
+  ASSETS="$OUT_DIR" "$ROOT/deploy/merge-v83.sh"
+fi
+
 echo "imported into $OUT_DIR:"
 ls -la "$OUT_DIR"/*.nx

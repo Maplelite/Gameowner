@@ -663,11 +663,31 @@
         (function () {
             'use strict';
 
-            // Touch controls need body.touch (pointer:coarse). A phone in a
-            // narrow or embedded browser, or an explicit ?touch=1, wants them too.
-            if (!window.matchMedia('(pointer: coarse)').matches &&
-                (window.innerWidth < 700 || new URLSearchParams(location.search).has('touch'))) {
-                document.body.classList.add('touch');
+            /* Two switches, both explicit. Nothing here is guessed from the
+             * hostname, the window size or the protocol:
+             *   ?preview=1   the page, the asset stream and the game socket all
+             *                answer on this page's origin (deploy/gateway.py
+             *                puts them behind one port), touch pads on
+             *   ?touch=1     touch pads only, on this page's normal endpoints
+             * `PreviewMode` in web/config.json does the same for every load.
+             * A coarse pointer still turns the pads on by itself. */
+            const params = new URLSearchParams(location.search);
+
+            function flag(name) {
+                if (!params.has(name)) return null;
+                const value = params.get(name);
+                return value !== '0' && value !== 'false';
+            }
+
+            let previewMode = flag('preview') === true;
+
+            function setTouch(on) {
+                document.body.classList.toggle('touch', !!on);
+            }
+
+            const touchFlag = flag('touch');
+            if (touchFlag === true || (touchFlag === null && previewMode)) {
+                setTouch(true);
             }
 
             const GAME_WIDTH = 800;
@@ -1329,11 +1349,13 @@
                 }
             }
 
-            // Touch-only chrome: real keyboards keep the desktop layout.
+            // A coarse pointer means a real device without a keyboard, so the
+            // pads come back on even without ?touch=1. An explicit
+            // ?touch=0 still wins, and ?preview=1 already turned them on.
             const isTouch = window.matchMedia('(pointer: coarse)').matches ||
                 ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
-            if (isTouch) {
-                document.body.classList.add('touch');
+            if (isTouch && touchFlag !== false && !previewMode) {
+                setTouch(true);
             }
 
             // No pinch-zoom / double-tap-zoom on the game surface.
@@ -1405,21 +1427,19 @@
                 console.error('[post-exception status] Exception thrown, see JavaScript console');
             };
 
-            // A hosted preview publishes a single port, so the page, the asset
-            // stream and the game proxy all answer on this page's own origin
-            // (deploy/gateway.py routes between them). When the page is served
-            // over HTTPS and config.json still points at the loopback address,
-            // use that origin for both sockets instead.
-            function previewEndpoints(config) {
-                if (location.protocol !== 'https:') return null;
-                const loopback = ['127.0.0.1', 'localhost', '::1'];
-                if (!loopback.includes(config.AssetsServerIP) && !loopback.includes(config.ProxyIP)) return null;
+            // Preview mode: the page, the asset stream and the game socket all
+            // answer on the origin this page was loaded from, whatever that is
+            // (deploy/gateway.py routes between them), so config.json's loopback
+            // addresses are replaced instead of being second-guessed.
+            function previewEndpoints() {
+                const secure = location.protocol === 'https:';
+                const port = Number(location.port || (secure ? 443 : 80));
                 return {
                     AssetsServerIP: location.hostname,
-                    AssetsServerPort: 443,
+                    AssetsServerPort: port,
                     ProxyIP: location.hostname,
-                    ProxyPort: 443,
-                    AssetsServerProtocol: 'wss',
+                    ProxyPort: port,
+                    AssetsServerProtocol: secure ? 'wss' : 'ws',
                 };
             }
 
@@ -1441,10 +1461,14 @@
                         if (Object.keys(lazyConfig).length) {
                             Module.LazyFS = Object.assign(Module.LazyFS || {}, lazyConfig);
                         }
-                        const published = previewEndpoints(config);
-                        if (published) {
-                            Module.LazyFS = Object.assign(Module.LazyFS || {}, published);
-                            console.log('[config] preview endpoints:', JSON.stringify(published));
+                        if (flag('preview') === null && config.PreviewMode === true) {
+                            previewMode = true;
+                        }
+                        if (previewMode) {
+                            setTouch(flag('touch') !== false);
+                            const endpoints = previewEndpoints();
+                            Module.LazyFS = Object.assign(Module.LazyFS || {}, endpoints);
+                            console.log('[config] preview endpoints:', JSON.stringify(endpoints));
                         }
                     }
                     loadWasmClient();

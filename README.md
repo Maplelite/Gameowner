@@ -22,6 +22,7 @@ cd gameowner
 | 8000 | browser client page (`web-client/web/server.py`) |
 | 8080 | WebSocket → TCP proxy (`web-client/web/ws_proxy.py` → `127.0.0.1:8484`) |
 | 8765 | asset streaming for the client (`web-client/web/assets_server.py`) |
+| 3000 | gateway: page + assets + game socket on one port (`deploy/gateway.py`) |
 | 8484 | Cosmic login server |
 | 7575-7577 | Cosmic channels (world 0) |
 
@@ -48,8 +49,8 @@ cd cosmic
 JAVA_HOME=/path/to/jdk-21 ./mvnw -Dmaven.test.skip clean package
 JAVA_HOME=/path/to/jdk-21 java -Dwz-path=./wz -jar target/Cosmic.jar
 
-# 3. client services (page, proxy, asset streaming)
-deploy/web.sh up     # creates deploy/.venv and starts all three
+# 3. client services (page, proxy, asset streaming, single-port gateway)
+deploy/web.sh up     # creates deploy/.venv and starts all four
 # or by hand: python3 web-client/web/server.py, web/ws_proxy.py --ws-port 8080,
 #             web/assets_server.py --port 8765 --directory .
 ```
@@ -154,12 +155,36 @@ III", where a Dark Stump next to the spawn portal showed its HP bar and a damage
 number when the character attacked. The custom mobile page (`/web/mobile/`) boots
 on the same assets, logs in and reaches the world select with its stick and pads.
 
-One real limitation of a v154 `Map.nx`: the server's 5262 maps are not all in it
-(2252 are), and the client draws a field from `Map.nx` alone, so the other ~3000
-come up black — 101030404 "East Rocky Mountain V" renders as an empty screen.
-Maps that exist in both versions render normally. Merging the missing v83 map
-images back into `Map.nx` would need an NX writer, which this repository does
-not have yet.
+### v83 images that v154 deleted
+
+A v154 `Map.nx` only holds the fields that existed in 2014 (2252 of the
+server's 5262), so most of the v83 server's maps came up black: the client draws
+a field from `Map.nx` alone. `scripts/nxmerge.py` writes an NX file that is the
+union of the modern one and the v83 one, with the modern image winning wherever
+both have the same name, and `deploy/merge-v83.sh` applies it to `Map.nx`:
+
+```bash
+deploy/merge-v83.sh                 # Map only, from downloads/wz-v83/83
+FILES="Map Npc" deploy/merge-v83.sh # any other category as well
+```
+
+`deploy/import-v154.sh` calls it at the end of an import, so a full modern asset
+set is merged without a second command.
+
+It needs a v83 `.nx` set (`deploy/nx.sh` writes one from a v83 client; set
+`V83_DIR` if it lives somewhere else). The merged `Map.nx` is 3.5 GB: the 17.7
+million nodes and 75,715 bitmaps of both files, with 3,761,668 nodes and 1,711
+bitmaps coming from v83. `deploy/merge-v83.sh` records which v83 file it used in
+`<file>.nx.merged-v83` and skips a file that is already merged, so re-running it
+is cheap.
+
+The result is that 101030404 "East Rocky Mountain V" — a black screen with a
+plain v154 `Map.nx` — is in the map file again with its v83 tiles, as is every
+other field the server knows. `Map` is the only default because it is the only
+file that loses a lot: measured against the server's data, Mob, Skill, Item,
+String, Character and Reactor miss at most a handful of event-only images (28
+mobs, 3 reactors, 2 Etc images), and merging `Npc` adds 10 images, because the
+v83 client set only covers 1620 of the server's 6962 NPC ids either way.
 
 ## Mobile UI
 
@@ -178,16 +203,32 @@ Enter/Esc/Space/Tab/Backspace, A-Z, 0-9). Layouts are stored per device in
 `localStorage`, default to JUMP/ATK/MENU/CHAT plus five empty slots, and Reset
 restores that. Taps are forwarded to the game as mouse presses, and the dock
 replays typed text as the `keydown`/`keypress` events GLFW expects. On a desktop
-it hides the pads and shows the keyboard legend instead; a window narrower than
-700px, or the page opened with `?touch=1`, keeps the pads so the panel inside the
-Freebuff sidebar is playable.
+it hides the pads and shows the keyboard legend instead.
+
+Two switches are explicit and nothing is inferred from the hostname, the
+protocol or the window width:
+
+| Switch | What it does |
+| --- | --- |
+| `?preview=1` | page, asset stream and game socket all on this origin (what `deploy/gateway.py` serves), pads on |
+| `?touch=1` | pads on, endpoints as `config.json` says |
+| `PreviewMode: true` in `config.json` | the same as `?preview=1` for every load |
+
+A coarse pointer still turns the pads on by itself, so a phone or tablet works
+without a flag; `?touch=0` overrides that. The gateway's `/` redirect already
+carries `?preview=1`, so a preview URL is playable as it is.
 
 The game needs three endpoints (the page on 8000, the asset stream on 8765 and
 the game proxy on 8080), but a hosted preview publishes one port per chat.
 `deploy/gateway.py` puts all three behind that port: plain HTTP is forwarded to
 the page server, a WebSocket whose first message is JSON goes to the asset
 server, and any other WebSocket goes to the game proxy. Page and both sockets
-then share the page's own HTTPS origin, and `/` redirects to `/web/mobile/`.
+then share the page's own HTTPS origin, and `/` redirects to
+`/web/mobile/?preview=1`.
+
+`deploy/web.sh up` starts it along with the other three (`GATEWAY_PORT`, 3000 by
+default) and `deploy/web.sh down` stops it; run it by hand to put it on another
+port:
 
 ```bash
 deploy/gateway.py --port 3000     # page on 8000 must be up already
