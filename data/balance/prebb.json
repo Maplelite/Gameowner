@@ -1,7 +1,7 @@
 {
  "boss": {
-  "exp": 2.95,
-  "hp": 5.0
+  "exp": 3.69,
+  "hp": 6.05
  },
  "levels": {
   "1": {
@@ -16,103 +16,153 @@
   },
   "10": {
    "MADamage": 0,
-   "MDDamage": 20,
-   "PADamage": 67,
-   "PDDamage": 15,
-   "acc": 41,
+   "MDDamage": 26,
+   "PADamage": 50,
+   "PDDamage": 7,
+   "acc": 42,
    "eva": 2,
-   "exp": 19,
-   "maxHP": 185
+   "exp": 18,
+   "maxHP": 113
   },
   "100": {
-   "MADamage": 530,
-   "MDDamage": 685,
-   "PADamage": 495,
-   "PDDamage": 825,
-   "acc": 205,
-   "eva": 39,
-   "exp": 3000,
-   "maxHP": 56000
+   "MADamage": 518,
+   "MDDamage": 596,
+   "PADamage": 468,
+   "PDDamage": 799,
+   "acc": 204,
+   "eva": 37,
+   "exp": 2911,
+   "maxHP": 58192
   },
   "101": {
-   "MADamage": 540,
-   "MDDamage": 555,
-   "PADamage": 497,
-   "PDDamage": 880,
-   "acc": 205,
+   "MADamage": 524,
+   "MDDamage": 612,
+   "PADamage": 474,
+   "PDDamage": 789,
+   "acc": 204,
    "eva": 37,
-   "exp": 3075,
-   "maxHP": 58000
+   "exp": 3062,
+   "maxHP": 60033
   },
   "102": {
-   "MADamage": 535,
-   "MDDamage": 575,
-   "PADamage": 500,
-   "PDDamage": 855,
-   "acc": 205,
+   "MADamage": 531,
+   "MDDamage": 628,
+   "PADamage": 481,
+   "PDDamage": 779,
+   "acc": 204,
    "eva": 38,
-   "exp": 3100,
-   "maxHP": 58500
+   "exp": 3221,
+   "maxHP": 61933
   },
   "103": {
-   "MADamage": 540,
-   "MDDamage": 580,
-   "PADamage": 505,
-   "PDDamage": 900,
-   "acc": 205,
+   "MADamage": 537,
+   "MDDamage": 645,
+   "PADamage": 487,
+   "PDDamage": 769,
+   "acc": 204,
    "eva": 38,
-   "exp": 3150,
-   "maxHP": 60000
+   "exp": 3389,
+   "maxHP": 63893
   },
-  "105": {
-   "MADamage": 615,
+  "104": {
+   "MADamage": 550,
    "MDDamage": 680,
    "PADamage": 500,
-   "PDDamage": 800,
+   "PDDamage": 750,
    "acc": 205,
-   "eva": 39,
-   "exp": 8650,
+   "eva": 38,
+   "exp": 3750,
+   "maxHP": 68000
+  },
+  "105": {
+   "MADamage": 550,
+   "MDDamage": 680,
+   "PADamage": 500,
+   "PDDamage": 750,
+   "acc": 205,
+   "eva": 38,
+   "exp": 3750,
    "maxHP": 68000
   },
   "106": {
-   "MADamage": 560,
-   "MDDamage": 750,
-   "PADamage": 520,
-   "PDDamage": 690,
-   "acc": 205,
-   "eva": 37,
-   "exp": 3350,
-   "maxHP": 71000
+   "MADamage": 569,
+   "MDDamage": 663,
+   "PADamage": 515,
+   "PDDamage": 778,
+   "acc": 206,
+   "eva": 38,
+   "exp": 3889,
+   "maxHP": 70247
+  },
+  "107": {
+   "MADamage": 608,
+   "MDDamage": 631,
+   "PADamage": 547,
+   "PDDamage": 837,
+   "acc": 208,
+   "eva": 38,
+   "exp": 4184,
+   "maxHP": 74965
   },
   "108": {
-   "MADamage": 610,
-   "MDDamage": 665,
-   "PADamage": 530,
-   "PDDamage": 875,
-   "acc": 210,
-   "eva": 37,
-   "exp": 4200,
-   "maxHP": 74000
+   "MADamage": 608,
+   "MDDamage": 631,
+   "PADamage": 547,
+   "PDDamage": 837,
+   "acc": 208,
+   "eva": 38,
+   "exp": 4184,
+   "maxHP": 74965
   },
   "109": {
-   "MADamage": 600,
-   "MDDamage": 800,
-   "PADamage": 530,
-   "PDDamage": 700,
-   "acc": 210,
+   "MADamage": 629,
+   "MDDamage": 615,
+   "PADamage": 563,
+   "PDDamage": 868,
+   "acc": 209,
    "eva": 38,
-   "exp": 3600,
-   "maxHP": 79000
+   "exp": 4339,
+   "maxHP": 77442
+  },
+  "11": {
+   "MADamage": 0,
+   "MDDamage": 26,
+   "PADamage": 50,
+   "PDDamage": 7,
+   "acc": 42,
+   "eva": 2,
+   "exp": 18,
+   "maxHP": 113
   },
   "110": {
-   "MADamage": 660,
-   "MDDamage": 700,
+   "MADamage": 650,
+   "MDDamage": 600,
    "PADamage": 580,
    "PDDamage": 900,
    "acc": 210,
    "eva": 38,
-   "exp": 8050,
+   "exp": 4500,
    "maxHP": 80000
+  },
+  "111": {
+   "MADamage": 650,
+   "MDDamage": 600,
+   "PADamage": 580,
+   "PDDamage": 900,
+   "acc": 210,
+   "eva": 38,
+   "exp": 4500,
+   "maxHP": 80000
+  },
+  "112": {
+   "MADamage": 654,
+   "MDDamage": 640,
+   "PADamage": 545,
+   "PDDamage": 875,
+   "acc": 210,
+   "eva": 38,
+   "exp": 4625,
+   "maxHP": 87500
   },
   "113": {
    "MADamage": 654,
@@ -124,6 +174,26 @@
    "exp": 4625,
    "maxHP": 87500
   },
+  "114": {
+   "MADamage": 654,
+   "MDDamage": 640,
+   "PADamage": 545,
+   "PDDamage": 875,
+   "acc": 210,
+   "eva": 38,
+   "exp": 4625,
+   "maxHP": 87500
+  },
+  "115": {
+   "MADamage": 655,
+   "MDDamage": 590,
+   "PADamage": 575,
+   "PDDamage": 990,
+   "acc": 215,
+   "eva": 40,
+   "exp": 4960,
+   "maxHP": 99000
+  },
   "116": {
    "MADamage": 655,
    "MDDamage": 590,
@@ -134,35 +204,85 @@
    "exp": 4960,
    "maxHP": 99000
   },
+  "117": {
+   "MADamage": 655,
+   "MDDamage": 590,
+   "PADamage": 575,
+   "PDDamage": 990,
+   "acc": 215,
+   "eva": 40,
+   "exp": 4960,
+   "maxHP": 99000
+  },
+  "118": {
+   "MADamage": 655,
+   "MDDamage": 590,
+   "PADamage": 575,
+   "PDDamage": 990,
+   "acc": 215,
+   "eva": 40,
+   "exp": 4960,
+   "maxHP": 99000
+  },
+  "119": {
+   "MADamage": 685,
+   "MDDamage": 870,
+   "PADamage": 605,
+   "PDDamage": 740,
+   "acc": 215,
+   "eva": 41,
+   "exp": 5750,
+   "maxHP": 115000
+  },
   "12": {
    "MADamage": 0,
-   "MDDamage": 40,
-   "PADamage": 82,
-   "PDDamage": 10,
-   "acc": 40,
+   "MDDamage": 31,
+   "PADamage": 61,
+   "PDDamage": 9,
+   "acc": 43,
    "eva": 4,
-   "exp": 24,
-   "maxHP": 200
+   "exp": 21,
+   "maxHP": 155
   },
   "120": {
-   "MADamage": 710,
-   "MDDamage": 1050,
-   "PADamage": 620,
-   "PDDamage": 950,
-   "acc": 230,
+   "MADamage": 685,
+   "MDDamage": 870,
+   "PADamage": 605,
+   "PDDamage": 740,
+   "acc": 215,
    "eva": 41,
-   "exp": 47355,
-   "maxHP": 13400000
+   "exp": 5750,
+   "maxHP": 115000
   },
   "121": {
-   "MADamage": 700,
-   "MDDamage": 960,
-   "PADamage": 617,
-   "PDDamage": 845,
-   "acc": 216,
+   "MADamage": 685,
+   "MDDamage": 870,
+   "PADamage": 605,
+   "PDDamage": 740,
+   "acc": 215,
    "eva": 41,
-   "exp": 13300,
-   "maxHP": 3007500
+   "exp": 5750,
+   "maxHP": 115000
+  },
+  "122": {
+   "MADamage": 685,
+   "MDDamage": 870,
+   "PADamage": 605,
+   "PDDamage": 740,
+   "acc": 215,
+   "eva": 41,
+   "exp": 5750,
+   "maxHP": 115000
+  },
+  "123": {
+   "MADamage": 700,
+   "MDDamage": 910,
+   "PADamage": 620,
+   "PDDamage": 760,
+   "acc": 220,
+   "eva": 43,
+   "exp": 6150,
+   "maxHP": 123000
   },
   "124": {
    "MADamage": 700,
@@ -175,14 +295,34 @@
    "maxHP": 123000
   },
   "125": {
-   "MADamage": 740,
-   "MDDamage": 1150,
-   "PADamage": 715,
-   "PDDamage": 900,
-   "acc": 240,
-   "eva": 26,
-   "exp": 783000,
-   "maxHP": 12295000
+   "MADamage": 700,
+   "MDDamage": 910,
+   "PADamage": 620,
+   "PDDamage": 760,
+   "acc": 220,
+   "eva": 43,
+   "exp": 6150,
+   "maxHP": 123000
+  },
+  "126": {
+   "MADamage": 700,
+   "MDDamage": 910,
+   "PADamage": 620,
+   "PDDamage": 760,
+   "acc": 220,
+   "eva": 43,
+   "exp": 6150,
+   "maxHP": 123000
+  },
+  "127": {
+   "MADamage": 715,
+   "MDDamage": 630,
+   "PADamage": 635,
+   "PDDamage": 1030,
+   "acc": 220,
+   "eva": 45,
+   "exp": 6670,
+   "maxHP": 133000
   },
   "128": {
    "MADamage": 715,
@@ -194,25 +334,235 @@
    "exp": 6670,
    "maxHP": 133000
   },
-  "131": {
-   "MADamage": 730,
-   "MDDamage": 895,
-   "PADamage": 655,
-   "PDDamage": 1040,
-   "acc": 231,
+  "129": {
+   "MADamage": 715,
+   "MDDamage": 630,
+   "PADamage": 635,
+   "PDDamage": 1030,
+   "acc": 220,
+   "eva": 45,
+   "exp": 6670,
+   "maxHP": 133000
+  },
+  "13": {
+   "MADamage": 0,
+   "MDDamage": 31,
+   "PADamage": 61,
+   "PDDamage": 9,
+   "acc": 43,
+   "eva": 4,
+   "exp": 21,
+   "maxHP": 155
+  },
+  "130": {
+   "MADamage": 725,
+   "MDDamage": 680,
+   "PADamage": 645,
+   "PDDamage": 1060,
+   "acc": 230,
    "eva": 47,
-   "exp": 16955,
-   "maxHP": 3870500
+   "exp": 7060,
+   "maxHP": 141000
+  },
+  "131": {
+   "MADamage": 725,
+   "MDDamage": 680,
+   "PADamage": 645,
+   "PDDamage": 1060,
+   "acc": 230,
+   "eva": 47,
+   "exp": 7060,
+   "maxHP": 141000
+  },
+  "132": {
+   "MADamage": 730,
+   "MDDamage": 680,
+   "PADamage": 650,
+   "PDDamage": 1079,
+   "acc": 231,
+   "eva": 48,
+   "exp": 7226,
+   "maxHP": 144300
+  },
+  "133": {
+   "MADamage": 735,
+   "MDDamage": 680,
+   "PADamage": 655,
+   "PDDamage": 1098,
+   "acc": 232,
+   "eva": 49,
+   "exp": 7396,
+   "maxHP": 147677
+  },
+  "134": {
+   "MADamage": 740,
+   "MDDamage": 680,
+   "PADamage": 660,
+   "PDDamage": 1117,
+   "acc": 233,
+   "eva": 50,
+   "exp": 7570,
+   "maxHP": 151133
+  },
+  "135": {
+   "MADamage": 745,
+   "MDDamage": 680,
+   "PADamage": 665,
+   "PDDamage": 1137,
+   "acc": 234,
+   "eva": 51,
+   "exp": 7748,
+   "maxHP": 154670
+  },
+  "136": {
+   "MADamage": 750,
+   "MDDamage": 680,
+   "PADamage": 670,
+   "PDDamage": 1157,
+   "acc": 235,
+   "eva": 52,
+   "exp": 7930,
+   "maxHP": 158289
+  },
+  "137": {
+   "MADamage": 755,
+   "MDDamage": 680,
+   "PADamage": 675,
+   "PDDamage": 1177,
+   "acc": 236,
+   "eva": 53,
+   "exp": 8116,
+   "maxHP": 161993
+  },
+  "138": {
+   "MADamage": 760,
+   "MDDamage": 680,
+   "PADamage": 680,
+   "PDDamage": 1198,
+   "acc": 237,
+   "eva": 54,
+   "exp": 8307,
+   "maxHP": 165784
+  },
+  "139": {
+   "MADamage": 765,
+   "MDDamage": 680,
+   "PADamage": 685,
+   "PDDamage": 1219,
+   "acc": 238,
+   "eva": 55,
+   "exp": 8502,
+   "maxHP": 169664
+  },
+  "14": {
+   "MADamage": 0,
+   "MDDamage": 40,
+   "PADamage": 82,
+   "PDDamage": 12,
+   "acc": 45,
+   "eva": 5,
+   "exp": 26,
+   "maxHP": 250
+  },
+  "140": {
+   "MADamage": 770,
+   "MDDamage": 680,
+   "PADamage": 690,
+   "PDDamage": 1241,
+   "acc": 239,
+   "eva": 56,
+   "exp": 8702,
+   "maxHP": 173634
   },
   "141": {
-   "MADamage": 755,
-   "MDDamage": 1170,
-   "PADamage": 675,
-   "PDDamage": 1100,
-   "acc": 239,
-   "eva": 49,
-   "exp": 32865,
-   "maxHP": 9300000
+   "MADamage": 775,
+   "MDDamage": 680,
+   "PADamage": 695,
+   "PDDamage": 1263,
+   "acc": 240,
+   "eva": 57,
+   "exp": 8907,
+   "maxHP": 177697
+  },
+  "142": {
+   "MADamage": 780,
+   "MDDamage": 680,
+   "PADamage": 700,
+   "PDDamage": 1285,
+   "acc": 241,
+   "eva": 58,
+   "exp": 9116,
+   "maxHP": 181855
+  },
+  "143": {
+   "MADamage": 785,
+   "MDDamage": 680,
+   "PADamage": 705,
+   "PDDamage": 1308,
+   "acc": 242,
+   "eva": 59,
+   "exp": 9330,
+   "maxHP": 186111
+  },
+  "144": {
+   "MADamage": 790,
+   "MDDamage": 680,
+   "PADamage": 710,
+   "PDDamage": 1331,
+   "acc": 243,
+   "eva": 60,
+   "exp": 9549,
+   "maxHP": 190466
+  },
+  "145": {
+   "MADamage": 795,
+   "MDDamage": 680,
+   "PADamage": 715,
+   "PDDamage": 1355,
+   "acc": 244,
+   "eva": 61,
+   "exp": 9773,
+   "maxHP": 194923
+  },
+  "146": {
+   "MADamage": 800,
+   "MDDamage": 680,
+   "PADamage": 720,
+   "PDDamage": 1379,
+   "acc": 245,
+   "eva": 62,
+   "exp": 10003,
+   "maxHP": 199484
+  },
+  "147": {
+   "MADamage": 805,
+   "MDDamage": 680,
+   "PADamage": 725,
+   "PDDamage": 1403,
+   "acc": 246,
+   "eva": 63,
+   "exp": 10238,
+   "maxHP": 204152
+  },
+  "148": {
+   "MADamage": 810,
+   "MDDamage": 680,
+   "PADamage": 731,
+   "PDDamage": 1428,
+   "acc": 247,
+   "eva": 64,
+   "exp": 10479,
+   "maxHP": 208929
+  },
+  "149": {
+   "MADamage": 815,
+   "MDDamage": 680,
+   "PADamage": 737,
+   "PDDamage": 1453,
+   "acc": 248,
+   "eva": 65,
+   "exp": 10725,
+   "maxHP": 213818
   },
   "15": {
    "MADamage": 0,
@@ -224,55 +574,775 @@
    "exp": 26,
    "maxHP": 250
   },
+  "150": {
+   "MADamage": 820,
+   "MDDamage": 680,
+   "PADamage": 743,
+   "PDDamage": 1479,
+   "acc": 249,
+   "eva": 66,
+   "exp": 10977,
+   "maxHP": 218822
+  },
+  "151": {
+   "MADamage": 826,
+   "MDDamage": 680,
+   "PADamage": 749,
+   "PDDamage": 1505,
+   "acc": 250,
+   "eva": 67,
+   "exp": 11235,
+   "maxHP": 223943
+  },
+  "152": {
+   "MADamage": 832,
+   "MDDamage": 680,
+   "PADamage": 755,
+   "PDDamage": 1532,
+   "acc": 251,
+   "eva": 68,
+   "exp": 11499,
+   "maxHP": 229184
+  },
+  "153": {
+   "MADamage": 838,
+   "MDDamage": 680,
+   "PADamage": 761,
+   "PDDamage": 1559,
+   "acc": 252,
+   "eva": 69,
+   "exp": 11769,
+   "maxHP": 234547
+  },
+  "154": {
+   "MADamage": 844,
+   "MDDamage": 680,
+   "PADamage": 767,
+   "PDDamage": 1587,
+   "acc": 253,
+   "eva": 70,
+   "exp": 12046,
+   "maxHP": 240036
+  },
+  "155": {
+   "MADamage": 850,
+   "MDDamage": 680,
+   "PADamage": 773,
+   "PDDamage": 1615,
+   "acc": 254,
+   "eva": 71,
+   "exp": 12329,
+   "maxHP": 245653
+  },
+  "156": {
+   "MADamage": 856,
+   "MDDamage": 680,
+   "PADamage": 779,
+   "PDDamage": 1644,
+   "acc": 255,
+   "eva": 72,
+   "exp": 12619,
+   "maxHP": 251402
+  },
+  "157": {
+   "MADamage": 862,
+   "MDDamage": 680,
+   "PADamage": 785,
+   "PDDamage": 1673,
+   "acc": 256,
+   "eva": 73,
+   "exp": 12916,
+   "maxHP": 257285
+  },
+  "158": {
+   "MADamage": 868,
+   "MDDamage": 680,
+   "PADamage": 791,
+   "PDDamage": 1703,
+   "acc": 257,
+   "eva": 74,
+   "exp": 13220,
+   "maxHP": 263306
+  },
+  "159": {
+   "MADamage": 874,
+   "MDDamage": 680,
+   "PADamage": 797,
+   "PDDamage": 1733,
+   "acc": 258,
+   "eva": 75,
+   "exp": 13531,
+   "maxHP": 269468
+  },
+  "16": {
+   "MADamage": 0,
+   "MDDamage": 40,
+   "PADamage": 82,
+   "PDDamage": 12,
+   "acc": 45,
+   "eva": 5,
+   "exp": 26,
+   "maxHP": 250
+  },
+  "160": {
+   "MADamage": 880,
+   "MDDamage": 680,
+   "PADamage": 803,
+   "PDDamage": 1764,
+   "acc": 259,
+   "eva": 76,
+   "exp": 13849,
+   "maxHP": 275774
+  },
+  "161": {
+   "MADamage": 886,
+   "MDDamage": 680,
+   "PADamage": 809,
+   "PDDamage": 1795,
+   "acc": 260,
+   "eva": 77,
+   "exp": 14175,
+   "maxHP": 282227
+  },
+  "162": {
+   "MADamage": 892,
+   "MDDamage": 680,
+   "PADamage": 815,
+   "PDDamage": 1827,
+   "acc": 261,
+   "eva": 78,
+   "exp": 14508,
+   "maxHP": 288831
+  },
+  "163": {
+   "MADamage": 898,
+   "MDDamage": 680,
+   "PADamage": 821,
+   "PDDamage": 1859,
+   "acc": 262,
+   "eva": 79,
+   "exp": 14849,
+   "maxHP": 295590
+  },
+  "164": {
+   "MADamage": 904,
+   "MDDamage": 680,
+   "PADamage": 827,
+   "PDDamage": 1892,
+   "acc": 263,
+   "eva": 80,
+   "exp": 15198,
+   "maxHP": 302507
+  },
+  "165": {
+   "MADamage": 910,
+   "MDDamage": 680,
+   "PADamage": 833,
+   "PDDamage": 1925,
+   "acc": 264,
+   "eva": 81,
+   "exp": 15555,
+   "maxHP": 309586
+  },
+  "166": {
+   "MADamage": 916,
+   "MDDamage": 680,
+   "PADamage": 839,
+   "PDDamage": 1959,
+   "acc": 265,
+   "eva": 82,
+   "exp": 15921,
+   "maxHP": 316831
+  },
+  "167": {
+   "MADamage": 922,
+   "MDDamage": 680,
+   "PADamage": 845,
+   "PDDamage": 1994,
+   "acc": 266,
+   "eva": 83,
+   "exp": 16295,
+   "maxHP": 324245
+  },
+  "168": {
+   "MADamage": 928,
+   "MDDamage": 680,
+   "PADamage": 851,
+   "PDDamage": 2029,
+   "acc": 267,
+   "eva": 84,
+   "exp": 16678,
+   "maxHP": 331833
+  },
+  "169": {
+   "MADamage": 934,
+   "MDDamage": 680,
+   "PADamage": 857,
+   "PDDamage": 2065,
+   "acc": 268,
+   "eva": 85,
+   "exp": 17070,
+   "maxHP": 339598
+  },
   "17": {
    "MADamage": 0,
-   "MDDamage": 10,
-   "PADamage": 85,
-   "PDDamage": 30,
-   "acc": 50,
-   "eva": 5,
-   "exp": 30,
-   "maxHP": 300
+   "MDDamage": 30,
+   "PADamage": 83,
+   "PDDamage": 15,
+   "acc": 49,
+   "eva": 6,
+   "exp": 28,
+   "maxHP": 286
+  },
+  "170": {
+   "MADamage": 940,
+   "MDDamage": 680,
+   "PADamage": 864,
+   "PDDamage": 2102,
+   "acc": 269,
+   "eva": 86,
+   "exp": 17471,
+   "maxHP": 347545
+  },
+  "171": {
+   "MADamage": 946,
+   "MDDamage": 680,
+   "PADamage": 871,
+   "PDDamage": 2139,
+   "acc": 270,
+   "eva": 87,
+   "exp": 17882,
+   "maxHP": 355678
+  },
+  "172": {
+   "MADamage": 952,
+   "MDDamage": 680,
+   "PADamage": 878,
+   "PDDamage": 2177,
+   "acc": 271,
+   "eva": 88,
+   "exp": 18302,
+   "maxHP": 364001
+  },
+  "173": {
+   "MADamage": 958,
+   "MDDamage": 680,
+   "PADamage": 885,
+   "PDDamage": 2216,
+   "acc": 272,
+   "eva": 89,
+   "exp": 18732,
+   "maxHP": 372519
+  },
+  "174": {
+   "MADamage": 964,
+   "MDDamage": 680,
+   "PADamage": 892,
+   "PDDamage": 2255,
+   "acc": 273,
+   "eva": 90,
+   "exp": 19172,
+   "maxHP": 381236
+  },
+  "175": {
+   "MADamage": 970,
+   "MDDamage": 680,
+   "PADamage": 899,
+   "PDDamage": 2295,
+   "acc": 274,
+   "eva": 91,
+   "exp": 19623,
+   "maxHP": 390157
+  },
+  "176": {
+   "MADamage": 977,
+   "MDDamage": 680,
+   "PADamage": 906,
+   "PDDamage": 2336,
+   "acc": 275,
+   "eva": 92,
+   "exp": 20084,
+   "maxHP": 399287
+  },
+  "177": {
+   "MADamage": 984,
+   "MDDamage": 680,
+   "PADamage": 913,
+   "PDDamage": 2377,
+   "acc": 276,
+   "eva": 93,
+   "exp": 20556,
+   "maxHP": 408631
+  },
+  "178": {
+   "MADamage": 991,
+   "MDDamage": 680,
+   "PADamage": 920,
+   "PDDamage": 2419,
+   "acc": 277,
+   "eva": 94,
+   "exp": 21039,
+   "maxHP": 418193
+  },
+  "179": {
+   "MADamage": 998,
+   "MDDamage": 680,
+   "PADamage": 927,
+   "PDDamage": 2462,
+   "acc": 278,
+   "eva": 95,
+   "exp": 21534,
+   "maxHP": 427979
+  },
+  "18": {
+   "MADamage": 0,
+   "MDDamage": 30,
+   "PADamage": 83,
+   "PDDamage": 15,
+   "acc": 49,
+   "eva": 6,
+   "exp": 28,
+   "maxHP": 286
+  },
+  "180": {
+   "MADamage": 1005,
+   "MDDamage": 680,
+   "PADamage": 934,
+   "PDDamage": 2506,
+   "acc": 279,
+   "eva": 96,
+   "exp": 22040,
+   "maxHP": 437994
+  },
+  "181": {
+   "MADamage": 1012,
+   "MDDamage": 680,
+   "PADamage": 941,
+   "PDDamage": 2550,
+   "acc": 280,
+   "eva": 97,
+   "exp": 22558,
+   "maxHP": 448244
+  },
+  "182": {
+   "MADamage": 1019,
+   "MDDamage": 680,
+   "PADamage": 948,
+   "PDDamage": 2595,
+   "acc": 281,
+   "eva": 98,
+   "exp": 23088,
+   "maxHP": 458733
+  },
+  "183": {
+   "MADamage": 1026,
+   "MDDamage": 680,
+   "PADamage": 955,
+   "PDDamage": 2641,
+   "acc": 282,
+   "eva": 99,
+   "exp": 23631,
+   "maxHP": 469468
+  },
+  "184": {
+   "MADamage": 1033,
+   "MDDamage": 680,
+   "PADamage": 962,
+   "PDDamage": 2688,
+   "acc": 283,
+   "eva": 100,
+   "exp": 24186,
+   "maxHP": 480454
+  },
+  "185": {
+   "MADamage": 1040,
+   "MDDamage": 680,
+   "PADamage": 969,
+   "PDDamage": 2736,
+   "acc": 284,
+   "eva": 101,
+   "exp": 24754,
+   "maxHP": 491697
+  },
+  "186": {
+   "MADamage": 1047,
+   "MDDamage": 680,
+   "PADamage": 976,
+   "PDDamage": 2784,
+   "acc": 285,
+   "eva": 102,
+   "exp": 25336,
+   "maxHP": 503203
+  },
+  "187": {
+   "MADamage": 1054,
+   "MDDamage": 680,
+   "PADamage": 983,
+   "PDDamage": 2833,
+   "acc": 286,
+   "eva": 103,
+   "exp": 25932,
+   "maxHP": 514979
+  },
+  "188": {
+   "MADamage": 1061,
+   "MDDamage": 680,
+   "PADamage": 990,
+   "PDDamage": 2883,
+   "acc": 287,
+   "eva": 104,
+   "exp": 26542,
+   "maxHP": 527030
+  },
+  "189": {
+   "MADamage": 1068,
+   "MDDamage": 680,
+   "PADamage": 998,
+   "PDDamage": 2934,
+   "acc": 288,
+   "eva": 105,
+   "exp": 27166,
+   "maxHP": 539363
   },
   "19": {
    "MADamage": 0,
-   "MDDamage": 15,
-   "PADamage": 90,
-   "PDDamage": 40,
-   "acc": 55,
-   "eva": 10,
-   "exp": 33,
-   "maxHP": 330
+   "MDDamage": 23,
+   "PADamage": 84,
+   "PDDamage": 18,
+   "acc": 53,
+   "eva": 7,
+   "exp": 31,
+   "maxHP": 327
+  },
+  "190": {
+   "MADamage": 1075,
+   "MDDamage": 680,
+   "PADamage": 1006,
+   "PDDamage": 2986,
+   "acc": 289,
+   "eva": 106,
+   "exp": 27805,
+   "maxHP": 551985
+  },
+  "191": {
+   "MADamage": 1082,
+   "MDDamage": 680,
+   "PADamage": 1014,
+   "PDDamage": 3039,
+   "acc": 290,
+   "eva": 107,
+   "exp": 28459,
+   "maxHP": 564902
+  },
+  "192": {
+   "MADamage": 1089,
+   "MDDamage": 680,
+   "PADamage": 1022,
+   "PDDamage": 3093,
+   "acc": 291,
+   "eva": 108,
+   "exp": 29128,
+   "maxHP": 578121
+  },
+  "193": {
+   "MADamage": 1096,
+   "MDDamage": 680,
+   "PADamage": 1030,
+   "PDDamage": 3148,
+   "acc": 292,
+   "eva": 109,
+   "exp": 29813,
+   "maxHP": 591650
+  },
+  "194": {
+   "MADamage": 1103,
+   "MDDamage": 680,
+   "PADamage": 1038,
+   "PDDamage": 3204,
+   "acc": 293,
+   "eva": 110,
+   "exp": 30514,
+   "maxHP": 605495
+  },
+  "195": {
+   "MADamage": 1110,
+   "MDDamage": 680,
+   "PADamage": 1046,
+   "PDDamage": 3261,
+   "acc": 294,
+   "eva": 111,
+   "exp": 31231,
+   "maxHP": 619664
+  },
+  "196": {
+   "MADamage": 1117,
+   "MDDamage": 680,
+   "PADamage": 1054,
+   "PDDamage": 3319,
+   "acc": 295,
+   "eva": 112,
+   "exp": 31965,
+   "maxHP": 634165
+  },
+  "197": {
+   "MADamage": 1125,
+   "MDDamage": 680,
+   "PADamage": 1062,
+   "PDDamage": 3378,
+   "acc": 296,
+   "eva": 113,
+   "exp": 32716,
+   "maxHP": 649005
+  },
+  "198": {
+   "MADamage": 1133,
+   "MDDamage": 680,
+   "PADamage": 1070,
+   "PDDamage": 3438,
+   "acc": 297,
+   "eva": 114,
+   "exp": 33485,
+   "maxHP": 664192
+  },
+  "199": {
+   "MADamage": 1141,
+   "MDDamage": 680,
+   "PADamage": 1078,
+   "PDDamage": 3499,
+   "acc": 298,
+   "eva": 115,
+   "exp": 34272,
+   "maxHP": 679735
   },
   "2": {
    "MADamage": 0,
    "MDDamage": 0,
-   "PADamage": 17,
+   "PADamage": 14,
    "PDDamage": 0,
-   "acc": 25,
+   "acc": 22,
    "eva": 0,
    "exp": 4,
-   "maxHP": 17
+   "maxHP": 11
   },
   "20": {
    "MADamage": 0,
-   "MDDamage": 25,
-   "PADamage": 87,
+   "MDDamage": 20,
+   "PADamage": 85,
    "PDDamage": 20,
-   "acc": 57,
+   "acc": 55,
    "eva": 8,
    "exp": 32,
    "maxHP": 350
   },
+  "200": {
+   "MADamage": 1149,
+   "MDDamage": 680,
+   "PADamage": 1086,
+   "PDDamage": 3561,
+   "acc": 299,
+   "eva": 116,
+   "exp": 35078,
+   "maxHP": 695642
+  },
+  "201": {
+   "MADamage": 1157,
+   "MDDamage": 680,
+   "PADamage": 1094,
+   "PDDamage": 3624,
+   "acc": 300,
+   "eva": 117,
+   "exp": 35902,
+   "maxHP": 711921
+  },
+  "202": {
+   "MADamage": 1165,
+   "MDDamage": 680,
+   "PADamage": 1102,
+   "PDDamage": 3688,
+   "acc": 301,
+   "eva": 118,
+   "exp": 36746,
+   "maxHP": 728581
+  },
+  "203": {
+   "MADamage": 1173,
+   "MDDamage": 680,
+   "PADamage": 1110,
+   "PDDamage": 3753,
+   "acc": 302,
+   "eva": 119,
+   "exp": 37610,
+   "maxHP": 745631
+  },
+  "204": {
+   "MADamage": 1181,
+   "MDDamage": 680,
+   "PADamage": 1118,
+   "PDDamage": 3819,
+   "acc": 303,
+   "eva": 120,
+   "exp": 38494,
+   "maxHP": 763080
+  },
+  "205": {
+   "MADamage": 1189,
+   "MDDamage": 680,
+   "PADamage": 1127,
+   "PDDamage": 3887,
+   "acc": 304,
+   "eva": 121,
+   "exp": 39399,
+   "maxHP": 780937
+  },
+  "206": {
+   "MADamage": 1197,
+   "MDDamage": 680,
+   "PADamage": 1136,
+   "PDDamage": 3956,
+   "acc": 305,
+   "eva": 122,
+   "exp": 40325,
+   "maxHP": 799212
+  },
+  "207": {
+   "MADamage": 1205,
+   "MDDamage": 680,
+   "PADamage": 1145,
+   "PDDamage": 4026,
+   "acc": 306,
+   "eva": 123,
+   "exp": 41273,
+   "maxHP": 817914
+  },
+  "208": {
+   "MADamage": 1213,
+   "MDDamage": 680,
+   "PADamage": 1154,
+   "PDDamage": 4097,
+   "acc": 307,
+   "eva": 124,
+   "exp": 42243,
+   "maxHP": 837054
+  },
+  "209": {
+   "MADamage": 1221,
+   "MDDamage": 680,
+   "PADamage": 1163,
+   "PDDamage": 4169,
+   "acc": 308,
+   "eva": 125,
+   "exp": 43236,
+   "maxHP": 856642
+  },
   "21": {
    "MADamage": 0,
-   "MDDamage": 30,
-   "PADamage": 95,
-   "PDDamage": 27,
-   "acc": 95,
-   "eva": 17,
-   "exp": 36,
-   "maxHP": 342
+   "MDDamage": 24,
+   "PADamage": 87,
+   "PDDamage": 24,
+   "acc": 55,
+   "eva": 7,
+   "exp": 34,
+   "maxHP": 386
+  },
+  "210": {
+   "MADamage": 1229,
+   "MDDamage": 680,
+   "PADamage": 1172,
+   "PDDamage": 4243,
+   "acc": 309,
+   "eva": 126,
+   "exp": 44252,
+   "maxHP": 876688
+  },
+  "211": {
+   "MADamage": 1237,
+   "MDDamage": 680,
+   "PADamage": 1181,
+   "PDDamage": 4318,
+   "acc": 310,
+   "eva": 127,
+   "exp": 45292,
+   "maxHP": 897203
+  },
+  "212": {
+   "MADamage": 1245,
+   "MDDamage": 680,
+   "PADamage": 1190,
+   "PDDamage": 4394,
+   "acc": 311,
+   "eva": 129,
+   "exp": 46357,
+   "maxHP": 918199
+  },
+  "213": {
+   "MADamage": 1253,
+   "MDDamage": 680,
+   "PADamage": 1199,
+   "PDDamage": 4472,
+   "acc": 312,
+   "eva": 131,
+   "exp": 47447,
+   "maxHP": 939686
+  },
+  "214": {
+   "MADamage": 1261,
+   "MDDamage": 680,
+   "PADamage": 1208,
+   "PDDamage": 4551,
+   "acc": 313,
+   "eva": 133,
+   "exp": 48562,
+   "maxHP": 961676
+  },
+  "215": {
+   "MADamage": 1269,
+   "MDDamage": 680,
+   "PADamage": 1217,
+   "PDDamage": 4631,
+   "acc": 314,
+   "eva": 135,
+   "exp": 49703,
+   "maxHP": 984180
+  },
+  "216": {
+   "MADamage": 1278,
+   "MDDamage": 680,
+   "PADamage": 1226,
+   "PDDamage": 4713,
+   "acc": 315,
+   "eva": 137,
+   "exp": 50871,
+   "maxHP": 1007211
+  },
+  "217": {
+   "MADamage": 1287,
+   "MDDamage": 680,
+   "PADamage": 1235,
+   "PDDamage": 4796,
+   "acc": 316,
+   "eva": 139,
+   "exp": 52067,
+   "maxHP": 1030781
+  },
+  "218": {
+   "MADamage": 1296,
+   "MDDamage": 680,
+   "PADamage": 1244,
+   "PDDamage": 4881,
+   "acc": 317,
+   "eva": 141,
+   "exp": 53291,
+   "maxHP": 1054902
+  },
+  "219": {
+   "MADamage": 1305,
+   "MDDamage": 680,
+   "PADamage": 1253,
+   "PDDamage": 4967,
+   "acc": 318,
+   "eva": 143,
+   "exp": 54544,
+   "maxHP": 1079588
   },
   "22": {
    "MADamage": 0,
@@ -284,6 +1354,106 @@
    "exp": 36,
    "maxHP": 425
   },
+  "220": {
+   "MADamage": 1314,
+   "MDDamage": 680,
+   "PADamage": 1263,
+   "PDDamage": 5055,
+   "acc": 319,
+   "eva": 145,
+   "exp": 55826,
+   "maxHP": 1104852
+  },
+  "221": {
+   "MADamage": 1323,
+   "MDDamage": 680,
+   "PADamage": 1273,
+   "PDDamage": 5144,
+   "acc": 320,
+   "eva": 147,
+   "exp": 57138,
+   "maxHP": 1130707
+  },
+  "222": {
+   "MADamage": 1332,
+   "MDDamage": 680,
+   "PADamage": 1283,
+   "PDDamage": 5235,
+   "acc": 321,
+   "eva": 149,
+   "exp": 58481,
+   "maxHP": 1157167
+  },
+  "223": {
+   "MADamage": 1341,
+   "MDDamage": 680,
+   "PADamage": 1293,
+   "PDDamage": 5328,
+   "acc": 322,
+   "eva": 151,
+   "exp": 59856,
+   "maxHP": 1184246
+  },
+  "224": {
+   "MADamage": 1350,
+   "MDDamage": 680,
+   "PADamage": 1303,
+   "PDDamage": 5422,
+   "acc": 323,
+   "eva": 153,
+   "exp": 61263,
+   "maxHP": 1211959
+  },
+  "225": {
+   "MADamage": 1359,
+   "MDDamage": 680,
+   "PADamage": 1313,
+   "PDDamage": 5518,
+   "acc": 324,
+   "eva": 155,
+   "exp": 62703,
+   "maxHP": 1240320
+  },
+  "226": {
+   "MADamage": 1368,
+   "MDDamage": 680,
+   "PADamage": 1323,
+   "PDDamage": 5616,
+   "acc": 325,
+   "eva": 157,
+   "exp": 64177,
+   "maxHP": 1269345
+  },
+  "227": {
+   "MADamage": 1377,
+   "MDDamage": 680,
+   "PADamage": 1333,
+   "PDDamage": 5715,
+   "acc": 326,
+   "eva": 159,
+   "exp": 65685,
+   "maxHP": 1299049
+  },
+  "228": {
+   "MADamage": 1386,
+   "MDDamage": 680,
+   "PADamage": 1343,
+   "PDDamage": 5816,
+   "acc": 327,
+   "eva": 161,
+   "exp": 67229,
+   "maxHP": 1329448
+  },
+  "229": {
+   "MADamage": 1395,
+   "MDDamage": 680,
+   "PADamage": 1353,
+   "PDDamage": 5919,
+   "acc": 328,
+   "eva": 163,
+   "exp": 68809,
+   "maxHP": 1360559
+  },
   "23": {
    "MADamage": 0,
    "MDDamage": 40,
@@ -293,6 +1463,106 @@
    "eva": 9,
    "exp": 42,
    "maxHP": 500
+  },
+  "230": {
+   "MADamage": 1404,
+   "MDDamage": 680,
+   "PADamage": 1363,
+   "PDDamage": 6024,
+   "acc": 329,
+   "eva": 165,
+   "exp": 70426,
+   "maxHP": 1392398
+  },
+  "231": {
+   "MADamage": 1413,
+   "MDDamage": 680,
+   "PADamage": 1373,
+   "PDDamage": 6131,
+   "acc": 330,
+   "eva": 167,
+   "exp": 72081,
+   "maxHP": 1424982
+  },
+  "232": {
+   "MADamage": 1423,
+   "MDDamage": 680,
+   "PADamage": 1383,
+   "PDDamage": 6239,
+   "acc": 331,
+   "eva": 169,
+   "exp": 73775,
+   "maxHP": 1458328
+  },
+  "233": {
+   "MADamage": 1433,
+   "MDDamage": 680,
+   "PADamage": 1394,
+   "PDDamage": 6349,
+   "acc": 332,
+   "eva": 171,
+   "exp": 75509,
+   "maxHP": 1492455
+  },
+  "234": {
+   "MADamage": 1443,
+   "MDDamage": 680,
+   "PADamage": 1405,
+   "PDDamage": 6461,
+   "acc": 333,
+   "eva": 173,
+   "exp": 77284,
+   "maxHP": 1527380
+  },
+  "235": {
+   "MADamage": 1453,
+   "MDDamage": 680,
+   "PADamage": 1416,
+   "PDDamage": 6575,
+   "acc": 334,
+   "eva": 175,
+   "exp": 79101,
+   "maxHP": 1563122
+  },
+  "236": {
+   "MADamage": 1463,
+   "MDDamage": 680,
+   "PADamage": 1427,
+   "PDDamage": 6691,
+   "acc": 335,
+   "eva": 177,
+   "exp": 80960,
+   "maxHP": 1599701
+  },
+  "237": {
+   "MADamage": 1473,
+   "MDDamage": 680,
+   "PADamage": 1438,
+   "PDDamage": 6809,
+   "acc": 336,
+   "eva": 179,
+   "exp": 82863,
+   "maxHP": 1637136
+  },
+  "238": {
+   "MADamage": 1483,
+   "MDDamage": 680,
+   "PADamage": 1449,
+   "PDDamage": 6929,
+   "acc": 337,
+   "eva": 181,
+   "exp": 84811,
+   "maxHP": 1675447
+  },
+  "239": {
+   "MADamage": 1493,
+   "MDDamage": 680,
+   "PADamage": 1460,
+   "PDDamage": 7052,
+   "acc": 338,
+   "eva": 183,
+   "exp": 86804,
+   "maxHP": 1714654
   },
   "24": {
    "MADamage": 0,
@@ -304,6 +1574,106 @@
    "exp": 45,
    "maxHP": 525
   },
+  "240": {
+   "MADamage": 1503,
+   "MDDamage": 680,
+   "PADamage": 1471,
+   "PDDamage": 7177,
+   "acc": 339,
+   "eva": 185,
+   "exp": 88844,
+   "maxHP": 1754779
+  },
+  "241": {
+   "MADamage": 1513,
+   "MDDamage": 680,
+   "PADamage": 1482,
+   "PDDamage": 7304,
+   "acc": 340,
+   "eva": 187,
+   "exp": 90932,
+   "maxHP": 1795843
+  },
+  "242": {
+   "MADamage": 1523,
+   "MDDamage": 680,
+   "PADamage": 1493,
+   "PDDamage": 7433,
+   "acc": 341,
+   "eva": 189,
+   "exp": 93069,
+   "maxHP": 1837868
+  },
+  "243": {
+   "MADamage": 1533,
+   "MDDamage": 680,
+   "PADamage": 1504,
+   "PDDamage": 7564,
+   "acc": 342,
+   "eva": 191,
+   "exp": 95257,
+   "maxHP": 1880876
+  },
+  "244": {
+   "MADamage": 1543,
+   "MDDamage": 680,
+   "PADamage": 1515,
+   "PDDamage": 7698,
+   "acc": 343,
+   "eva": 193,
+   "exp": 97496,
+   "maxHP": 1924891
+  },
+  "245": {
+   "MADamage": 1553,
+   "MDDamage": 680,
+   "PADamage": 1527,
+   "PDDamage": 7834,
+   "acc": 344,
+   "eva": 195,
+   "exp": 99788,
+   "maxHP": 1969936
+  },
+  "246": {
+   "MADamage": 1563,
+   "MDDamage": 680,
+   "PADamage": 1539,
+   "PDDamage": 7973,
+   "acc": 345,
+   "eva": 197,
+   "exp": 102133,
+   "maxHP": 2016035
+  },
+  "247": {
+   "MADamage": 1574,
+   "MDDamage": 680,
+   "PADamage": 1551,
+   "PDDamage": 8114,
+   "acc": 346,
+   "eva": 199,
+   "exp": 104534,
+   "maxHP": 2063213
+  },
+  "248": {
+   "MADamage": 1585,
+   "MDDamage": 680,
+   "PADamage": 1563,
+   "PDDamage": 8258,
+   "acc": 347,
+   "eva": 201,
+   "exp": 106991,
+   "maxHP": 2111495
+  },
+  "249": {
+   "MADamage": 1596,
+   "MDDamage": 680,
+   "PADamage": 1575,
+   "PDDamage": 8404,
+   "acc": 348,
+   "eva": 203,
+   "exp": 109506,
+   "maxHP": 2160906
+  },
   "25": {
    "MADamage": 0,
    "MDDamage": 40,
@@ -314,15 +1684,325 @@
    "exp": 42,
    "maxHP": 550
   },
+  "250": {
+   "MADamage": 1607,
+   "MDDamage": 680,
+   "PADamage": 1587,
+   "PDDamage": 8553,
+   "acc": 349,
+   "eva": 205,
+   "exp": 112080,
+   "maxHP": 2211474
+  },
+  "251": {
+   "MADamage": 1618,
+   "MDDamage": 680,
+   "PADamage": 1599,
+   "PDDamage": 8704,
+   "acc": 350,
+   "eva": 207,
+   "exp": 114714,
+   "maxHP": 2263225
+  },
+  "252": {
+   "MADamage": 1629,
+   "MDDamage": 680,
+   "PADamage": 1611,
+   "PDDamage": 8858,
+   "acc": 352,
+   "eva": 209,
+   "exp": 117410,
+   "maxHP": 2316187
+  },
+  "253": {
+   "MADamage": 1640,
+   "MDDamage": 680,
+   "PADamage": 1623,
+   "PDDamage": 9015,
+   "acc": 354,
+   "eva": 211,
+   "exp": 120170,
+   "maxHP": 2370388
+  },
+  "254": {
+   "MADamage": 1651,
+   "MDDamage": 680,
+   "PADamage": 1635,
+   "PDDamage": 9174,
+   "acc": 356,
+   "eva": 214,
+   "exp": 122995,
+   "maxHP": 2425858
+  },
+  "255": {
+   "MADamage": 1662,
+   "MDDamage": 680,
+   "PADamage": 1647,
+   "PDDamage": 9336,
+   "acc": 358,
+   "eva": 217,
+   "exp": 125886,
+   "maxHP": 2482626
+  },
+  "256": {
+   "MADamage": 1673,
+   "MDDamage": 680,
+   "PADamage": 1660,
+   "PDDamage": 9501,
+   "acc": 360,
+   "eva": 220,
+   "exp": 128845,
+   "maxHP": 2540722
+  },
+  "257": {
+   "MADamage": 1684,
+   "MDDamage": 680,
+   "PADamage": 1673,
+   "PDDamage": 9669,
+   "acc": 362,
+   "eva": 223,
+   "exp": 131873,
+   "maxHP": 2600178
+  },
+  "258": {
+   "MADamage": 1695,
+   "MDDamage": 680,
+   "PADamage": 1686,
+   "PDDamage": 9840,
+   "acc": 364,
+   "eva": 226,
+   "exp": 134973,
+   "maxHP": 2661025
+  },
+  "259": {
+   "MADamage": 1706,
+   "MDDamage": 680,
+   "PADamage": 1699,
+   "PDDamage": 10014,
+   "acc": 366,
+   "eva": 229,
+   "exp": 138145,
+   "maxHP": 2723296
+  },
+  "26": {
+   "MADamage": 0,
+   "MDDamage": 40,
+   "PADamage": 95,
+   "PDDamage": 30,
+   "acc": 50,
+   "eva": 8,
+   "exp": 42,
+   "maxHP": 550
+  },
+  "260": {
+   "MADamage": 1717,
+   "MDDamage": 680,
+   "PADamage": 1712,
+   "PDDamage": 10191,
+   "acc": 368,
+   "eva": 232,
+   "exp": 141392,
+   "maxHP": 2787024
+  },
+  "261": {
+   "MADamage": 1729,
+   "MDDamage": 680,
+   "PADamage": 1725,
+   "PDDamage": 10371,
+   "acc": 370,
+   "eva": 235,
+   "exp": 144715,
+   "maxHP": 2852244
+  },
+  "262": {
+   "MADamage": 1741,
+   "MDDamage": 680,
+   "PADamage": 1738,
+   "PDDamage": 10554,
+   "acc": 372,
+   "eva": 238,
+   "exp": 148116,
+   "maxHP": 2918990
+  },
+  "263": {
+   "MADamage": 1753,
+   "MDDamage": 680,
+   "PADamage": 1751,
+   "PDDamage": 10741,
+   "acc": 374,
+   "eva": 241,
+   "exp": 151597,
+   "maxHP": 2987298
+  },
+  "264": {
+   "MADamage": 1765,
+   "MDDamage": 680,
+   "PADamage": 1764,
+   "PDDamage": 10931,
+   "acc": 376,
+   "eva": 244,
+   "exp": 155160,
+   "maxHP": 3057204
+  },
+  "265": {
+   "MADamage": 1777,
+   "MDDamage": 680,
+   "PADamage": 1777,
+   "PDDamage": 11124,
+   "acc": 378,
+   "eva": 247,
+   "exp": 158807,
+   "maxHP": 3128746
+  },
+  "266": {
+   "MADamage": 1789,
+   "MDDamage": 680,
+   "PADamage": 1791,
+   "PDDamage": 11321,
+   "acc": 380,
+   "eva": 250,
+   "exp": 162540,
+   "maxHP": 3201962
+  },
+  "267": {
+   "MADamage": 1801,
+   "MDDamage": 680,
+   "PADamage": 1805,
+   "PDDamage": 11521,
+   "acc": 382,
+   "eva": 253,
+   "exp": 166360,
+   "maxHP": 3276892
+  },
+  "268": {
+   "MADamage": 1813,
+   "MDDamage": 680,
+   "PADamage": 1819,
+   "PDDamage": 11725,
+   "acc": 384,
+   "eva": 256,
+   "exp": 170270,
+   "maxHP": 3353575
+  },
+  "269": {
+   "MADamage": 1825,
+   "MDDamage": 680,
+   "PADamage": 1833,
+   "PDDamage": 11932,
+   "acc": 386,
+   "eva": 259,
+   "exp": 174272,
+   "maxHP": 3432052
+  },
   "27": {
    "MADamage": 0,
-   "MDDamage": 55,
-   "PADamage": 100,
-   "PDDamage": 35,
-   "acc": 57,
-   "eva": 10,
+   "MDDamage": 40,
+   "PADamage": 102,
+   "PDDamage": 36,
+   "acc": 56,
+   "eva": 9,
    "exp": 50,
-   "maxHP": 710
+   "maxHP": 676
+  },
+  "270": {
+   "MADamage": 1837,
+   "MDDamage": 680,
+   "PADamage": 1847,
+   "PDDamage": 12143,
+   "acc": 388,
+   "eva": 262,
+   "exp": 178368,
+   "maxHP": 3512366
+  },
+  "271": {
+   "MADamage": 1849,
+   "MDDamage": 680,
+   "PADamage": 1861,
+   "PDDamage": 12358,
+   "acc": 390,
+   "eva": 265,
+   "exp": 182560,
+   "maxHP": 3594559
+  },
+  "272": {
+   "MADamage": 1861,
+   "MDDamage": 680,
+   "PADamage": 1875,
+   "PDDamage": 12577,
+   "acc": 392,
+   "eva": 268,
+   "exp": 186851,
+   "maxHP": 3678676
+  },
+  "273": {
+   "MADamage": 1874,
+   "MDDamage": 680,
+   "PADamage": 1889,
+   "PDDamage": 12799,
+   "acc": 394,
+   "eva": 271,
+   "exp": 191243,
+   "maxHP": 3764761
+  },
+  "274": {
+   "MADamage": 1887,
+   "MDDamage": 680,
+   "PADamage": 1903,
+   "PDDamage": 13025,
+   "acc": 396,
+   "eva": 274,
+   "exp": 195738,
+   "maxHP": 3852861
+  },
+  "275": {
+   "MADamage": 1900,
+   "MDDamage": 680,
+   "PADamage": 1917,
+   "PDDamage": 13255,
+   "acc": 398,
+   "eva": 277,
+   "exp": 200339,
+   "maxHP": 3943022
+  },
+  "276": {
+   "MADamage": 1913,
+   "MDDamage": 680,
+   "PADamage": 1932,
+   "PDDamage": 13489,
+   "acc": 400,
+   "eva": 280,
+   "exp": 205048,
+   "maxHP": 4035293
+  },
+  "277": {
+   "MADamage": 1926,
+   "MDDamage": 680,
+   "PADamage": 1947,
+   "PDDamage": 13728,
+   "acc": 402,
+   "eva": 283,
+   "exp": 209868,
+   "maxHP": 4129723
+  },
+  "278": {
+   "MADamage": 1939,
+   "MDDamage": 680,
+   "PADamage": 1962,
+   "PDDamage": 13971,
+   "acc": 404,
+   "eva": 286,
+   "exp": 214801,
+   "maxHP": 4226363
+  },
+  "279": {
+   "MADamage": 1952,
+   "MDDamage": 680,
+   "PADamage": 1977,
+   "PDDamage": 14218,
+   "acc": 406,
+   "eva": 289,
+   "exp": 219850,
+   "maxHP": 4325265
   },
   "28": {
    "MADamage": 0,
@@ -334,6 +2014,106 @@
    "exp": 55,
    "maxHP": 750
   },
+  "280": {
+   "MADamage": 1965,
+   "MDDamage": 680,
+   "PADamage": 1992,
+   "PDDamage": 14469,
+   "acc": 408,
+   "eva": 292,
+   "exp": 225017,
+   "maxHP": 4426481
+  },
+  "281": {
+   "MADamage": 1978,
+   "MDDamage": 680,
+   "PADamage": 2007,
+   "PDDamage": 14725,
+   "acc": 410,
+   "eva": 295,
+   "exp": 230306,
+   "maxHP": 4530066
+  },
+  "282": {
+   "MADamage": 1991,
+   "MDDamage": 680,
+   "PADamage": 2022,
+   "PDDamage": 14985,
+   "acc": 412,
+   "eva": 299,
+   "exp": 235719,
+   "maxHP": 4636075
+  },
+  "283": {
+   "MADamage": 2004,
+   "MDDamage": 680,
+   "PADamage": 2037,
+   "PDDamage": 15250,
+   "acc": 414,
+   "eva": 303,
+   "exp": 241259,
+   "maxHP": 4744564
+  },
+  "284": {
+   "MADamage": 2017,
+   "MDDamage": 680,
+   "PADamage": 2053,
+   "PDDamage": 15520,
+   "acc": 416,
+   "eva": 307,
+   "exp": 246930,
+   "maxHP": 4855592
+  },
+  "285": {
+   "MADamage": 2031,
+   "MDDamage": 680,
+   "PADamage": 2069,
+   "PDDamage": 15795,
+   "acc": 418,
+   "eva": 311,
+   "exp": 252734,
+   "maxHP": 4969218
+  },
+  "286": {
+   "MADamage": 2045,
+   "MDDamage": 680,
+   "PADamage": 2085,
+   "PDDamage": 16074,
+   "acc": 420,
+   "eva": 315,
+   "exp": 258674,
+   "maxHP": 5085503
+  },
+  "287": {
+   "MADamage": 2059,
+   "MDDamage": 680,
+   "PADamage": 2101,
+   "PDDamage": 16358,
+   "acc": 422,
+   "eva": 319,
+   "exp": 264754,
+   "maxHP": 5204510
+  },
+  "288": {
+   "MADamage": 2073,
+   "MDDamage": 680,
+   "PADamage": 2117,
+   "PDDamage": 16647,
+   "acc": 424,
+   "eva": 323,
+   "exp": 270977,
+   "maxHP": 5326301
+  },
+  "289": {
+   "MADamage": 2087,
+   "MDDamage": 680,
+   "PADamage": 2133,
+   "PDDamage": 16941,
+   "acc": 426,
+   "eva": 327,
+   "exp": 277346,
+   "maxHP": 5450943
+  },
   "29": {
    "MADamage": 0,
    "MDDamage": 45,
@@ -344,15 +2124,115 @@
    "exp": 58,
    "maxHP": 780
   },
+  "290": {
+   "MADamage": 2101,
+   "MDDamage": 680,
+   "PADamage": 2149,
+   "PDDamage": 17241,
+   "acc": 428,
+   "eva": 331,
+   "exp": 283865,
+   "maxHP": 5578501
+  },
+  "291": {
+   "MADamage": 2115,
+   "MDDamage": 680,
+   "PADamage": 2165,
+   "PDDamage": 17546,
+   "acc": 430,
+   "eva": 335,
+   "exp": 290537,
+   "maxHP": 5709044
+  },
+  "292": {
+   "MADamage": 2129,
+   "MDDamage": 680,
+   "PADamage": 2181,
+   "PDDamage": 17856,
+   "acc": 432,
+   "eva": 339,
+   "exp": 297366,
+   "maxHP": 5842642
+  },
+  "293": {
+   "MADamage": 2143,
+   "MDDamage": 680,
+   "PADamage": 2198,
+   "PDDamage": 18172,
+   "acc": 434,
+   "eva": 343,
+   "exp": 304355,
+   "maxHP": 5979366
+  },
+  "294": {
+   "MADamage": 2157,
+   "MDDamage": 680,
+   "PADamage": 2215,
+   "PDDamage": 18493,
+   "acc": 436,
+   "eva": 347,
+   "exp": 311509,
+   "maxHP": 6119290
+  },
+  "295": {
+   "MADamage": 2172,
+   "MDDamage": 680,
+   "PADamage": 2232,
+   "PDDamage": 18820,
+   "acc": 438,
+   "eva": 351,
+   "exp": 318831,
+   "maxHP": 6262488
+  },
+  "296": {
+   "MADamage": 2187,
+   "MDDamage": 680,
+   "PADamage": 2249,
+   "PDDamage": 19153,
+   "acc": 440,
+   "eva": 355,
+   "exp": 326325,
+   "maxHP": 6409037
+  },
+  "297": {
+   "MADamage": 2202,
+   "MDDamage": 680,
+   "PADamage": 2266,
+   "PDDamage": 19492,
+   "acc": 442,
+   "eva": 359,
+   "exp": 333995,
+   "maxHP": 6559016
+  },
+  "298": {
+   "MADamage": 2217,
+   "MDDamage": 680,
+   "PADamage": 2283,
+   "PDDamage": 19837,
+   "acc": 444,
+   "eva": 363,
+   "exp": 341845,
+   "maxHP": 6712504
+  },
+  "299": {
+   "MADamage": 2232,
+   "MDDamage": 680,
+   "PADamage": 2300,
+   "PDDamage": 20188,
+   "acc": 446,
+   "eva": 367,
+   "exp": 349880,
+   "maxHP": 6869584
+  },
   "3": {
    "MADamage": 0,
    "MDDamage": 0,
-   "PADamage": 21,
+   "PADamage": 17,
    "PDDamage": 0,
-   "acc": 30,
+   "acc": 25,
    "eva": 0,
-   "exp": 6,
-   "maxHP": 26
+   "exp": 5,
+   "maxHP": 16
   },
   "30": {
    "MADamage": 118,
@@ -364,15 +2244,25 @@
    "exp": 60,
    "maxHP": 870
   },
+  "300": {
+   "MADamage": 2247,
+   "MDDamage": 680,
+   "PADamage": 2318,
+   "PDDamage": 20545,
+   "acc": 448,
+   "eva": 371,
+   "exp": 358104,
+   "maxHP": 7030340
+  },
   "31": {
    "MADamage": 0,
-   "MDDamage": 47,
-   "PADamage": 91,
-   "PDDamage": 42,
-   "acc": 67,
-   "eva": 10,
-   "exp": 65,
-   "maxHP": 805
+   "MDDamage": 58,
+   "PADamage": 101,
+   "PDDamage": 62,
+   "acc": 72,
+   "eva": 12,
+   "exp": 61,
+   "maxHP": 933
   },
   "32": {
    "MADamage": 0,
@@ -406,12 +2296,12 @@
   },
   "35": {
    "MADamage": 120,
-   "MDDamage": 95,
+   "MDDamage": 100,
    "PADamage": 110,
-   "PDDamage": 95,
-   "acc": 95,
-   "eva": 15,
-   "exp": 77,
+   "PDDamage": 100,
+   "acc": 100,
+   "eva": 16,
+   "exp": 75,
    "maxHP": 1400
   },
   "36": {
@@ -437,12 +2327,12 @@
   "38": {
    "MADamage": 130,
    "MDDamage": 125,
-   "PADamage": 125,
+   "PADamage": 123,
    "PDDamage": 110,
    "acc": 130,
    "eva": 18,
-   "exp": 90,
-   "maxHP": 1850
+   "exp": 85,
+   "maxHP": 1840
   },
   "39": {
    "MADamage": 92,
@@ -457,19 +2347,19 @@
   "4": {
    "MADamage": 0,
    "MDDamage": 10,
-   "PADamage": 28,
+   "PADamage": 21,
    "PDDamage": 3,
-   "acc": 32,
+   "acc": 28,
    "eva": 0,
-   "exp": 8,
-   "maxHP": 40
+   "exp": 7,
+   "maxHP": 24
   },
   "40": {
    "MADamage": 140,
-   "MDDamage": 150,
+   "MDDamage": 155,
    "PADamage": 120,
    "PDDamage": 140,
-   "acc": 115,
+   "acc": 132,
    "eva": 18,
    "exp": 95,
    "maxHP": 1900
@@ -505,21 +2395,21 @@
    "maxHP": 2350
   },
   "44": {
-   "MADamage": 400,
-   "MDDamage": 192,
-   "PADamage": 142,
-   "PDDamage": 190,
-   "acc": 117,
-   "eva": 19,
-   "exp": 105,
-   "maxHP": 2465
+   "MADamage": 155,
+   "MDDamage": 190,
+   "PADamage": 140,
+   "PDDamage": 167,
+   "acc": 122,
+   "eva": 18,
+   "exp": 106,
+   "maxHP": 2450
   },
   "45": {
    "MADamage": 155,
-   "MDDamage": 170,
-   "PADamage": 140,
+   "MDDamage": 160,
+   "PADamage": 145,
    "PDDamage": 150,
-   "acc": 197,
+   "acc": 192,
    "eva": 20,
    "exp": 110,
    "maxHP": 2550
@@ -546,43 +2436,43 @@
   },
   "48": {
    "MADamage": 170,
-   "MDDamage": 187,
-   "PADamage": 157,
-   "PDDamage": 172,
+   "MDDamage": 180,
+   "PADamage": 160,
+   "PDDamage": 180,
    "acc": 140,
    "eva": 20,
-   "exp": 125,
+   "exp": 128,
    "maxHP": 2800
   },
   "49": {
-   "MADamage": 177,
-   "MDDamage": 225,
+   "MADamage": 175,
+   "MDDamage": 200,
    "PADamage": 165,
    "PDDamage": 185,
    "acc": 145,
    "eva": 23,
-   "exp": 385,
-   "maxHP": 6000
+   "exp": 190,
+   "maxHP": 3000
   },
   "5": {
    "MADamage": 0,
    "MDDamage": 10,
-   "PADamage": 28,
+   "PADamage": 25,
    "PDDamage": 3,
-   "acc": 35,
+   "acc": 32,
    "eva": 0,
    "exp": 9,
-   "maxHP": 44
+   "maxHP": 34
   },
   "50": {
-   "MADamage": 200,
+   "MADamage": 0,
    "MDDamage": 180,
-   "PADamage": 157,
-   "PDDamage": 160,
-   "acc": 100,
-   "eva": 22,
+   "PADamage": 150,
+   "PDDamage": 170,
+   "acc": 90,
+   "eva": 21,
    "exp": 135,
-   "maxHP": 3700
+   "maxHP": 3450
   },
   "51": {
    "MADamage": 0,
@@ -596,13 +2486,13 @@
   },
   "52": {
    "MADamage": 170,
-   "MDDamage": 172,
-   "PADamage": 166,
-   "PDDamage": 122,
-   "acc": 105,
+   "MDDamage": 205,
+   "PADamage": 160,
+   "PDDamage": 208,
+   "acc": 113,
    "eva": 21,
-   "exp": 162,
-   "maxHP": 3900
+   "exp": 151,
+   "maxHP": 3888
   },
   "53": {
    "MADamage": 175,
@@ -615,14 +2505,14 @@
    "maxHP": 4200
   },
   "54": {
-   "MADamage": 180,
-   "MDDamage": 215,
-   "PADamage": 155,
-   "PDDamage": 180,
-   "acc": 150,
-   "eva": 18,
-   "exp": 168,
-   "maxHP": 4400
+   "MADamage": 175,
+   "MDDamage": 159,
+   "PADamage": 157,
+   "PDDamage": 143,
+   "acc": 134,
+   "eva": 22,
+   "exp": 167,
+   "maxHP": 4299
   },
   "55": {
    "MADamage": 175,
@@ -631,18 +2521,18 @@
    "PDDamage": 120,
    "acc": 120,
    "eva": 20,
-   "exp": 172,
-   "maxHP": 4500
+   "exp": 175,
+   "maxHP": 4400
   },
   "56": {
    "MADamage": 180,
    "MDDamage": 190,
-   "PADamage": 165,
+   "PADamage": 160,
    "PDDamage": 180,
-   "acc": 130,
+   "acc": 132,
    "eva": 27,
-   "exp": 182,
-   "maxHP": 4500
+   "exp": 185,
+   "maxHP": 4450
   },
   "57": {
    "MADamage": 185,
@@ -665,72 +2555,72 @@
    "maxHP": 5600
   },
   "59": {
-   "MADamage": 190,
-   "MDDamage": 220,
-   "PADamage": 200,
-   "PDDamage": 180,
-   "acc": 100,
-   "eva": 20,
-   "exp": 220,
-   "maxHP": 6000
+   "MADamage": 207,
+   "MDDamage": 217,
+   "PADamage": 171,
+   "PDDamage": 192,
+   "acc": 163,
+   "eva": 23,
+   "exp": 215,
+   "maxHP": 6148
   },
   "6": {
    "MADamage": 0,
    "MDDamage": 10,
-   "PADamage": 32,
+   "PADamage": 31,
    "PDDamage": 5,
-   "acc": 35,
+   "acc": 36,
    "eva": 1,
-   "exp": 10,
-   "maxHP": 50
+   "exp": 11,
+   "maxHP": 49
   },
   "60": {
-   "MADamage": 220,
+   "MADamage": 210,
    "MDDamage": 225,
-   "PADamage": 180,
-   "PDDamage": 210,
-   "acc": 150,
+   "PADamage": 173,
+   "PDDamage": 205,
+   "acc": 175,
    "eva": 27,
-   "exp": 277,
-   "maxHP": 7000
+   "exp": 225,
+   "maxHP": 6750
   },
   "61": {
-   "MADamage": 210,
-   "MDDamage": 229,
-   "PADamage": 170,
-   "PDDamage": 213,
-   "acc": 130,
-   "eva": 23,
-   "exp": 230,
-   "maxHP": 7400
+   "MADamage": 207,
+   "MDDamage": 223,
+   "PADamage": 178,
+   "PDDamage": 200,
+   "acc": 165,
+   "eva": 26,
+   "exp": 231,
+   "maxHP": 7022
   },
   "62": {
-   "MADamage": 200,
-   "MDDamage": 130,
-   "PADamage": 185,
-   "PDDamage": 170,
-   "acc": 100,
-   "eva": 25,
-   "exp": 240,
-   "maxHP": 6000
+   "MADamage": 203,
+   "MDDamage": 222,
+   "PADamage": 184,
+   "PDDamage": 195,
+   "acc": 156,
+   "eva": 26,
+   "exp": 236,
+   "maxHP": 7305
   },
   "63": {
-   "MADamage": 210,
+   "MADamage": 200,
    "MDDamage": 220,
    "PADamage": 190,
    "PDDamage": 190,
-   "acc": 150,
+   "acc": 147,
    "eva": 25,
-   "exp": 245,
+   "exp": 242,
    "maxHP": 7600
   },
   "64": {
    "MADamage": 230,
-   "MDDamage": 230,
-   "PADamage": 177,
-   "PDDamage": 200,
-   "acc": 150,
-   "eva": 31,
+   "MDDamage": 235,
+   "PADamage": 178,
+   "PDDamage": 210,
+   "acc": 180,
+   "eva": 28,
    "exp": 250,
    "maxHP": 7800
   },
@@ -738,31 +2628,31 @@
    "MADamage": 270,
    "MDDamage": 245,
    "PADamage": 182,
-   "PDDamage": 180,
-   "acc": 130,
-   "eva": 26,
-   "exp": 422,
+   "PDDamage": 170,
+   "acc": 110,
+   "eva": 24,
+   "exp": 322,
    "maxHP": 11000
   },
   "66": {
-   "MADamage": 270,
-   "MDDamage": 254,
-   "PADamage": 220,
-   "PDDamage": 180,
-   "acc": 140,
-   "eva": 26,
-   "exp": 255,
-   "maxHP": 9400
+   "MADamage": 277,
+   "MDDamage": 253,
+   "PADamage": 191,
+   "PDDamage": 176,
+   "acc": 116,
+   "eva": 25,
+   "exp": 302,
+   "maxHP": 11630
   },
   "67": {
-   "MADamage": 327,
-   "MDDamage": 330,
-   "PADamage": 260,
-   "PDDamage": 240,
-   "acc": 152,
-   "eva": 32,
-   "exp": 237,
-   "maxHP": 25500
+   "MADamage": 283,
+   "MDDamage": 261,
+   "PADamage": 200,
+   "PDDamage": 183,
+   "acc": 123,
+   "eva": 25,
+   "exp": 283,
+   "maxHP": 12296
   },
   "68": {
    "MADamage": 290,
@@ -775,14 +2665,14 @@
    "maxHP": 13000
   },
   "69": {
-   "MADamage": 565,
-   "MDDamage": 530,
-   "PADamage": 372,
-   "PDDamage": 320,
-   "acc": 170,
-   "eva": 40,
-   "exp": 240,
-   "maxHP": 60000
+   "MADamage": 305,
+   "MDDamage": 260,
+   "PADamage": 227,
+   "PDDamage": 218,
+   "acc": 130,
+   "eva": 26,
+   "exp": 267,
+   "maxHP": 13964
   },
   "7": {
    "MADamage": 0,
@@ -795,23 +2685,23 @@
    "maxHP": 70
   },
   "70": {
-   "MADamage": 327,
-   "MDDamage": 260,
-   "PADamage": 260,
+   "MADamage": 320,
+   "MDDamage": 250,
+   "PADamage": 245,
    "PDDamage": 250,
    "acc": 130,
-   "eva": 25,
-   "exp": 330,
+   "eva": 26,
+   "exp": 270,
    "maxHP": 15000
   },
   "71": {
-   "MADamage": 315,
-   "MDDamage": 265,
-   "PADamage": 285,
-   "PDDamage": 300,
-   "acc": 175,
-   "eva": 30,
-   "exp": 963,
+   "MADamage": 316,
+   "MDDamage": 257,
+   "PADamage": 258,
+   "PDDamage": 285,
+   "acc": 151,
+   "eva": 28,
+   "exp": 282,
    "maxHP": 15100
   },
   "72": {
@@ -826,23 +2716,23 @@
   },
   "73": {
    "MADamage": 315,
-   "MDDamage": 310,
-   "PADamage": 277,
+   "MDDamage": 320,
+   "PADamage": 280,
    "PDDamage": 300,
    "acc": 160,
-   "eva": 29,
+   "eva": 28,
    "exp": 320,
-   "maxHP": 15400
+   "maxHP": 15500
   },
   "74": {
-   "MADamage": 320,
-   "MDDamage": 312,
-   "PADamage": 292,
-   "PDDamage": 312,
-   "acc": 162,
-   "eva": 27,
-   "exp": 340,
-   "maxHP": 15750
+   "MADamage": 346,
+   "MDDamage": 305,
+   "PADamage": 290,
+   "PDDamage": 406,
+   "acc": 155,
+   "eva": 29,
+   "exp": 335,
+   "maxHP": 15748
   },
   "75": {
    "MADamage": 380,
@@ -856,53 +2746,53 @@
   },
   "76": {
    "MADamage": 350,
-   "MDDamage": 375,
+   "MDDamage": 400,
    "PADamage": 300,
    "PDDamage": 400,
-   "acc": 155,
+   "acc": 140,
    "eva": 27,
    "exp": 370,
    "maxHP": 18000
   },
   "77": {
-   "MADamage": 370,
-   "MDDamage": 410,
-   "PADamage": 325,
-   "PDDamage": 520,
-   "acc": 160,
-   "eva": 28,
-   "exp": 462,
-   "maxHP": 40000
+   "MADamage": 364,
+   "MDDamage": 412,
+   "PADamage": 312,
+   "PDDamage": 452,
+   "acc": 140,
+   "eva": 27,
+   "exp": 456,
+   "maxHP": 19920
   },
   "78": {
-   "MADamage": 365,
-   "MDDamage": 450,
-   "PADamage": 330,
-   "PDDamage": 600,
-   "acc": 145,
-   "eva": 30,
-   "exp": 400,
-   "maxHP": 20000
+   "MADamage": 379,
+   "MDDamage": 424,
+   "PADamage": 324,
+   "PDDamage": 510,
+   "acc": 140,
+   "eva": 27,
+   "exp": 561,
+   "maxHP": 22045
   },
   "79": {
-   "MADamage": 385,
-   "MDDamage": 450,
-   "PADamage": 340,
-   "PDDamage": 625,
-   "acc": 170,
-   "eva": 30,
-   "exp": 750,
-   "maxHP": 23500
+   "MADamage": 394,
+   "MDDamage": 437,
+   "PADamage": 337,
+   "PDDamage": 576,
+   "acc": 140,
+   "eva": 28,
+   "exp": 690,
+   "maxHP": 24397
   },
   "8": {
    "MADamage": 0,
-   "MDDamage": 10,
-   "PADamage": 42,
-   "PDDamage": 0,
-   "acc": 42,
+   "MDDamage": 22,
+   "PADamage": 41,
+   "PDDamage": 6,
+   "acc": 41,
    "eva": 1,
-   "exp": 15,
-   "maxHP": 80
+   "exp": 16,
+   "maxHP": 82
   },
   "80": {
    "MADamage": 410,
@@ -915,74 +2805,74 @@
    "maxHP": 27000
   },
   "81": {
-   "MADamage": 375,
-   "MDDamage": 345,
-   "PADamage": 330,
-   "PDDamage": 475,
-   "acc": 152,
-   "eva": 30,
-   "exp": 2065,
-   "maxHP": 157500
+   "MADamage": 410,
+   "MDDamage": 450,
+   "PADamage": 350,
+   "PDDamage": 650,
+   "acc": 140,
+   "eva": 28,
+   "exp": 850,
+   "maxHP": 27000
   },
   "82": {
-   "MADamage": 390,
-   "MDDamage": 477,
-   "PADamage": 360,
-   "PDDamage": 695,
-   "acc": 153,
-   "eva": 26,
-   "exp": 1220,
-   "maxHP": 29000
+   "MADamage": 418,
+   "MDDamage": 449,
+   "PADamage": 361,
+   "PDDamage": 659,
+   "acc": 148,
+   "eva": 28,
+   "exp": 1038,
+   "maxHP": 25971
   },
   "83": {
-   "MADamage": 400,
-   "MDDamage": 460,
-   "PADamage": 365,
-   "PDDamage": 700,
-   "acc": 150,
+   "MADamage": 422,
+   "MDDamage": 448,
+   "PADamage": 366,
+   "PDDamage": 663,
+   "acc": 152,
    "eva": 27,
-   "exp": 1100,
-   "maxHP": 30000
+   "exp": 1147,
+   "maxHP": 25471
   },
   "84": {
-   "MADamage": 415,
-   "MDDamage": 460,
-   "PADamage": 370,
-   "PDDamage": 700,
-   "acc": 155,
-   "eva": 25,
-   "exp": 1440,
-   "maxHP": 31000
+   "MADamage": 426,
+   "MDDamage": 448,
+   "PADamage": 371,
+   "PDDamage": 668,
+   "acc": 156,
+   "eva": 27,
+   "exp": 1267,
+   "maxHP": 24981
   },
   "85": {
    "MADamage": 430,
    "MDDamage": 447,
-   "PADamage": 405,
-   "PDDamage": 700,
+   "PADamage": 377,
+   "PDDamage": 672,
    "acc": 160,
-   "eva": 28,
-   "exp": 1420,
-   "maxHP": 32000
+   "eva": 27,
+   "exp": 1400,
+   "maxHP": 24500
   },
   "86": {
    "MADamage": 430,
-   "MDDamage": 465,
-   "PADamage": 375,
-   "PDDamage": 700,
-   "acc": 160,
+   "MDDamage": 462,
+   "PADamage": 381,
+   "PDDamage": 712,
+   "acc": 163,
    "eva": 27,
-   "exp": 1560,
-   "maxHP": 32000
+   "exp": 1464,
+   "maxHP": 28109
   },
   "87": {
-   "MADamage": 425,
-   "MDDamage": 470,
-   "PADamage": 385,
-   "PDDamage": 775,
-   "acc": 160,
+   "MADamage": 430,
+   "MDDamage": 478,
+   "PADamage": 386,
+   "PDDamage": 755,
+   "acc": 167,
    "eva": 28,
-   "exp": 1500,
-   "maxHP": 35000
+   "exp": 1530,
+   "maxHP": 32250
   },
   "88": {
    "MADamage": 430,
@@ -1006,43 +2896,43 @@
   },
   "9": {
    "MADamage": 0,
-   "MDDamage": 15,
-   "PADamage": 49,
-   "PDDamage": 10,
+   "MDDamage": 24,
+   "PADamage": 45,
+   "PDDamage": 6,
    "acc": 41,
    "eva": 1,
-   "exp": 18,
-   "maxHP": 97
+   "exp": 17,
+   "maxHP": 96
   },
   "90": {
    "MADamage": 457,
    "MDDamage": 505,
-   "PADamage": 425,
-   "PDDamage": 810,
+   "PADamage": 410,
+   "PDDamage": 835,
    "acc": 195,
    "eva": 37,
-   "exp": 3500,
-   "maxHP": 45000
+   "exp": 1790,
+   "maxHP": 40500
   },
   "91": {
-   "MADamage": 460,
-   "MDDamage": 670,
-   "PADamage": 415,
-   "PDDamage": 650,
-   "acc": 190,
+   "MADamage": 468,
+   "MDDamage": 513,
+   "PADamage": 417,
+   "PDDamage": 833,
+   "acc": 197,
    "eva": 37,
-   "exp": 2090,
-   "maxHP": 42000
+   "exp": 1888,
+   "maxHP": 43447
   },
   "92": {
-   "MADamage": 460,
-   "MDDamage": 540,
-   "PADamage": 420,
-   "PDDamage": 840,
-   "acc": 197,
-   "eva": 38,
-   "exp": 2000,
-   "maxHP": 42500
+   "MADamage": 479,
+   "MDDamage": 522,
+   "PADamage": 423,
+   "PDDamage": 832,
+   "acc": 198,
+   "eva": 37,
+   "exp": 1991,
+   "maxHP": 46608
   },
   "93": {
    "MADamage": 490,
@@ -1055,24 +2945,34 @@
    "maxHP": 50000
   },
   "94": {
-   "MADamage": 497,
-   "MDDamage": 622,
-   "PADamage": 425,
-   "PDDamage": 745,
-   "acc": 197,
+   "MADamage": 492,
+   "MDDamage": 535,
+   "PADamage": 435,
+   "PDDamage": 830,
+   "acc": 201,
    "eva": 37,
-   "exp": 2200,
-   "maxHP": 45500
+   "exp": 2194,
+   "maxHP": 50734
   },
   "95": {
-   "MADamage": 560,
-   "MDDamage": 820,
-   "PADamage": 565,
-   "PDDamage": 850,
-   "acc": 200,
+   "MADamage": 495,
+   "MDDamage": 540,
+   "PADamage": 440,
+   "PDDamage": 830,
+   "acc": 201,
    "eva": 37,
-   "exp": 2300,
-   "maxHP": 240000
+   "exp": 2291,
+   "maxHP": 51478
+  },
+  "96": {
+   "MADamage": 495,
+   "MDDamage": 540,
+   "PADamage": 440,
+   "PDDamage": 830,
+   "acc": 201,
+   "eva": 37,
+   "exp": 2291,
+   "maxHP": 51478
   },
   "97": {
    "MADamage": 500,
@@ -1085,25 +2985,27 @@
    "maxHP": 53000
   },
   "98": {
-   "MADamage": 522,
-   "MDDamage": 555,
-   "PADamage": 460,
-   "PDDamage": 857,
-   "acc": 202,
+   "MADamage": 506,
+   "MDDamage": 565,
+   "PADamage": 456,
+   "PDDamage": 820,
+   "acc": 203,
    "eva": 37,
-   "exp": 2600,
-   "maxHP": 55500
+   "exp": 2630,
+   "maxHP": 54677
   },
   "99": {
-   "MADamage": 530,
-   "MDDamage": 570,
-   "PADamage": 465,
-   "PDDamage": 850,
-   "acc": 205,
-   "eva": 38,
-   "exp": 2800,
-   "maxHP": 60000
+   "MADamage": 512,
+   "MDDamage": 580,
+   "PADamage": 462,
+   "PDDamage": 809,
+   "acc": 203,
+   "eva": 37,
+   "exp": 2767,
+   "maxHP": 56407
   }
  },
- "source": "v83 field mobs (ids below 8800000)"
+ "max_level": 300,
+ "measured_top": 131,
+ "source": "v83 field mobs (ids below 8800000, bosses excluded)"
 }

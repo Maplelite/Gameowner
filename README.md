@@ -209,15 +209,34 @@ python3 scripts/prebb.py derive        # writes data/balance/prebb.json
 python3 scripts/prebb.py apply --mobs data/server-wz/Mob.wz
 ```
 
+```text
+wrote data/balance/prebb.json: 300 levels (1-300, measured to 131), boss x6.05 hp, x3.69 exp
+  lv 1   hp 8       exp 3      pad 12    acc 20   eva 0
+  lv 30  hp 870     exp 60     pad 100   acc 75   eva 12
+  lv 70  hp 15000   exp 270    pad 245   acc 130  eva 26
+  lv 100 hp 58192   exp 2911   pad 468   acc 204  eva 37
+  lv 120 hp 115000  exp 5750   pad 605   acc 215  eva 41
+```
+
 `data/balance/prebb.json` is the balance definition: per-level medians of hp,
 exp, physical and magic damage, both defences, accuracy and avoidance, measured
-from the 431 v83 field mobs at levels 1-141. Expedition bodies (`88xxxxx`) and
-event or PQ content (`9xxxxxx`) are left out of the curve and bosses use a
-measured 5x hp and 2.95x exp over the same-level field mob; anything above
-level 141 gets the top of the table. `apply` keeps the modern level, body,
-attacks, element and drops and moves only those stats. It also repairs what
-later wz versions changed: the `mobType` string (`"1N"`) becomes an int, and
-`maxMP`, `undead`, `eva`, `PDDamage` and `MDDamage` are filled in.
+from the 353 v83 field mobs at levels 1-131. Only non-boss field mobs feed the
+curve. Expedition bodies (`88xxxxx`) and event or PQ content (`9xxxxxx`) are
+left out, and so are bosses wherever their id sits, because Papulatus and
+Pianus (`85xxxxx`) are bosses inside the field id range: taken as field mobs
+they put 13 million HP and 47355 exp on level 120. Bosses use a measured 6.05x
+hp and 3.69x exp over the same-level field mob instead.
+
+A level with one or two mobs is interpolated between the closest levels that
+have at least three, so a lone odd mob (the level 69 field mob with 60000 HP
+between mobs of 13000 and 15000) cannot lift every level above it. Levels past
+the measured range keep going at the growth rate of the curve's last 30 levels
+instead of being clamped to a single top row: level 150 has 218822 hp, level
+200 695642 and level 250 2211474, against 141000 at the measured top (131).
+`apply` keeps the modern level, body, attacks, element and drops and moves only
+those stats. It also repairs what later wz versions changed: the `mobType`
+string (`"1N"`) becomes an int, and `maxMP`, `undead`, `eva`, `PDDamage` and
+`MDDamage` are filled in.
 
 `deploy/import-server-content.sh` does a map at a time: it finds the map image,
 converts it, converts the mobs, npcs and reactors that map spawns when the
@@ -232,6 +251,21 @@ deploy/import-server-content.sh 100020300 100020400
 A mob the server already has keeps its v83 stats, which is the point: a modern
 map that spawns the level 7 mob `1210100` gets the v83 level 7 mob, and only
 mobs that did not exist in v83 are rebalanced to the curve.
+
+`tools/MapPlayProbe.java` loads a map the way a player entering it does
+(`MapFactory.loadMapFromWz`), spawns everything the map lists and checks every
+spawn and the spawn portal against the map's footholds:
+
+```bash
+cd cosmic
+javac -nowarn -proc:none -cp target/Cosmic.jar -d ../tools ../tools/MapPlayProbe.java
+java -Dwz-path=./wz -cp target/Cosmic.jar:../tools MapPlayProbe 100020300
+map 100020300: foothold x -5040..0 y -1585..0
+  spawn portal 0 at (-2893,-1561) ground=true
+  mob 2220100 'Blue Mushroom' lv 20 hp 350 at (-4589,-1106) on foothold=true
+  ...
+  58 mobs spawned, 58 of them on a foothold
+```
 
 `tools/MapProbe.java` reads the result back through the server's own wz reader
 (run it from `cosmic/`, it needs `config.yaml`):
