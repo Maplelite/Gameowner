@@ -71,6 +71,27 @@ The upstream README explains how to convert v83 `.wz` files to `.nx`
 (`./scripts/wz-converter/convert.sh`). Server-side data (`cosmic/wz/`) ships with
 Cosmic, so the server runs without any extra download.
 
+## Client assets and build
+
+The browser client needs a set of `.nx` files that are made from the game's
+binary `.wz` archives. Cosmic's `cosmic/wz/` folder cannot be used for this: it
+is server-side XML with canvas sizes but no bitmap data, so nothing can be
+rendered from it.
+
+```bash
+# 1. convert your own v83 client .wz files (plus a v153+ UI.wz) to .nx
+deploy/nx.sh /path/to/v83/Client     # builds NoLifeWzToNx, writes web-client/assets/*.nx
+
+# 2. build the WASM client (Emscripten 4.0.21, as in web-client/docker/builder.Dockerfile)
+cd web-client && ./scripts/build_wasm.sh -j4     # writes build/JourneyClient.{js,wasm}
+```
+
+Emscripten comes from `.cache/tools/emsdk` (`emsdk install 4.0.21 && emsdk
+activate 4.0.21`); CMake is available as `deploy/.venv/bin/cmake`. The page
+loads `/build/JourneyClient.js` and streams the `.nx` files from
+`web-client/assets/` through the asset server, so both steps are required before
+the client can show a login screen.
+
 ## Hosting on a Linux server
 
 Run the stack on the server (Docker or native, as above), then point the client

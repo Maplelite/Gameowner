@@ -9,3 +9,6 @@ deploy/logs/
 web-client/build/
 web-client/assets/
 cosmic/target/
+
+# build tool cache (emsdk, wz converter)
+.cache/
