@@ -123,10 +123,13 @@ cd web-client && ./scripts/build_wasm.sh -j4
 It pulls each `.wz` out of `GMSSetup146-157/GMS0154` on the Internet Archive with
 HTTP range requests (`scripts/wzpick.py`), converts it with the same
 `NoLifeWzToNx` build `deploy/nx.sh` uses, deletes the `.wz` again and moves the
-`.nx` into `web-client/assets/`. Sound comes last because it is the largest
-archive. Sizes on disk after a full import: Map 3.4 GB, Mob 2.7 GB, Skill 1 GB,
-Character 0.9 GB, Effect 0.7 GB, Npc 0.5 GB, UI 0.4 GB, Sound ~0.3 GB, the rest
-under 0.2 GB each.
+`.nx` into `web-client/assets/`. Sizes on disk after a full import: Map 3.4 GB,
+Mob 2.7 GB, Skill 1 GB, Character 0.9 GB, Effect 0.7 GB, Npc 0.5 GB, UI 0.4 GB,
+the rest under 0.2 GB each.
+
+`Sound.nx` stays v83: the v154 archive converts to 1.6 GB and the client stalls
+opening it (it fetches the first chunk and never asks for another), so only the
+music is older than the rest.
 
 Two things make modern ids work in the v83 client:
 
@@ -142,6 +145,11 @@ The v83 server keeps its own `cosmic/wz` XML, so gameplay stays v83: the modern
 id range is bigger than the server's data, and modern-only stances, weapons and
 body layers log `Unhandled ...` warnings while everything v83 knows renders. The
 asset list is fine as-is; only the server-side data is a v83 subset.
+
+Verified against a running stack (Cosmic + the WASM client in headless Chromium):
+login, world and channel select, character select and entering the field render
+from the v154 set, and the character walks. Combat and mob spawning were not
+exercised.
 
 ## Mobile UI
 

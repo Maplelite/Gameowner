@@ -19,7 +19,7 @@ BIN="$ROOT/.cache/tools/bin/NoLifeWzToNx"
 
 FILES=(
   Base String Item Etc Reactor Morph TamingMob
-  Npc Effect Character Map Mob Skill Quest UI Sound
+  Npc Effect Character Map Mob Skill Quest UI
 )
 
 mkdir -p "$OUT_DIR" "$WORK"
@@ -27,7 +27,7 @@ mkdir -p "$OUT_DIR" "$WORK"
 
 for name in "${FILES[@]}"; do
   nx="$OUT_DIR/$name.nx"
-  if [[ -s "$nx" && "$name" != "Sound" ]]; then
+  if [[ -s "$nx" ]]; then
     echo "== $name: already imported ($(du -h "$nx" | cut -f1))"
     continue
   fi
