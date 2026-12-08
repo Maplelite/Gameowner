@@ -1,0 +1,482 @@
+diff --git a/src/client/Gameplay/MapleMap/MapMobs.h b/src/client/Gameplay/MapleMap/MapMobs.h
+index a534d74..a5f5c2f 100644
+--- a/src/client/Gameplay/MapleMap/MapMobs.h
++++ b/src/client/Gameplay/MapleMap/MapMobs.h
+@@ -68,6 +68,8 @@ namespace jrc
+         Point<int16_t> get_mob_body_position(int32_t oid) const;
+         // Return the head position of a mob.
+         Point<int16_t> get_mob_head_position(int32_t oid) const;
++        // Number of mobs on the map plus the spawns still waiting for their animation.
++        size_t get_spawn_count() const { return mobs.size() + spawns.size(); }
+ 
+     private:
+         std::vector<int32_t> find_closest(Rectangle<int16_t> range, Point<int16_t> origin, uint8_t mobcount) const;
+diff --git a/src/client/Gameplay/Physics/FootholdTree.cpp b/src/client/Gameplay/Physics/FootholdTree.cpp
+index 362b456..f5fdefa 100644
+--- a/src/client/Gameplay/Physics/FootholdTree.cpp
++++ b/src/client/Gameplay/Physics/FootholdTree.cpp
+@@ -294,6 +294,27 @@ namespace jrc
+         }
+     }
+ 
++    void Footholdtree::snap_to_ground(PhysicsObject& phobj) const
++    {
++        uint16_t fhid = get_fhid_below(phobj.crnt_x(), phobj.crnt_y());
++        if (fhid == 0)
++        {
++            // The given position can sit a pixel or two under the platform.
++            fhid = get_fhid_below(phobj.crnt_x(), phobj.crnt_y() - 2.0);
++        }
++
++        if (fhid == 0)
++        {
++            return;
++        }
++
++        const Foothold& fh = get_fh(fhid);
++        phobj.fhid = fhid;
++        phobj.fhslope = fh.slope();
++        phobj.limity(fh.ground_below(phobj.crnt_x()));
++        phobj.onground = true;
++    }
++
+     const Foothold& Footholdtree::get_fh(uint16_t fhid) const
+     {
+         auto iter = footholds.find(fhid);
+diff --git a/src/client/Gameplay/Physics/FootholdTree.h b/src/client/Gameplay/Physics/FootholdTree.h
+index d6f57fc..f5104d6 100644
+--- a/src/client/Gameplay/Physics/FootholdTree.h
++++ b/src/client/Gameplay/Physics/FootholdTree.h
+@@ -38,6 +38,10 @@ namespace jrc
+         void update_fh(PhysicsObject& touse) const;
+         // Determine the point on the ground below the specified position.
+         int16_t get_y_below(Point<int16_t> position) const;
++        // Drop the object onto the nearest platform below it and stand it there.
++        // Used after a spawn so the object does not fall through the map when the
++        // packet or portal gives a position that is not exactly on a platform.
++        void snap_to_ground(PhysicsObject& touse) const;
+         // Returns the leftmost and rightmost platform positions of the map.
+         Range<int16_t> get_walls() const;
+         // Returns the topmost and bottommost platform positions of the map.
+diff --git a/src/client/Gameplay/Physics/Physics.cpp b/src/client/Gameplay/Physics/Physics.cpp
+index 74711f3..882ee98 100644
+--- a/src/client/Gameplay/Physics/Physics.cpp
++++ b/src/client/Gameplay/Physics/Physics.cpp
+@@ -163,6 +163,11 @@ namespace jrc
+         return Point<int16_t>(position.x(), ground - 1);
+     }
+ 
++    void Physics::snap_to_ground(PhysicsObject& phobj) const
++    {
++        fht.snap_to_ground(phobj);
++    }
++
+     const Footholdtree& Physics::get_fht() const
+     {
+         return fht;
+diff --git a/src/client/Gameplay/Physics/Physics.h b/src/client/Gameplay/Physics/Physics.h
+index 8f6b826..b2814c6 100644
+--- a/src/client/Gameplay/Physics/Physics.h
++++ b/src/client/Gameplay/Physics/Physics.h
+@@ -31,6 +31,8 @@ namespace jrc
+         void move_object(PhysicsObject& tomove) const;
+         // Determine the point on the ground below the specified position.
+         Point<int16_t> get_y_below(Point<int16_t> position) const;
++        // Drop the object onto the platform below it.
++        void snap_to_ground(PhysicsObject& phobj) const;
+         // Return a reference to the collection of platforms.
+         const Footholdtree& get_fht() const;
+ 
+diff --git a/src/client/Gameplay/Stage.cpp b/src/client/Gameplay/Stage.cpp
+index fb47f7c..a9157a9 100644
+--- a/src/client/Gameplay/Stage.cpp
++++ b/src/client/Gameplay/Stage.cpp
+@@ -18,6 +18,7 @@
+ #include "Stage.h"
+ 
+ #include "../Audio/Audio.h"
++#include "../Console.h"
+ #include "../IO/KeyAction.h"
+ #include "../IO/Messages.h"
+ #include "../Net/Packets/GameplayPackets.h"
+@@ -115,6 +116,7 @@ namespace jrc
+         Point<int16_t> startpos   = physics.get_y_below(spawnpoint);
+ 
+         player.respawn(startpos, mapinfo.is_underwater());
++        physics.snap_to_ground(player.get_phobj());
+         camera.set_position(startpos);
+         camera.set_view(mapinfo.get_walls(), mapinfo.get_borders());
+     }
+diff --git a/src/client/IO/Keyboard.cpp b/src/client/IO/Keyboard.cpp
+index 587bcc9..969efd5 100644
+--- a/src/client/IO/Keyboard.cpp
++++ b/src/client/IO/Keyboard.cpp
+@@ -90,6 +90,18 @@ namespace jrc
+         }
+     }
+ 
++    int32_t maple_key_index(int32_t keycode)
++    {
++        for (uint8_t i = 0; i < 90; ++i)
++        {
++            if (Keytable[i] == keycode)
++            {
++                return static_cast<int32_t>(i);
++            }
++        }
++        return -1;
++    }
++
+     void Keyboard::assign(uint8_t key, uint8_t tid, int32_t action)
+     {
+         if (KeyType::Id type = KeyType::typebyid(tid))
+diff --git a/src/client/IO/UI.cpp b/src/client/IO/UI.cpp
+index 8e0213b..d8dd9cd 100644
+--- a/src/client/IO/UI.cpp
++++ b/src/client/IO/UI.cpp
+@@ -30,6 +30,8 @@
+ 
+ namespace jrc
+ {
++    int32_t maple_key_index(int32_t keycode);
++
+     UI::UI()
+     {
+         state = std::make_unique<UIStateNull>();
+@@ -63,11 +65,13 @@ namespace jrc
+     void UI::enable()
+     {
+         enabled = true;
++        Console::get().print("UI enable");
+     }
+ 
+     void UI::disable()
+     {
+         enabled = false;
++        Console::get().print("UI disable");
+     }
+ 
+     void UI::change_state(State id)
+@@ -200,7 +204,10 @@ namespace jrc
+     void UI::send_key(int32_t keycode, bool pressed)
+     {
+         if (!enabled && pressed)
++        {
++            Console::get().print("send_key swallowed, UI disabled, key " + std::to_string(keycode));
+             return;
++        }
+         bool escape = keycode == GLFW_KEY_ESCAPE;
+ 
+         if (escape)
+@@ -376,3 +383,24 @@ namespace jrc
+         state->remove(type);
+     }
+ }
++
++#ifdef MS_PLATFORM_WASM
++namespace jrc
++{
++    // Mobile shell hooks: bind a key to the skill or item that was dropped on a
++    // pad, and cancel a drag that was released outside the canvas.
++    extern "C" EMSCRIPTEN_KEEPALIVE void mobile_bind_key(int32_t keycode, int32_t type, int32_t action)
++    {
++        int32_t index = maple_key_index(keycode);
++        if (index >= 0)
++        {
++            UI::get().get_keyboard().assign(static_cast<uint8_t>(index), static_cast<uint8_t>(type), action);
++        }
++    }
++
++    extern "C" EMSCRIPTEN_KEEPALIVE void mobile_cancel_drag()
++    {
++        UI::get().cancel_drag();
++    }
++}
++#endif
+diff --git a/src/client/IO/UIStateGame.cpp b/src/client/IO/UIStateGame.cpp
+index 6445419..97fe705 100644
+--- a/src/client/IO/UIStateGame.cpp
++++ b/src/client/IO/UIStateGame.cpp
+@@ -15,6 +15,9 @@
+ // You should have received a copy of the GNU Affero General Public License //
+ // along with this program.  If not, see <http://www.gnu.org/licenses/>.    //
+ //////////////////////////////////////////////////////////////////////////////
++#ifdef MS_PLATFORM_WASM
++#include <emscripten.h>
++#endif
+ #include "UIStateGame.h"
+ #include "UITypes/UICashShop.h"
+ #include "../Gameplay/CashShop.h"
+@@ -321,6 +324,9 @@ namespace jrc
+                 drop_icon(*draggedicon, pos);
+                 draggedicon->reset();
+                 draggedicon = {};
++#ifdef MS_PLATFORM_WASM
++                EM_ASM({ window.mapleDrag = null; });
++#endif
+                 return mst;
+             default:
+                 return Cursor::GRABBING;
+@@ -436,6 +442,9 @@ namespace jrc
+             // Drop the transient drag state first so release does not use a stale icon pointer.
+             draggedicon->reset();
+             draggedicon = {};
++#ifdef MS_PLATFORM_WASM
++            EM_ASM({ window.mapleDrag = null; });
++#endif
+         }
+     }
+ 
+diff --git a/src/client/IO/UITypes/UICharSelect.cpp b/src/client/IO/UITypes/UICharSelect.cpp
+index c4930b9..a29b57b 100644
+--- a/src/client/IO/UITypes/UICharSelect.cpp
++++ b/src/client/IO/UITypes/UICharSelect.cpp
+@@ -51,8 +51,8 @@ namespace jrc
+           charcount_absolute(c), slots_absolute(s)
+     {
+         selected_absolute = Setting<DefaultCharacter>::get().load();
+-        selected_relative = selected_absolute % PAGESIZE;
+-        page              = selected_absolute / PAGESIZE;
++        selected_relative = selected_absolute % SLOTS_PER_PAGE;
++        page              = selected_absolute / SLOTS_PER_PAGE;
+ 
+         nl::node back       = nl::nx::map["Back"]["login.img"]["back"];
+         nl::node title      = nl::nx::ui["Login.img"]["Title"];
+@@ -112,7 +112,7 @@ namespace jrc
+         buttons[BT_PAGELEFT]   = std::make_unique<MapleButton>(charselect["pageL"],    Point<int16_t>(100, 490));
+         buttons[BT_PAGERIGHT]  = std::make_unique<MapleButton>(charselect["pageR"],    Point<int16_t>(490, 490));
+ 
+-        for (uint8_t i = 0; i < PAGESIZE; ++i)
++        for (uint8_t i = 0; i < SLOTS_PER_PAGE; ++i)
+         {
+             buttons[BT_CHAR0 + i] = std::make_unique<AreaButton>(
+                 Point<int16_t>(105 + (120 * (i % 4)), 170 + (200 * (i > 3))),
+@@ -149,7 +149,7 @@ namespace jrc
+         for (uint8_t i = 0; i < charcount_relative; ++i)
+         {
+             Point<int16_t> charpos = get_char_pos(i);
+-            uint8_t index = i + page * PAGESIZE;
++            uint8_t index = i + page * SLOTS_PER_PAGE;
+             charlooks[index].draw(charpos, alpha);
+             nametags[index].draw(charpos);
+         }
+@@ -199,7 +199,7 @@ namespace jrc
+             buttons[BT_CHAR0 + selected_relative]->set_state(Button::NORMAL);
+ 
+             selected_relative = static_cast<uint8_t>(bid - BT_CHAR0);
+-            selected_absolute = selected_relative + page * PAGESIZE;
++            selected_absolute = selected_relative + page * SLOTS_PER_PAGE;
+             update_selection();
+ 
+             return Button::IDENTITY;
+@@ -264,7 +264,7 @@ namespace jrc
+             buttons[BT_PAGELEFT]->set_state(Button::DISABLED);
+         }
+ 
+-        if (page < slots_absolute / PAGESIZE)
++        if (page < slots_absolute / SLOTS_PER_PAGE)
+         {
+             buttons[BT_PAGERIGHT]->set_state(Button::NORMAL);
+         }
+@@ -274,17 +274,17 @@ namespace jrc
+         }
+ 
+         charcount_relative = charcount_absolute;
+-        if (charcount_relative > (page + 1) * PAGESIZE)
++        if (charcount_relative > (page + 1) * SLOTS_PER_PAGE)
+         {
+-            charcount_relative = PAGESIZE;
++            charcount_relative = SLOTS_PER_PAGE;
+         }
+-        else if (charcount_relative < page * PAGESIZE)
++        else if (charcount_relative < page * SLOTS_PER_PAGE)
+         {
+             charcount_relative = 0;
+         }
+         else
+         {
+-            charcount_relative -= page * PAGESIZE;
++            charcount_relative -= page * SLOTS_PER_PAGE;
+         }
+ 
+         if (selected_absolute >= charcount_absolute)
+@@ -292,16 +292,16 @@ namespace jrc
+             selected_absolute = 0;
+         }
+ 
+-        selected_relative = selected_absolute % PAGESIZE;
++        selected_relative = selected_absolute % SLOTS_PER_PAGE;
+         if (selected_relative >= charcount_relative)
+         {
+             selected_relative = 0;
+         }
+ 
+-        slots_relative = slots_absolute - page * PAGESIZE;
+-        if (slots_relative > PAGESIZE)
++        slots_relative = slots_absolute - page * SLOTS_PER_PAGE;
++        if (slots_relative > SLOTS_PER_PAGE)
+         {
+-            slots_relative = PAGESIZE;
++            slots_relative = SLOTS_PER_PAGE;
+         }
+ 
+         if (charcount_relative < slots_relative)
+@@ -322,7 +322,7 @@ namespace jrc
+             buttons[BT_DELETECHAR]->set_state(Button::DISABLED);
+         }
+ 
+-        for (uint8_t i = 0; i < PAGESIZE; ++i)
++        for (uint8_t i = 0; i < SLOTS_PER_PAGE; ++i)
+         {
+             if (i < charcount_relative)
+             {
+@@ -463,7 +463,7 @@ namespace jrc
+             charlooks[selected_absolute].set_stance(Stance::STAND1);
+             nametags[selected_absolute].set_selected(false);
+ 
+-            if (selected_relative < PAGESIZE)
++            if (selected_relative < SLOTS_PER_PAGE)
+             {
+                 buttons[BT_CHAR0 + selected_relative]->set_state(Button::NORMAL);
+             }
+@@ -471,8 +471,8 @@ namespace jrc
+ 
+         charcount_absolute++;
+         selected_absolute = charcount_absolute - 1;
+-        page = selected_absolute / PAGESIZE;
+-        selected_relative = selected_absolute % PAGESIZE;
++        page = selected_absolute / SLOTS_PER_PAGE;
++        selected_relative = selected_absolute % SLOTS_PER_PAGE;
+ 
+         update_counts();
+         update_selection();
+diff --git a/src/client/IO/UITypes/UICharSelect.h b/src/client/IO/UITypes/UICharSelect.h
+index d68b44c..c4022a0 100644
+--- a/src/client/IO/UITypes/UICharSelect.h
++++ b/src/client/IO/UITypes/UICharSelect.h
+@@ -83,7 +83,7 @@ namespace jrc
+             BT_CHAR0
+         };
+ 
+-        static constexpr uint8_t PAGESIZE = 8;
++        static constexpr uint8_t SLOTS_PER_PAGE = 8;
+ 
+         Sprite emptyslot;
+         Charset levelset;
+diff --git a/src/client/IO/UITypes/UIItemInventory.cpp b/src/client/IO/UITypes/UIItemInventory.cpp
+index 8b87f1f..9ef3dbc 100644
+--- a/src/client/IO/UITypes/UIItemInventory.cpp
++++ b/src/client/IO/UITypes/UIItemInventory.cpp
+@@ -15,6 +15,9 @@
+ // You should have received a copy of the GNU Affero General Public License //
+ // along with this program.  If not, see <http://www.gnu.org/licenses/>.    //
+ //////////////////////////////////////////////////////////////////////////////
++#ifdef MS_PLATFORM_WASM
++#include <emscripten.h>
++#endif
+ #include "UIItemInventory.h"
+ #include "../../Gameplay/Stage.h"
+ 
+@@ -303,6 +306,14 @@ namespace jrc
+                 Point<int16_t> slotpos = get_slotpos(slot);
+                 icon->start_drag(cursor_relative - slotpos);
+                 UI::get().drag_icon(icon);
++#ifdef MS_PLATFORM_WASM
++                // Publish the drag so the mobile shell can accept it on a pad.
++                EM_ASM({
++                    window.mapleDrag = {};
++                    window.mapleDrag.kind = 2;
++                    window.mapleDrag.id = $0;
++                }, inventory.get_item_id(tab, slot));
++#endif
+ 
+                 clear_tooltip();
+                 return { Cursor::GRABBING, true };
+diff --git a/src/client/IO/UITypes/UISkillBook.cpp b/src/client/IO/UITypes/UISkillBook.cpp
+index 17cb353..0e1dc60 100644
+--- a/src/client/IO/UITypes/UISkillBook.cpp
++++ b/src/client/IO/UITypes/UISkillBook.cpp
+@@ -15,6 +15,9 @@
+ // You should have received a copy of the GNU Affero General Public License //
+ // along with this program.  If not, see <http://www.gnu.org/licenses/>.    //
+ //////////////////////////////////////////////////////////////////////////////
++#ifdef MS_PLATFORM_WASM
++#include <emscripten.h>
++#endif
+ #include "UISkillBook.h"
+ 
+ #include "../Components/MapleButton.h"
+@@ -367,6 +370,14 @@ namespace jrc
+                             {
+                                 icon->start_drag(cursorpos - icon_hit_position);
+                                 UI::get().drag_icon(icon);
++#ifdef MS_PLATFORM_WASM
++                                // Publish the drag so the mobile shell can accept it on a pad.
++                                EM_ASM({
++                                    window.mapleDrag = {};
++                                    window.mapleDrag.kind = 1;
++                                    window.mapleDrag.id = $0;
++                                }, skill_id);
++#endif
+                             }
+ 
+                             return { Cursor::GRABBING, true };
+diff --git a/src/client/IO/UITypes/UIStatusBar.h b/src/client/IO/UITypes/UIStatusBar.h
+index c42cd01..ca570fc 100644
+--- a/src/client/IO/UITypes/UIStatusBar.h
++++ b/src/client/IO/UITypes/UIStatusBar.h
+@@ -31,6 +31,7 @@
+ #include "../../Graphics/Animation.h"
+ #include "../../Graphics/Text.h"
+ 
++#include <ctime>
+ #include <vector>
+ 
+ namespace jrc
+diff --git a/src/client/Net/Handlers/SetfieldHandlers.cpp b/src/client/Net/Handlers/SetfieldHandlers.cpp
+index c3dcda9..43093d8 100644
+--- a/src/client/Net/Handlers/SetfieldHandlers.cpp
++++ b/src/client/Net/Handlers/SetfieldHandlers.cpp
+@@ -36,8 +36,10 @@ namespace jrc
+ {
+     void SetfieldHandler::transition(int32_t mapid, uint8_t portalid) const
+     {
++        Console::get().print("transition start map " + std::to_string(mapid) + " portal " + std::to_string(portalid));
+         float fadestep = 0.025f;
+         Window::get().fadeout(fadestep, [mapid, portalid](){
++            Console::get().print("transition callback, loading map " + std::to_string(mapid));
+             GraphicsGL::get().clear();
+             Stage::get().load(mapid, portalid);
+             UI::get().enable();
+@@ -55,6 +57,7 @@ namespace jrc
+         recv.read_int(); // channel
+         int8_t  mode1   = recv.read_byte();
+         int8_t  mode2   = recv.read_byte();
++        Console::get().print("SET_FIELD mode " + std::to_string(mode1) + "/" + std::to_string(mode2) + " remaining " + std::to_string(recv.length()));
+ 
+         if (mode1 == 0 && mode2 == 0)
+         {
+diff --git a/web/config.json b/web/config.json
+index 9779d03..9a2badf 100644
+--- a/web/config.json
++++ b/web/config.json
+@@ -1,9 +1,10 @@
+ {
+-  "AssetsServerIP": null,
+-  "AssetsServerPort": null,
+-  "AssetsServerProtocol": null,
+-  "MapleStoryServerIp": null,
+-  "MapleStoryServerPort": null,
+-  "ProxyIP": null,
+-  "ProxyPort": null
+-}
+\ No newline at end of file
++  "AssetsServerIP": "127.0.0.1",
++  "AssetsServerPort": 8765,
++  "AssetsServerProtocol": "ws",
++  "MapleStoryServerIp": "127.0.0.1",
++  "MapleStoryServerPort": 8484,
++  "ProxyIP": "127.0.0.1",
++  "ProxyPort": 8080,
++  "PreviewMode": false
++}
