@@ -47,8 +47,8 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install Pillow
-        run: python3 -m pip install --quiet pillow
+      - name: Install Pillow and numpy
+        run: python3 -m pip install --quiet pillow numpy
 
       - name: Stage the site, half size on the palette
         run: |
