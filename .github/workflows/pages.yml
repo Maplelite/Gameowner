@@ -9,6 +9,7 @@ on:
     paths:
       - "art/**"
       - "scripts/extract_map_art.py"
+      - "scripts/half_art.py"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -28,8 +29,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: art
-          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            art
+            scripts
 
       # This step turns GitHub Pages on for the repository (source: Actions).
       - name: Turn on Pages
@@ -37,12 +39,21 @@ jobs:
         with:
           enablement: true
 
-      # The site keeps the same layout as the repository, so art/browse.html
-      # finds ../art/index.json and the PNGs with relative paths.
-      - name: Stage the site
+      # The published art is half size, for fields that use 16x16 tiles. The
+      # full size PNGs stay in the repository. The site keeps the same layout,
+      # so art/browse.html finds index.json and the PNGs with relative paths.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Pillow
+        run: python3 -m pip install --quiet pillow
+
+      - name: Stage the site at half size
         run: |
-          mkdir -p _site
-          cp -al art _site/art
+          mkdir -p _site/art
+          cp art/browse.html art/README.md _site/art/
+          python3 scripts/half_art.py --src art --out _site/art -j 4
           cat > _site/index.html <<'HTML'
           <!doctype html>
           <meta charset="utf-8">

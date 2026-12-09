@@ -73,15 +73,25 @@ use too much memory. Click it to load it in the viewer.
 
 ### Published page
 
-`.github/workflows/pages.yml` copies `art/` to GitHub Pages on every push to
-`main`. After that push, the same page opens on a phone at:
+`.github/workflows/pages.yml` builds the site on every push to `main` and
+publishes it at:
 
 ```
 https://maplelite.github.io/Gameowner/art/browse.html
 ```
 
-The site is 883 MiB and 53,782 files, under the 1 GB Pages limit but close to
-it. Do not add the `Back/` backgrounds there.
+**The published images are half size**, for fields that use 16x16 tiles: the
+workflow runs `scripts/half_art.py` and uploads only that copy. 570 MB and
+53,782 files, under the 1 GB Pages limit. The full size PNGs stay in this
+repository. Do not add the `Back/` backgrounds there.
+
+To build the half size copy yourself (`art16/`, ignored by git):
+
+```bash
+downloads/venv/bin/python scripts/half_art.py        # about one minute
+```
+
+It needs Pillow. `--scale 0.25` gives a quarter size copy instead.
 
 ## Rebuild
 
