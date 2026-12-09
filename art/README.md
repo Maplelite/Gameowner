@@ -14,6 +14,13 @@ For example `art/tile/GL_NLCrenew.img/enH0/0.png` is frame 0 of tile `enH0`
 in set `GL_NLCrenew`, and `art/obj/darkMage.img/bossRoom/back/0/0.png` is
 frame 0 of the `back` object in the `bossRoom` group.
 
+A ground set is cut into 11 pieces: `bsc` (the body), `enH0` (the grass top
+band), `enH1` (the top band without grass), `enV0` and `enV1` (the left and
+right side), `edU` and `edD` (the corner tufts), and `slLU`, `slRU`, `slLD`,
+`slRD` (the four ramps). Each piece is a part of a 90x60 cell, and the game
+draws it from the cell corner. `art/` keeps the pieces as they come from the
+game.
+
 Frames are the image's own frame names (`0`, `1`, `2`, ... for tiles, `0`,
 `E0`, `E1`, ... for objects). The PNG is the canvas at its natural size, with
 transparency kept.
@@ -97,18 +104,29 @@ https://maplelite.github.io/Gameowner/art/browse.html
 
 **The published images sit on a 32x32 tile grid.** MapleStory ground tiles are
 90x60 pixels, so the build scales width by 32/90 (35.5556%) and height by
-32/60 (53.3333%). Tiles and objects get the same two factors, so an object
-stays on the same spot of ground. A `bsc` block becomes 32x32, a 2x2 block
-64x64, and a grass cap 32 wide and about 15 to 21 tall. Resampling is nearest
-neighbour, so pixel art keeps hard edges.
+32/60 (53.3333%). Objects get the same two factors, so an object stays on the
+same spot of ground. Resampling is nearest neighbour, so pixel art keeps hard
+edges.
 
-Slope tiles (`slLU`, `slRU`, `slLD`, `slRD`) are cut to the cell before they
-shrink. A slope image is taller than 60 pixels because it also holds the dirt
-under the ramp, and that part falls in the cell below the ramp. Cut, a ramp is
-32x32 and its surface still runs from one cell corner to the other. Use
-`--crop none` to keep the extra dirt. 73 of the 3,948 tiles stay larger than
-32x32 after this: the pieces that really do cover more than one cell, such as
-the 64x64 two-cell ground blocks and the vertical edges that are 64 tall.
+**Every published tile is exactly 32x32 and fills its cell.** `grid_art.py`
+puts the pieces of a set on one 90x60 cell first, then shrinks the cell to
+32x32, so one tile of the set is one complete cell and a painted map has no
+gaps:
+
+```
+body    the plain ground            top      ground with grass on the surface
+ledge   ground with the dark band   left     ground with its left side
+right   ground with its right side  topL     the top with a left side
+topR    the top with a right side   ledgeL   the ledge with a left side
+ledgeR  the ledge with a right side edgeU    the grass tuft over the ground
+edgeD   the stone tuft over the ground
+slLU, slRU, slLD, slRD              the four ramps
+```
+
+The ramps keep their empty sky above the surface, because the sky belongs
+there. Every other tile covers the whole cell. Sets without ramps get the
+other tiles only. 170 sets give 12,169 tiles; the other 5 sets are blank in
+the game data.
 
 **The published images also use one fixed palette** of 96 colours, listed in
 `art/palette.txt`. Every pixel goes to the palette colour nearest to it by
@@ -134,9 +152,10 @@ you want one.
 `paint.html` is a map painter on the same 32 px grid. It works like the
 HaCreator editor, cut down to what this art set can do.
 
-* **Tiles** shows one tile set at a time. Pick a unit and click the grid. Drag
-to paint a row. The unit keeps its own size: a `bsc` block fills the cell, a
-grass cap covers the top of the cell, a ramp fills the cell corner to corner.
+* **Tiles** shows one tile set at a time. Pick a tile and click the grid. Drag
+to paint a row. Each tile is one 32x32 cell and fills it, so a painted area
+has no gaps: `top` for the surface row, `body` under it, `left` and `right`
+at the two ends, the ramp tiles where the ground slopes.
 * **Objects** lists the object images of a set. Pick one and click to place it.
 The object goes on the cell corner, and `Snap` keeps it there while you drag it.
 * Tools: Paint `B`, Erase `E`, Select `V` (click an object to move it), Pick `I`

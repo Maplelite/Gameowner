@@ -120,7 +120,7 @@ const canvas = $("#canvas"), ctx = canvas.getContext("2d"), stage = $("#stage"),
       statusEl = $("#status"), toolsEl = $("#tools"), emptyEl = $("#empty");
 
 const CELL = 32;                       // one cell of the published art
-const SAVE_KEY = "map-painter-v1";
+const SAVE_KEY = "map-painter-v2";
 
 const state = {
   zoom: 1, panX: 40, panY: 40,
@@ -230,7 +230,7 @@ function buildTools() {
 
   const hint = document.createElement("div");
   hint.className = "hint";
-  hint.textContent = "Tiles are 32x32 on a 32 px grid. A ramp or grass cap keeps its own size and is drawn from the cell corner.";
+  hint.textContent = "Every tile is 32x32 and fills its cell: body, top, ledge, left, right, the corners, the tufts and the four ramps. A ramp keeps its sky above the surface.";
   toolsEl.append(hint);
 
   fillList();
