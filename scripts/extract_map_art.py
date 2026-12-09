@@ -89,6 +89,34 @@ def used_keys(nx, kinds):
     return keys
 
 
+def follow_source(nx, node, limit=4):
+    """The node that holds the pixels when this canvas is a link.
+
+    A WZ canvas can point at another canvas with a `source` string and keep an
+    empty picture of the same size. NoLifeWzToNx writes that empty picture, so
+    without this step every linked tile, object and background comes out
+    transparent. Only a source of the same size is followed, so a small
+    placeholder cannot pull in a large picture by mistake.
+    """
+    for _ in range(limit):
+        found = {name: child for child, name in nx.children(node)}
+        source = found.get("source")
+        if source is None or nx.node(source)[3] != 3:
+            return node
+        path = nx.value(source)
+        target = nx.resolve(path)
+        if target is None and path.startswith("Map/"):
+            target = nx.resolve(path[4:])
+        if target is None or nx.node(target)[3] != 5:
+            return node
+        _, width, height = nx.value(node)
+        _, target_width, target_height = nx.value(target)
+        if (width, height) != (target_width, target_height):
+            return node
+        node = target
+    return node
+
+
 def write(job):
     """Write one bitmap. Returns (relative file, entry or None, error or None)."""
     (parts, node, kind, out_dir, force) = job
@@ -97,6 +125,7 @@ def write(job):
     try:
         if _NX.node(node)[3] != 5:
             return rel, None, 0, None
+        node = follow_source(_NX, node)
         _, width, height = _NX.value(node)
         entry = {
             "kind": kind,
