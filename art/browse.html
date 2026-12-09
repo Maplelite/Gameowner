@@ -35,10 +35,11 @@
   #crumbs button:hover{text-decoration:underline}
   #crumbs .sep{color:var(--dim)}
   #crumbs .here{color:var(--text);font-weight:600}
-  #zip{padding:6px 11px;border-radius:6px;border:1px solid var(--line);background:var(--panel);
+  #zip, #zipn{padding:6px 11px;border-radius:6px;border:1px solid var(--line);background:var(--panel);
        color:var(--text);font:inherit;cursor:pointer;white-space:nowrap}
-  #zip:hover{border-color:var(--accent)}
-  #zip[disabled]{opacity:.4;cursor:default;border-color:var(--line)}
+  #zip:hover, #zipn:hover{border-color:var(--accent)}
+  #zip[disabled], #zipn[disabled]{opacity:.4;cursor:default;border-color:var(--line)}
+  #zipn{border-color:#3a5f85}
   #viewport{flex:1 1 auto;overflow:auto;position:relative}
   #grid{position:relative}
   .row{position:absolute;left:0;right:0;display:flex;gap:10px;padding:0 14px;height:164px}
@@ -94,6 +95,7 @@
 <div id="bar">
   <nav id="crumbs"></nav>
   <button id="zip" title="Download this folder and everything under it as one zip file">Download folder (.zip)</button>
+  <button id="zipn" hidden title="Download only the images you see now, after the filters">Download these (.zip)</button>
 </div>
 
 <main id="viewport"><div id="grid"></div></main>
@@ -120,6 +122,7 @@ const $ = (s) => document.querySelector(s);
 const viewport = $("#viewport"), grid = $("#grid"), q = $("#q"),
       status = $("#status"), dlg = $("#viewer"), crumbs = $("#crumbs"), zipBtn = $("#zip");
 
+const zipnBtn = document.querySelector("#zipn");
 const ROW_H = 164, GAP = 10, PAD = 14, MIN_CELL = 132;
 const state = { all: [], regions: [], types: [], tree: null, path: [], items: [],
                 kind: "all", query: "", region: -1, type: "", cols: 1, cell: MIN_CELL, rows: 0 };
@@ -324,9 +327,20 @@ function renderCrumbs() {
   });
   const node = nodeAt(state.path);
   const total = countImages(node);
+  const shown = state.items.filter((i) => i.image).length;
   zipBtn.disabled = total === 0 || busy;
   zipBtn.textContent = busy ? "Packing…" : "Download folder (.zip)";
-  zipBtn.title = "Download " + total.toLocaleString() + " images under this folder as one zip file";
+  zipBtn.title = "Download " + total.toLocaleString() +
+    " images under this folder as one zip file, filters ignored";
+
+  // A second button for what the filters show, so a filtered view never
+  // jumps to the whole folder by surprise.
+  zipnBtn.hidden = !(shown && (shown !== total || state.query.trim() || state.type ||
+    state.region >= 0 || state.kind !== "all"));
+  zipnBtn.disabled = busy || shown === 0;
+  zipnBtn.textContent = busy ? "Packing…" : "Download these " + shown.toLocaleString() + " (.zip)";
+  zipnBtn.title = "Download only these " + shown.toLocaleString() +
+    " images as one zip file, with the same folder names";
 }
 
 function layout() {
@@ -554,15 +568,23 @@ function makeZip(entries) {
   return new Blob([...parts, ...central, end], { type: "application/zip" });
 }
 
-async function downloadFolder() {
-  if (busy) return;
+function downloadFolder() {
   const node = nodeAt(state.path);
-  const images = subtreeImages(node);
+  return downloadZip(subtreeImages(node), false);
+}
+
+function downloadShown() {
+  const images = state.items.filter((i) => i.image).map((i) => i.image);
+  return downloadZip(images, true);
+}
+
+async function downloadZip(images, onlyShown) {
+  if (busy) return;
   if (!images.length) return;
   const bytes = images.reduce((n, e) => n + e.width * e.height * 4, 0);
   if (images.length > 3000 || bytes > 400e6) {
-    const ok = confirm("This folder holds " + images.length.toLocaleString() +
-      " images. The zip is built in the browser and may need a lot of memory. Continue?");
+    const ok = confirm("This zip holds " + images.length.toLocaleString() +
+      " images and is built in the browser, so it may need a lot of memory. Continue?");
     if (!ok) return;
   }
 
@@ -590,7 +612,8 @@ async function downloadFolder() {
   try {
     await Promise.all(Array.from({ length: Math.min(6, images.length) }, worker));
     const blob = makeZip(entries);
-    const name = (state.path.length ? state.path.join("-") : "map-art") + ".zip";
+    const name = (state.path.length ? state.path.join("-") : "map-art") +
+      (onlyShown ? "-selected" : "") + ".zip";
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
@@ -677,6 +700,7 @@ document.querySelectorAll(".chip").forEach((b) => {
 });
 
 zipBtn.addEventListener("click", downloadFolder);
+zipnBtn.addEventListener("click", downloadShown);
 
 document.addEventListener("keydown", (ev) => {
   if (ev.key === "/" && document.activeElement !== q && !dlg.open) { ev.preventDefault(); q.focus(); q.select(); }

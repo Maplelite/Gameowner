@@ -62,9 +62,11 @@ explorer.
 * A folder opens with a click. It shows its subfolders first, then its own
   images. Each folder card says how many images are under it.
 * **Download folder (.zip)** saves the open folder and everything under it as
-  one zip file. The browser builds the zip, so there is no server step, and
-  the folder names stay inside it. A folder over 3,000 images asks first,
-  because a big zip needs memory.
+  one zip file, filters ignored. **Download these N (.zip)** appears when a
+  search or a filter hides some images, and saves only what you see. The
+  browser builds the zip, so there is no server step, and the folder names
+  stay inside it. A zip over 3,000 images asks first, because it needs
+  memory.
 * The search box matches any part of the path, the type and the region names,
   and it looks inside the open folder. Go to `All art` to search everything.
   `bush` finds every object that has `bush` in its name; `lith` finds what
