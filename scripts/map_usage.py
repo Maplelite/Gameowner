@@ -33,7 +33,7 @@ ART = os.path.join(ROOT, "art")
 # First match wins. Words are checked against "set/group/image" in lower case.
 TYPE_WORDS = (
     ("bush", ("bush", "shrub", "hedge")),
-    ("tree", ("tree", "trunk", "branch", "palm", "log")),
+    ("tree", ("tree", "branch", "palm", "log")),
     ("flower", ("flower", "rose", "tulip", "sunflower", "daisy", "petal", "blossom")),
     ("plant", ("grass", "plant", "leaf", "leaves", "vine", "fern", "moss", "cactus",
                "weed", "reed", "crop", "wheat", "stalk", "nature", "forest", "bamboo")),
