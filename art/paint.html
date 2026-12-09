@@ -328,7 +328,8 @@ function objList(holder) {
   }
   const keep = state.tile && state.tile.objSet;
   if (keep && sets.includes(keep)) select.value = keep;
-  select.addEventListener("change", () => { state.query = ""; state.tile = { ...(state.tile || {}), objSet: select.value, set: null, unit: null }; buildTools(); });
+  // Remember the set, but keep the tile choice so the Tiles tab still paints.
+  select.addEventListener("change", () => { state.tile = { ...(state.tile || {}), objSet: select.value }; buildTools(); });
   holder.append(label, select);
 
   const list = index.objects.get(select.value) || [];
