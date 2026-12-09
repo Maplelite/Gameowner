@@ -129,6 +129,29 @@ a 16x16 grid instead. The palette file holds hex codes in any layout, up to
 `scripts/half_art.py` still makes a plain 50% copy (`art16/`, 45x30 tiles) if
 you want one.
 
+## Paint a map
+
+`paint.html` is a map painter on the same 32 px grid. It works like the
+HaCreator editor, cut down to what this art set can do.
+
+* **Tiles** shows one tile set at a time. Pick a unit and click the grid. Drag
+to paint a row. The unit keeps its own size: a `bsc` block fills the cell, a
+grass cap covers the top of the cell, a ramp fills the cell corner to corner.
+* **Objects** lists the object images of a set. Pick one and click to place it.
+The object goes on the cell corner, and `Snap` keeps it there while you drag it.
+* Tools: Paint `B`, Erase `E`, Select `V` (click an object to move it), Pick `I`
+(copy the tile under the cursor), Grid `G`, Undo `Ctrl+Z`, Redo `Ctrl+Y`,
+`Delete` removes the selected object. The wheel zooms; right-drag or
+space-drag moves the view.
+* **Save** writes `map.json` with a `cell` of 32, the tiles with their cell `x`
+and `y`, and the objects with their pixel `x` and `y`. **Load** reads that file
+back. The page also keeps a draft in the browser, so a reload does not lose the
+map.
+* **PNG** saves the painted area as one picture.
+
+The page reads `index.json` and the PNGs, so it needs a web server, like
+`browse.html`.
+
 ## Rebuild
 
 ```bash
