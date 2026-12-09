@@ -54,11 +54,24 @@ field in `Map.nx` places them.
 
 ## Browse it
 
-`browse.html` is a page that reads `index.json` and shows the images as
-thumbnails. The search box matches any part of the path, the type and the region names, so
-`bush` finds every object that has `bush` in its name and `lith` finds what
-Lith Harbor fields use. Two menus filter by region and by type. Click an image
-to see it at full size, to download it, or to copy its path.
+`browse.html` is a page that reads `index.json` and works like a file
+explorer.
+
+* The folder bar shows where you are: `All art / tile / cityMine2.img / bsc`.
+  Click a part of it to go back up.
+* A folder opens with a click. It shows its subfolders first, then its own
+  images. Each folder card says how many images are under it.
+* **Download folder (.zip)** saves the open folder and everything under it as
+  one zip file. The browser builds the zip, so there is no server step, and
+  the folder names stay inside it. A folder over 3,000 images asks first,
+  because a big zip needs memory.
+* The search box matches any part of the path, the type and the region names,
+  and it looks inside the open folder. Go to `All art` to search everything.
+  `bush` finds every object that has `bush` in its name; `lith` finds what
+  Lith Harbor fields use.
+* Two menus filter by region and by type. Click an image to see it at full
+  size, to download it, or to copy its path. The left and right arrow keys
+  move through the list.
 
 The page loads `index.json` and the PNGs with `fetch`, so it needs a web server.
 From the repository root:

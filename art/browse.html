@@ -28,6 +28,17 @@
   button.chip:hover{color:var(--text)}
   button.chip.on{border-color:var(--accent);color:#fff;background:#24384d}
   #status{color:var(--dim);margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums}
+  #bar{display:flex;align-items:center;gap:10px;padding:8px 14px;border-bottom:1px solid var(--line);
+       background:var(--panel2);flex-wrap:wrap}
+  #crumbs{display:flex;align-items:center;gap:4px;flex-wrap:wrap;min-width:0;flex:1 1 auto}
+  #crumbs button{background:none;border:0;color:var(--accent);font:inherit;cursor:pointer;padding:2px 3px}
+  #crumbs button:hover{text-decoration:underline}
+  #crumbs .sep{color:var(--dim)}
+  #crumbs .here{color:var(--text);font-weight:600}
+  #zip{padding:6px 11px;border-radius:6px;border:1px solid var(--line);background:var(--panel);
+       color:var(--text);font:inherit;cursor:pointer;white-space:nowrap}
+  #zip:hover{border-color:var(--accent)}
+  #zip[disabled]{opacity:.4;cursor:default;border-color:var(--line)}
   #viewport{flex:1 1 auto;overflow:auto;position:relative}
   #grid{position:relative}
   .row{position:absolute;left:0;right:0;display:flex;gap:10px;padding:0 14px;height:164px}
@@ -41,6 +52,8 @@
      background-size:16px 16px;background-position:0 0,8px 8px}
   .thumb img{max-width:100%;max-height:100%;image-rendering:pixelated}
   .thumb .big{color:var(--dim);font-size:11px;text-align:center;padding:0 6px}
+  .thumb.folder{background:#141a22;background-image:none}
+  .thumb.folder svg{width:64px;height:52px;color:#5b7fa6}
   .cap{padding:5px 7px 6px;min-width:0}
   .cap .n{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .cap .m{font-size:11px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -78,6 +91,11 @@
   <span id="status">Loading index…</span>
 </header>
 
+<div id="bar">
+  <nav id="crumbs"></nav>
+  <button id="zip" title="Download this folder and everything under it as one zip file">Download folder (.zip)</button>
+</div>
+
 <main id="viewport"><div id="grid"></div></main>
 
 <dialog id="viewer">
@@ -100,13 +118,13 @@
 "use strict";
 const $ = (s) => document.querySelector(s);
 const viewport = $("#viewport"), grid = $("#grid"), q = $("#q"),
-      status = $("#status"), dlg = $("#viewer");
+      status = $("#status"), dlg = $("#viewer"), crumbs = $("#crumbs"), zipBtn = $("#zip");
 
-const ROW_H = 164, GAP = 10, PAD = 14, MIN_CELL = 132, CARD_H = 154;
-const state = { all: [], filtered: [], regions: [], types: [], kind: "all", query: "",
-                region: -1, type: "", cols: 1, cell: MIN_CELL, rows: 0 };
+const ROW_H = 164, GAP = 10, PAD = 14, MIN_CELL = 132;
+const state = { all: [], regions: [], types: [], tree: null, path: [], items: [],
+                kind: "all", query: "", region: -1, type: "", cols: 1, cell: MIN_CELL, rows: 0 };
 const rendered = new Map();     // row index -> element
-let raf = 0, resizeRaf = 0, viewIndex = -1;
+let raf = 0, resizeRaf = 0, viewIndex = -1, busy = false;
 
 /* ---------- load ---------- */
 
@@ -157,6 +175,7 @@ async function load() {
     if (e.r) for (const i of e.r) text += " " + regionName(i).toLowerCase();
     e._h = text;
   }
+  state.tree = buildTree(state.all);
 
   fillSelect($("#region"), "All regions", state.regions.map((r, i) =>
     [String(i), r.name + " (" + r.maps.toLocaleString() + (r.maps === 1 ? " map)" : " maps)")]));
@@ -214,19 +233,100 @@ function fail(err) {
   status.textContent = "Index not loaded";
 }
 
+/* ---------- folder tree ---------- */
+
+function buildTree(images) {
+  const root = { name: "", path: [], folders: new Map(), images: [] };
+  for (const e of images) {
+    const parts = e.file.split("/");
+    let node = root;
+    for (let i = 0; i < parts.length - 1; i++) {
+      let child = node.folders.get(parts[i]);
+      if (!child) {
+        child = { name: parts[i], path: node.path.concat(parts[i]), folders: new Map(), images: [] };
+        node.folders.set(parts[i], child);
+      }
+      node = child;
+    }
+    node.images.push(e);
+  }
+  return root;
+}
+
+function nodeAt(path) {
+  let node = state.tree;
+  for (const seg of path) {
+    const next = node && node.folders.get(seg);
+    if (!next) return state.tree;
+    node = next;
+  }
+  return node;
+}
+
+function subtreeImages(node, out = []) {
+  for (const e of node.images) out.push(e);
+  for (const child of node.folders.values()) subtreeImages(child, out);
+  return out;
+}
+
+function countImages(node) {
+  let n = node.images.length;
+  for (const child of node.folders.values()) n += countImages(child);
+  return n;
+}
+
 /* ---------- filter + layout ---------- */
 
 function applyFilter() {
+  const node = nodeAt(state.path);
   const terms = state.query.trim().toLowerCase().split(/\s+/).filter(Boolean);
-  state.filtered = state.all.filter((e) => {
-    if (state.kind !== "all" && e.kind !== state.kind) return false;
-    if (state.type && e.t !== state.type) return false;
-    if (state.region >= 0 && !(e.r && e.r.indexOf(state.region) !== -1)) return false;
-    for (const t of terms) if (e._h.indexOf(t) === -1) return false;
-    return true;
-  });
+  const searching = terms.length > 0;
+  const items = [];
+
+  if (!searching) {
+    const folders = [...node.folders.values()].sort((a, b) => a.name.localeCompare(b.name));
+    for (const folder of folders) items.push({ folder });
+  }
+
+  const pool = searching ? subtreeImages(node) : node.images.slice();
+  pool.sort((a, b) => a.file.localeCompare(b.file));
+  for (const e of pool) {
+    if (state.kind !== "all" && e.kind !== state.kind) continue;
+    if (state.type && e.t !== state.type) continue;
+    if (state.region >= 0 && !(e.r && e.r.indexOf(state.region) !== -1)) continue;
+    let ok = true;
+    for (const t of terms) if (e._h.indexOf(t) === -1) { ok = false; break; }
+    if (ok) items.push({ image: e });
+  }
+
+  state.items = items;
+  renderCrumbs();
   viewport.scrollTop = 0;
   layout();
+}
+
+function renderCrumbs() {
+  crumbs.innerHTML = "";
+  const add = (label, path, here) => {
+    const b = document.createElement("button");
+    b.textContent = label;
+    if (here) b.className = "here";
+    else b.addEventListener("click", () => { state.path = path; applyFilter(); });
+    crumbs.append(b);
+  };
+  add("All art", [], state.path.length === 0);
+  state.path.forEach((seg, i) => {
+    const sep = document.createElement("span");
+    sep.className = "sep";
+    sep.textContent = "/";
+    crumbs.append(sep);
+    add(seg, state.path.slice(0, i + 1), i === state.path.length - 1);
+  });
+  const node = nodeAt(state.path);
+  const total = countImages(node);
+  zipBtn.disabled = total === 0 || busy;
+  zipBtn.textContent = busy ? "Packing…" : "Download folder (.zip)";
+  zipBtn.title = "Download " + total.toLocaleString() + " images under this folder as one zip file";
 }
 
 function layout() {
@@ -234,21 +334,23 @@ function layout() {
   const cols = Math.max(1, Math.floor((avail - 2 * PAD + GAP) / (MIN_CELL + GAP)));
   state.cols = cols;
   state.cell = Math.floor((avail - 2 * PAD - GAP * (cols - 1)) / cols);
-  state.rows = Math.ceil(state.filtered.length / cols);
+  state.rows = Math.ceil(state.items.length / cols);
   grid.style.height = Math.max(0, state.rows * ROW_H) + "px";
 
   for (const el of rendered.values()) el.remove();
   rendered.clear();
 
-  const n = state.filtered.length;
-  status.textContent = n === state.all.length
-    ? n.toLocaleString() + " images"
-    : n.toLocaleString() + " of " + state.all.length.toLocaleString() + " images";
+  const n = state.items.length;
+  const folders = state.items.filter((i) => i.folder).length;
+  const parts = [];
+  if (folders) parts.push(folders + (folders === 1 ? " folder" : " folders"));
+  if (n - folders) parts.push((n - folders).toLocaleString() + (n - folders === 1 ? " image" : " images"));
+  status.textContent = parts.length ? parts.join(", ") : "Nothing here";
 
   if (!n) {
     const box = document.createElement("div");
     box.className = "empty";
-    box.textContent = "No image matches these filters.";
+    box.textContent = state.query.trim() ? "No image matches these filters." : "This folder is empty.";
     grid.append(box);
     rendered.set(-1, box);
     return;
@@ -282,10 +384,43 @@ function rowEl(r) {
   const start = r * state.cols;
   for (let c = 0; c < state.cols; c++) {
     const idx = start + c;
-    if (idx >= state.filtered.length) break;
-    row.append(cardEl(state.filtered[idx], idx));
+    if (idx >= state.items.length) break;
+    const item = state.items[idx];
+    row.append(item.folder ? folderEl(item.folder) : cardEl(item.image, idx));
   }
   return row;
+}
+
+function folderEl(folder) {
+  const card = document.createElement("div");
+  card.className = "card";
+  card.style.width = state.cell + "px";
+  card.title = folder.path.join("/");
+  card.tabIndex = 0;
+
+  const box = document.createElement("div");
+  box.className = "thumb folder";
+  box.innerHTML = '<svg viewBox="0 0 24 20" fill="currentColor" aria-hidden="true">' +
+    '<path d="M1 3a2 2 0 0 1 2-2h5l2 2h9a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2z"/></svg>';
+
+  const cap = document.createElement("div");
+  cap.className = "cap";
+  const n = document.createElement("div");
+  n.className = "n";
+  n.textContent = folder.name;
+  const m = document.createElement("div");
+  m.className = "m";
+  const total = countImages(folder);
+  m.textContent = total.toLocaleString() + (total === 1 ? " image" : " images");
+  cap.append(n, m);
+
+  card.append(box, cap);
+  const open = () => { state.path = folder.path; applyFilter(); };
+  card.addEventListener("click", open);
+  card.addEventListener("keydown", (ev) => {
+    if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); open(); }
+  });
+  return card;
 }
 
 function cardEl(e, idx) {
@@ -337,15 +472,154 @@ function label(e) {
   return seg.slice(1).join("/") + "/" + e.image;
 }
 
+/* ---------- zip ---------- */
+
+const CRC_TABLE = (() => {
+  const table = new Uint32Array(256);
+  for (let n = 0; n < 256; n++) {
+    let c = n;
+    for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1;
+    table[n] = c >>> 0;
+  }
+  return table;
+})();
+
+function crc32(bytes) {
+  let c = 0xFFFFFFFF;
+  for (let i = 0; i < bytes.length; i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+  return (c ^ 0xFFFFFFFF) >>> 0;
+}
+
+function makeZip(entries) {
+  // entries: [{ name, data: Uint8Array }]. Stored, not deflated: PNG is
+  // already compressed, so a second pass would only cost time.
+  const encoder = new TextEncoder();
+  const parts = [], central = [];
+  let offset = 0;
+
+  for (const entry of entries) {
+    const name = encoder.encode(entry.name);
+    const crc = crc32(entry.data);
+    const size = entry.data.length;
+    const local = new Uint8Array(30 + name.length);
+    const view = new DataView(local.buffer);
+    view.setUint32(0, 0x04034b50, true);
+    view.setUint16(4, 20, true);
+    view.setUint16(6, 0x0800, true);          // names are UTF-8
+    view.setUint16(8, 0, true);               // stored
+    view.setUint16(10, 0, true);
+    view.setUint16(12, 0, true);
+    view.setUint32(14, crc, true);
+    view.setUint32(18, size, true);
+    view.setUint32(22, size, true);
+    view.setUint16(26, name.length, true);
+    view.setUint16(28, 0, true);
+    local.set(name, 30);
+    parts.push(local, entry.data);
+
+    const dir = new Uint8Array(46 + name.length);
+    const dview = new DataView(dir.buffer);
+    dview.setUint32(0, 0x02014b50, true);
+    dview.setUint16(4, 20, true);
+    dview.setUint16(6, 20, true);
+    dview.setUint16(8, 0x0800, true);
+    dview.setUint16(10, 0, true);
+    dview.setUint16(12, 0, true);
+    dview.setUint16(14, 0, true);
+    dview.setUint32(16, crc, true);
+    dview.setUint32(20, size, true);
+    dview.setUint32(24, size, true);
+    dview.setUint16(28, name.length, true);
+    dview.setUint16(30, 0, true);
+    dview.setUint16(32, 0, true);
+    dview.setUint16(34, 0, true);
+    dview.setUint16(36, 0, true);
+    dview.setUint32(38, 0, true);
+    dview.setUint32(42, offset, true);
+    dir.set(name, 46);
+    central.push(dir);
+
+    offset += local.length + size;
+  }
+
+  const centralSize = central.reduce((n, c) => n + c.length, 0);
+  const end = new Uint8Array(22);
+  const eview = new DataView(end.buffer);
+  eview.setUint32(0, 0x06054b50, true);
+  eview.setUint16(8, entries.length, true);
+  eview.setUint16(10, entries.length, true);
+  eview.setUint32(12, centralSize, true);
+  eview.setUint32(16, offset, true);
+
+  return new Blob([...parts, ...central, end], { type: "application/zip" });
+}
+
+async function downloadFolder() {
+  if (busy) return;
+  const node = nodeAt(state.path);
+  const images = subtreeImages(node);
+  if (!images.length) return;
+  const bytes = images.reduce((n, e) => n + e.width * e.height * 4, 0);
+  if (images.length > 3000 || bytes > 400e6) {
+    const ok = confirm("This folder holds " + images.length.toLocaleString() +
+      " images. The zip is built in the browser and may need a lot of memory. Continue?");
+    if (!ok) return;
+  }
+
+  busy = true;
+  renderCrumbs();
+  const prefix = state.path.length ? state.path.join("/") + "/" : "";
+  const entries = [];
+  let done = 0;
+
+  const worker = async () => {
+    for (;;) {
+      const index = done++;
+      if (index >= images.length) return;
+      const e = images[index];
+      const res = await fetch(e.file);
+      if (!res.ok) throw new Error("HTTP " + res.status + " for " + e.file);
+      entries[index] = { name: e.file.slice(prefix.length), data: new Uint8Array(await res.arrayBuffer()) };
+      if (index % 25 === 0) {
+        status.textContent = "Packing " + (index + 1).toLocaleString() + " of " +
+          images.length.toLocaleString() + "…";
+      }
+    }
+  };
+
+  try {
+    await Promise.all(Array.from({ length: Math.min(6, images.length) }, worker));
+    const blob = makeZip(entries);
+    const name = (state.path.length ? state.path.join("-") : "map-art") + ".zip";
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = name;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+    status.textContent = "Saved " + name + " (" + (blob.size / 1e6).toFixed(1) + " MB)";
+  } catch (err) {
+    console.error(err);
+    status.textContent = "Zip failed: " + err.message;
+  } finally {
+    busy = false;
+    renderCrumbs();
+  }
+}
+
 /* ---------- viewer ---------- */
 
 function openViewer(i) {
-  const e = state.filtered[i];
-  if (!e) return;
+  const item = state.items[i];
+  if (!item || !item.image) return;
+  const e = item.image;
   viewIndex = i;
   $("#vpath").textContent = e.file;
   const used = (e.r || []).map(regionName).filter(Boolean);
-  $("#vmeta").textContent = (e.t || "other") + " · " + e.kind + " · " +
+  const kind = (e.t && e.t !== e.kind ? e.t + " · " : "") + e.kind;
+  $("#vmeta").textContent = kind + " · " +
     e.width + "×" + e.height + " · " +
     (used.length
       ? used.slice(0, 4).join(", ") + (used.length > 4 ? " +" + (used.length - 4) + " more" : "")
@@ -359,13 +633,14 @@ function openViewer(i) {
   dl.setAttribute("download", e.file.split("/").pop());
   $("#vopen").href = e.file;
   $("#vprev").disabled = i <= 0;
-  $("#vnext").disabled = i >= state.filtered.length - 1;
+  $("#vnext").disabled = i >= state.items.length - 1;
   if (!dlg.open) dlg.showModal();
 }
 
 function step(d) {
-  const i = viewIndex + d;
-  if (i < 0 || i >= state.filtered.length) return;
+  let i = viewIndex + d;
+  while (i >= 0 && i < state.items.length && !state.items[i].image) i += d;
+  if (i < 0 || i >= state.items.length) return;
   openViewer(i);
 }
 
@@ -383,6 +658,7 @@ new ResizeObserver(() => {
 }).observe(viewport);
 
 q.addEventListener("input", () => { state.query = q.value; applyFilter(); });
+
 $("#region").addEventListener("change", (ev) => {
   state.region = ev.target.value === "" ? -1 : Number(ev.target.value);
   applyFilter();
@@ -400,6 +676,8 @@ document.querySelectorAll(".chip").forEach((b) => {
   });
 });
 
+zipBtn.addEventListener("click", downloadFolder);
+
 document.addEventListener("keydown", (ev) => {
   if (ev.key === "/" && document.activeElement !== q && !dlg.open) { ev.preventDefault(); q.focus(); q.select(); }
   if (ev.key === "Escape" && document.activeElement === q && q.value) { q.value = ""; state.query = ""; applyFilter(); }
@@ -411,13 +689,13 @@ $("#vclose").addEventListener("click", () => dlg.close());
 $("#vprev").addEventListener("click", () => step(-1));
 $("#vnext").addEventListener("click", () => step(1));
 $("#vcopy").addEventListener("click", async () => {
-  const e = state.filtered[viewIndex];
+  const item = state.items[viewIndex];
   const btn = $("#vcopy");
   try {
-    await navigator.clipboard.writeText(e.file);
+    await navigator.clipboard.writeText(item.image.file);
     btn.textContent = "Copied";
   } catch {
-    btn.textContent = e.file;
+    btn.textContent = item.image.file;
   }
   setTimeout(() => (btn.textContent = "Copy path"), 1200);
 });
