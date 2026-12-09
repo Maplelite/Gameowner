@@ -80,32 +80,31 @@ publishes it at:
 https://maplelite.github.io/Gameowner/art/browse.html
 ```
 
-**The published images are half size**, for fields that use 16x16 tiles: the
-workflow runs `scripts/half_art.py` and uploads only that copy. 570 MB and
-53,782 files, under the 1 GB Pages limit. The full size PNGs stay in this
-repository. Do not add the `Back/` backgrounds there.
+**The published images sit on a 32x32 tile grid.** MapleStory ground tiles are
+90x60 pixels, so the build scales width by 32/90 (35.5556%) and height by
+32/60 (53.3333%). Tiles and objects get the same two factors, so an object
+stays on the same spot of ground. A `bsc` block becomes 32x32, a 2x2 block
+64x64, and a grass cap 32 wide and about 15 to 21 tall. Resampling is nearest
+neighbour, so pixel art keeps hard edges.
 
 **The published images also use one fixed palette** of 96 colours, listed in
 `art/palette.txt`. Every pixel goes to the palette colour nearest to it by
 CIEDE2000, the standard perceptual colour difference, so a dark green stays a
 dark green. Transparency is kept. NPC sprites are left out of the published
-set. The palette pass shrinks the site from 570 MB to 315 MB.
+set. The two passes take the site from 926 MB to 311 MB.
 
 ```bash
+downloads/venv/bin/python scripts/grid_art.py         # art -> art32
 downloads/venv/bin/python scripts/palette_art.py --palette art/palette.txt \
-    --src art16 --out art16-palette --exclude-type npc
+    --src art32 --out art32-palette --exclude-type npc
 ```
 
-The palette file holds hex codes in any layout, up to 256 of them. It needs
-Pillow and numpy.
+Both scripts need Pillow; the palette one also needs numpy. `--tile 16` gives
+a 16x16 grid instead. The palette file holds hex codes in any layout, up to
+256 of them.
 
-To build the half size copy yourself (`art16/`, ignored by git):
-
-```bash
-downloads/venv/bin/python scripts/half_art.py        # about one minute
-```
-
-It needs Pillow. `--scale 0.25` gives a quarter size copy instead.
+`scripts/half_art.py` still makes a plain 50% copy (`art16/`, 45x30 tiles) if
+you want one.
 
 ## Rebuild
 
@@ -114,6 +113,7 @@ python3 scripts/extract_map_art.py              # add missing files
 python3 scripts/extract_map_art.py --force      # rewrite all files
 python3 scripts/extract_map_art.py --only tile  # tiles only
 python3 scripts/map_usage.py                    # add regions and types to index.json
+downloads/venv/bin/python scripts/grid_art.py   # 32x32 grid copy in art32/
 ```
 
 Run `map_usage.py` after `extract_map_art.py`: it rewrites `index.json` in

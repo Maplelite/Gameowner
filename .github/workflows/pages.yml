@@ -10,6 +10,7 @@ on:
       - "art/**"
       - "scripts/extract_map_art.py"
       - "scripts/half_art.py"
+      - "scripts/grid_art.py"
       - "scripts/palette_art.py"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
@@ -50,14 +51,14 @@ jobs:
       - name: Install Pillow and numpy
         run: python3 -m pip install --quiet pillow numpy
 
-      - name: Stage the site, half size on the palette
+      - name: Stage the site, 32x32 grid on the palette
         run: |
-          mkdir -p _site/art _half
+          mkdir -p _site/art _grid
           cp art/browse.html art/README.md art/palette.txt _site/art/
-          python3 scripts/half_art.py --src art --out _half -j 4
+          python3 scripts/grid_art.py --src art --out _grid -j 4
           python3 scripts/palette_art.py --palette art/palette.txt \
-            --src _half --out _site/art --exclude-type npc -j 4
-          rm -rf _half
+            --src _grid --out _site/art --exclude-type npc -j 4
+          rm -rf _grid
           cat > _site/index.html <<'HTML'
           <!doctype html>
           <meta charset="utf-8">
