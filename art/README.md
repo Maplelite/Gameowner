@@ -85,7 +85,7 @@ workflow runs `scripts/half_art.py` and uploads only that copy. 570 MB and
 53,782 files, under the 1 GB Pages limit. The full size PNGs stay in this
 repository. Do not add the `Back/` backgrounds there.
 
-**The published images also use one fixed palette** of 94 colours, listed in
+**The published images also use one fixed palette** of 95 colours, listed in
 `art/palette.txt`. Every pixel is mapped to the palette colour nearest to it
 in red-green-blue space, and transparency is kept. That pass shrinks the site
 from 570 MB to 327 MB.
