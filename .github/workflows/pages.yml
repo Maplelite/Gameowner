@@ -35,7 +35,6 @@ jobs:
         with:
           sparse-checkout: |
             art
-            art-v83
             art-v83-32
             scripts
 
@@ -52,29 +51,18 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install Pillow and numpy
-        run: python3 -m pip install --quiet pillow numpy
+      - name: Install Pillow
+        run: python3 -m pip install --quiet pillow
 
-      - name: Stage the site, 32x32 grid on the palette
+      - name: Stage the site, 32x32 grid
         run: |
-          mkdir -p _site/art _grid
-          cp art/browse.html art/paint.html art/README.md art/palette.txt _site/art/
-          # The original tiles, untouched: 90x60 pieces, one file per frame.
-          mkdir -p _site/art/orig
-          cp -r art/tile _site/art/orig/tile
-          (cd art && zip -qr ../_site/art/tiles-original.zip tile)
-          # The v83 game files, untouched and in their own folder.
+          mkdir -p _site/art
+          cp art/browse.html art/paint.html art/README.md _site/art/
+          python3 scripts/grid_art.py --src art --out _site/art -j 4
+          # The v83 set is already on the 32 px grid, in its own folder.
           mkdir -p _site/art/v83
-          cp -r art-v83/tile art-v83/obj art-v83/index.json _site/art/v83/
+          cp -r art-v83-32/. _site/art/v83/
           cp art/browse.html _site/art/v83/browse.html
-          # The same v83 art on the 32 px grid, for the painter and for maps.
-          mkdir -p _site/art/v83-32
-          cp -r art-v83-32/tile art-v83-32/obj art-v83-32/index.json _site/art/v83-32/
-          cp art/browse.html _site/art/v83-32/browse.html
-          python3 scripts/grid_art.py --src art --out _grid -j 4
-          python3 scripts/palette_art.py --palette art/palette.txt \
-            --src _grid --out _site/art --exclude-type npc -j 4
-          rm -rf _grid
           cat > _site/index.html <<'HTML'
           <!doctype html>
           <meta charset="utf-8">

@@ -73,37 +73,21 @@ edU            the upper corner tuft   edD    the lower corner tuft
 slLU, slRU, slLD, slRD                 the four ramps
 ```
 
-The same files are on the published site, at
-`art/orig/tile/<set>/<unit>/<frame>.png`, and all of them in one download,
-`art/tiles-original.zip` (27 MB). Use these to cut and splice your own tiles.
+These full size files are the input of the build. The site does not publish
+them; it publishes only the 32 px grid.
 
 ## v83 art
 
-The tiles and objects of the v83 game files sit in their own folder: `art-v83/`,
-built from `downloads/wz-v83/83/Map.nx` with the same script.
-
-```
-art-v83/tile/<set>/<unit>/<frame>.png     2,161 tile images
-art-v83/obj/<set>/<group>/<image>/<frame>.png   23,129 object images
-```
-
-The v83 files keep their own size, and they use their own palette of 64
-colours, listed in `art/palette-v83.txt`. Every pixel goes to the nearest
-colour of that list by CIEDE2000, so the whole v83 set uses only those 64
-colours. The published site keeps them apart from the modern set, at
-`art/v83/`, with its own `index.json` and its own browser:
+The tiles and objects of the v83 game files have their own folder on the site:
+`art/v83/`, on the same 32 px grid and in its own `index.json`:
 
 ```
 https://maplelite.github.io/Gameowner/art/v83/browse.html
 ```
 
-The same art scaled onto the 32 px grid sits in `art-v83-32/`, built with
-`grid_art.py` and then put on the same 64 colour palette. Its index and
-browser are at `art/v83-32/`:
-
-```
-https://maplelite.github.io/Gameowner/art/v83-32/browse.html
-```
+`art-v83-32/` holds those files: 2,161 tile images and 23,129 object images,
+built from `downloads/wz-v83/83/Map.nx` with `grid_art.py`. The full size v83
+art is not published either, and no palette pass runs on it.
 
 ## Browse it
 
@@ -163,21 +147,21 @@ under the ramp, and that part falls in the cell below the ramp. Cut, a ramp is
 32x32 after this: the pieces that really do cover more than one cell, such as
 the 64x64 two-cell ground blocks and the vertical edges that are 64 tall.
 
-**The published images also use one fixed palette** of 96 colours, listed in
-`art/palette.txt`. Every pixel goes to the palette colour nearest to it by
-CIEDE2000, the standard perceptual colour difference, so a dark green stays a
-dark green. Transparency is kept. NPC sprites are left out of the published
-set. The two passes take the site from 926 MB to 311 MB.
+**The published images keep the colours of the game.** No palette pass runs
+on the site, so a tile looks the way it looks in the game files. The two
+palette files, `art/palette.txt` with 96 colours and `art/palette-v83.txt` with
+64, are kept for anyone who wants a smaller set; `palette_art.py` applies one
+when it is asked to.
 
 ```bash
 downloads/venv/bin/python scripts/grid_art.py         # art -> art32
 downloads/venv/bin/python scripts/palette_art.py --palette art/palette.txt \
-    --src art32 --out art32-palette --exclude-type npc
+    --src art32 --out art32-palette --exclude-type npc   # optional
 ```
 
 Both scripts need Pillow; the palette one also needs numpy. `--tile 16` gives
-a 16x16 grid instead. The palette file holds hex codes in any layout, up to
-256 of them.
+a 16x16 grid instead. A palette file holds hex codes in any layout, up to 256
+of them.
 
 `scripts/half_art.py` still makes a plain 50% copy (`art16/`, 45x30 tiles) if
 you want one.
