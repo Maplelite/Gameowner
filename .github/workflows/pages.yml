@@ -34,6 +34,7 @@ jobs:
           sparse-checkout: |
             art
             art-v83
+            art-v83-32
             scripts
 
       # This step turns GitHub Pages on for the repository (source: Actions).
@@ -64,6 +65,10 @@ jobs:
           mkdir -p _site/art/v83
           cp -r art-v83/tile art-v83/obj art-v83/index.json _site/art/v83/
           cp art/browse.html _site/art/v83/browse.html
+          # The same v83 art on the 32 px grid, for the painter and for maps.
+          mkdir -p _site/art/v83-32
+          cp -r art-v83-32/tile art-v83-32/obj art-v83-32/index.json _site/art/v83-32/
+          cp art/browse.html _site/art/v83-32/browse.html
           python3 scripts/grid_art.py --src art --out _grid -j 4
           python3 scripts/palette_art.py --palette art/palette.txt \
             --src _grid --out _site/art --exclude-type npc -j 4

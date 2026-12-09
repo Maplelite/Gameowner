@@ -83,10 +83,12 @@
   <h1>Map art</h1>
   <a class="btn" href="paint.html" title="Paint tiles and objects on a 32 px grid"
      style="text-decoration:none;padding:6px 10px;border-radius:6px;border:1px solid #2d3540;background:#222932;color:inherit">Paint</a>
-  <a class="btn" href="tiles-original.zip" download id="origzip" title="All 3,948 original tile images at 90x60 pixels, not scaled"
+  <a class="btn" href="tiles-original.zip" download id="origzip" data-need title="All 3,948 original tile images at 90x60 pixels, not scaled"
      style="text-decoration:none;padding:6px 10px;border-radius:6px;border:1px solid #3a5f85;background:#222932;color:inherit">Original tiles (.zip)</a>
-  <a class="btn" href="v83/browse.html" title="The same tiles and objects from the v83 game files"
+  <a class="btn" href="v83/browse.html" data-need title="The same tiles and objects from the v83 game files"
      style="text-decoration:none;padding:6px 10px;border-radius:6px;border:1px solid #2d3540;background:#222932;color:inherit">v83 art</a>
+  <a class="btn" href="v83-32/browse.html" data-need title="The v83 tiles and objects scaled onto the same 32 px grid"
+     style="text-decoration:none;padding:6px 10px;border-radius:6px;border:1px solid #2d3540;background:#222932;color:inherit">v83 32 px</a>
   <input id="q" type="search" placeholder="Search tiles and objects by name…  ( / )" autocomplete="off" />
   <div class="chips">
     <button class="chip on" data-kind="all" id="k-all">All</button>
@@ -197,10 +199,12 @@ async function load() {
   applyFilter();
   q.focus();
 
-  // The v83 folder has no zip of its own, so the button stays hidden there.
-  fetch("tiles-original.zip", { method: "HEAD" }).then((r) => {
-    if (!r.ok) document.querySelector("#origzip").hidden = true;
-  }).catch(() => { document.querySelector("#origzip").hidden = true; });
+  // A link to a folder this copy does not have stays hidden.
+  for (const a of document.querySelectorAll("a[data-need]")) {
+    fetch(a.getAttribute("href"), { method: "HEAD" })
+      .then((r) => { if (!r.ok) a.hidden = true; })
+      .catch(() => { a.hidden = true; });
+  }
 }
 
 function regionName(i) {

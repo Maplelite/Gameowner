@@ -52,6 +52,13 @@ Two extra lists make the art easy to search:
 21% of the sprites (11,134) stay `other` and 23% belong to no map, because no
 field in `Map.nx` places them.
 
+## Colour
+
+A canvas in `Map.nx` holds its bytes as BGRA, and the client swaps them for
+the screen. A PNG holds RGBA, so `nxread.py` swaps the red and blue bytes when
+it writes one. An older build did not, and every published image had red and
+blue traded: brown dirt came out blue. The files above are built with the fix.
+
 ## Original tiles
 
 `art/tile/` holds the tiles exactly as they are in `Map.nx`: one PNG per piece
@@ -86,6 +93,13 @@ of the game files. The published site keeps them apart from the modern set, at
 
 ```
 https://maplelite.github.io/Gameowner/art/v83/browse.html
+```
+
+The same art scaled onto the 32 px grid sits in `art-v83-32/`, built with
+`grid_art.py`. Its index and browser are at `art/v83-32/`:
+
+```
+https://maplelite.github.io/Gameowner/art/v83-32/browse.html
 ```
 
 ## Browse it

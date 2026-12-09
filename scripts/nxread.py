@@ -83,9 +83,17 @@ class Nx:
         bmp_index, width, height = struct.unpack_from("<IHH", payload, 0)
         (offset,) = struct.unpack_from("<Q", self.data, self.bitmap_offset + bmp_index * 8)
         length = width * height * 4
-        raw = zlib_lz4(self.data[offset + 4:offset + 4 + length], length)
+        # LZ4 blocks are a little longer than the raw pixels for tiny images
+        # (a 1x1 canvas has a 5 byte block), so hand over a few extra bytes.
+        src = self.data[offset + 4:offset + 4 + length + 32]
+        raw = zlib_lz4(src, length)
         if raw is None or len(raw) != length:
             return None
+        # The game keeps every canvas as BGRA. A PNG holds RGBA, so swap the
+        # red and blue bytes; without this the brown dirt comes out blue.
+        pixels = bytearray(raw)
+        pixels[0::4], pixels[2::4] = pixels[2::4], pixels[0::4]
+        raw = bytes(pixels)
         rows = b"".join(b"\x00" + raw[y * width * 4:(y + 1) * width * 4] for y in range(height))
         return png(width, height, rows)
 
