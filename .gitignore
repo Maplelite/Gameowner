@@ -23,3 +23,4 @@ tools/*.class
 
 # half size art copy, built by scripts/half_art.py (too big for GitHub Pages)
 art16/
+art16-palette/
