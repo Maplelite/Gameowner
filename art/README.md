@@ -221,6 +221,80 @@ kind of sprite in game colours.
 `scripts/half_art.py` still makes a plain 50% copy (`art16/`, 45x30 tiles) if
 you want one.
 
+## Maps
+
+`art/maps/` holds map files on the site scale. Two sets live there:
+
+* `art/maps/*.json` holds the six fields of
+  `legacy-game/server/src/maps.ts`: `amherst`, `snailGarden`, `henesys`,
+  `ellinia`, `kerning` and `perion`. `scripts/map_files.py` places their tiles
+  and objects from the terrain chains.
+* `art/maps/v154/` holds every map of the v154 `Map.nx` dump that places
+  something: 5,413 files and an `index.json` with the name, street, size and
+  spawn of each. `scripts/map_nx_files.py` reads the positions and the object
+  origins straight from `Map.nx` and the names from `String.nx`.
+
+A file loads in the map painter with **Load**:
+
+```json
+{"version":1,"cell":16,
+ "map":{"id":"amherst","name":"Amherst","width":22,"height":12,"spawn":{"x":57,"y":160}},
+ "tiles":[{"x":0,"y":10,"file":"tile/grassySoil.img/enH0/0.png","set":"grassySoil.img","unit":"enH0"}],
+ "objects":[{"file":"obj/houseGS.img/house22/basic/0/0.png","x":34,"y":70,"w":83,"h":90}]}
+```
+
+`width` and `height` are in cells, and a cell is 16 px. A tile sits on that
+grid. An object keeps its top-left corner in pixels and the size it has on the
+site, 25% of the full art, so it shows the same as in the browser. `index.json`
+lists every map with its size, spawn point, portals and tile counts.
+
+`scripts/map_files.py` writes the files from the same layouts as `maps.ts`.
+The job is a rule, so the maps stay alike:
+
+* A cap (`enH0`) on every cell of a terrain chain. A ground chain fills with
+  `bsc` to the bottom of the field. A ledge gets one body row under its cap.
+* A ramp (`slLU` or `slRU`) where the surface moves up or down one row inside
+  a cell, so a slope still runs corner to corner.
+* Signs at the portals, a house where the map lists one, trees and bushes
+  along the ground, a fence run, and one prop on the middle of each ledge of
+  three cells or more. An object that would touch another is skipped.
+* One scale per axis, the site's own: x * 16/90 and y * 16/60. Object images
+  keep their 25% size, so the map and its objects match.
+
+```bash
+python3 scripts/map_files.py            # write art/maps
+python3 scripts/map_files.py --report   # and print what each map holds
+```
+
+### All maps from Map.nx
+
+The v154 set comes from the same WZ archive the art does. Get `Map.wz` and
+`String.wz` from the split GMS v154 setup, dump them with the converter, then
+write the map files:
+
+```bash
+python3 scripts/wzpick.py get Map.wz /tmp/v154/Map.wz
+python3 scripts/wzpick.py get String.wz /tmp/v154/String.wz
+(cd /tmp/v154 && /path/to/.cache/tools/bin/NoLifeWzToNx Map.wz -c)
+(cd /tmp/v154 && /path/to/.cache/tools/bin/NoLifeWzToNx String.wz -c)
+python3 scripts/map_nx_files.py --map-nx /tmp/v154/Map.nx \
+    --string-nx /tmp/v154/String.nx
+```
+
+A tile lands on the cell its `x`,`y` names, after the map's own half-cell
+offset (45 on x, 30 on y) is removed, so tiles and objects stay in step. An
+object's map point is its origin, and the script reads that from the object's
+own image in `Map.nx`; the origin shrinks with the 25% art. Map size comes
+from the `info` bounds, or from the content when the map has none. The spawn
+portal (`pn` `sp`) becomes the spawn point.
+
+8,770 of the 14,183 images place nothing, because they are event or dummy
+maps, so they get no file. About 2,000 placements name a frame the art set
+does not hold yet; the script skips them and prints the list at the end.
+
+The Pages build copies `art/maps` as it is, because the files hold paths and
+sizes, not pixels.
+
 ## Paint a map
 
 `paint.html` is a map painter on the cell size its `index.json` gives, 16 px on
@@ -258,6 +332,8 @@ python3 scripts/extract_map_art.py --only tile  # tiles only
 python3 scripts/extract_map_art.py --only back --used  # backgrounds a map uses
 python3 scripts/map_usage.py                    # add regions and types to index.json
 python3 scripts/map_usage.py --only back        # only the backgrounds
+python3 scripts/map_files.py                    # write art/maps on the site scale
+python3 scripts/map_nx_files.py                 # write art/maps/v154 from Map.nx
 downloads/venv/bin/python scripts/grid_art.py   # 16x16 grid copy in art16/
 ```
 
@@ -268,6 +344,12 @@ The script reads the NX file directly. It needs `scripts/nxread.py` and the
 LZ4 shared library (`liblz4.so.1`).
 
 ## Notes
+
+* A WZ canvas can be a link: it holds an empty picture of the right size and a
+  `source` path to the canvas that has the pixels. `extract_map_art.py` follows
+  that path when the two sizes match. Without this step 11,404 linked tiles,
+  objects and backgrounds were written as transparent squares, and every map
+  that used them had holes.
 
 * Tiles are map floor pieces. Objects are the props a field places: trees,
   houses, signs, and also many large background pieces the map data uses.
