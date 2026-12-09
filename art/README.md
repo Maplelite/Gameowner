@@ -87,8 +87,10 @@ art-v83/tile/<set>/<unit>/<frame>.png     2,161 tile images
 art-v83/obj/<set>/<group>/<image>/<frame>.png   23,129 object images
 ```
 
-No scaling and no palette pass, so every file is the v83 image as it comes out
-of the game files. The published site keeps them apart from the modern set, at
+The v83 files keep their own size, and they use their own palette of 64
+colours, listed in `art/palette-v83.txt`. Every pixel goes to the nearest
+colour of that list by CIEDE2000, so the whole v83 set uses only those 64
+colours. The published site keeps them apart from the modern set, at
 `art/v83/`, with its own `index.json` and its own browser:
 
 ```
@@ -96,7 +98,8 @@ https://maplelite.github.io/Gameowner/art/v83/browse.html
 ```
 
 The same art scaled onto the 32 px grid sits in `art-v83-32/`, built with
-`grid_art.py`. Its index and browser are at `art/v83-32/`:
+`grid_art.py` and then put on the same 64 colour palette. Its index and
+browser are at `art/v83-32/`:
 
 ```
 https://maplelite.github.io/Gameowner/art/v83-32/browse.html
