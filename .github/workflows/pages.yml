@@ -65,3 +65,32 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # Temporary: write the job results and the Pages API answer to a small
+  # branch, so the run can be checked without opening the Actions tab.
+  report:
+    needs: [build, deploy]
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Collect status
+        run: |
+          {
+            echo "build=${{ needs.build.result }}"
+            echo "deploy=${{ needs.deploy.result }}"
+            echo "--- pages api ---"
+            curl -s -H "Authorization: Bearer ${{ github.token }}" \
+                 -H "Accept: application/vnd.github+json" \
+                 "https://api.github.com/repos/${{ github.repository }}/pages"
+          } > status.txt
+          cat status.txt
+      - name: Push the status branch
+        run: |
+          mkdir -p out && cd out
+          git init -q -b pages-status
+          cp ../status.txt .
+          git add status.txt
+          git -c user.name=github-actions -c user.email=actions@github.com commit -qm status
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" pages-status
