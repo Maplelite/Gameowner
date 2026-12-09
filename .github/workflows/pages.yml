@@ -33,6 +33,7 @@ jobs:
         with:
           sparse-checkout: |
             art
+            art-v83
             scripts
 
       # This step turns GitHub Pages on for the repository (source: Actions).
@@ -59,6 +60,10 @@ jobs:
           mkdir -p _site/art/orig
           cp -r art/tile _site/art/orig/tile
           (cd art && zip -qr ../_site/art/tiles-original.zip tile)
+          # The v83 game files, untouched and in their own folder.
+          mkdir -p _site/art/v83
+          cp -r art-v83/tile art-v83/obj art-v83/index.json _site/art/v83/
+          cp art/browse.html _site/art/v83/browse.html
           python3 scripts/grid_art.py --src art --out _grid -j 4
           python3 scripts/palette_art.py --palette art/palette.txt \
             --src _grid --out _site/art --exclude-type npc -j 4

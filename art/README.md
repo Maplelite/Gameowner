@@ -70,6 +70,24 @@ The same files are on the published site, at
 `art/orig/tile/<set>/<unit>/<frame>.png`, and all of them in one download,
 `art/tiles-original.zip` (27 MB). Use these to cut and splice your own tiles.
 
+## v83 art
+
+The tiles and objects of the v83 game files sit in their own folder: `art-v83/`,
+built from `downloads/wz-v83/83/Map.nx` with the same script.
+
+```
+art-v83/tile/<set>/<unit>/<frame>.png     2,161 tile images
+art-v83/obj/<set>/<group>/<image>/<frame>.png   23,129 object images
+```
+
+No scaling and no palette pass, so every file is the v83 image as it comes out
+of the game files. The published site keeps them apart from the modern set, at
+`art/v83/`, with its own `index.json` and its own browser:
+
+```
+https://maplelite.github.io/Gameowner/art/v83/browse.html
+```
+
 ## Browse it
 
 `browse.html` is a page that reads `index.json` and works like a file
