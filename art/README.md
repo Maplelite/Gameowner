@@ -87,7 +87,8 @@ https://maplelite.github.io/Gameowner/art/v83/browse.html
 
 `art-v83-32/` holds those files: 2,161 tile images and 23,129 object images,
 built from `downloads/wz-v83/83/Map.nx` with `grid_art.py`. The full size v83
-art is not published either, and no palette pass runs on it.
+art is not published either. The site puts this set on the 64 colours of
+`art/palette-v83.txt`, in the same build step as the modern set.
 
 ## Browse it
 
@@ -147,21 +148,33 @@ under the ramp, and that part falls in the cell below the ramp. Cut, a ramp is
 32x32 after this: the pieces that really do cover more than one cell, such as
 the 64x64 two-cell ground blocks and the vertical edges that are 64 tall.
 
-**The published images keep the colours of the game.** No palette pass runs
-on the site, so a tile looks the way it looks in the game files. The two
-palette files, `art/palette.txt` with 96 colours and `art/palette-v83.txt` with
-64, are kept for anyone who wants a smaller set; `palette_art.py` applies one
-when it is asked to.
+**The published images use a palette.** Every PNG on the site holds one of
+96 colours from `art/palette.txt` (modern art) or one of 64 colours from
+`art/palette-v83.txt` (v83 art). `palette_art.py` finds the nearest palette
+colour for each pixel and keeps alpha. There is no dithering, so the art stays
+flat.
+
+The nearest colour is measured as the plain CIELAB distance. An older build
+used CIEDE2000 instead, and that measure counted a large hue change as cheap
+for a dull colour: dark olive ground turned grey and gold, so whole tiles came
+out as a grey speckle. CIELAB distance keeps the hue, so olive turns brown and
+grass stays green.
+
+The palette runs in the Pages build, not in the repository: the PNGs in `art/`
+and `art-v83-32/` stay in the colours of the game, and the build writes the
+palette copy. To make the same files yourself:
 
 ```bash
-downloads/venv/bin/python scripts/grid_art.py         # art -> art32
+downloads/venv/bin/python scripts/grid_art.py --src art --out _build/art
 downloads/venv/bin/python scripts/palette_art.py --palette art/palette.txt \
-    --src art32 --out art32-palette --exclude-type npc   # optional
+    --src _build/art --out _site/art
+downloads/venv/bin/python scripts/palette_art.py --palette art/palette-v83.txt \
+    --src art-v83-32 --out _site/art/v83
 ```
 
 Both scripts need Pillow; the palette one also needs numpy. `--tile 16` gives
 a 16x16 grid instead. A palette file holds hex codes in any layout, up to 256
-of them.
+of them. `--exclude-type npc` leaves a whole kind of sprite in game colours.
 
 `scripts/half_art.py` still makes a plain 50% copy (`art16/`, 45x30 tiles) if
 you want one.

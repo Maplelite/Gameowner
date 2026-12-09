@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 """Map every map art PNG onto one fixed palette, nearest colour per pixel.
 
-Nearest is measured with CIEDE2000, the standard perceptual colour difference.
-That weighs lightness, chroma and hue the way the eye does, so a dark green
-stays a dark green instead of turning blue when the palette holds more blues
-than greens. Pixels keep their alpha, so transparency stays.
+Nearest is measured as the plain CIELAB distance, the difference the eye sees
+between two colours. This keeps the hue of a sprite. The older CIEDE2000
+measure weighted low-chroma colours so little that a dark olive turned grey,
+which turned whole tiles into a grey and gold speckle.
+
+Pixels keep their alpha, so transparency stays. There is no dithering, so the
+result stays flat like the game art.
 
 The palette is a list of hex colours, one per line or separated by spaces or
 commas. `--exclude-type` drops whole kinds of sprite, for example `npc`.
@@ -28,7 +31,7 @@ import numpy as np
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BITS = 6            # lookup cube: 2**6 = 64 levels per channel
+BITS = 7            # lookup cube: 2**7 = 128 levels per channel
 SHIFT = 8 - BITS
 LEVELS = (np.arange(2 ** BITS) << SHIFT) + (1 << (SHIFT - 1))   # bin centres
 
@@ -61,66 +64,21 @@ def to_lab(rgb):
                      200.0 * (f[:, 1] - f[:, 2])], axis=1)
 
 
-def ciede2000(lab1, lab2):
-    """CIEDE2000 difference between (n, 3) and (n, m, 3) Lab arrays."""
-    L1, a1, b1 = (lab1[:, i][:, None] for i in range(3))        # (n, 1)
-    L2, a2, b2 = (lab2[..., i] for i in range(3))               # (n, m)
-
-    C1 = np.hypot(a1, b1)
-    C2 = np.hypot(a2, b2)
-    c_bar = (C1 + C2) / 2.0
-    g = 0.5 * (1 - np.sqrt(c_bar ** 7 / (c_bar ** 7 + 25.0 ** 7)))
-    a1p = (1 + g) * a1
-    a2p = (1 + g) * a2
-    C1p = np.hypot(a1p, b1)
-    C2p = np.hypot(a2p, b2)
-
-    h1p = np.degrees(np.arctan2(b1, a1p)) % 360.0
-    h2p = np.degrees(np.arctan2(b2, a2p)) % 360.0
-    h1p = np.where((a1p == 0) & (b1 == 0), 0.0, h1p)
-    h2p = np.where((a2p == 0) & (b2 == 0), 0.0, h2p)
-
-    dLp = L2 - L1
-    dCp = C2p - C1p
-    dhp = h2p - h1p
-    dhp = np.where(C1p * C2p == 0, 0.0,
-                   np.where(dhp > 180, dhp - 360, np.where(dhp < -180, dhp + 360, dhp)))
-    dHp = 2 * np.sqrt(C1p * C2p) * np.sin(np.radians(dhp) / 2.0)
-
-    L_bar = (L1 + L2) / 2.0
-    C_barp = (C1p + C2p) / 2.0
-    h_sum = h1p + h2p
-    h_barp = np.where(C1p * C2p == 0, h_sum,
-                      np.where(np.abs(h1p - h2p) <= 180, h_sum / 2.0,
-                               np.where(h_sum < 360, (h_sum + 360) / 2.0, (h_sum - 360) / 2.0)))
-
-    t = (1 - 0.17 * np.cos(np.radians(h_barp - 30))
-         + 0.24 * np.cos(np.radians(2 * h_barp))
-         + 0.32 * np.cos(np.radians(3 * h_barp + 6))
-         - 0.20 * np.cos(np.radians(4 * h_barp - 63)))
-    d_theta = 30 * np.exp(-(((h_barp - 275) / 25.0) ** 2))
-    rc = 2 * np.sqrt(C_barp ** 7 / (C_barp ** 7 + 25.0 ** 7))
-    sl = 1 + (0.015 * (L_bar - 50) ** 2) / np.sqrt(20 + (L_bar - 50) ** 2)
-    sc = 1 + 0.045 * C_barp
-    sh = 1 + 0.015 * C_barp * t
-    rt = -np.sin(np.radians(2 * d_theta)) * rc
-
-    term_l = dLp / sl
-    term_c = dCp / sc
-    term_h = dHp / sh
-    return np.sqrt(term_l ** 2 + term_c ** 2 + term_h ** 2 + rt * term_c * term_h)
+def lab_distance(lab, palette_lab):
+    """CIELAB difference between (n, 3) and a set of colours, shape (n, m)."""
+    delta = lab[:, None, :] - palette_lab[None, :, :]
+    return np.sqrt((delta ** 2).sum(axis=2))
 
 
 def build_lut(colors):
-    """Map each cell of a 64x64x64 colour cube to its nearest palette colour."""
+    """Map each cell of a 128x128x128 colour cube to its nearest palette colour."""
     r, g, b = np.meshgrid(LEVELS, LEVELS, LEVELS, indexing="ij")
-    centres = np.stack([r.ravel(), g.ravel(), b.ravel()], axis=1)
-    cube = to_lab(centres)
+    centres = np.stack([r.ravel(), g.ravel(), b.ravel()], axis=1).astype(np.float64)
     pal = to_lab(np.array(colors))
     best = np.empty(len(centres), dtype=np.uint8)
-    for start in range(0, len(centres), 4096):
-        chunk = cube[start:start + 4096]
-        best[start:start + 4096] = ciede2000(chunk, pal[None, :, :]).argmin(1)
+    for start in range(0, len(centres), 16384):
+        chunk = to_lab(centres[start:start + 16384])
+        best[start:start + 16384] = lab_distance(chunk, pal).argmin(1)
     return np.array(colors, dtype=np.uint8)[best]
 
 
@@ -150,8 +108,8 @@ def convert(job):
         return dst, 0, "%s: %s" % (src, error)
 
 
-def mean_delta_e(src_paths, dst_paths, limit=60):
-    """Average CIEDE2000 difference between a sample of the inputs and outputs."""
+def mean_error(src_paths, dst_paths, limit=60):
+    """Average CIELAB distance between a sample of the inputs and outputs."""
     total, count = 0.0, 0
     for src, dst in list(zip(src_paths, dst_paths))[:limit]:
         with Image.open(src) as a, Image.open(dst) as b:
@@ -161,7 +119,7 @@ def mean_delta_e(src_paths, dst_paths, limit=60):
                 continue
             left = to_lab(rgba[..., :3][mask])
             right = to_lab(np.asarray(b.convert("RGB"))[mask])
-            total += float(ciede2000(left, right[:, None, :])[:, 0].sum())
+            total += float(np.sqrt(((left - right) ** 2).sum(axis=1)).sum())
             count += int(mask.sum())
     return total / count if count else 0.0
 
@@ -233,13 +191,13 @@ def main():
         json.dump(out_index, handle, separators=(",", ":"))
         handle.write("\n")
 
-    print("palette: %d colours, nearest by CIEDE2000" % len(colors))
+    print("palette: %d colours, nearest by CIELAB distance" % len(colors))
     if skip:
         print("left out: %s" % ", ".join(sorted(skip)))
     print("%d images, %d new files, %.1f MB, %d failed, %.0fs"
           % (len(results), written, total / 1e6, len(failed), time.time() - started))
-    print("mean colour error: %.2f (CIEDE2000 units, 0 is exact)"
-          % mean_delta_e([job[0] for job in jobs], [job[1] for job in jobs]))
+    print("mean colour error: %.2f (CIELAB units, 0 is exact)"
+          % mean_error([job[0] for job in jobs], [job[1] for job in jobs]))
     for error in failed[:5]:
         print("  " + error)
     return 0 if not failed else 1
