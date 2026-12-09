@@ -156,27 +156,28 @@ than one cell stay larger: the two-cell ground blocks are 32x32 and the
 vertical edges 32 tall.
 
 **The published images use a palette.** Every PNG on the site holds one of
-160 colours from `art/palette.txt`. `palette_art.py` finds the nearest palette
-colour for each pixel and keeps alpha. There is no dithering, so the art stays
-flat.
+128 colours from `art/palette.txt`: the Endesga 64 expansion in its 11 groups.
+The file is written in ramps. A blank line or a comment line starts a new one,
+and the colours of a ramp shade each other, so there are 14 ramps, from the
+grey ramp to the sky ramp and the muted earth ramps at the end. The spot accent
+sits on its own, outside every ramp.
 
-The nearest colour is measured as the plain CIELAB distance. An older build
-used CIEDE2000 instead, and that measure counted a large hue change as cheap
-for a dull colour: dark olive ground turned grey and gold, so whole tiles came
-out as a grey speckle. CIELAB distance keeps the hue, so olive turns brown and
-grass stays green.
+`palette_art.py` keeps a pixel on the ramp of the pixels around it. First each
+pixel takes the nearest palette colour, measured as the plain CIELAB distance,
+the difference the eye sees. Then the script reads the ramp that most of the
+nine pixels around it use, and moves the pixel to the nearest colour of that
+ramp, but only when that colour is no more than 8 CIELAB units further off than
+its own best match. Two passes let a ramp spread from a large area into a small
+one. A pixel therefore changes ramp only where the other ramp fits as well,
+which stops the speckle that the nearest colour alone makes when two ramps are
+equally near.
 
-A palette must also hold the dull mid tones that the art is full of. The first
-lists had 96 and 64 colours, taken from a pixel art set, and they held no olive
-and no khaki. Dark olive ground (`#554400`) was 31 units from its nearest
-colour, and brown, orange and forest green were all almost as near. Which one
-won changed from one pixel to the next, so a grass tile came out in random
-patches of orange, brown and green. The lists now end with 64 more colours
-each, taken from the art itself: a sample of the set is grouped by CIELAB
-distance, and every group centre more than 8 units from the old list is added.
-The mean colour error on a sample of 80 images fell from 11.1 to 7.5, where a
-smaller error means a truer picture. The older colours stay at the front of the
-file, so the look stays the same where it already worked.
+Measured on 2,000 random images: the pixels that sit on another ramp than the
+one around them fall from 12.9% to 4.2%, and the mean colour error rises from
+9.7 to 10.2 CIELAB units, where a smaller error means a truer picture.
+`--passes 0` gives the plain nearest-colour build and `--ramp-tolerance` sets
+the distance in CIELAB units. Alpha is kept per pixel and there is no
+dithering, so the art stays flat.
 
 The palette runs in the Pages build, not in the repository: the PNGs in `art/`
 stay in the colours of the game, and the build writes the palette copy. To make
