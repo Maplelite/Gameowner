@@ -87,7 +87,7 @@ https://maplelite.github.io/Gameowner/art/v83/browse.html
 
 `art-v83-32/` holds those files: 2,161 tile images and 23,129 object images,
 built from `downloads/wz-v83/83/Map.nx` with `grid_art.py`. The full size v83
-art is not published either. The site puts this set on the 64 colours of
+art is not published either. The site puts this set on the 128 colours of
 `art/palette-v83.txt`, in the same build step as the modern set.
 
 ## Browse it
@@ -149,7 +149,7 @@ under the ramp, and that part falls in the cell below the ramp. Cut, a ramp is
 the 64x64 two-cell ground blocks and the vertical edges that are 64 tall.
 
 **The published images use a palette.** Every PNG on the site holds one of
-96 colours from `art/palette.txt` (modern art) or one of 64 colours from
+160 colours from `art/palette.txt` (modern art) or one of 128 colours from
 `art/palette-v83.txt` (v83 art). `palette_art.py` finds the nearest palette
 colour for each pixel and keeps alpha. There is no dithering, so the art stays
 flat.
@@ -159,6 +159,20 @@ used CIEDE2000 instead, and that measure counted a large hue change as cheap
 for a dull colour: dark olive ground turned grey and gold, so whole tiles came
 out as a grey speckle. CIELAB distance keeps the hue, so olive turns brown and
 grass stays green.
+
+A palette must also hold the dull mid tones that the art is full of. The first
+lists had 96 and 64 colours, taken from a pixel art set, and they held no olive
+and no khaki. Dark olive ground (`#554400`) was 31 units from its nearest
+colour, and brown, orange and forest green were all almost as near. Which one
+won changed from one pixel to the next, so a grass tile came out in random
+patches of orange, brown and green. The lists now end with 64 more colours
+each, taken from the art itself: a sample of the set is grouped by CIELAB
+distance, and every group centre more than 8 units from the old list is added.
+The mean colour error on a sample of 80 images fell from 11.1 to 7.5 for the
+modern set and from 11.7 to 7.1 for v83, where a smaller error means a truer
+picture. The
+older colours stay at the front of each file, so the look stays the same
+where it already worked.
 
 The palette runs in the Pages build, not in the repository: the PNGs in `art/`
 and `art-v83-32/` stay in the colours of the game, and the build writes the
