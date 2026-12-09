@@ -164,20 +164,21 @@ sits on its own, outside every ramp.
 
 `palette_art.py` keeps a pixel on the ramp of the pixels around it. First each
 pixel takes the nearest palette colour, measured as the plain CIELAB distance,
-the difference the eye sees. Then the script reads the ramp of the pixels
-around it, and moves the pixel to the nearest colour of that ramp. Three rules
-run in three passes:
+the difference the eye sees. Then the script finds the ramp of each area: of
+the 14 ramps it takes the one whose colours fit the 7x7 square around the pixel
+best. The square is wide on purpose, so a ramp that suits a shape carries
+across the whole shape and two near ramps do not take turns down it. A pixel
+moves to that ramp, in three passes, by these rules:
 
-- **the ramp around it**: the ramp that most of the nine pixels around it use,
-  and the move may cost at most 8 CIELAB units more than the pixel's own best
+- **the ramp around it**: the ramp most of the nine pixels beside it use, and
+  the move may cost at most 8 CIELAB units more than the pixel's own best
   match. So a ramp spreads from a large area into a small one only where it
   fits as well.
+- **a stray pixel**: its ramp is not the ramp of its area. It follows the area
+  up to 30 CIELAB units. This is what keeps a green dot off a brown ground, and
+  it also catches a speckle two or three pixels wide.
 - **a lone pixel**: fewer than three of the nine pixels around it share its
-  ramp. Such a pixel joins the ramp of the area, up to 30 CIELAB units.
-- **a stray pixel**: its ramp is not the ramp of the middle colour of the nine
-  pixels around it. This also catches a speckle two or three pixels wide, which
-  the lone pixel rule never sees. It is what keeps a green dot off a brown
-  ground.
+  ramp. It follows its area by the same rule as a stray pixel.
 
 One guard keeps outlines and shadows: a move may not make a pixel's lightness
 worse by more than 20 CIELAB units, so a dark line in a light area stays dark.
@@ -185,20 +186,20 @@ The spot accent is a ramp of one colour and never loses pixels: it is a choice,
 not a speckle.
 
 Measured on the same 2,200 random images, first the plain nearest colour, then
-the ramp rule, then the rules above:
+the ramp around the pixel, then all the rules above:
 
 | build | green pixels in brown areas | pixels off the ramp around them | mean colour error |
 | --- | --- | --- | --- |
 | nearest colour only | 15,700 | 21.9% | 10.12 |
-| ramp rule | 4,613 | 6.8% | 10.54 |
-| ramp rule and speckle rules | 558 | 2.2% | 10.86 |
+| ramp rule only | 6,327 | 7.4% | 10.70 |
+| all rules | 920 | 2.0% | 11.21 |
 
 The colour error is in CIELAB units, where a smaller number means a truer
-picture. The speckle rules cost 0.3 units of colour and remove nine tenths of
-the specks. `--passes 0` gives the plain nearest-colour build;
+picture. The area rule costs 1.1 units of colour and removes most of the
+specks. `--passes 0` gives the plain nearest-colour build; `--area-radius`,
 `--ramp-tolerance`, `--speckle-tolerance` and `--lightness-tolerance` set the
-distances in CIELAB units. Alpha is kept per pixel and there is no dithering,
-so the art stays flat.
+sizes and distances. Alpha is kept per pixel and there is no dithering, so the
+art stays flat.
 
 The palette runs in the Pages build, not in the repository: the PNGs in `art/`
 stay in the colours of the game, and the build writes the palette copy. To make
