@@ -46,9 +46,6 @@ TYPE_WORDS = (
     ("rock", ("rock", "stone", "boulder", "cliff", "brick", "rubble", "cave", "mine")),
     ("snow", ("snow", "ice", "frost")),
     ("light", ("lamp", "light", "torch", "candle", "lantern", "fire")),
-    ("building", ("house", "building", "roof", "wall", "window", "door", "gate", "castle",
-                  "tower", "shop", "hut", "tent", "temple", "ruin", "town", "city",
-                  "room", "inside", "outside", "entrance", "library", "school")),
     ("bridge", ("bridge", "stair", "step", "ladder", "rope")),
     ("effect", ("effect", "eff", "spark", "glow", "smoke", "mist", "aura", "dust",
                 "ani", "anim", "scene", "sequence")),
@@ -61,16 +58,25 @@ TYPE_WORDS = (
                 "foot", "terrain")),
 )
 
+# Checked last: these words name the whole place, not the object inside it. So
+# "town/ladder" is a bridge (a ladder), not a building.
+PLACE_WORDS = (
+    ("building", ("house", "building", "roof", "wall", "window", "door", "gate", "castle",
+                  "tower", "shop", "hut", "tent", "temple", "ruin", "town", "city",
+                  "room", "inside", "outside", "entrance", "library", "school")),
+)
+
 
 def classify(kind, text):
     """What a sprite is, from the words in its set, groups and image name."""
     if kind == "tile":
         return "tile"
     text = text.lower()
-    for name, words in TYPE_WORDS:
-        for word in words:
-            if word in text:
-                return name
+    for group in (TYPE_WORDS, PLACE_WORDS):
+        for name, words in group:
+            for word in words:
+                if word in text:
+                    return name
     return "other"
 
 

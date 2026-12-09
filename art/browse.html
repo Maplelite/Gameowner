@@ -159,7 +159,7 @@ async function load() {
   }
 
   fillSelect($("#region"), "All regions", state.regions.map((r, i) =>
-    [String(i), r.name + " (" + r.maps.toLocaleString() + " maps)"]));
+    [String(i), r.name + " (" + r.maps.toLocaleString() + (r.maps === 1 ? " map)" : " maps)")]));
   fillSelect($("#type"), "All types", state.types.map((t) => [t, t]));
 
   count("#k-all", state.all.length);
