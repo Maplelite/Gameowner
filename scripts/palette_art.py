@@ -21,6 +21,19 @@ step repeats `--passes` times, which lets a ramp spread from a large area into
 a small one. Pixels keep their alpha, and there is no dithering, so the result
 stays flat like the game art.
 
+Two kinds of speckle are the exception, and both join the ramp of the area
+even when that costs more, up to `--speckle-tolerance` CIELAB units:
+
+- a lone pixel: fewer than three of the nine pixels around it share its ramp;
+- a stray pixel: its ramp is not the ramp of the middle colour of the nine
+  pixels around it. This also covers a speckle two or three pixels wide, which
+a lone pixel never sees, and it is what keeps a green dot off a brown ground.
+
+One guard keeps outlines and shadows: a move may not make a pixel's lightness
+worse by more than `--lightness-tolerance` units, so a dark line in a light
+area stays dark. A ramp of a single colour, like the spot accent, never loses
+pixels: it is a choice, not a speckle.
+
     downloads/venv/bin/python scripts/palette_art.py --palette art/palette.txt
     downloads/venv/bin/python scripts/palette_art.py --palette art/palette.txt \\
         --src art16 --out art16-palette --exclude-type npc -j 8
@@ -46,13 +59,18 @@ from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CHUNK = 4096        # distinct colours worked on at once, to keep memory low
 TOLERANCE = 8.0     # what a ramp may cost in CIELAB units, 0 is exact
-PASSES = 2          # how often the surrounding ramps are measured
+SPECKLE = 30.0      # what a lone pixel may cost to join the ramp around it
+LIGHTNESS = 20.0    # how much worse a lone pixel's lightness may get
+PASSES = 3          # how often the surrounding ramps are measured
 
 _PALETTE = None     # (P, 3) uint8
 _PAL_LAB = None     # (P, 3) float32
 _RAMP = None        # (P,) int16, the ramp each palette colour belongs to
 _RAMPS = 0
 _TOL = TOLERANCE
+_SPECKLE = SPECKLE
+_LIGHT = LIGHTNESS
+_SOLO = None        # (P,) bool, colour of a ramp that holds one colour
 _PASSES = PASSES
 
 
@@ -124,6 +142,24 @@ def neighbour_mode(grid):
     return best
 
 
+def neighbour_median(rgb):
+    """The middle colour of the nine pixels around each pixel."""
+    height, width = rgb.shape[:2]
+    padded = np.pad(rgb, ((1, 1), (1, 1), (0, 0)), mode="edge")
+    stack = np.stack([padded[y:y + height, x:x + width]
+                      for y in range(3) for x in range(3)])
+    return np.median(stack, axis=0)
+
+
+def own_count(grid):
+    """How many of the nine cells around each cell hold its own value."""
+    height, width = grid.shape
+    padded = np.pad(grid, 1, mode="edge")
+    stack = np.stack([padded[y:y + height, x:x + width]
+                      for y in range(3) for x in range(3)])
+    return (stack == grid[None, :, :]).sum(axis=0)
+
+
 def map_image(data):
     """One RGBA image, on the palette, with the ramp of the pixels around it."""
     height, width = data.shape[:2]
@@ -166,6 +202,16 @@ def map_image(data):
         """Ramp id of each pixel to a column of `inside`, or -1."""
         return np.searchsorted(ramps, ramp_grid)
 
+    # The ramp most of the area around a pixel reads as: nearest colour of the
+    # middle colour of the nine pixels. A green speckle on brown cannot win this
+    # vote, however near its own colour is to a green.
+    area_lab = to_lab(neighbour_median(data[..., :3].astype(np.float32)).reshape(-1, 3))
+    area_flat = np.empty(height * width, dtype=np.int16)
+    for start in range(0, len(area_lab), 8192):
+        block = lab_distance(area_lab[start:start + 8192], _PAL_LAB)
+        area_flat[start:start + 8192] = block.argmin(axis=1)
+    area_ramp = _RAMP[area_flat].reshape(height, width)
+
     ramp_grid = _RAMP[index]
     for _ in range(_PASSES):
         wanted = neighbour_mode(ramp_grid)
@@ -176,8 +222,18 @@ def map_image(data):
         column = np.where(valid, column, 0)
         alternative = inside[inverse, column]
         alternative_d = inside_d[inverse, column]
-        cheap = valid & (alternative_d <= best[inverse] + _TOL)
-        moved = cheap & (alternative != index) & (_RAMP[alternative] != ramp_grid)
+        alone = own_count(ramp_grid) < 3
+        different = valid & (alternative != index) & (_RAMP[alternative] != ramp_grid) \
+            & ~_SOLO[index]
+        cheap = different & ~alone & (alternative_d <= best[inverse] + _TOL)
+        keep_light = np.abs(_PAL_LAB[alternative][..., 0] - lab[inverse][..., 0]) \
+            <= np.abs(_PAL_LAB[index][..., 0] - lab[inverse][..., 0]) + _LIGHT
+        speckle = different & alone & keep_light & (alternative_d <= best[inverse] + _SPECKLE)
+        # A pixel on another ramp than the area around it is a speckle too, even
+        # when it sits in a small clump of its own kind.
+        odd = (ramp_grid != area_ramp) & (area_ramp == wanted)
+        stray = odd & different & keep_light & (alternative_d <= best[inverse] + _SPECKLE)
+        moved = cheap | speckle | stray
         if not moved.any():
             break
         index = np.where(moved, alternative, index)
@@ -188,10 +244,12 @@ def map_image(data):
     return out
 
 
-def init(palette, palette_lab, ramp, ramps, tolerance, passes):
-    global _PALETTE, _PAL_LAB, _RAMP, _RAMPS, _TOL, _PASSES
+def init(palette, palette_lab, ramp, ramps, tolerance, speckle, lightness, passes):
+    global _PALETTE, _PAL_LAB, _RAMP, _RAMPS, _TOL, _SPECKLE, _LIGHT, _SOLO
+    global _PASSES
     _PALETTE, _PAL_LAB, _RAMP, _RAMPS = palette, palette_lab, ramp, ramps
-    _TOL, _PASSES = tolerance, passes
+    _TOL, _SPECKLE, _LIGHT, _PASSES = tolerance, speckle, lightness, passes
+    _SOLO = np.bincount(ramp, minlength=ramps)[ramp] == 1
 
 
 def convert(job):
@@ -235,6 +293,10 @@ def main():
                         help="comma separated sprite types to leave out, e.g. npc")
     parser.add_argument("--ramp-tolerance", type=float, default=TOLERANCE,
                         help="CIELAB units a ramp may cost (0 = nearest colour only)")
+    parser.add_argument("--speckle-tolerance", type=float, default=SPECKLE,
+                        help="CIELAB units a lone pixel may cost to join its neighbours")
+    parser.add_argument("--lightness-tolerance", type=float, default=LIGHTNESS,
+                        help="how much worse a lone pixel's lightness may get")
     parser.add_argument("--passes", type=int, default=PASSES,
                         help="how often the surrounding ramps are measured (0 = never)")
     parser.add_argument("--limit", type=int, default=0, help="only the first N images")
@@ -273,7 +335,8 @@ def main():
     started = time.time()
     with Pool(args.jobs, initializer=init,
               initargs=(palette, palette_lab, ramp_id, len(ramps),
-                        args.ramp_tolerance, args.passes)) as pool:
+                        args.ramp_tolerance, args.speckle_tolerance,
+                        args.lightness_tolerance, args.passes)) as pool:
         results = pool.map(convert, jobs, chunksize=16)
     failed = [error for *_, error in results if error]
     written = sum(1 for *_, size, error in results if size and not error)
@@ -306,6 +369,8 @@ def main():
     print("palette: %d colours in %d ramps, nearest by CIELAB distance" % (len(colors), len(ramps)))
     print("ramps: %s" % ", ".join(str(len(ramp)) for ramp in ramps))
     print("ramp tolerance: %g CIELAB units, %d passes" % (args.ramp_tolerance, args.passes))
+    print("lone pixels: join a neighbour ramp up to %g CIELAB units, lightness %g"
+          % (args.speckle_tolerance, args.lightness_tolerance))
     if skip:
         print("left out: %s" % ", ".join(sorted(skip)))
     print("%d images, %d new files, %.1f MB, %d failed, %.0fs"
