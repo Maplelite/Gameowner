@@ -1,0 +1,173 @@
+{
+ "cell": 16,
+ "obj_scale": 0.25,
+ "source": "legacy-game/server/src/maps.ts",
+ "maps": [
+  {
+   "id": "amherst",
+   "name": "Amherst",
+   "theme": "town",
+   "file": "amherst.json",
+   "width": 22,
+   "height": 12,
+   "tiles": 63,
+   "objects": 5,
+   "spawn": {
+    "x": 57,
+    "y": 160
+   },
+   "portals": [
+    {
+     "label": "Snail Garden",
+     "to": "snailGarden"
+    }
+   ],
+   "units": {
+    "bsc": 29,
+    "enH0": 33,
+    "slLU": 1
+   }
+  },
+  {
+   "id": "snailGarden",
+   "name": "Snail Garden",
+   "theme": "meadow",
+   "file": "snailGarden.json",
+   "width": 27,
+   "height": 12,
+   "tiles": 81,
+   "objects": 7,
+   "spawn": {
+    "x": 28,
+    "y": 160
+   },
+   "portals": [
+    {
+     "label": "Amherst",
+     "to": "amherst"
+    },
+    {
+     "label": "Henesys Hunting Ground I",
+     "to": "henesys"
+    }
+   ],
+   "units": {
+    "bsc": 36,
+    "enH0": 43,
+    "slLU": 1,
+    "slRU": 1
+   }
+  },
+  {
+   "id": "henesys",
+   "name": "Henesys Hunting Ground I",
+   "theme": "meadow",
+   "file": "henesys.json",
+   "width": 31,
+   "height": 12,
+   "tiles": 100,
+   "objects": 9,
+   "spawn": {
+    "x": 32,
+    "y": 160
+   },
+   "portals": [
+    {
+     "label": "Snail Garden",
+     "to": "snailGarden"
+    },
+    {
+     "label": "Ellinia Forest",
+     "to": "ellinia"
+    }
+   ],
+   "units": {
+    "bsc": 43,
+    "enH0": 56,
+    "slRU": 1
+   }
+  },
+  {
+   "id": "ellinia",
+   "name": "Ellinia Forest",
+   "theme": "forest",
+   "file": "ellinia.json",
+   "width": 29,
+   "height": 12,
+   "tiles": 93,
+   "objects": 7,
+   "spawn": {
+    "x": 30,
+    "y": 160
+   },
+   "portals": [
+    {
+     "label": "Henesys Hunting Ground I",
+     "to": "henesys"
+    },
+    {
+     "label": "Kerning City Construction Site",
+     "to": "kerning"
+    }
+   ],
+   "units": {
+    "bsc": 42,
+    "enH0": 50,
+    "slRU": 1
+   }
+  },
+  {
+   "id": "kerning",
+   "name": "Kerning City Construction Site",
+   "theme": "city",
+   "file": "kerning.json",
+   "width": 29,
+   "height": 12,
+   "tiles": 88,
+   "objects": 13,
+   "spawn": {
+    "x": 30,
+    "y": 160
+   },
+   "portals": [
+    {
+     "label": "Ellinia Forest",
+     "to": "ellinia"
+    },
+    {
+     "label": "The Land of Wild Boar",
+     "to": "perion"
+    }
+   ],
+   "units": {
+    "bsc": 39,
+    "enH0": 49
+   }
+  },
+  {
+   "id": "perion",
+   "name": "The Land of Wild Boar",
+   "theme": "rocky",
+   "file": "perion.json",
+   "width": 31,
+   "height": 12,
+   "tiles": 92,
+   "objects": 11,
+   "spawn": {
+    "x": 30,
+    "y": 160
+   },
+   "portals": [
+    {
+     "label": "Kerning City Construction Site",
+     "to": "kerning"
+    }
+   ],
+   "units": {
+    "bsc": 41,
+    "enH0": 50,
+    "slRU": 1
+   }
+  }
+ ]
+}

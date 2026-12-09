@@ -1,0 +1,1 @@
+{"version":1,"cell":16,"map":{"id":"001020400","name":"001020400","street":"","source":"Map.nx v154","scale":{"tile":16,"object":0.25},"width":11,"height":10,"spawn":{"x":140,"y":104},"portals":[]},"tiles":[],"objects":[{"file":"obj/acc1.img/lv200/thief/0/0.png","x":3,"y":5,"w":200,"h":150},{"file":"obj/acc1.img/lv200/thief/2/0.png","x":3,"y":106,"w":200,"h":36}]}

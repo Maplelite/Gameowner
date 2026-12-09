@@ -1,0 +1,1 @@
+{"version":1,"cell":16,"map":{"id":"910600010","name":"Abandoned Hideout","street":"Hidden Street","source":"Map.nx v154","scale":{"tile":16,"object":0.25},"width":16,"height":10,"spawn":{"x":63,"y":84},"portals":[{"name":"out00","to":"scr00","x":64,"y":107}]},"tiles":[],"objects":[{"file":"obj/acc1.img/grassySoil/golem/21/0.png","x":4,"y":5,"w":300,"h":150}]}

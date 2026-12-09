@@ -8,6 +8,7 @@ on:
     branches: [main]
     paths:
       - "art/**"
+      - "scripts/map_files.py"
       - "scripts/extract_map_art.py"
       - "scripts/map_usage.py"
       - "scripts/half_art.py"
@@ -60,6 +61,7 @@ jobs:
         run: |
           mkdir -p _site/art _build/art
           cp art/browse.html art/paint.html art/README.md _site/art/
+          cp -r art/maps _site/art/maps
           python3 scripts/grid_art.py --src art --out _build/art \
             --tile 16 --obj-scale 0.25 -j 4
           python3 scripts/palette_art.py --palette art/palette.txt \

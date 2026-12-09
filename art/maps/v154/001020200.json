@@ -1,0 +1,1 @@
+{"version":1,"cell":16,"map":{"id":"001020200","name":"001020200","street":"","source":"Map.nx v154","scale":{"tile":16,"object":0.25},"width":11,"height":10,"spawn":{"x":135,"y":101},"portals":[]},"tiles":[],"objects":[{"file":"obj/acc1.img/lv200/magician/0/0.png","x":3,"y":5,"w":200,"h":150},{"file":"obj/acc1.img/lv200/magician/2/0.png","x":3,"y":51,"w":200,"h":74}]}

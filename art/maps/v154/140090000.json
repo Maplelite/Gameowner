@@ -1,0 +1,1 @@
+{"version":1,"cell":16,"map":{"id":"140090000","name":"Ice Cave","street":"Snow Island","source":"Map.nx v154","scale":{"tile":16,"object":0.25},"width":14,"height":11,"spawn":{"x":172,"y":101},"portals":[]},"tiles":[],"objects":[{"file":"obj/acc12.img/rienFD/cave0/0/0.png","x":12,"y":135,"w":250,"h":25}]}
