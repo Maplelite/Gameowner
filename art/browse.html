@@ -113,7 +113,9 @@ let raf = 0, resizeRaf = 0, viewIndex = -1;
 async function load() {
   let res;
   try {
-    res = await fetch("index.json", { cache: "force-cache" });
+    // Revalidate, so a new index.json shows up. The server answers 304 when
+    // the file did not change, which keeps the 9 MB download off the wire.
+    res = await fetch("index.json", { cache: "no-cache" });
   } catch (err) {
     return fail(err);
   }
