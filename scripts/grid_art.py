@@ -9,8 +9,9 @@ MapleStory ground tiles are 90x60 pixels and sit on a 90x60 lattice, so a
 
 The tiles get those two factors, so a `bsc` block is 16x16 and a ramp still
 crosses its cell corner to corner. Objects get one factor on both axes, 25% by
-default, so an object keeps its own shape instead of being squashed. Use
-`--obj-scale` to change it.
+default, so an object keeps its own shape instead of being squashed. Map
+backgrounds take the same two factors, so they come out at the object size.
+Use `--obj-scale` to change it.
 
 `--src-tile` tells the script that the source is already on a grid of that
 size, as `art-v83-32` is (it was built from the full size art at 32 px). Then

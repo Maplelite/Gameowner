@@ -1,18 +1,23 @@
 # Map art
 
-Every tile and every map object sprite from `web-client/assets/Map.nx`, saved as
-PNG. 3,948 tile images and 49,834 object images, 53,782 files in total.
+Every tile, every map object sprite and every map background from
+`web-client/assets/Map.nx`, saved as PNG. 3,948 tile images, 49,834 object
+images and 9,451 background images, 63,233 files in total.
 
 ## Layout
 
 ```
 art/tile/<set>/<unit>/<frame>.png
 art/obj/<set>/<group>/<image>/<frame>.png
+art/back/<set>/<variant>/<image>/<frame>.png
 ```
 
 For example `art/tile/GL_NLCrenew.img/enH0/0.png` is frame 0 of tile `enH0`
 in set `GL_NLCrenew`, and `art/obj/darkMage.img/bossRoom/back/0/0.png` is
-frame 0 of the `back` object in the `bossRoom` group.
+frame 0 of the `back` object in the `bossRoom` group. In `art/back/` the
+variant is `back` for the still image of a background and `ani` for its
+animation frames, so `art/back/grassySoil.img/back/0/0.png` is background
+image 0 of the grassySoil set.
 
 Frames are the image's own frame names (`0`, `1`, `2`, ... for tiles, `0`,
 `E0`, `E1`, ... for objects). The PNG is the canvas at its natural size, with
@@ -44,7 +49,8 @@ Two extra lists make the art easy to search:
   region whose maps use it.
 * **Type** is what the sprite is: `bush`, `tree`, `plant`, `flower`, `fence`,
   `building`, `sign`, `rock`, `water`, `light`, `effect`, `trap`, `npc`,
-  `prop`, `bridge`, `ground`, `snow`, `platform`, `tile` or `other`. The script
+  `prop`, `bridge`, `ground`, `snow`, `platform`, `tile`, `background` or
+  `other`. Every background is `background`. The script
   reads the set, group and image names; a name like `bush` or `house` decides
   the type. About a fifth of the objects have only numbers for a name and stay
   `other`.
@@ -76,22 +82,16 @@ slLU, slRU, slLD, slRD                 the four ramps
 These full size files are the input of the build. The site does not publish
 them; it publishes only the 16 px grid.
 
-## v83 art
+## Backgrounds
 
-The tiles and objects of the v83 game files have their own folder on the site:
-`art/v83/`, on the same 16 px grid and in its own `index.json`:
+`art/back/` holds the map backgrounds: the sky, the hills, the sea and the
+other layers behind the tiles. `Map.nx` has 11,098 background bitmaps and the
+set holds 9,451 of them, because `--used` keeps only the images that a map
+places and leaves out the ones no field draws. A map names a background by its
+set and its image number, so all frames of one image sit together.
 
-```
-https://maplelite.github.io/Gameowner/art/v83/browse.html
-```
-
-`art-v83-32/` holds those files: 2,161 tile images and 23,129 object images,
-built from `downloads/wz-v83/83/Map.nx` with `grid_art.py`. The set stays on the
-32 px grid in the repository, and the build brings it down to 16 px with
-`--src-tile 32`: its tiles halve and its objects come down to 25% of the v83
-game pixels. The full size v83 art is not published either. The site puts this
-set on the 128 colours of `art/palette-v83.txt`, in the same build step as the
-modern set.
+The site publishes a background at the same size as an object, 25% of the full
+size art, and in the same colours of `art/palette.txt`. Nothing else differs.
 
 ## Browse it
 
@@ -143,7 +143,8 @@ a grass cap 16 wide and about 7 to 11 tall.
 
 Objects take one factor on both axes: 25% of their full size. An object keeps
 its own shape that way, instead of being squashed by the two tile factors.
-`--obj-scale` sets that size, and it applies to both art sets. Resampling is
+Backgrounds take the same factor, so a 1024x768 sky becomes 256x192.
+`--obj-scale` sets that size for objects and backgrounds. Resampling is
 nearest neighbour, so pixel art keeps hard edges.
 
 Slope tiles (`slLU`, `slRU`, `slLD`, `slRD`) are cut to the cell before they
@@ -155,8 +156,7 @@ than one cell stay larger: the two-cell ground blocks are 32x32 and the
 vertical edges 32 tall.
 
 **The published images use a palette.** Every PNG on the site holds one of
-160 colours from `art/palette.txt` (modern art) or one of 128 colours from
-`art/palette-v83.txt` (v83 art). `palette_art.py` finds the nearest palette
+160 colours from `art/palette.txt`. `palette_art.py` finds the nearest palette
 colour for each pixel and keeps alpha. There is no dithering, so the art stays
 flat.
 
@@ -174,29 +174,23 @@ won changed from one pixel to the next, so a grass tile came out in random
 patches of orange, brown and green. The lists now end with 64 more colours
 each, taken from the art itself: a sample of the set is grouped by CIELAB
 distance, and every group centre more than 8 units from the old list is added.
-The mean colour error on a sample of 80 images fell from 11.1 to 7.5 for the
-modern set and from 11.7 to 7.1 for v83, where a smaller error means a truer
-picture. The
-older colours stay at the front of each file, so the look stays the same
-where it already worked.
+The mean colour error on a sample of 80 images fell from 11.1 to 7.5, where a
+smaller error means a truer picture. The older colours stay at the front of the
+file, so the look stays the same where it already worked.
 
 The palette runs in the Pages build, not in the repository: the PNGs in `art/`
-and `art-v83-32/` stay in the colours of the game, and the build writes the
-palette copy. To make the same files yourself:
+stay in the colours of the game, and the build writes the palette copy. To make
+the same files yourself:
 
 ```bash
 downloads/venv/bin/python scripts/grid_art.py --src art --out _build/art
 downloads/venv/bin/python scripts/palette_art.py --palette art/palette.txt \
     --src _build/art --out _site/art
-downloads/venv/bin/python scripts/grid_art.py --src art-v83-32 --out _build/art-v83 \
-    --src-tile 32
-downloads/venv/bin/python scripts/palette_art.py --palette art/palette-v83.txt \
-    --src _build/art-v83 --out _site/art/v83
 ```
 
-`grid_art.py` writes a 16 px grid with objects at 25% by default. `--tile`
-sets another grid, `--obj-scale` another object size, and `--src-tile 32`
-reads a source that is already on a 32 px grid, as `art-v83-32` is. Both
+`grid_art.py` writes a 16 px grid with objects and backgrounds at 25% by
+default. `--tile` sets another grid, `--obj-scale` another size for those two
+kinds, and `--src-tile 32` reads a source that is already on a 32 px grid. Both
 scripts need Pillow; the palette one also needs numpy. A palette file holds hex
 codes in any layout, up to 256 of them. `--exclude-type npc` leaves a whole
 kind of sprite in game colours.
@@ -230,11 +224,17 @@ The page reads `index.json` and the PNGs, so it needs a web server, like
 
 ## Rebuild
 
+The tile and object PNGs come from `web-client/assets/Map.nx`, which
+`deploy/import-v154.sh` builds (`downloads/`) or `deploy/nx.sh` writes from your
+own game files.
+
 ```bash
 python3 scripts/extract_map_art.py              # add missing files
 python3 scripts/extract_map_art.py --force      # rewrite all files
 python3 scripts/extract_map_art.py --only tile  # tiles only
+python3 scripts/extract_map_art.py --only back --used  # backgrounds a map uses
 python3 scripts/map_usage.py                    # add regions and types to index.json
+python3 scripts/map_usage.py --only back        # only the backgrounds
 downloads/venv/bin/python scripts/grid_art.py   # 16x16 grid copy in art16/
 ```
 
@@ -250,6 +250,8 @@ LZ4 shared library (`liblz4.so.1`).
   houses, signs, and also many large background pieces the map data uses.
 * The placement point of each image (`origin`) is not in this asset set, so
   `index.json` gives only the name, size and frame.
-* Map backgrounds (`Back/`) are not here: they are 5.6 GB of raw pixels.
+* A background is one layer of a field, and many fields stack three or four of
+  them. The pages, the map painter and `index.json` treat it as one image like
+  any other.
 * These files come from the game's own assets. Do not use them outside a
   MapleStory fan project.

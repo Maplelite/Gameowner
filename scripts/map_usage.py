@@ -7,8 +7,8 @@ and writes the file back:
     "t": "bush"        what the sprite is (bush, tree, plant, fence, ...)
     "r": [0, 3]        region ids, indexing the top-level "regions" list
 
-Regions come from the map data itself. Each map places tiles and objects, so a
-sprite is in every region that has a map using it. A region is the town a map
+Regions come from the map data itself. Each map places tiles, objects and
+backgrounds, so a sprite is in every region that has a map using it. A region is the town a map
 belongs to: the map id rounded down to its town block, named from String.nx
 (Amherst, Southperry, Lith Harbor, Henesys, ...).
 
@@ -67,10 +67,26 @@ PLACE_WORDS = (
 )
 
 
+def usage_key(kind, parts):
+    """The key the map data uses for one sprite, from its path parts.
+
+    `parts` is the path below the kind, without the frame: set/unit for a tile,
+    set/l0/l1/l2 for an object and set/no for a background. A background set
+    keeps a still under `back/` and its frames under `ani/`, so that level is
+    not part of the key.
+    """
+    parts = [p[:-4] if p.endswith(".img") else p for p in parts]
+    if kind == "back":
+        return "back/%s/%s" % (parts[0], parts[-1])
+    return kind + "/" + "/".join(parts)
+
+
 def classify(kind, text):
     """What a sprite is, from the words in its set, groups and image name."""
     if kind == "tile":
         return "tile"
+    if kind == "back":
+        return "background"
     text = text.lower()
     for group in (TYPE_WORDS, PLACE_WORDS):
         for name, words in group:
@@ -115,8 +131,8 @@ def map_nodes(map_nx):
 
 
 def map_references(map_nx, node):
-    """Return the tile and object keys one map places."""
-    tiles, objs = set(), set()
+    """Return the tile, object and background keys one map places."""
+    tiles, objs, backs = set(), set(), set()
     for layer, name in map_nx.children(node):
         if not name.isdigit():
             continue
@@ -154,21 +170,45 @@ def map_references(map_nx, node):
                     objs.add("%s/%s/%s/%s" % (
                         fields["oS"], fields.get("l0") or "",
                         fields.get("l1") or "", fields["l2"]))
-    return tiles, objs
+
+    # The background list sits on the map itself, not in a layer. A background
+    # names its set (bS) and its image number (no): newer sets keep both in the
+    # entry, older ones in an info node inside it.
+    for child, child_name in map_nx.children(node):
+        if child_name != "back":
+            continue
+        for back, _ in map_nx.children(child):
+            fields = {}
+            holders = [back] + [kid for kid, kid_name in map_nx.children(back)
+                                if kid_name == "info"]
+            for holder in holders:
+                for field, field_name in map_nx.children(holder):
+                    if field_name in ("bS", "no") and field_name not in fields:
+                        fields[field_name] = map_nx.value(field)
+            if fields.get("bS") and fields.get("no") is not None:
+                backs.add("%s/%s" % (fields["bS"], fields["no"]))
+    return tiles, objs, backs
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--index", default=os.path.join(ART, "index.json"))
+    parser.add_argument("--assets", default=ASSETS,
+                        help="folder with Map.nx and String.nx")
+    parser.add_argument("--only", default="",
+                        help="comma separated kinds to tag; default every kind")
     parser.add_argument("--report", action="store_true")
     args = parser.parse_args()
 
     with open(args.index, encoding="utf-8") as handle:
         index = json.load(handle)
-    images = index["images"]
+    # A run on a new kind of sprite must not retag the rest: their type and
+    # regions come from the set they were built with.
+    kinds = {k.strip() for k in args.only.split(",") if k.strip()}
+    images = [e for e in index["images"] if not kinds or e["kind"] in kinds]
 
-    map_nx = Nx(os.path.join(ASSETS, "Map.nx"))
-    string_nx = Nx(os.path.join(ASSETS, "String.nx"))
+    map_nx = Nx(os.path.join(args.assets, "Map.nx"))
+    string_nx = Nx(os.path.join(args.assets, "String.nx"))
 
     names = read_map_names(string_nx)
     maps = map_nodes(map_nx)
@@ -181,11 +221,10 @@ def main():
 
     usage = defaultdict(set)          # key -> set of map ids
     for map_id, node in maps.items():
-        tiles, objs = map_references(map_nx, node)
-        for key in tiles:
-            usage["tile/" + "/".join(bare(p) for p in key.split("/"))].add(map_id)
-        for key in objs:
-            usage["obj/" + "/".join(bare(p) for p in key.split("/"))].add(map_id)
+        tiles, objs, backs = map_references(map_nx, node)
+        for kind, found in (("tile", tiles), ("obj", objs), ("back", backs)):
+            for key in found:
+                usage[usage_key(kind, key.split("/"))].add(map_id)
 
     def region_of(map_id):
         """The town a map belongs to: its id rounded down to the town block."""
@@ -215,20 +254,30 @@ def main():
     for map_id in maps:
         region_maps[region_label(region_of(map_id))].add(map_id)
 
-    region_rows = sorted(region_maps.items(), key=lambda kv: (-len(kv[1]), kv[0]))
-    region_id = {name: i for i, (name, _) in enumerate(region_rows)}
-    regions = [{"name": name, "maps": len(map_set)} for name, map_set in region_rows]
+    # The regions list is the identity of an id, so an existing list keeps its
+    # order and its map counts. Only a label it does not know yet is added.
+    regions = list(index.get("regions", []))
+    region_id = {row["name"]: i for i, row in enumerate(regions)}
+    if regions:
+        for name, map_set in region_maps.items():
+            if name not in region_id:
+                region_id[name] = len(regions)
+                regions.append({"name": name, "maps": len(map_set)})
+        region_rows = sorted(((row["name"], set()) for row in regions), key=lambda kv: kv[0])
+    else:
+        region_rows = sorted(region_maps.items(), key=lambda kv: (-len(kv[1]), kv[0]))
+        regions = [{"name": name, "maps": len(map_set)} for name, map_set in region_rows]
+        region_id = {name: i for i, (name, _) in enumerate(region_rows)}
 
     def regions_for(map_ids):
         return sorted({region_id[region_label(region_of(m))] for m in map_ids})
 
-    types = {}
+    counted = defaultdict(int)
     tagged = 0
     for entry in images:
         parts = [bare(p) for p in entry["file"].split("/")]
         # The key drops the frame name, so all frames of one image share it.
-        key = "/".join(parts[:-1])
-        set_name = parts[1]
+        key = usage_key(entry["kind"], parts[1:-1])
         map_ids = usage.get(key, ())
         ids = regions_for(map_ids)
         entry["t"] = classify(entry["kind"], "/".join(parts[1:-1]) + "/" + entry["image"])
@@ -236,11 +285,11 @@ def main():
             entry["r"] = ids
         else:
             entry.pop("r", None)
-        types[entry["t"]] = types.get(entry["t"], 0) + 1
+        counted[entry["t"]] += 1
         tagged += bool(ids)
 
     index["regions"] = regions
-    index["types"] = sorted(types)
+    index["types"] = sorted(set(index.get("types", [])) | set(counted))
     with open(args.index, "w", encoding="utf-8") as handle:
         json.dump(index, handle, separators=(",", ":"))
         handle.write("\n")
@@ -248,7 +297,7 @@ def main():
     print("sprites with a region: %d of %d (%.0f%%)"
           % (tagged, len(images), 100.0 * tagged / max(1, len(images))))
     print("regions: %d, types: %s" % (len(regions), ", ".join(
-        "%s %d" % (name, count) for name, count in sorted(types.items(), key=lambda kv: -kv[1]))))
+        "%s %d" % (name, count) for name, count in sorted(counted.items(), key=lambda kv: -kv[1]))))
     print("index size: %.1f MB" % (os.path.getsize(args.index) / 1e6))
     if args.report:
         print("\nbiggest regions:")

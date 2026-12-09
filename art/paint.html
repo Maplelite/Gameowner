@@ -167,7 +167,7 @@ async function load() {
       const key = set + "/" + unit;
       if (!index.unitFrames.has(key)) index.unitFrames.set(key, []);
       index.unitFrames.get(key).push(e);
-    } else {
+    } else if (e.kind === "obj") {
       // obj/<set>/<group>/<image>/<frame>.png
       const set = parts[1];
       if (!index.objects.has(set)) index.objects.set(set, []);

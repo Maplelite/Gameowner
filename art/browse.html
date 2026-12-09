@@ -83,13 +83,12 @@
   <h1>Map art</h1>
   <a class="btn" href="paint.html" title="Paint tiles and objects on a 32 px grid"
      style="text-decoration:none;padding:6px 10px;border-radius:6px;border:1px solid #2d3540;background:#222932;color:inherit">Paint</a>
-  <a class="btn" href="v83/browse.html" data-need title="The same tiles and objects from the v83 game files"
-     style="text-decoration:none;padding:6px 10px;border-radius:6px;border:1px solid #2d3540;background:#222932;color:inherit">v83 art</a>
-  <input id="q" type="search" placeholder="Search tiles and objects by name…  ( / )" autocomplete="off" />
+  <input id="q" type="search" placeholder="Search tiles, objects and backgrounds by name…  ( / )" autocomplete="off" />
   <div class="chips">
     <button class="chip on" data-kind="all" id="k-all">All</button>
     <button class="chip" data-kind="tile" id="k-tile">Tiles</button>
     <button class="chip" data-kind="obj" id="k-obj">Objects</button>
+    <button class="chip" data-kind="back" id="k-back">Backgrounds</button>
   </div>
   <select id="region" title="Maps that use the image"></select>
   <select id="type" title="What the image is"></select>
@@ -191,16 +190,10 @@ async function load() {
   count("#k-all", state.all.length);
   count("#k-tile", state.all.filter((e) => e.kind === "tile").length);
   count("#k-obj", state.all.filter((e) => e.kind === "obj").length);
+  count("#k-back", state.all.filter((e) => e.kind === "back").length);
 
   applyFilter();
   q.focus();
-
-  // A link to a folder this copy does not have stays hidden.
-  for (const a of document.querySelectorAll("a[data-need]")) {
-    fetch(a.getAttribute("href"), { method: "HEAD" })
-      .then((r) => { if (!r.ok) a.hidden = true; })
-      .catch(() => { a.hidden = true; });
-  }
 }
 
 function regionName(i) {
@@ -228,10 +221,11 @@ function join(chunks, size) {
   return out;
 }
 
+const KIND_LABEL = { all: "All", tile: "Tiles", obj: "Objects", back: "Backgrounds" };
+
 function count(sel, n) {
   const el = $(sel);
-  el.textContent = el.dataset.kind === "all" ? "All " + n.toLocaleString()
-    : (el.dataset.kind === "tile" ? "Tiles " : "Objects ") + n.toLocaleString();
+  el.textContent = (KIND_LABEL[el.dataset.kind] || el.dataset.kind) + " " + n.toLocaleString();
 }
 
 function fail(err) {
@@ -494,6 +488,9 @@ function cardEl(e, idx) {
 function label(e) {
   const seg = e.group.split("/");
   if (e.kind === "tile") return e.image;
+  // A background group is its set plus the still or animation folder, so show
+  // the set and the image number.
+  if (e.kind === "back") return seg[0].replace(/\.img$/, "") + "/" + e.image;
   return seg.slice(1).join("/") + "/" + e.image;
 }
 
