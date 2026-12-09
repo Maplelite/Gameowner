@@ -17,6 +17,7 @@ permissions:
   pages: write
   id-token: write
 
+# Pages is turned on for this repository with the source "GitHub Actions".
 concurrency:
   group: pages
   cancel-in-progress: false
