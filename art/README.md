@@ -25,6 +25,24 @@ transparency kept.
  "group":"darkMage.img/bossRoom/back","frame":"0","width":1024,"height":768}
 ```
 
+## Browse it
+
+`browse.html` is a page that reads `index.json` and shows the images as
+thumbnails. The search box matches any part of the path, so `bush` finds every
+object that has `bush` in its name. Click an image to see it at full size, to
+download it, or to copy its path.
+
+The page loads `index.json` and the PNGs with `fetch`, so it needs a web server.
+From the repository root:
+
+```bash
+python3 -m http.server 8010            # then open http://localhost:8010/art/browse.html
+```
+
+`art/browse.html` is one file with no build step and no dependencies. A tile or
+object over one million pixels is not loaded as a thumbnail, because it would
+use too much memory. Click it to load it in the viewer.
+
 ## Rebuild
 
 ```bash
