@@ -55,6 +55,10 @@ jobs:
         run: |
           mkdir -p _site/art _grid
           cp art/browse.html art/paint.html art/README.md art/palette.txt _site/art/
+          # The original tiles, untouched: 90x60 pieces, one file per frame.
+          mkdir -p _site/art/orig
+          cp -r art/tile _site/art/orig/tile
+          (cd art && zip -qr ../_site/art/tiles-original.zip tile)
           python3 scripts/grid_art.py --src art --out _grid -j 4
           python3 scripts/palette_art.py --palette art/palette.txt \
             --src _grid --out _site/art --exclude-type npc -j 4
