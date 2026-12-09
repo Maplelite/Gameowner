@@ -8,6 +8,8 @@ on:
     branches: [main]
     paths:
       - "art/**"
+      - "art-v83/**"
+      - "art-v83-32/**"
       - "scripts/extract_map_art.py"
       - "scripts/half_art.py"
       - "scripts/grid_art.py"
