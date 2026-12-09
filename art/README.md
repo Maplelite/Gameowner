@@ -74,21 +74,24 @@ slLU, slRU, slLD, slRD                 the four ramps
 ```
 
 These full size files are the input of the build. The site does not publish
-them; it publishes only the 32 px grid.
+them; it publishes only the 16 px grid.
 
 ## v83 art
 
 The tiles and objects of the v83 game files have their own folder on the site:
-`art/v83/`, on the same 32 px grid and in its own `index.json`:
+`art/v83/`, on the same 16 px grid and in its own `index.json`:
 
 ```
 https://maplelite.github.io/Gameowner/art/v83/browse.html
 ```
 
 `art-v83-32/` holds those files: 2,161 tile images and 23,129 object images,
-built from `downloads/wz-v83/83/Map.nx` with `grid_art.py`. The full size v83
-art is not published either. The site puts this set on the 128 colours of
-`art/palette-v83.txt`, in the same build step as the modern set.
+built from `downloads/wz-v83/83/Map.nx` with `grid_art.py`. The set stays on the
+32 px grid in the repository, and the build brings it down to 16 px with
+`--src-tile 32`: its tiles halve and its objects come down to 25% of the v83
+game pixels. The full size v83 art is not published either. The site puts this
+set on the 128 colours of `art/palette-v83.txt`, in the same build step as the
+modern set.
 
 ## Browse it
 
@@ -133,20 +136,23 @@ publishes it at:
 https://maplelite.github.io/Gameowner/art/browse.html
 ```
 
-**The published images sit on a 32x32 tile grid.** MapleStory ground tiles are
-90x60 pixels, so the build scales width by 32/90 (35.5556%) and height by
-32/60 (53.3333%). Tiles and objects get the same two factors, so an object
-stays on the same spot of ground. A `bsc` block becomes 32x32, a 2x2 block
-64x64, and a grass cap 32 wide and about 15 to 21 tall. Resampling is nearest
-neighbour, so pixel art keeps hard edges.
+**The published images sit on a 16x16 tile grid.** MapleStory ground tiles are
+90x60 pixels, so the build scales tile width by 16/90 (17.7778%) and tile
+height by 16/60 (26.6667%). A `bsc` block becomes 16x16, a 2x2 block 32x32, and
+a grass cap 16 wide and about 7 to 11 tall.
+
+Objects take one factor on both axes: 25% of their full size. An object keeps
+its own shape that way, instead of being squashed by the two tile factors.
+`--obj-scale` sets that size, and it applies to both art sets. Resampling is
+nearest neighbour, so pixel art keeps hard edges.
 
 Slope tiles (`slLU`, `slRU`, `slLD`, `slRD`) are cut to the cell before they
 shrink. A slope image is taller than 60 pixels because it also holds the dirt
 under the ramp, and that part falls in the cell below the ramp. Cut, a ramp is
-32x32 and its surface still runs from one cell corner to the other. Use
-`--crop none` to keep the extra dirt. 73 of the 3,948 tiles stay larger than
-32x32 after this: the pieces that really do cover more than one cell, such as
-the 64x64 two-cell ground blocks and the vertical edges that are 64 tall.
+16x16 and its surface still runs from one cell corner to the other. Use
+`--crop none` to keep the extra dirt. The 73 tiles that really do cover more
+than one cell stay larger: the two-cell ground blocks are 32x32 and the
+vertical edges 32 tall.
 
 **The published images use a palette.** Every PNG on the site holds one of
 160 colours from `art/palette.txt` (modern art) or one of 128 colours from
@@ -182,21 +188,27 @@ palette copy. To make the same files yourself:
 downloads/venv/bin/python scripts/grid_art.py --src art --out _build/art
 downloads/venv/bin/python scripts/palette_art.py --palette art/palette.txt \
     --src _build/art --out _site/art
+downloads/venv/bin/python scripts/grid_art.py --src art-v83-32 --out _build/art-v83 \
+    --src-tile 32
 downloads/venv/bin/python scripts/palette_art.py --palette art/palette-v83.txt \
-    --src art-v83-32 --out _site/art/v83
+    --src _build/art-v83 --out _site/art/v83
 ```
 
-Both scripts need Pillow; the palette one also needs numpy. `--tile 16` gives
-a 16x16 grid instead. A palette file holds hex codes in any layout, up to 256
-of them. `--exclude-type npc` leaves a whole kind of sprite in game colours.
+`grid_art.py` writes a 16 px grid with objects at 25% by default. `--tile`
+sets another grid, `--obj-scale` another object size, and `--src-tile 32`
+reads a source that is already on a 32 px grid, as `art-v83-32` is. Both
+scripts need Pillow; the palette one also needs numpy. A palette file holds hex
+codes in any layout, up to 256 of them. `--exclude-type npc` leaves a whole
+kind of sprite in game colours.
 
 `scripts/half_art.py` still makes a plain 50% copy (`art16/`, 45x30 tiles) if
 you want one.
 
 ## Paint a map
 
-`paint.html` is a map painter on the same 32 px grid. It works like the
-HaCreator editor, cut down to what this art set can do.
+`paint.html` is a map painter on the cell size its `index.json` gives, 16 px on
+the site. It works like the HaCreator editor, cut down to what this art set can
+do.
 
 * **Tiles** shows one tile set at a time. Pick a unit and click the grid. Drag
 to paint a row. The unit keeps its own size: a `bsc` block fills the cell, a
@@ -207,8 +219,8 @@ The object goes on the cell corner, and `Snap` keeps it there while you drag it.
 (copy the tile under the cursor), Grid `G`, Undo `Ctrl+Z`, Redo `Ctrl+Y`,
 `Delete` removes the selected object. The wheel zooms; right-drag or
 space-drag moves the view.
-* **Save** writes `map.json` with a `cell` of 32, the tiles with their cell `x`
-and `y`, and the objects with their pixel `x` and `y`. **Load** reads that file
+* **Save** writes `map.json` with the `cell` size, the tiles with their cell `x`
+  and `y`, and the objects with their pixel `x` and `y`. **Load** reads that file
 back. The page also keeps a draft in the browser, so a reload does not lose the
 map.
 * **PNG** saves the painted area as one picture.
@@ -223,7 +235,7 @@ python3 scripts/extract_map_art.py              # add missing files
 python3 scripts/extract_map_art.py --force      # rewrite all files
 python3 scripts/extract_map_art.py --only tile  # tiles only
 python3 scripts/map_usage.py                    # add regions and types to index.json
-downloads/venv/bin/python scripts/grid_art.py   # 32x32 grid copy in art32/
+downloads/venv/bin/python scripts/grid_art.py   # 16x16 grid copy in art16/
 ```
 
 Run `map_usage.py` after `extract_map_art.py`: it rewrites `index.json` in

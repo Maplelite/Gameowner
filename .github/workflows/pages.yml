@@ -54,19 +54,24 @@ jobs:
       - name: Install Pillow and numpy
         run: python3 -m pip install --quiet pillow numpy
 
-      # Both sets get their palette here, not in the repository: the PNGs at
-      # 32 px are scaled first, then matched to the nearest palette colour.
-      - name: Stage the site, 32x32 grid
+      # Both sets get their palette here, not in the repository: the PNGs are
+      # scaled first, then matched to the nearest palette colour. The tiles go
+      # on a 16 px grid and the objects come down to 25% of the full size art.
+      - name: Stage the site, 16x16 grid
         run: |
-          mkdir -p _site/art _build/art
+          mkdir -p _site/art _build/art _build/art-v83
           cp art/browse.html art/paint.html art/README.md _site/art/
-          python3 scripts/grid_art.py --src art --out _build/art -j 4
+          python3 scripts/grid_art.py --src art --out _build/art \
+            --tile 16 --obj-scale 0.25 -j 4
           python3 scripts/palette_art.py --palette art/palette.txt \
             --src _build/art --out _site/art -j 4
-          # The v83 set is already on the 32 px grid, in its own folder.
+          # The v83 set is stored on the 32 px grid, so it comes down from
+          # there: tiles at 50%, objects at 25% of the v83 game pixels.
           mkdir -p _site/art/v83
+          python3 scripts/grid_art.py --src art-v83-32 --out _build/art-v83 \
+            --src-tile 32 --tile 16 --obj-scale 0.25 -j 4
           python3 scripts/palette_art.py --palette art/palette-v83.txt \
-            --src art-v83-32 --out _site/art/v83 -j 4
+            --src _build/art-v83 --out _site/art/v83 -j 4
           cp art/browse.html _site/art/v83/browse.html
           cat > _site/index.html <<'HTML'
           <!doctype html>

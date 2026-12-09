@@ -76,7 +76,7 @@
   <button data-tool="select" title="Select and move objects (V)">Select</button>
   <button data-tool="pick" title="Copy the tile under the cursor (I)">Pick</button>
   <div class="sep"></div>
-  <button id="gridBtn" class="on" title="Show the 32 px grid (G)">Grid</button>
+  <button id="gridBtn" class="on" title="Show the cell grid (G)">Grid</button>
   <button id="snapBtn" class="on" title="Put objects on cell corners">Snap</button>
   <div class="sep"></div>
   <button id="undoBtn" title="Undo (Ctrl+Z)" disabled>Undo</button>
@@ -119,7 +119,7 @@ const $ = (s) => document.querySelector(s);
 const canvas = $("#canvas"), ctx = canvas.getContext("2d"), stage = $("#stage"),
       statusEl = $("#status"), toolsEl = $("#tools"), emptyEl = $("#empty");
 
-const CELL = 32;                       // one cell of the published art
+let CELL = 16;                         // one cell of the published art, from index.json
 const SAVE_KEY = "map-painter-v1";
 
 const state = {
@@ -149,6 +149,7 @@ async function load() {
     const res = await fetch("index.json", { cache: "no-cache" });
     if (!res.ok) throw new Error("HTTP " + res.status);
     data = await res.json();
+    if (Number.isFinite(data.tile) && data.tile > 0) CELL = data.tile;
   } catch (err) {
     statusEl.textContent = "Index missing. Serve the folder over HTTP.";
     console.error(err);
@@ -230,7 +231,7 @@ function buildTools() {
 
   const hint = document.createElement("div");
   hint.className = "hint";
-  hint.textContent = "Tiles are 32x32 on a 32 px grid. A ramp or grass cap keeps its own size and is drawn from the cell corner.";
+  hint.textContent = "Tiles are " + CELL + "x" + CELL + " on a " + CELL + " px grid. A ramp or grass cap keeps its own size and is drawn from the cell corner.";
   toolsEl.append(hint);
 
   fillList();
