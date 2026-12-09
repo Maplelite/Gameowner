@@ -78,6 +78,7 @@ jobs:
       - name: Collect status
         run: |
           {
+            echo "run=${{ github.run_id }}"
             echo "build=${{ needs.build.result }}"
             echo "deploy=${{ needs.deploy.result }}"
             echo "--- pages api ---"
