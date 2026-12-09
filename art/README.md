@@ -102,6 +102,14 @@ stays on the same spot of ground. A `bsc` block becomes 32x32, a 2x2 block
 64x64, and a grass cap 32 wide and about 15 to 21 tall. Resampling is nearest
 neighbour, so pixel art keeps hard edges.
 
+Slope tiles (`slLU`, `slRU`, `slLD`, `slRD`) are cut to the cell before they
+shrink. A slope image is taller than 60 pixels because it also holds the dirt
+under the ramp, and that part falls in the cell below the ramp. Cut, a ramp is
+32x32 and its surface still runs from one cell corner to the other. Use
+`--crop none` to keep the extra dirt. 73 of the 3,948 tiles stay larger than
+32x32 after this: the pieces that really do cover more than one cell, such as
+the 64x64 two-cell ground blocks and the vertical edges that are 64 tall.
+
 **The published images also use one fixed palette** of 96 colours, listed in
 `art/palette.txt`. Every pixel goes to the palette colour nearest to it by
 CIEDE2000, the standard perceptual colour difference, so a dark green stays a
