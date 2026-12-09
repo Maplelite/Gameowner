@@ -216,6 +216,9 @@ def main():
         "palette": ["#%02x%02x%02x" % c for c in colors],
         "images": [e for e in entries if os.path.join(args.out, e["file"]) in done],
     }
+    for key in ("tile", "scale_x", "scale_y"):
+        if key in index:
+            out_index[key] = index[key]
     if "regions" in index:
         out_index["regions"] = index["regions"]
     if "types" in index:
