@@ -19,6 +19,9 @@
   #q{flex:1 1 260px;min-width:180px;padding:7px 10px;border-radius:6px;border:1px solid var(--line);
      background:var(--panel2);color:var(--text);font:inherit;outline:none}
   #q:focus{border-color:var(--accent)}
+  select{padding:7px 8px;border-radius:6px;border:1px solid var(--line);background:var(--panel2);
+         color:var(--text);font:inherit;outline:none;max-width:180px}
+  select:focus{border-color:var(--accent)}
   .chips{display:flex;gap:6px}
   button.chip{padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);
      color:var(--dim);font:inherit;cursor:pointer}
@@ -70,6 +73,8 @@
     <button class="chip" data-kind="tile" id="k-tile">Tiles</button>
     <button class="chip" data-kind="obj" id="k-obj">Objects</button>
   </div>
+  <select id="region" title="Maps that use the image"></select>
+  <select id="type" title="What the image is"></select>
   <span id="status">Loading index…</span>
 </header>
 
@@ -98,7 +103,8 @@ const viewport = $("#viewport"), grid = $("#grid"), q = $("#q"),
       status = $("#status"), dlg = $("#viewer");
 
 const ROW_H = 164, GAP = 10, PAD = 14, MIN_CELL = 132, CARD_H = 154;
-const state = { all: [], filtered: [], kind: "all", query: "", cols: 1, cell: MIN_CELL, rows: 0 };
+const state = { all: [], filtered: [], regions: [], types: [], kind: "all", query: "",
+                region: -1, type: "", cols: 1, cell: MIN_CELL, rows: 0 };
 const rendered = new Map();     // row index -> element
 let raf = 0, resizeRaf = 0, viewIndex = -1;
 
@@ -140,7 +146,19 @@ async function load() {
   }
 
   state.all = data.images || [];
-  for (const e of state.all) e._h = e.file.toLowerCase();
+  state.regions = data.regions || [];
+  state.types = data.types || [];
+
+  // One search string per image: path, type and the names of its regions.
+  for (const e of state.all) {
+    let text = e.file.toLowerCase() + " " + (e.t || "other");
+    if (e.r) for (const i of e.r) text += " " + regionName(i).toLowerCase();
+    e._h = text;
+  }
+
+  fillSelect($("#region"), "All regions", state.regions.map((r, i) =>
+    [String(i), r.name + " (" + r.maps.toLocaleString() + " maps)"]));
+  fillSelect($("#type"), "All types", state.types.map((t) => [t, t]));
 
   count("#k-all", state.all.length);
   count("#k-tile", state.all.filter((e) => e.kind === "tile").length);
@@ -148,6 +166,24 @@ async function load() {
 
   applyFilter();
   q.focus();
+}
+
+function regionName(i) {
+  return state.regions[i] ? state.regions[i].name : "";
+}
+
+function fillSelect(sel, allLabel, rows) {
+  sel.innerHTML = "";
+  const head = document.createElement("option");
+  head.value = "";
+  head.textContent = allLabel;
+  sel.append(head);
+  for (const [value, label] of rows) {
+    const option = document.createElement("option");
+    option.value = value;
+    option.textContent = label;
+    sel.append(option);
+  }
 }
 
 function join(chunks, size) {
@@ -182,6 +218,8 @@ function applyFilter() {
   const terms = state.query.trim().toLowerCase().split(/\s+/).filter(Boolean);
   state.filtered = state.all.filter((e) => {
     if (state.kind !== "all" && e.kind !== state.kind) return false;
+    if (state.type && e.t !== state.type) return false;
+    if (state.region >= 0 && !(e.r && e.r.indexOf(state.region) !== -1)) return false;
     for (const t of terms) if (e._h.indexOf(t) === -1) return false;
     return true;
   });
@@ -208,7 +246,7 @@ function layout() {
   if (!n) {
     const box = document.createElement("div");
     box.className = "empty";
-    box.textContent = "No image matches “" + state.query.trim() + "”.";
+    box.textContent = "No image matches these filters.";
     grid.append(box);
     rendered.set(-1, box);
     return;
@@ -279,7 +317,8 @@ function cardEl(e, idx) {
   n.textContent = label(e);
   const m = document.createElement("div");
   m.className = "m";
-  m.textContent = e.width + "×" + e.height + (e.frame !== "0" ? " · frame " + e.frame : "");
+  m.textContent = (e.t || "other") + " · " + e.width + "×" + e.height +
+    (e.frame !== "0" ? " · frame " + e.frame : "");
   cap.append(n, m);
 
   card.append(box, cap);
@@ -303,7 +342,12 @@ function openViewer(i) {
   if (!e) return;
   viewIndex = i;
   $("#vpath").textContent = e.file;
-  $("#vmeta").textContent = e.kind + " · " + e.width + "×" + e.height + " · " + e.group;
+  const used = (e.r || []).map(regionName).filter(Boolean);
+  $("#vmeta").textContent = (e.t || "other") + " · " + e.kind + " · " +
+    e.width + "×" + e.height + " · " +
+    (used.length
+      ? used.slice(0, 4).join(", ") + (used.length > 4 ? " +" + (used.length - 4) + " more" : "")
+      : "no map uses it") + " · " + e.group;
   const img = $("#vimg");
   img.src = e.file;
   img.width = e.width;
@@ -337,6 +381,14 @@ new ResizeObserver(() => {
 }).observe(viewport);
 
 q.addEventListener("input", () => { state.query = q.value; applyFilter(); });
+$("#region").addEventListener("change", (ev) => {
+  state.region = ev.target.value === "" ? -1 : Number(ev.target.value);
+  applyFilter();
+});
+$("#type").addEventListener("change", (ev) => {
+  state.type = ev.target.value;
+  applyFilter();
+});
 
 document.querySelectorAll(".chip").forEach((b) => {
   b.addEventListener("click", () => {

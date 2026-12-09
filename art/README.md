@@ -22,15 +22,43 @@ transparency kept.
 
 ```json
 {"kind":"obj","file":"obj/darkMage.img/bossRoom/back/0/0.png","image":"0",
- "group":"darkMage.img/bossRoom/back","frame":"0","width":1024,"height":768}
+ "group":"darkMage.img/bossRoom/back","frame":"0","width":1024,"height":768,
+ "t":"building","r":[15,42]}
 ```
+
+`t` is what the image is. `r` lists the regions whose maps place it, as
+positions in the `regions` list at the top of the file:
+
+```json
+"regions":[{"name":"Lith Harbor","maps":25},{"name":"Henesys","maps":161}],
+"types":["bridge","building","effect","fence","flower","ground"]
+```
+
+## Regions and types
+
+Two extra lists make the art easy to search:
+
+* **Region** is the town a map belongs to: the map id rounded down to its town
+  block, named from `String.nx`. So Amherst, Southperry, Lith Harbor, Henesys
+  and 133 other regions each collect their own fields. A sprite is in every
+  region whose maps use it.
+* **Type** is what the sprite is: `bush`, `tree`, `plant`, `flower`, `fence`,
+  `building`, `sign`, `rock`, `water`, `light`, `effect`, `trap`, `npc`,
+  `prop`, `bridge`, `ground`, `snow`, `platform`, `tile` or `other`. The script
+  reads the set, group and image names; a name like `bush` or `house` decides
+  the type. About a fifth of the objects have only numbers for a name and stay
+  `other`.
+
+21% of the sprites (11,134) stay `other` and 23% belong to no map, because no
+field in `Map.nx` places them.
 
 ## Browse it
 
 `browse.html` is a page that reads `index.json` and shows the images as
-thumbnails. The search box matches any part of the path, so `bush` finds every
-object that has `bush` in its name. Click an image to see it at full size, to
-download it, or to copy its path.
+thumbnails. The search box matches any part of the path, the type and the region names, so
+`bush` finds every object that has `bush` in its name and `lith` finds what
+Lith Harbor fields use. Two menus filter by region and by type. Click an image
+to see it at full size, to download it, or to copy its path.
 
 The page loads `index.json` and the PNGs with `fetch`, so it needs a web server.
 From the repository root:
@@ -61,7 +89,11 @@ it. Do not add the `Back/` backgrounds there.
 python3 scripts/extract_map_art.py              # add missing files
 python3 scripts/extract_map_art.py --force      # rewrite all files
 python3 scripts/extract_map_art.py --only tile  # tiles only
+python3 scripts/map_usage.py                    # add regions and types to index.json
 ```
+
+Run `map_usage.py` after `extract_map_art.py`: it rewrites `index.json` in
+place. `--report` prints the biggest regions.
 
 The script reads the NX file directly. It needs `scripts/nxread.py` and the
 LZ4 shared library (`liblz4.so.1`).
