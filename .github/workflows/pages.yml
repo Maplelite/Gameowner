@@ -56,7 +56,7 @@ jobs:
           cp art/browse.html art/README.md art/palette.txt _site/art/
           python3 scripts/half_art.py --src art --out _half -j 4
           python3 scripts/palette_art.py --palette art/palette.txt \
-            --src _half --out _site/art -j 4
+            --src _half --out _site/art --exclude-type npc -j 4
           rm -rf _half
           cat > _site/index.html <<'HTML'
           <!doctype html>

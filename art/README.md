@@ -86,16 +86,18 @@ workflow runs `scripts/half_art.py` and uploads only that copy. 570 MB and
 repository. Do not add the `Back/` backgrounds there.
 
 **The published images also use one fixed palette** of 95 colours, listed in
-`art/palette.txt`. Every pixel is mapped to the palette colour nearest to it
-in red-green-blue space, and transparency is kept. That pass shrinks the site
-from 570 MB to 327 MB.
+`art/palette.txt`. Every pixel goes to the palette colour nearest to it by
+CIEDE2000, the standard perceptual colour difference, so a dark green stays a
+dark green. Transparency is kept. NPC sprites are left out of the published
+set. The palette pass shrinks the site from 570 MB to 315 MB.
 
 ```bash
 downloads/venv/bin/python scripts/palette_art.py --palette art/palette.txt \
-    --src art16 --out art16-palette
+    --src art16 --out art16-palette --exclude-type npc
 ```
 
-The palette file holds hex codes in any layout, up to 256 of them.
+The palette file holds hex codes in any layout, up to 256 of them. It needs
+Pillow and numpy.
 
 To build the half size copy yourself (`art16/`, ignored by git):
 
