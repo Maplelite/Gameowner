@@ -1,0 +1,67 @@
+name: Publish art browser
+
+# Publishes art/browse.html and the PNGs it lists to GitHub Pages, so the page
+# opens from a URL on any device without a local web server.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "art/**"
+      - "scripts/extract_map_art.py"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: art
+          sparse-checkout-cone-mode: false
+
+      # This step turns GitHub Pages on for the repository (source: Actions).
+      - name: Turn on Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      # The site keeps the same layout as the repository, so art/browse.html
+      # finds ../art/index.json and the PNGs with relative paths.
+      - name: Stage the site
+        run: |
+          mkdir -p _site
+          cp -al art _site/art
+          cat > _site/index.html <<'HTML'
+          <!doctype html>
+          <meta charset="utf-8">
+          <title>Map art browser</title>
+          <meta http-equiv="refresh" content="0; url=./art/browse.html">
+          <a href="./art/browse.html">Map art browser</a>
+          HTML
+          du -sh _site
+          find _site -type f | wc -l
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

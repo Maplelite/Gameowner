@@ -43,6 +43,18 @@ python3 -m http.server 8010            # then open http://localhost:8010/art/bro
 object over one million pixels is not loaded as a thumbnail, because it would
 use too much memory. Click it to load it in the viewer.
 
+### Published page
+
+`.github/workflows/pages.yml` copies `art/` to GitHub Pages on every push to
+`main`. After that push, the same page opens on a phone at:
+
+```
+https://maplelite.github.io/Gameowner/art/browse.html
+```
+
+The site is 883 MiB and 53,782 files, under the 1 GB Pages limit but close to
+it. Do not add the `Back/` backgrounds there.
+
 ## Rebuild
 
 ```bash
