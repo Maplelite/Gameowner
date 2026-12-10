@@ -1,33 +1,39 @@
 # Raw v83 map data
 
-`art/maps/v83-raw/` holds map data from the Global MapleStory **v83** client
-(v0.83), as the game stores it. Nothing is scaled, snapped, merged or dropped.
-Another tool can read a file and do the layering itself.
+`art/maps/v83-raw/` holds **every** map of the Global MapleStory **v83** client
+(v0.83) that has anything to draw, as the game stores it. Nothing is scaled,
+snapped, merged or dropped. Another tool can read a file and do the layering
+itself.
 
 The format is the same as `art/maps/v154-raw/`: same fields, same order, same
 units. The numbers are v83 numbers.
 
 ```
-art/maps/v83-raw/<mapid>.json   one file per map, 133 files
-art/maps/v83-raw/tile-units.json   every unit of the tile sets these maps use
-art/maps/v83-raw/obj-info.json     every frame of the objects these maps place
-art/maps/v83-raw/mobs.json         every monster these maps spawn
-art/maps/v83-raw/missing-art.json  pictures these maps use that art/ has no PNG for
-art/maps/v83-raw/sets.json         which map is in which set
+art/maps/v83-raw/<mapid>.json   one file per map, 2995 files
+art/maps/v83-raw/tile-units.json   every unit of the 96 tile sets these maps use
+art/maps/v83-raw/obj-info.json     every frame of the 10,818 object images they place
+art/maps/v83-raw/mobs.json         every monster they spawn, 766 of them
+art/maps/v83-raw/missing-art.json  backgrounds they use that art/ has no PNG for
+art/maps/v83-raw/sets.json         which map is in which set, and every map id
 ```
 
 These files hold no PNG. A record names its picture, and the picture sits in
 `art/tile/`, `art/obj/` or `art/back/` at the site scale.
 
+`Map.wz` v83 holds 5,261 map images. 2,266 of them hold no tile, object,
+foothold, portal, spawn or background at all: they are placeholders that exist
+only so a portal or a script has a target. They get no file, so an empty file
+is never mistaken for a map. `sets.json` lists every id that was written.
+
 ## How it was made
 
-The three files come from the GMS v83 client. They are converted to `.nx` with
-`NoLifeWzToNx` (the converter `deploy/nx.sh` builds), then read by
+The three archives come from the GMS v83 client. They are converted to `.nx`
+with `NoLifeWzToNx` (the converter `deploy/nx.sh` builds), then read by
 `scripts/export_raw_maps_v83.py`.
 
 ```bash
 (cd /tmp/v83 && NoLifeWzToNx String.wz -c && NoLifeWzToNx Mob.wz -c && NoLifeWzToNx Map.wz -c)
-python3 scripts/export_raw_maps_v83.py --map-nx /tmp/v83/Map.nx \
+python3 scripts/export_raw_maps_v83.py --all --map-nx /tmp/v83/Map.nx \
     --string-nx /tmp/v83/String.nx --mob-nx /tmp/v83/Mob.nx
 ```
 
@@ -37,48 +43,8 @@ python3 scripts/export_raw_maps_v83.py --map-nx /tmp/v83/Map.nx \
   its name.
 * `Mob.wz` gives each monster its `level`, `maxHP` and `elemAttr`.
 
-The script prints the four sets before it writes (`--list` prints them and
-stops), so the choice can be checked without touching the folder.
-
-## The four sets
-
-| Set | What it holds | Maps |
-| --- | --- | --- |
-| `maple-island` | every map whose id is below 3000000, which is Maple Island in v83 | 42 |
-| `mushroom-castle` | every map of the v83 street `Mushroom Castle` (fields, castle, towers, wedding halls, boss maps), plus every map its portals lead to inside 106020000-106029999 | 30 |
-| `florina` | every map of the v83 street `Florina Road` (town, fields, the King Clang maps), plus the hidden map its portals lead to inside 110000000-110999999 | 7 |
-| `low-fields` | the outdoor field maps of Victoria Island whose monsters are all level 25 or lower | 54 |
-
-v83 has no street called "Mushroom Kingdom": the region of that time is
-`Mushroom Castle`, and its ids start with 10602.
-
-27 map ids in the Mushroom Castle range are empty placeholders: they hold no
-tile, object, foothold, portal or spawn. They get no file. They are
-`106021002`-`106021010`, `106021501`-`106021509` and `106021601`-`106021609`,
-all of which exist only so a portal has a target.
-
-`low-fields` keeps a map only when it passes all of these:
-
-* its street is `Victoria Road` or `Hidden Street`, and its id is on Victoria
-  Island (100000000-110999999)
-* it is not a town (`info/town` is not set)
-* its name has no word for an indoor place: store, shop, salon, surgery, hall,
-  library, school, market, park, station, subway, train, ticket, dungeon, cave,
-  temple, tower, mine, sewer, room, house, hospital, wedding, tent, office,
-  interior
-* it has a tile set, or its name says it is a field ("forest", "field", "road",
-  "mountain", "hill", "beach", "garden", "swamp", "site", "corner", "domain",
-  "valley", "sky")
-* it spawns at least one monster, and every monster is level 25 or lower
-
-These maps match the rule but are not a field to draw, so they are out:
-the `1st Accompaniment` party quest (`103000804`, `103000805`), the Bowman and
-Warrior tutorial maps (`108000100`-`108000102`, `108000300`-`108000302`), the
-event maps `108010101`, `108010201`, `108010301`, `108010401`, `109080001`,
-`109080002`, `109010200`-`109010203`, and `100010100` (Nefarious Hill).
-
-`The Pig Beach` (`104010001`) is also out: it spawns Iron Hook, level 42. Take
-out that one spawn and the map is a level 7-10 field.
+`--all` writes every map of `Map.wz`. Without it the script writes only the
+four sets below, and `--list` prints those sets without writing a file.
 
 ## Coordinates
 
@@ -129,7 +95,7 @@ as the game stores it.
 
 ## `tile-units.json`
 
-Every unit of every tile set the 133 maps use: 257 units in 13 sets.
+Every unit of every tile set the maps use: 2,063 units in 96 sets.
 
 ```json
 {"source":"Tile.wz v83","sets":[{"set":"grassySoil","info":{},
@@ -142,7 +108,7 @@ pairs. `zM` is a map placement field, so it is `null` here.
 
 ## `obj-info.json`
 
-Every frame of every object image the maps place: 911 images.
+Every frame of every object image the maps place: 10,818 images.
 
 ```json
 {"objects":{"Tdungeon|mushCatle|catleAcc|0":{
@@ -157,7 +123,7 @@ it is empty.
 
 ## `mobs.json`
 
-Every monster in a life record of the 133 maps: 47 monsters.
+Every monster in a life record of the maps: 766 monsters.
 
 ```json
 {"source":"Mob.wz v83 and String.wz v83",
@@ -171,21 +137,104 @@ writes: `F` fire, `I` ice, `L` lightning, `P` poison, `S` holy, `D` dark. So
 
 ## `missing-art.json`
 
-Every tile, object frame and background these maps use that has **no** PNG in
-`art/tile`, `art/obj` or `art/back`.
+Every background these maps use that has **no** PNG in `art/back`. All tile and
+object pictures the maps use do exist in `art/tile` and `art/obj`.
 
 | Kind | Path in art/ | v83 width x height | Site art width x height |
 | --- | --- | --- | --- |
+| background | `back/WeddingGL.img/back/12` | 446x164 | 112x41 |
+| background | `back/WeddingGL.img/back/4` | 190x329 | 48x82 |
+| background | `back/WeddingGL.img/back/5` | 348x338 | 87x84 |
+| background | `back/WeddingGL.img/back/6` | 311x240 | 78x60 |
+| background | `back/aquaCave.img/back/13` | 282x88 | 70x22 |
+| background | `back/aquaCave.img/back/14` | 282x101 | 70x25 |
+| background | `back/aquaCave.img/back/15` | 282x89 | 70x22 |
+| background | `back/aquaCave.img/back/24` | 143x194 | 36x48 |
+| background | `back/aquaCave.img/back/25` | 143x194 | 36x48 |
+| background | `back/aquaCave.img/back/26` | 143x194 | 36x48 |
+| background | `back/aquaCave.img/back/27` | 143x194 | 36x48 |
+| background | `back/blueCave.img/back/5` | 800x600 | 200x150 |
+| background | `back/event.img/back/1` | 310x608 | 78x152 |
+| background | `back/event.img/back/13` | 133x131 | 33x33 |
+| background | `back/event.img/back/14` | 70x83 | 18x21 |
+| background | `back/event.img/back/15` | 67x101 | 17x25 |
+| background | `back/event.img/back/16` | 48x79 | 12x20 |
+| background | `back/event.img/back/17` | 52x114 | 13x28 |
+| background | `back/event.img/back/18` | 154x241 | 38x60 |
+| background | `back/event.img/back/2` | 312x608 | 78x152 |
+| background | `back/event.img/back/3` | 144x130 | 36x32 |
+| background | `back/event.img/back/4` | 136x130 | 34x32 |
+| background | `back/event.img/back/5` | 118x299 | 30x75 |
+| background | `back/event.img/back/6` | 128x299 | 32x75 |
+| background | `back/folkvillige.img/back/16` | 110x10 | 28x2 |
+| background | `back/folkvillige.img/back/17` | 110x500 | 28x125 |
+| background | `back/folkvillige.img/back/18` | 110x600 | 28x150 |
+| background | `back/folkvillige.img/back/19` | 110x600 | 28x150 |
+| background | `back/folkvillige.img/back/20` | 20x592 | 5x148 |
+| background | `back/folkvillige.img/back/21` | 1200x678 | 300x170 |
+| background | `back/folkvillige.img/back/22` | 1200x584 | 300x146 |
+| background | `back/highLand_MY.img/back/16` | 2x354 | 0x88 |
 | background | `back/metroCity.img/back/13` | 553x410 | 138x102 |
 | background | `back/metroCity.img/back/6` | 900x235 | 225x59 |
 | background | `back/metroCity.img/back/9` | 674x543 | 168x136 |
 | background | `back/mushCatle.img/back/10` | 480x113 | 120x28 |
 | background | `back/mushCatle.img/back/11` | 500x142 | 125x36 |
 | background | `back/mushCatle.img/back/9` | 520x113 | 130x28 |
+| background | `back/neoCity.img/back/10` | 40x1356 | 10x339 |
+| background | `back/neoCity.img/back/11` | 726x358 | 182x90 |
+| background | `back/neoCity.img/back/12` | 895x346 | 224x86 |
+| background | `back/neoCity.img/back/13` | 784x242 | 196x60 |
+| background | `back/neoCity.img/back/14` | 722x303 | 180x76 |
+| background | `back/neoCity.img/back/15` | 921x348 | 230x87 |
+| background | `back/neoCity.img/back/16` | 1425x474 | 356x118 |
+| background | `back/neoCity.img/back/17` | 1151x424 | 288x106 |
+| background | `back/neoCity.img/back/18` | 1109x374 | 277x94 |
+| background | `back/neoCity.img/back/19` | 825x658 | 206x164 |
+| background | `back/neoCity.img/back/20` | 1308x262 | 327x66 |
+| background | `back/neoCity.img/back/21` | 641x500 | 160x125 |
+| background | `back/neoCity.img/back/22` | 736x479 | 184x120 |
+| background | `back/neoCity.img/back/23` | 1004x482 | 251x120 |
+| background | `back/neoCity.img/back/24` | 1332x597 | 333x149 |
+| background | `back/neoCity.img/back/3` | 298x348 | 74x87 |
+| background | `back/neoCity2.img/back/30` | 424x324 | 106x81 |
+| background | `back/neoCity2.img/back/31` | 424x324 | 106x81 |
+| background | `back/neoCity2.img/back/32` | 424x324 | 106x81 |
+| background | `back/neoCity2.img/back/33` | 103x99 | 26x25 |
+| background | `back/neoCity2.img/back/34` | 273x160 | 68x40 |
+| background | `back/neoCity2.img/back/35` | 260x317 | 65x79 |
+| background | `back/neoCity2.img/back/36` | 178x268 | 44x67 |
+| background | `back/neoCity2.img/back/37` | 178x268 | 44x67 |
+| background | `back/neoCity2.img/back/38` | 180x268 | 45x67 |
+| background | `back/neoCity2.img/back/41` | 617x140 | 154x35 |
+| background | `back/neoCity2.img/back/42` | 617x173 | 154x43 |
+| background | `back/nightDesert.img/back/33` | 320x178 | 80x44 |
+| background | `back/nightDesert.img/back/34` | 480x178 | 120x44 |
+| background | `back/omegaSector.img/back/23` | 731x327 | 183x82 |
+| background | `back/omegaSector.img/back/24` | 489x151 | 122x38 |
+| background | `back/omegaSector.img/back/28` | 209x190 | 52x48 |
+| background | `back/omegaSectorHangar.img/back/0` | 200x500 | 50x125 |
+| background | `back/omegaSectorHangar.img/back/13` | 445x346 | 111x86 |
+| background | `back/omegaSectorHangar.img/back/14` | 565x148 | 141x37 |
+| background | `back/omegaSectorHangar.img/back/18` | 147x153 | 37x38 |
+| background | `back/omegaSectorHangar.img/back/19` | 347x64 | 87x16 |
+| background | `back/omegaSectorHangar.img/back/20` | 116x39 | 29x10 |
+| background | `back/omegaSectorHangar.img/back/21` | 83x132 | 21x33 |
+| background | `back/omegaSectorHangar.img/back/22` | 152x118 | 38x30 |
+| background | `back/omegaSectorHangar.img/back/25` | 152x118 | 38x30 |
+| background | `back/omegaSectorHangar.img/back/26` | 228x113 | 57x28 |
+| background | `back/omegaSectorHangar.img/back/27` | 200x250 | 50x62 |
+| background | `back/omegaSectorHangar.img/back/28` | 200x250 | 50x62 |
+| background | `back/omegaSectorHangar.img/back/4` | 200x500 | 50x125 |
+| background | `back/omegaSectorHangar.img/back/5` | 200x500 | 50x125 |
 | background | `back/shineWood.img/back/11` | 280x197 | 70x49 |
 | background | `back/shineWood.img/back/3` | 283x914 | 71x228 |
 | background | `back/shineWood.img/back/4` | 392x995 | 98x249 |
 | background | `back/shineWood.img/back/9` | 283x255 | 71x64 |
+| background | `back/shineWood2.img/back/1` | 334x700 | 84x175 |
+| background | `back/snowyLightrock2.img/back/38` | 239x190 | 60x48 |
+| background | `back/snowyLightrock2.img/back/39` | 239x190 | 60x48 |
+| background | `back/snowyLightrock2.img/back/40` | 152x151 | 38x38 |
+| background | `back/snowyLightrock2.img/back/41` | 152x137 | 38x34 |
 | background | `back/tutorial_jp.img/back/0` | 70x2121 | 18x530 |
 
 `width` and `height` are the v83 canvas size in game pixels. `artWidth` and
@@ -199,23 +248,175 @@ script counts them twice: once from the records it writes, and once from the NX
 node headers of the `tile` and `obj` nodes. It prints:
 
 ```
-check: 133 maps, 0 with a count that differs from Map.wz
+check: 2995 maps, 0 with a count that differs from Map.wz
 ```
 
 `counts` in each map file gives the numbers, so a reader can check a file
-without `Map.wz`. The two counts are also in the map list below.
+without `Map.wz`. The tile and object counts of every map are also in the set
+tables below.
 
 ## Regenerate
 
 ```bash
-python3 scripts/export_raw_maps_v83.py --list     # the sets, no files written
-python3 scripts/export_raw_maps_v83.py            # every file in this folder
+python3 scripts/export_raw_maps_v83.py --all      # every map of Map.wz
+python3 scripts/export_raw_maps_v83.py --list     # the four sets, no files written
+python3 scripts/export_raw_maps_v83.py            # only the four sets
 ```
 
 The script reads `/tmp/v83` by default; `--map-nx`, `--string-nx` and
 `--mob-nx` point it elsewhere, and `--out` and `--art` choose the folders.
 
-## The map list
+## The maps by street
+
+The street of a map is `streetName` from `String.wz`. A map with no entry there
+has no street. This is the whole list at region level; every map has its own
+file and its own id.
+
+| Street | Maps | Tiles | Objects |
+| --- | --- | --- | --- |
+| Hidden Street | 1409 | 140968 | 49559 |
+| Ludibrium | 138 | 15865 | 10708 |
+| Victoria Road | 136 | 33021 | 12199 |
+| Orbis | 70 | 10738 | 5416 |
+| (no street name in String.wz) | 56 | 9170 | 2395 |
+| Empress' Road | 56 | 3170 | 996 |
+| Leafre | 54 | 8022 | 4711 |
+| Dungeon | 46 | 25181 | 6759 |
+| Snow Island | 45 | 3045 | 973 |
+| Mu Lung Dojo | 44 | 92 | 2041 |
+| Haunted House | 42 | 2965 | 2988 |
+| El Nath | 35 | 7373 | 2446 |
+| Time Lane | 34 | 0 | 5172 |
+| Zipangu | 34 | 7331 | 2248 |
+| Adobis's Mission I | 33 | 9808 | 1256 |
+| Monster Carnival | 31 | 2759 | 714 |
+| Sharenian | 29 | 4808 | 2607 |
+| Mushroom Castle | 28 | 4799 | 852 |
+| Mini Dungeon | 26 | 3274 | 1057 |
+| Aqua Road | 25 | 5389 | 2732 |
+| Mu Lung | 25 | 4390 | 1303 |
+| Maple Road | 24 | 3236 | 1078 |
+| Neo City | 23 | 1130 | 1196 |
+| Singapore | 22 | 3253 | 1370 |
+| Kerning Square  | 20 | 0 | 3092 |
+| Phantom Forest | 20 | 4027 | 641 |
+| Omega Sector | 18 | 7183 | 1921 |
+| Cave of Life | 16 | 1847 | 404 |
+| Premium Road | 16 | 4789 | 1438 |
+| Warning Street | 16 | 4870 | 1878 |
+| Party Quest | 15 | 10575 | 679 |
+| Herb Town | 14 | 9 | 971 |
+| Malaysia | 14 | 3309 | 696 |
+| Amoria | 13 | 1285 | 867 |
+| Crimsonwood Mountain | 13 | 4433 | 518 |
+| Korean Folk Town | 12 | 4193 | 1741 |
+| Rainbow Street | 12 | 1742 | 603 |
+| Unique Road | 12 | 3072 | 657 |
+| Ellin Forest | 11 | 1455 | 405 |
+| Hidden Street   | 11 | 1478 | 374 |
+| The 2nd Monster Carnival | 11 | 6 | 406 |
+| The Nautilus | 11 | 0 | 504 |
+| Black Road | 10 | 945 | 87 |
+| Forest of Poison Haze | 10 | 2186 | 347 |
+| Kerning City Subway | 10 | 4755 | 1030 |
+| Line 3 Construction Site | 10 | 8386 | 1274 |
+| Sheep Ranch   | 10 | 916 | 234 |
+| The Burning Sands | 10 | 1381 | 246 |
+| Ariant Coliseum | 9 | 828 | 229 |
+| Sunset Road | 9 | 2122 | 266 |
+| Witch Tower | 9 | 574 | 1338 |
+| Alcadno Research Institute | 8 | 0 | 672 |
+| Crimsonwood  Keep | 8 | 3079 | 357 |
+| During the Ride | 8 | 0 | 86 |
+| Empress's Road | 8 | 1232 | 329 |
+| Opening | 8 | 240 | 90 |
+| Zenumist Research Institute | 8 | 0 | 395 |
+| Fairytale Land   | 7 | 743 | 404 |
+| Neinheart's Job Introduction   | 7 | 196 | 90 |
+| Tera Forest   | 7 | 400 | 226 |
+| Town of Ariant | 7 | 0 | 105 |
+| Deep Place of Temple | 6 | 0 | 200 |
+| Florina Road | 6 | 968 | 1709 |
+| Hidden Chamber | 6 | 188 | 150 |
+| Magatia | 6 | 104 | 187 |
+| Masteria | 6 | 3501 | 438 |
+| MesoGears | 6 | 3724 | 1182 |
+| Altaire Camp | 4 | 178 | 52 |
+| Aquarium | 4 | 228 | 365 |
+| Aran's Past | 4 | 493 | 102 |
+| Ariant | 4 | 446 | 89 |
+| Dungeon   | 4 | 342 | 90 |
+| Maple 7th Day Market | 4 | 381 | 183 |
+| New Leaf City Town Street | 4 | 516 | 149 |
+| Ariant Castle | 3 | 0 | 233 |
+| Hidden Street  | 3 | 227 | 106 |
+| Orbis Park | 3 | 0 | 33 |
+| Space Gaga   | 3 | 216 | 259 |
+| Camp Conference Room | 2 | 0 | 26 |
+| Cruising | 2 | 0 | 12 |
+| Dungeon  | 2 | 281 | 29 |
+| In Flight | 2 | 162 | 7 |
+| On a Voyage | 2 | 0 | 22 |
+| Shadow Zone | 2 | 379 | 121 |
+| Space Mine   | 2 | 0 | 51 |
+| Victoria Island | 2 | 48 | 8 |
+| Witch Tower   | 2 | 18 | 414 |
+| 히든스트리트 | 2 | 0 | 20 |
+|  Monster Carnival | 1 | 66 | 27 |
+| Badlands | 1 | 494 | 36 |
+| Bigger Ben | 1 | 994 | 143 |
+| Entrance to MV's Lair | 1 | 99 | 27 |
+| Fairytale Land | 1 | 158 | 46 |
+| Fairytale Land  | 1 | 153 | 32 |
+| Happy Village | 1 | 0 | 36 |
+| Initiation | 1 | 634 | 57 |
+| Kerning City Town Street | 1 | 0 | 20 |
+| Last Mission | 1 | 60 | 16 |
+| Memory Keeper | 1 | 0 | 47 |
+| Penguin Port in Emergency | 1 | 38 | 13 |
+| The Burning Road | 1 | 320 | 61 |
+| The Lair of MV | 1 | 164 | 0 |
+| Treasure Dungeon | 1 | 422 | 237 |
+| Witch Tower  | 1 | 45 | 16 |
+
+## The four sets
+
+These four sets were chosen first. A map can be in one set and in the folder at
+the same time; the folder holds every map, so `sets.json` is what marks a set.
+
+| Set | What it holds | Maps |
+| --- | --- | --- |
+| `maple-island` | every map whose id is below 3000000, which is Maple Island in v83 | 42 |
+| `mushroom-castle` | every map of the v83 street `Mushroom Castle` (fields, castle, towers, wedding halls, boss maps), plus every map its portals lead to inside 106020000-106029999 | 30 |
+| `florina` | every map of the v83 street `Florina Road` (town, fields, the King Clang maps), plus the hidden map its portals lead to inside 110000000-110999999 | 7 |
+| `low-fields` | the outdoor field maps of Victoria Island whose monsters are all level 25 or lower | 54 |
+
+v83 has no street called "Mushroom Kingdom": the region of that time is
+`Mushroom Castle`, and its ids start with 10602.
+
+`low-fields` keeps a map only when it passes all of these:
+
+* its street is `Victoria Road` or `Hidden Street`, and its id is on Victoria
+  Island (100000000-110999999)
+* it is not a town (`info/town` is not set)
+* its name has no word for an indoor place: store, shop, salon, surgery, hall,
+  library, school, market, park, station, subway, train, ticket, dungeon, cave,
+  temple, tower, mine, sewer, room, house, hospital, wedding, tent, office,
+  interior
+* it has a tile set, or its name says it is a field ("forest", "field", "road",
+  "mountain", "hill", "beach", "garden", "swamp", "site", "corner", "domain",
+  "valley", "sky")
+* it spawns at least one monster, and every monster is level 25 or lower
+
+These maps match the rule but are not a field to draw, so they are out of that
+set: the `1st Accompaniment` party quest (`103000804`, `103000805`), the Bowman
+and Warrior tutorial maps (`108000100`-`108000102`, `108000300`-`108000302`),
+the event maps `108010101`, `108010201`, `108010301`, `108010401`,
+`109080001`, `109080002`, `109010200`-`109010203`, and `100010100` (Nefarious
+Hill). `The Pig Beach` (`104010001`) is out too: it spawns Iron Hook, level 42.
+
+## The set lists
+
 
 ### Maple Island (maple-island), 42 maps
 
@@ -264,6 +465,7 @@ The script reads `/tmp/v83` by default; `--map-nx`, `--string-nx` and
 | `002000001` | Maple Road | Southperry Armor Store | 0 | 16 | - | - |
 | `002010000` | - | 002010000 | 20 | 0 | allblackTile | - |
 
+
 ### Mushroom Castle (mushroom-castle), 30 maps
 
 | Map id | Street | Map name | Tiles | Objects | Tile sets | Monsters (id: level) |
@@ -299,6 +501,7 @@ The script reads `/tmp/v83` by default; `--map-nx`, `--string-nx` and
 | `106021700` | Mushroom Castle | Wedding Hall | 48 | 17 | mushCatle | - |
 | `106021800` | Mushroom Castle | Dead End | 78 | 21 | allblackTile, mushCatle | - |
 
+
 ### Florina Beach (florina), 7 maps
 
 | Map id | Street | Map name | Tiles | Objects | Tile sets | Monsters (id: level) |
@@ -310,6 +513,7 @@ The script reads `/tmp/v83` by default; `--map-nx`, `--string-nx` and
 | `110030000` | Florina Road | Lorang and Clang | 154 | 316 | woodSand | 3230102: 37, 4230104: 48 |
 | `110030001` | Florina Road | Clang and Lorang | 158 | 176 | woodSand | 4230104: 48, 3230102: 37, 4130101: 46 |
 | `110040000` | Florina Road | Hot Sand | 118 | 301 | woodSand | 4130101: 46, 4230104: 48 |
+
 
 ### Low-level Victoria Island fields (low-fields), 54 maps
 

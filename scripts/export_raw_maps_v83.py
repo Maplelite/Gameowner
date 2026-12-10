@@ -730,6 +730,8 @@ def main():
     parser.add_argument("--art", default=ART)
     parser.add_argument("--list", action="store_true",
                         help="print the four sets and stop")
+    parser.add_argument("--all", action="store_true",
+                        help="write every map of Map.wz, not only the four sets")
     args = parser.parse_args()
 
     global MAPS
@@ -745,6 +747,9 @@ def main():
     sets = choose_sets(reader, names, mob_add)
     for name, ids in sets.items():
         print("%-16s %3d maps" % (name, len(ids)))
+    if args.all:
+        sets["all"] = sorted(MAPS, key=int)
+        print("%-16s %3d maps" % ("all", len(sets["all"])))
     if args.list:
         for name, ids in sets.items():
             print("\n" + name)
