@@ -363,6 +363,8 @@ python3 scripts/map_files.py                    # write art/maps on the site sca
 python3 scripts/map_nx_files.py                 # write art/maps/v154 from Map.nx
 python3 scripts/map_regions.py                  # group the maps into regions
 python3 scripts/sprite_regions.py               # give hidden fields their area
+python3 scripts/export_raw_maps.py --maps 000000000-002100000 --tiles --objs
+                                                # raw Map.nx data in maps/v154-raw/
 downloads/venv/bin/python scripts/grid_art.py --src art-full --out art \
   --tile 16 --obj-scale 0.25                    # 16 px tiles, 25% objects
 downloads/venv/bin/python scripts/palette_art.py --palette art/palette.txt \
