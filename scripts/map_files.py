@@ -9,7 +9,7 @@ tiles at 16x16 and objects at 25%, so a map file must place its tiles on the
 This script holds the same layouts as `maps.ts` in game pixels, places the
 tiles from the terrain chains and puts objects on the surface, then writes:
 
-    art/maps/<id>.json      one map, in the format `art/paint.html` loads
+    art/maps/<id>.json      one map file on the site scale
     art/maps/index.json     the list of maps with their size and spawn point
 
 The placement is a rule, not a hand edit, so the maps stay alike:

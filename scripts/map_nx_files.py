@@ -7,7 +7,7 @@ their set, groups, position and z. The site publishes tiles at 16x16 and
 objects at 25%, so this script converts every position to the site scale and
 writes one file per map:
 
-    art/maps/v154/<id>.json     in the format `art/paint.html` loads
+    art/maps/v154/<id>.json     one map file on the site scale
     art/maps/v154/index.json    id, name, street, size and counts
 
 The map point of an object is its origin, not its top-left corner, so the

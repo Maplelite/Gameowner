@@ -60,7 +60,7 @@ jobs:
       - name: Stage the site, 16x16 grid
         run: |
           mkdir -p _site/art _build/art
-          cp art/browse.html art/paint.html art/README.md _site/art/
+          cp art/browse.html art/README.md _site/art/
           cp -r art/maps _site/art/maps
           python3 scripts/grid_art.py --src art --out _build/art \
             --tile 16 --obj-scale 0.25 -j 4

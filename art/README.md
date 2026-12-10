@@ -44,9 +44,10 @@ positions in the `regions` list at the top of the file:
 Two extra lists make the art easy to search:
 
 * **Region** is the town a map belongs to: the map id rounded down to its town
-  block, named from `String.nx`. So Amherst, Southperry, Lith Harbor, Henesys
-  and 133 other regions each collect their own fields. A sprite is in every
-  region whose maps use it.
+  block, named from `String.nx`. A field with the street "Hidden Street" takes
+  the area of its map id instead, so the Free Market, Ariant and the Temple of
+  Time hold their own hidden fields. There are 160 regions. A sprite is in
+  every region whose maps use it.
 * **Type** is what the sprite is: `bush`, `tree`, `plant`, `flower`, `fence`,
   `building`, `sign`, `rock`, `water`, `light`, `effect`, `trap`, `npc`,
   `prop`, `bridge`, `ground`, `snow`, `platform`, `tile`, `background` or
@@ -115,6 +116,10 @@ explorer.
 * Two menus filter by region and by type. Click an image to see it at full
   size, to download it, or to copy its path. The left and right arrow keys
   move through the list.
+* **Maps** switches to the map view: the 5,413 v154 maps, grouped into 410
+  regions. Click a region to list its maps, then click a map to see the
+  pictures it uses: its tiles, its objects and its backdrops. A search here
+  matches a region name, a map name or a map id.
 
 The page loads `index.json` and the PNGs with `fetch`, so it needs a web server.
 From the repository root:
@@ -234,7 +239,7 @@ you want one.
   spawn of each. `scripts/map_nx_files.py` reads the positions and the object
   origins straight from `Map.nx` and the names from `String.nx`.
 
-A file loads in the map painter with **Load**:
+A map file looks like this:
 
 ```json
 {"version":1,"cell":16,
@@ -300,29 +305,42 @@ does not hold yet; the script skips them and prints the list at the end.
 The Pages build copies `art/maps` as it is, because the files hold paths and
 sizes, not pixels.
 
-## Paint a map
+## Regions
 
-`paint.html` is a map painter on the cell size its `index.json` gives, 16 px on
-the site. It works like the HaCreator editor, cut down to what this art set can
-do.
+`art/maps/regions.json` groups the v154 map files by region:
 
-* **Tiles** shows one tile set at a time. Pick a unit and click the grid. Drag
-to paint a row. The unit keeps its own size: a `bsc` block fills the cell, a
-grass cap covers the top of the cell, a ramp fills the cell corner to corner.
-* **Objects** lists the object images of a set. Pick one and click to place it.
-The object goes on the cell corner, and `Snap` keeps it there while you drag it.
-* Tools: Paint `B`, Erase `E`, Select `V` (click an object to move it), Pick `I`
-(copy the tile under the cursor), Grid `G`, Undo `Ctrl+Z`, Redo `Ctrl+Y`,
-`Delete` removes the selected object. The wheel zooms; right-drag or
-space-drag moves the view.
-* **Save** writes `map.json` with the `cell` size, the tiles with their cell `x`
-  and `y`, and the objects with their pixel `x` and `y`. **Load** reads that file
-back. The page also keeps a draft in the browser, so a reload does not lose the
-map.
-* **PNG** saves the painted area as one picture.
+```json
+{"source":"Map.nx v154","regions":[{"name":"Henesys","maps":["100000000","100000001"]}]}
+```
 
-The page reads `index.json` and the PNGs, so it needs a web server, like
-`browse.html`.
+A region is the street of the map, from `String.nx`, so the sites group the
+way the game does.
+
+1,036 maps have the street "Hidden Street", which names no place: the game
+uses it for fields that hang off a town, a dungeon or an event. The script
+gives each of those maps the area of its map id. A map id starts with a three
+digit block, and a block belongs to one area: `101000000` is Ellinia, so the
+hidden fields of block 101 are Ellinia. A block whose first map is itself
+hidden takes a name from `BLOCK_NAMES` in the script: 910 is the Free Market,
+926 is Ariant, 927 is the Temple of Time.
+
+```bash
+python3 scripts/map_regions.py            # write art/maps/regions.json
+python3 scripts/map_regions.py --report   # also print every region
+```
+
+The result is 410 regions over 5,413 maps. The **Maps** view of `browse.html`
+reads this file and the map index, so it needs a web server too.
+
+The sprite tags take the same areas. `scripts/sprite_regions.py` reads the v154
+map files, finds the hidden maps that place a sprite, and gives that sprite the
+area of those maps. A sprite that only maps of another version place keeps no
+region: that is 1,792 of the 63,233 sprites.
+
+```bash
+python3 scripts/sprite_regions.py             # rewrite the regions of index.json
+python3 scripts/sprite_regions.py --dry-run   # only print the counts
+```
 
 ## Rebuild
 
@@ -339,6 +357,8 @@ python3 scripts/map_usage.py                    # add regions and types to index
 python3 scripts/map_usage.py --only back        # only the backgrounds
 python3 scripts/map_files.py                    # write art/maps on the site scale
 python3 scripts/map_nx_files.py                 # write art/maps/v154 from Map.nx
+python3 scripts/map_regions.py                  # group the maps into regions
+python3 scripts/sprite_regions.py               # give hidden fields their area
 downloads/venv/bin/python scripts/grid_art.py   # 16x16 grid copy in art16/
 ```
 
@@ -361,7 +381,7 @@ LZ4 shared library (`liblz4.so.1`).
 * The placement point of each image (`origin`) is not in this asset set, so
   `index.json` gives only the name, size and frame.
 * A background is one layer of a field, and many fields stack three or four of
-  them. The pages, the map painter and `index.json` treat it as one image like
+  them. The pages and `index.json` treat it as one image like
   any other.
 * These files come from the game's own assets. Do not use them outside a
   MapleStory fan project.

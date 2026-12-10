@@ -1,8 +1,9 @@
 # How map files place and layer tiles
 
 This page gives the exact rules that `scripts/map_nx_files.py` uses to write the
-5,413 map files in `art/maps/v154/` from `Map.nx`, and how `art/paint.html`
-draws them. The six hand maps in `art/maps/` follow a different generator,
+5,413 map files in `art/maps/v154/` from `Map.nx`, and how a reader must draw
+them. The **Maps** view of `art/browse.html` lists the pictures a map places.
+The six hand maps in `art/maps/` follow a different generator,
 `scripts/map_files.py`; their rules come at the end.
 
 ## 1. The grid
@@ -52,8 +53,8 @@ content span plus 270 x 240 game pixels.
 
 ## 3. One tile per cell
 
-The painter stores tiles in a `Map` keyed `"x,y"`, so a map file holds **one
-tile per cell**. All 5,413 files obey this: 0 cells have a second tile.
+A map file holds **one tile per cell**. All 5,413 files obey this: 0 cells
+have a second tile.
 
 A cell can receive more than one tile from `Map.nx`, because maps stack tiles
 (for example a grass cap in layer 3 over a dirt body in layer 0). The tile that
@@ -74,19 +75,17 @@ so 16 x 10 on the site, in a cell that is 16 tall. In the game the same cell
 also holds a `bsc` body block under the cap, and that is why the map stacks two
 tiles in one cell.
 
-A map file has room for one tile per cell, so the painter puts the body of the
-set under a cap when it draws the map: it reads `tile/<set>/bsc/0.png` and draws
-it in the same cell first. It does this while drawing. It does not change any
-image or any map file, and the PNG export does the same. A cap cell is then
-full, from its top edge to the cell below.
+A map file has room for one tile per cell, so a cap cell holds no body block.
+A reader fills the cell: it reads `tile/<set>/bsc/0.png` and draws it in the
+same cell first, under the cap. This changes no image and no map file. A cap
+cell is then full, from its top edge to the cell below.
 
 ## 4. Order of the `tiles` array
 
 The array is sorted by the same key, `(layer, zM)`, lowest first. It is not
 sorted by x or y.
 
-The painter builds its `Map` from the array in order and draws in that order, so
-**array order is drawing order**: the first record is drawn first and can be
+**Array order is drawing order**: the first record is drawn first and can be
 covered by a later record near it. Neighbouring 16 px tiles overlap only where
 the game art overlaps.
 
@@ -196,8 +195,8 @@ The list is sorted by `front`, then by the order of the WZ entries, so the
 first record is drawn first. This dump holds 81,589 backgrounds over the 5,413
 maps, and every picture is in `art/`.
 
-`art/paint.html` does not draw backgrounds yet. It keeps the list when it loads
-a file and writes it back on **Save**.
+The **Maps** view of `art/browse.html` lists these pictures with the tiles and
+objects. Nothing on the site draws the backdrop behind a map yet.
 
 ## 8. Spawn and portals
 
@@ -206,25 +205,25 @@ a file and writes it back on **Save**.
   A map can have many, and a name can repeat (for example `tp`).
 * If a map has no `sp` portal, the spawn is `{x: 0, y: -y0 * 16/60}`.
 
-## 9. What the painter does with this
+## 9. How a reader draws this
 
-`art/paint.html` loads the file and keeps one tile per cell, keyed `"x,y"`.
-It draws tiles in array order, then objects in array order, and it uses `w` and
-`h` from the file. Painting over a cell **replaces** the tile there; there is no
-stack of two tiles in one cell, and no layer control.
+A reader draws the file in four steps:
 
-It also keeps `map.width` and `map.height`. It draws a line at the map edge and
-cuts off anything that goes past it, as the site does. Painting a tile or
-placing an object outside the map does nothing. An object with no `w` or `h`
-gets 25% of the full art, with at least 1 px. **Save** writes the whole file
-back: the `map` block with its size, spawn and portals, the tiles and the
-objects, in the same shape as the files in `art/maps/v154/`.
+1. **Backdrops with `front` 0**, in array order, each at `x`,`y` and `w`,`h`.
+   `type`, `rx`, `ry`, `cx` and `cy` say how the backdrop moves against the
+   camera; a still picture only needs `x`,`y`.
+2. **Tiles**, in array order. Draw the `bsc` of the set first under a cap (step
+   3.1), then the tile, at `x * 16, y * 16`.
+3. **Objects**, in array order, at `x`,`y` with `w`,`h`.
+4. **Backdrops with `front` 1**, over the objects.
 
-The edge of a map shows in the status bar as `width x height cells`, and the
-PNG export uses the map area when the file gives one.
+The picture is `width * 16` by `height * 16` px. Cut off anything past that
+edge, as the site does: an object can hang over the right or bottom edge.
 
-A drag paints, or erases, every cell on the line between two pointer moves. A
-fast stroke therefore leaves no empty cells between the ones under the cursor.
+The **Maps** view of `art/browse.html` does not draw a map. It lists the
+pictures a map places: the tiles first, then the objects, then the backdrops,
+each picture once, and it shows the map size, the spawn point and the portals
+from the file.
 
 ## 10. The six hand maps
 

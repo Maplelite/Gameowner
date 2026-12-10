@@ -81,8 +81,10 @@
 <body>
 <header>
   <h1>Map art</h1>
-  <a class="btn" href="paint.html" title="Paint tiles and objects on a 32 px grid"
-     style="text-decoration:none;padding:6px 10px;border-radius:6px;border:1px solid #2d3540;background:#222932;color:inherit">Paint</a>
+  <div class="chips" id="views">
+    <button class="chip on" data-view="art" id="v-art" title="Browse every tile, object and background">Art</button>
+    <button class="chip" data-view="maps" id="v-maps" title="Browse the maps of a region and what each map uses">Maps</button>
+  </div>
   <input id="q" type="search" placeholder="Search tiles, objects and backgrounds by name…  ( / )" autocomplete="off" />
   <div class="chips">
     <button class="chip on" data-kind="all" id="k-all">All</button>
@@ -128,9 +130,16 @@ const viewport = $("#viewport"), grid = $("#grid"), q = $("#q"),
 const zipnBtn = document.querySelector("#zipn");
 const ROW_H = 164, GAP = 10, PAD = 14, MIN_CELL = 132;
 const state = { all: [], regions: [], types: [], tree: null, path: [], items: [],
-                kind: "all", query: "", region: -1, type: "", cols: 1, cell: MIN_CELL, rows: 0 };
+                kind: "all", query: "", region: -1, type: "", cols: 1, cell: MIN_CELL, rows: 0,
+                mode: "art", view: "regions", regionName: null, mapRow: null, mapData: null,
+                mapEntries: [], mRegions: [], mById: null, fileIndex: null };
 const rendered = new Map();     // row index -> element
 let raf = 0, resizeRaf = 0, viewIndex = -1, busy = false;
+
+// The maps view needs the art index to turn a picture path into a card, so it
+// waits for the index load to finish.
+let indexDone;
+const indexLoaded = new Promise((resolve) => (indexDone = resolve));
 
 /* ---------- load ---------- */
 
@@ -194,6 +203,7 @@ async function load() {
 
   applyFilter();
   q.focus();
+  indexDone();
 }
 
 function regionName(i) {
@@ -239,6 +249,7 @@ function fail(err) {
     "<code>python3 -m http.server 8010</code><br>then open <code>http://localhost:8010/art/browse.html</code>.";
   grid.append(box);
   status.textContent = "Index not loaded";
+  indexDone();
 }
 
 /* ---------- folder tree ---------- */
@@ -313,8 +324,30 @@ function applyFilter() {
   layout();
 }
 
+function crumbSep() {
+  const sep = document.createElement("span");
+  sep.className = "sep";
+  sep.textContent = "/";
+  crumbs.append(sep);
+}
+
+function crumbGo(label, fn) {
+  const b = document.createElement("button");
+  b.textContent = label;
+  b.addEventListener("click", fn);
+  crumbs.append(b);
+}
+
+function crumbHere(label) {
+  const b = document.createElement("button");
+  b.textContent = label;
+  b.className = "here";
+  crumbs.append(b);
+}
+
 function renderCrumbs() {
   crumbs.innerHTML = "";
+  if (state.mode === "maps") return renderMapCrumbs();
   const add = (label, path, here) => {
     const b = document.createElement("button");
     b.textContent = label;
@@ -331,6 +364,7 @@ function renderCrumbs() {
     add(seg, state.path.slice(0, i + 1), i === state.path.length - 1);
   });
   const node = nodeAt(state.path);
+  zipBtn.hidden = false;
   const total = countImages(node);
   const shown = state.items.filter((i) => i.image).length;
   zipBtn.disabled = total === 0 || busy;
@@ -360,9 +394,10 @@ function layout() {
   rendered.clear();
 
   const n = state.items.length;
-  const folders = state.items.filter((i) => i.folder).length;
+  const folders = state.items.filter((i) => i.folder || i.region || i.map).length;
   const parts = [];
-  if (folders) parts.push(folders + (folders === 1 ? " folder" : " folders"));
+  const noun = state.mode !== "maps" ? " folder" : state.view === "regions" ? " region" : " map";
+  if (folders) parts.push(folders + (folders === 1 ? noun : noun + "s"));
   if (n - folders) parts.push((n - folders).toLocaleString() + (n - folders === 1 ? " image" : " images"));
   status.textContent = parts.length ? parts.join(", ") : "Nothing here";
 
@@ -405,7 +440,10 @@ function rowEl(r) {
     const idx = start + c;
     if (idx >= state.items.length) break;
     const item = state.items[idx];
-    row.append(item.folder ? folderEl(item.folder) : cardEl(item.image, idx));
+    row.append(item.folder ? folderEl(item.folder)
+      : item.region ? regionEl(item.region)
+      : item.map ? mapEl(item.map)
+      : cardEl(item.image, idx));
   }
   return row;
 }
@@ -435,6 +473,74 @@ function folderEl(folder) {
 
   card.append(box, cap);
   const open = () => { state.path = folder.path; applyFilter(); };
+  card.addEventListener("click", open);
+  card.addEventListener("keydown", (ev) => {
+    if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); open(); }
+  });
+  return card;
+}
+
+function regionEl(region) {
+  const card = document.createElement("div");
+  card.className = "card";
+  card.style.width = state.cell + "px";
+  card.title = region.name;
+  card.tabIndex = 0;
+
+  const box = document.createElement("div");
+  box.className = "thumb folder";
+  box.innerHTML = '<svg viewBox="0 0 24 20" fill="currentColor" aria-hidden="true">' +
+    '<path d="M1 3a2 2 0 0 1 2-2h5l2 2h9a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2z"/></svg>';
+
+  const cap = document.createElement("div");
+  cap.className = "cap";
+  const n = document.createElement("div");
+  n.className = "n";
+  n.textContent = region.name;
+  const m = document.createElement("div");
+  m.className = "m";
+  m.textContent = region.maps.length.toLocaleString() +
+    (region.maps.length === 1 ? " map" : " maps");
+  cap.append(n, m);
+  card.append(box, cap);
+
+  const open = () => {
+    state.regionName = region.name;
+    state.view = "maps";
+    applyMaps();
+  };
+  card.addEventListener("click", open);
+  card.addEventListener("keydown", (ev) => {
+    if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); open(); }
+  });
+  return card;
+}
+
+function mapEl(row) {
+  const card = document.createElement("div");
+  card.className = "card";
+  card.style.width = state.cell + "px";
+  card.title = row.id + " " + row.name;
+  card.tabIndex = 0;
+
+  const box = document.createElement("div");
+  box.className = "thumb folder";
+  box.innerHTML = '<svg viewBox="0 0 24 20" fill="currentColor" aria-hidden="true">' +
+    '<path d="M2 5h4v4H2zm6 0h4v4H8zm6 0h4v4h-4zM5 10h4v4H5zm6 0h4v4h-4zM2 15h4v4H2zm6 0h4v4H8zm6 0h4v4h-4z"/></svg>';
+
+  const cap = document.createElement("div");
+  cap.className = "cap";
+  const n = document.createElement("div");
+  n.className = "n";
+  n.textContent = row.name || row.id;
+  const m = document.createElement("div");
+  m.className = "m";
+  m.textContent = row.id + " · " + row.width + "×" + row.height + " cells · " +
+    row.tiles + " tiles, " + row.objects + " objects";
+  cap.append(n, m);
+  card.append(box, cap);
+
+  const open = () => loadMap(row);
   card.addEventListener("click", open);
   card.addEventListener("keydown", (ev) => {
     if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); open(); }
@@ -492,6 +598,148 @@ function label(e) {
   // the set and the image number.
   if (e.kind === "back") return seg[0].replace(/\.img$/, "") + "/" + e.image;
   return seg.slice(1).join("/") + "/" + e.image;
+}
+
+/* ---------- maps ---------- */
+
+// `maps/regions.json` groups the v154 map files by region. A region is the
+// street of the map, or, for a "Hidden Street" map, the area of its map id.
+// A map file places tiles, objects and backgrounds, so opening a map shows the
+// pictures it uses.
+async function ensureMaps() {
+  if (state.mRegions.length) return;
+  status.textContent = "Loading maps…";
+  await indexLoaded;
+  try {
+    const [regions, index] = await Promise.all([
+      fetch("maps/regions.json", { cache: "no-cache" }).then((r) => {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      }),
+      fetch("maps/v154/index.json", { cache: "no-cache" }).then((r) => {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      }),
+    ]);
+    state.mRegions = regions.regions || [];
+    state.mById = new Map((index.maps || []).map((row) => [row.id, row]));
+    state.fileIndex = new Map(state.all.map((e) => [e.file, e]));
+  } catch (err) {
+    console.error(err);
+    status.textContent = "Cannot load the map list";
+  }
+}
+
+function renderMapCrumbs() {
+  zipBtn.hidden = true;
+  zipnBtn.hidden = true;
+  crumbGo("Maps", () => {
+    state.view = "regions";
+    state.regionName = null;
+    state.mapRow = null;
+    applyMaps();
+  });
+  if (state.view !== "regions") {
+    crumbSep();
+    if (state.view === "maps") crumbHere(state.regionName);
+    else crumbGo(state.regionName, () => {
+      state.view = "maps";
+      state.mapRow = null;
+      applyMaps();
+    });
+  }
+  if (state.view === "map") {
+    crumbSep();
+    crumbHere(state.mapRow.name || state.mapRow.id);
+  }
+}
+
+function applyMaps() {
+  const terms = state.query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const items = [];
+
+  if (state.view === "regions") {
+    for (const region of state.mRegions) {
+      if (terms.length && terms.some((t) => region.name.toLowerCase().indexOf(t) === -1)) continue;
+      items.push({ region });
+    }
+  } else if (state.view === "maps") {
+    const region = state.mRegions.find((r) => r.name === state.regionName);
+    const rows = (region ? region.maps : []).map((id) => state.mById.get(id)).filter(Boolean);
+    rows.sort((a, b) => (a.name || a.id).localeCompare(b.name || b.id));
+    for (const row of rows) {
+      const text = (row.name + " " + row.id).toLowerCase();
+      if (terms.length && terms.some((t) => text.indexOf(t) === -1)) continue;
+      items.push({ map: row });
+    }
+  } else {
+    for (const e of state.mapEntries) {
+      if (state.kind !== "all" && e.kind !== state.kind) continue;
+      if (terms.length && terms.some((t) => e._h.indexOf(t) === -1)) continue;
+      items.push({ image: e });
+    }
+  }
+
+  state.items = items;
+  viewport.scrollTop = 0;
+  renderCrumbs();
+  layout();
+}
+
+async function loadMap(row) {
+  status.textContent = "Loading " + (row.name || row.id) + "…";
+  let data;
+  try {
+    const res = await fetch("maps/v154/" + row.file, { cache: "no-cache" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    data = await res.json();
+  } catch (err) {
+    console.error(err);
+    status.textContent = "Cannot load the map file";
+    return;
+  }
+
+  // One entry per picture, in drawing order: tiles first, then objects, then
+  // the backdrops. A map can place the same picture many times.
+  const seen = new Set();
+  const entries = [];
+  let missing = 0;
+  const add = (file) => {
+    if (!file || seen.has(file)) return;
+    seen.add(file);
+    const entry = state.fileIndex.get(file);
+    if (entry) entries.push(entry);
+    else missing++;
+  };
+  for (const t of data.tiles || []) add(t.file);
+  for (const o of data.objects || []) add(o.file);
+  for (const b of data.backgrounds || []) add(b.file);
+
+  state.mapRow = row;
+  state.mapData = data;
+  state.mapEntries = entries;
+  state.view = "map";
+  applyMaps();
+  if (missing) status.textContent += " · " + missing + " pictures missing";
+}
+
+function setMode(mode) {
+  state.mode = mode;
+  document.querySelectorAll("#views .chip").forEach((b) => {
+    b.classList.toggle("on", b.dataset.view === mode);
+  });
+  const maps = mode === "maps";
+  $("#region").hidden = maps;
+  $("#type").hidden = maps;
+  q.placeholder = maps
+    ? "Search regions, maps and the pictures of a map…  ( / )"
+    : "Search tiles, objects and backgrounds by name…  ( / )";
+  state.items = [];
+  if (maps) {
+    ensureMaps().then(applyMaps);
+  } else {
+    applyFilter();
+  }
 }
 
 /* ---------- zip ---------- */
@@ -688,7 +936,15 @@ new ResizeObserver(() => {
   resizeRaf = requestAnimationFrame(() => { resizeRaf = 0; layout(); });
 }).observe(viewport);
 
-q.addEventListener("input", () => { state.query = q.value; applyFilter(); });
+q.addEventListener("input", () => {
+  state.query = q.value;
+  if (state.mode === "maps") applyMaps();
+  else applyFilter();
+});
+
+document.querySelectorAll("#views .chip").forEach((b) => {
+  b.addEventListener("click", () => setMode(b.dataset.view));
+});
 
 $("#region").addEventListener("change", (ev) => {
   state.region = ev.target.value === "" ? -1 : Number(ev.target.value);
@@ -699,11 +955,12 @@ $("#type").addEventListener("change", (ev) => {
   applyFilter();
 });
 
-document.querySelectorAll(".chip").forEach((b) => {
+document.querySelectorAll(".chip[data-kind]").forEach((b) => {
   b.addEventListener("click", () => {
     state.kind = b.dataset.kind;
-    document.querySelectorAll(".chip").forEach((x) => x.classList.toggle("on", x === b));
-    applyFilter();
+    document.querySelectorAll(".chip[data-kind]").forEach((x) => x.classList.toggle("on", x === b));
+    if (state.mode === "maps") applyMaps();
+    else applyFilter();
   });
 });
 
@@ -712,7 +969,12 @@ zipnBtn.addEventListener("click", downloadShown);
 
 document.addEventListener("keydown", (ev) => {
   if (ev.key === "/" && document.activeElement !== q && !dlg.open) { ev.preventDefault(); q.focus(); q.select(); }
-  if (ev.key === "Escape" && document.activeElement === q && q.value) { q.value = ""; state.query = ""; applyFilter(); }
+  if (ev.key === "Escape" && document.activeElement === q && q.value) {
+    q.value = "";
+    state.query = "";
+    if (state.mode === "maps") applyMaps();
+    else applyFilter();
+  }
   if (dlg.open && ev.key === "ArrowLeft") { ev.preventDefault(); step(-1); }
   if (dlg.open && ev.key === "ArrowRight") { ev.preventDefault(); step(1); }
 });
