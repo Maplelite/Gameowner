@@ -140,6 +140,7 @@ const state = {
 
 const index = { tiles: new Map(), objects: new Map(), unitFrames: new Map(), objSize: new Map() };
 const cache = new Map();
+const bodyCache = new Map();
 let drawingScheduled = false, painting = false, panning = null, strokeStarted = false;
 
 /* ---------- index ---------- */
@@ -212,6 +213,16 @@ function image(file) {
   return im;
 }
 
+// The body block (`bsc`) of a tile set, drawn under a cap so the ground of a
+// cell is closed. Returns null if the set has no body.
+function bodyOf(set) {
+  if (bodyCache.has(set)) return bodyCache.get(set);
+  const frames = index.unitFrames.get(set + "/bsc");
+  const file = frames && frames.length ? frames[0].file : null;
+  bodyCache.set(set, file);
+  return file;
+}
+
 /* ---------- palette ---------- */
 
 function buildTools() {
@@ -232,7 +243,7 @@ function buildTools() {
 
   const hint = document.createElement("div");
   hint.className = "hint";
-  hint.textContent = "Tiles are " + CELL + "x" + CELL + " on a " + CELL + " px grid. A ramp or grass cap keeps its own size and is drawn from the cell corner.";
+  hint.textContent = "Tiles are " + CELL + "x" + CELL + " on a " + CELL + " px grid, drawn from the corner of their cell. A cap is shorter than a cell, so the body of its set is drawn under it.";
   toolsEl.append(hint);
 
   fillList();
@@ -466,13 +477,21 @@ function draw() {
     ctx.clip();
   }
 
-  // tiles, in the order of the file: the first record is drawn first
+  // tiles, in the order of the file: the first record is drawn first. A tile
+  // sits on the top-left corner of its cell. A cap is shorter than a cell, so
+  // the body of its set goes under it and the cell is full.
   for (const [key, t] of state.tiles) {
     const [cx, cy] = key.split(",").map(Number);
     const x = cx * CELL, y = cy * CELL;
     if (x + CELL < left || x > right || y + CELL < top || y > bottom) continue;
     const im = image(t.file);
-    if (im.complete && im.naturalWidth) ctx.drawImage(im, x, y);
+    if (!im.complete || !im.naturalWidth) continue;
+    const body = t.file.indexOf("/enH") !== -1 && im.naturalHeight < CELL ? bodyOf(t.set) : null;
+    if (body) {
+      const under = image(body);
+      if (under.complete && under.naturalWidth) ctx.drawImage(under, x, y);
+    }
+    ctx.drawImage(im, x, y);
   }
 
   // objects, after every tile
@@ -606,31 +625,55 @@ function cellOf(p) {
   return { x: Math.floor(p.x / CELL), y: Math.floor(p.y / CELL) };
 }
 
-let lastCell = null;
+let lastCell = null;                   // { x, y } of the last cell a stroke touched
 
 function insideMap(c) {
   if (!state.map) return true;
   return c.x >= 0 && c.y >= 0 && c.x < state.map.width && c.y < state.map.height;
 }
 
+// Every cell on the line from a to b, both ends included. A fast drag can
+// jump several cells between two moves, and the gaps must still be painted.
+function cellsBetween(a, b) {
+  const out = [];
+  let x = a.x, y = a.y;
+  const dx = Math.abs(b.x - x), dy = Math.abs(b.y - y);
+  const sx = x < b.x ? 1 : -1, sy = y < b.y ? 1 : -1;
+  let err = dx - dy;
+  for (;;) {
+    out.push({ x, y });
+    if (x === b.x && y === b.y) break;
+    const e2 = 2 * err;
+    if (e2 > -dy) { err -= dy; x += sx; }
+    if (e2 < dx) { err += dx; y += sy; }
+  }
+  return out;
+}
+
 function paintCell(p) {
   if (!state.tile || state.tab === "obj") return;
   const c = cellOf(p);
-  if (!insideMap(c)) return;
-  const key = c.x + "," + c.y;
-  if (lastCell === key) return;
-  lastCell = key;
+  if (lastCell && lastCell.x === c.x && lastCell.y === c.y) return;
   const file = state.tile.frames[state.tile.frame] || state.tile.frames[0];
-  state.tiles.set(key, { file, set: state.tile.set, unit: state.tile.unit });
+  const cells = lastCell ? cellsBetween(lastCell, c).slice(1) : [c];
+  for (const cell of cells) {
+    if (!insideMap(cell)) continue;
+    state.tiles.set(cell.x + "," + cell.y, { file, set: state.tile.set, unit: state.tile.unit });
+  }
+  lastCell = c;
   scheduleDraw();
 }
 
 function eraseCell(p) {
   const c = cellOf(p);
-  const key = c.x + "," + c.y;
-  if (lastCell === key && !state.tiles.has(key)) return;
-  lastCell = key;
-  if (state.tiles.delete(key)) scheduleDraw();
+  if (lastCell && lastCell.x === c.x && lastCell.y === c.y) return;
+  const cells = lastCell ? cellsBetween(lastCell, c).slice(1) : [c];
+  lastCell = c;
+  let gone = false;
+  for (const cell of cells) {
+    if (state.tiles.delete(cell.x + "," + cell.y)) gone = true;
+  }
+  if (gone) scheduleDraw();
 }
 
 function pickCell(p) {
@@ -850,7 +893,13 @@ $("#pngBtn").addEventListener("click", () => {
   for (const [key, t] of state.tiles) {
     const [x, y] = key.split(",").map(Number);
     const im = image(t.file);
-    if (im.complete && im.naturalWidth) octx.drawImage(im, x * CELL - bounds.x, y * CELL - bounds.y);
+    if (!im.complete || !im.naturalWidth) continue;
+    const body = t.file.indexOf("/enH") !== -1 && im.naturalHeight < CELL ? bodyOf(t.set) : null;
+    if (body) {
+      const under = image(body);
+      if (under.complete && under.naturalWidth) octx.drawImage(under, x * CELL - bounds.x, y * CELL - bounds.y);
+    }
+    octx.drawImage(im, x * CELL - bounds.x, y * CELL - bounds.y);
   }
   for (const o of state.objects) {
     const im = image(o.file);

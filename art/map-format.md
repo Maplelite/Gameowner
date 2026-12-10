@@ -67,6 +67,19 @@ draws **last** is kept, using this order:
 A tile with `zM` missing counts as 0. When two tiles have the same layer and the
 same `zM`, the first one read is kept.
 
+### A cap needs a body
+
+A cap (`enH0`, `enH1`) is shorter than a cell: `enH0` is 90 x 39 in the game,
+so 16 x 10 on the site, in a cell that is 16 tall. In the game the same cell
+also holds a `bsc` body block under the cap, and that is why the map stacks two
+tiles in one cell.
+
+A map file has room for one tile per cell, so the painter puts the body of the
+set under a cap when it draws the map: it reads `tile/<set>/bsc/0.png` and draws
+it in the same cell first. It does this while drawing. It does not change any
+image or any map file, and the PNG export does the same. A cap cell is then
+full, from its top edge to the cell below.
+
 ## 4. Order of the `tiles` array
 
 The array is sorted by the same key, `(layer, zM)`, lowest first. It is not
@@ -169,6 +182,9 @@ objects, in the same shape as the files in `art/maps/v154/`.
 
 The edge of a map shows in the status bar as `width x height cells`, and the
 PNG export uses the map area when the file gives one.
+
+A drag paints, or erases, every cell on the line between two pointer moves. A
+fast stroke therefore leaves no empty cells between the ones under the cursor.
 
 ## 9. The six hand maps
 
