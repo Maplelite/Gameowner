@@ -29,6 +29,11 @@ image is taller than one cell because it also draws the dirt below the ramp,
 and that part lands in the cell under the ramp. Cut, the ramp fills its cell.
 `--crop none` keeps the extra.
 
+A piece that is shorter than a cell, such as a grass cap (`enH0` is 39 px tall),
+is drawn over the body of its own set. In the game the same cell also holds a
+`bsc` block under the cap, and a map file has room for one tile per cell. Without
+the body a cap leaves an empty band in its cell.
+
     downloads/venv/bin/python scripts/grid_art.py            # art -> art16
     downloads/venv/bin/python scripts/grid_art.py --force
 
@@ -62,7 +67,7 @@ def cell_box(width, height, unit, cell_w, cell_h):
 
 
 def resize(job):
-    (src, dst, sx, sy, force, crop, unit, cell_w, cell_h) = job
+    (src, dst, sx, sy, force, crop, unit, cell_w, cell_h, body) = job
     if not force and os.path.exists(dst):
         with Image.open(dst) as done:
             return dst, done.size[0], done.size[1], 0, None
@@ -72,6 +77,17 @@ def resize(job):
                 box = cell_box(img.width, img.height, unit, cell_w, cell_h)
                 if box:
                     img = img.crop(box)
+            if body and img.height < cell_h:
+                # A short piece sits on the body of its set, so its cell is
+                # full and the ground has no seam under the cap.
+                img = img.convert("RGBA")
+                full = Image.new("RGBA", (img.width, cell_h), (0, 0, 0, 0))
+                with Image.open(body) as base:
+                    base = base.convert("RGBA").crop(
+                        (0, 0, min(base.width, img.width), min(base.height, cell_h)))
+                    full.alpha_composite(base, (0, 0))
+                full.alpha_composite(img, (0, 0))
+                img = full
             size = (max(1, round(img.width * sx)), max(1, round(img.height * sy)))
             small = img.resize(size, Image.Resampling.NEAREST)
             os.makedirs(os.path.dirname(dst), exist_ok=True)
@@ -119,9 +135,14 @@ def main():
     for e in index["images"]:
         is_tile = e["file"].startswith("tile/")
         sx, sy = (tile_sx, tile_sy) if is_tile else (obj_sx, obj_sy)
+        unit = e["file"].split("/")[2] if is_tile else ""
+        body = ""
+        if is_tile and e["file"].split("/")[2] != "bsc":
+            candidate = os.path.join(args.src, "tile", e["file"].split("/")[1], "bsc", "0.png")
+            if os.path.exists(candidate):
+                body = candidate
         jobs.append((os.path.join(args.src, e["file"]), os.path.join(args.out, e["file"]), sx, sy,
-                     args.force, args.crop, e["file"].split("/")[2] if is_tile else "",
-                     tile_w, tile_h))
+                     args.force, args.crop, unit, tile_w, tile_h, body))
 
     started = time.time()
     with Pool(args.jobs) as pool:

@@ -67,6 +67,16 @@ draws **last** is kept, using this order:
 A tile with `zM` missing counts as 0. When two tiles have the same layer and the
 same `zM`, the first one read is kept.
 
+### Short pieces
+
+A cap is shorter than a cell: `enH0` is 90 x 39 in the game, so 16 x 10 on the
+site. In the game the same cell also holds a `bsc` body under the cap, and that
+is why the map stacks two tiles there. A map file has room for one tile, so the
+site build does the same job: every tile shorter than one cell is drawn over
+the `bsc` block of its own set before it is scaled down. A cap then fills its
+whole 16 x 16 cell, and the ground has no band under it. `scripts/grid_art.py`
+does this step.
+
 ## 4. Order of the `tiles` array
 
 The array is sorted by the same key, `(layer, zM)`, lowest first. It is not
