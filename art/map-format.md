@@ -160,6 +160,16 @@ It draws tiles in array order, then objects in array order, and it uses `w` and
 `h` from the file. Painting over a cell **replaces** the tile there; there is no
 stack of two tiles in one cell, and no layer control.
 
+It also keeps `map.width` and `map.height`. It draws a line at the map edge and
+cuts off anything that goes past it, as the site does. Painting a tile or
+placing an object outside the map does nothing. An object with no `w` or `h`
+gets 25% of the full art, with at least 1 px. **Save** writes the whole file
+back: the `map` block with its size, spawn and portals, the tiles and the
+objects, in the same shape as the files in `art/maps/v154/`.
+
+The edge of a map shows in the status bar as `width x height cells`, and the
+PNG export uses the map area when the file gives one.
+
 ## 9. The six hand maps
 
 `scripts/map_files.py` writes `amherst`, `snailGarden`, `henesys`, `ellinia`,

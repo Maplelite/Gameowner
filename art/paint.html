@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Map painter — 32px tiles</title>
+<title>Map painter</title>
 <style>
   :root{
     --bg:#12151a; --panel:#1b2027; --panel2:#222932; --line:#2d3540;
@@ -131,6 +131,7 @@ const state = {
   grid: true,
   snap: true,
   selected: -1,
+  map: null,                           // { id, name, street, width, height, spawn, portals } in cells
   tile: null,                          // { set, unit, files: [], frame }
   obj: null,                           // file path
   undo: [], redo: [],
@@ -453,7 +454,19 @@ function draw() {
     ctx.stroke();
   }
 
-  // tiles
+  // The map area, in pixels. A map file gives its size in cells; a picture
+  // that hangs past that edge is cut off there, as it is on the site.
+  const mapW = state.map ? state.map.width * CELL : 0;
+  const mapH = state.map ? state.map.height * CELL : 0;
+  const clipped = mapW > 0 && mapH > 0;
+  if (clipped) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, 0, mapW, mapH);
+    ctx.clip();
+  }
+
+  // tiles, in the order of the file: the first record is drawn first
   for (const [key, t] of state.tiles) {
     const [cx, cy] = key.split(",").map(Number);
     const x = cx * CELL, y = cy * CELL;
@@ -462,7 +475,7 @@ function draw() {
     if (im.complete && im.naturalWidth) ctx.drawImage(im, x, y);
   }
 
-  // objects
+  // objects, after every tile
   for (let i = 0; i < state.objects.length; i++) {
     const o = state.objects[i];
     if (o.x + o.w < left || o.x > right || o.y + o.h < top || o.y > bottom) continue;
@@ -475,12 +488,21 @@ function draw() {
     }
   }
 
+  if (clipped) {
+    ctx.restore();
+    ctx.strokeStyle = "rgba(75,159,234,0.8)";
+    ctx.lineWidth = 1 / z;
+    ctx.strokeRect(0.5 / z, 0.5 / z, mapW, mapH);
+  }
+
   ctx.restore();
 
   if (!state.tiles.size && !state.objects.length) emptyEl.style.display = "flex";
   else emptyEl.style.display = "none";
 
-  statusEl.textContent = state.tiles.size + " tiles · " + state.objects.length + " objects · " +
+  const size = state.map ? state.map.width + "x" + state.map.height + " cells · " : "";
+  statusEl.textContent = (state.map && state.map.name ? state.map.name + " · " : "") + size +
+    state.tiles.size + " tiles · " + state.objects.length + " objects · " +
     Math.round(z * 100) + "%";
 }
 
@@ -586,9 +608,15 @@ function cellOf(p) {
 
 let lastCell = null;
 
+function insideMap(c) {
+  if (!state.map) return true;
+  return c.x >= 0 && c.y >= 0 && c.x < state.map.width && c.y < state.map.height;
+}
+
 function paintCell(p) {
   if (!state.tile || state.tab === "obj") return;
   const c = cellOf(p);
+  if (!insideMap(c)) return;
   const key = c.x + "," + c.y;
   if (lastCell === key) return;
   lastCell = key;
@@ -621,10 +649,10 @@ canvas.addEventListener("pointerleave", () => { lastCell = null; });
 
 function addObject(p) {
   const file = state.obj;
-  const size = index.objSize.get(file) || [0, 0];
-  const im = image(file);
-  const w = size[0] || im.naturalWidth || CELL;
-  const h = size[1] || im.naturalHeight || CELL;
+  if (state.map && (p.x < 0 || p.y < 0 || p.x > state.map.width * CELL || p.y > state.map.height * CELL)) {
+    return -1;
+  }
+  const [w, h] = objBox(file);
   let x = p.x - w / 2, y = p.y - h;
   if (state.snap) {
     x = Math.round(x / CELL) * CELL;
@@ -646,6 +674,7 @@ function hitObject(p) {
 
 function snapshot() {
   return JSON.stringify({
+    map: state.map,
     tiles: [...state.tiles.entries()].map(([key, t]) => [key, t.file, t.set, t.unit]),
     objects: state.objects,
   });
@@ -660,6 +689,7 @@ function pushUndo() {
 
 function apply(snap) {
   const data = JSON.parse(snap);
+  state.map = data.map || null;
   state.tiles = new Map(data.tiles.map(([key, file, set, unit]) => [key, { file, set, unit }]));
   state.objects = data.objects;
   state.selected = -1;
@@ -697,7 +727,7 @@ function saveSoon() {
   saveSoon.timer = setTimeout(() => {
     try {
       localStorage.setItem(SAVE_KEY, JSON.stringify({
-        version: 1, cell: CELL,
+        version: 1, cell: CELL, map: state.map,
         tiles: [...state.tiles.entries()].map(([key, t]) => [key, t.file, t.set, t.unit]),
         objects: state.objects,
       }));
@@ -707,23 +737,60 @@ function saveSoon() {
 
 function restore(data) {
   if (!data || !data.tiles) return;
+  state.map = data.map || null;
   state.tiles = new Map(data.tiles.map(([key, file, set, unit]) => [key, { file, set, unit }]));
   state.objects = (data.objects || []).map((o) => withSize(o));
 }
 
-function withSize(o) {
-  const size = index.objSize.get(o.file) || [0, 0];
-  const im = image(o.file);
+// The map block of a file: its size in cells, its name and its spawn.
+function readMap(data) {
+  const m = data && data.map;
+  if (!m || !Number.isFinite(m.width) || !Number.isFinite(m.height) || m.width <= 0 || m.height <= 0) return null;
   return {
-    file: o.file, x: o.x, y: o.y,
-    w: o.w || size[0] || im.naturalWidth || CELL,
-    h: o.h || size[1] || im.naturalHeight || CELL,
+    id: String(m.id || ""),
+    name: String(m.name || ""),
+    street: String(m.street || ""),
+    width: Math.round(m.width),
+    height: Math.round(m.height),
+    spawn: m.spawn || null,
+    portals: Array.isArray(m.portals) ? m.portals : [],
   };
+}
+
+function mapBlock() {
+  const bounds = contentBounds();
+  const width = state.map ? state.map.width : (bounds ? Math.ceil(bounds.w / CELL) : 0);
+  const height = state.map ? state.map.height : (bounds ? Math.ceil(bounds.h / CELL) : 0);
+  return {
+    id: state.map ? state.map.id : "",
+    name: state.map ? state.map.name : "",
+    street: state.map ? state.map.street : "",
+    source: "paint.html",
+    scale: { tile: CELL, object: 0.25 },
+    width, height,
+    spawn: state.map ? state.map.spawn : null,
+    portals: state.map ? state.map.portals : [],
+  };
+}
+
+// An object is drawn at 25% of its full size, with at least 1 px on each
+// axis. This is the rule the map files use.
+function objBox(file) {
+  const size = index.objSize.get(file) || [0, 0];
+  const im = image(file);
+  const fw = size[0] || im.naturalWidth || CELL;
+  const fh = size[1] || im.naturalHeight || CELL;
+  return [Math.max(1, Math.round(fw * 0.25)), Math.max(1, Math.round(fh * 0.25))];
+}
+
+function withSize(o) {
+  const [w, h] = objBox(o.file);
+  return { file: o.file, x: o.x, y: o.y, w: o.w || w, h: o.h || h };
 }
 
 function saveFile() {
   const data = {
-    version: 1, cell: CELL,
+    version: 1, cell: CELL, map: mapBlock(),
     tiles: [...state.tiles.entries()].map(([key, t]) => {
       const [x, y] = key.split(",").map(Number);
       return { x, y, file: t.file, set: t.set, unit: t.unit };
@@ -750,6 +817,7 @@ $("#file").addEventListener("change", async (ev) => {
       statusEl.textContent = "That map uses " + data.cell + " px cells, not " + CELL + ".";
     }
     pushUndo();
+    state.map = readMap(data);
     if (Array.isArray(data.tiles)) {
       state.tiles = new Map(data.tiles.map((t) => [t.x + "," + t.y, { file: t.file, set: t.set, unit: t.unit }]));
     }
@@ -765,13 +833,20 @@ $("#file").addEventListener("change", async (ev) => {
 });
 
 $("#pngBtn").addEventListener("click", () => {
-  const bounds = contentBounds();
+  const bounds = state.map
+    ? { x: 0, y: 0, w: state.map.width * CELL, h: state.map.height * CELL }
+    : contentBounds();
   if (!bounds) return;
   const out = document.createElement("canvas");
   out.width = bounds.w;
   out.height = bounds.h;
   const octx = out.getContext("2d");
   octx.imageSmoothingEnabled = false;
+  if (state.map) {
+    octx.beginPath();
+    octx.rect(0, 0, bounds.w, bounds.h);
+    octx.clip();
+  }
   for (const [key, t] of state.tiles) {
     const [x, y] = key.split(",").map(Number);
     const im = image(t.file);
