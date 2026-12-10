@@ -248,6 +248,9 @@ grid. An object keeps its top-left corner in pixels and the size it has on the
 site, 25% of the full art, so it shows the same as in the browser. `index.json`
 lists every map with its size, spawn point, portals and tile counts.
 
+See [map-format.md](map-format.md) for the exact rules: the grid, one tile per
+cell, the order of layers and `zM`, map bounds, and object origins.
+
 `scripts/map_files.py` writes the files from the same layouts as `maps.ts`.
 The job is a rule, so the maps stay alike:
 
