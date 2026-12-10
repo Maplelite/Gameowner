@@ -43,29 +43,13 @@ jobs:
         with:
           enablement: true
 
-      # The published art is half size, for fields that use 16x16 tiles. The
-      # full size PNGs stay in the repository. The site keeps the same layout,
-      # so art/browse.html finds index.json and the PNGs with relative paths.
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      - name: Install Pillow and numpy
-        run: python3 -m pip install --quiet pillow numpy
-
-      # The set gets its palette here, not in the repository: the PNGs are
-      # scaled first, then matched to the nearest palette colour. The tiles go
-      # on a 16 px grid, and the objects and backgrounds come down to 25% of
-      # the full size art.
-      - name: Stage the site, 16x16 grid
+      # The art in the repository is the site art already: 16 px tiles,
+      # objects and backgrounds at 25%, in the 128 colours of art/palette.txt.
+      # The build copies it, so a map file and a PNG agree without a step.
+      - name: Stage the site
         run: |
-          mkdir -p _site/art _build/art
-          cp art/browse.html art/README.md _site/art/
-          cp -r art/maps _site/art/maps
-          python3 scripts/grid_art.py --src art --out _build/art \
-            --tile 16 --obj-scale 0.25 -j 4
-          python3 scripts/palette_art.py --palette art/palette.txt \
-            --src _build/art --out _site/art -j 4
+          mkdir -p _site
+          cp -r art _site/art
           cat > _site/index.html <<'HTML'
           <!doctype html>
           <meta charset="utf-8">

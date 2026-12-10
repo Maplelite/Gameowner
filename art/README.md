@@ -1,8 +1,10 @@
 # Map art
 
 Every tile, every map object sprite and every map background from
-`web-client/assets/Map.nx`, saved as PNG. 3,948 tile images, 49,834 object
-images and 9,451 background images, 63,233 files in total.
+`web-client/assets/Map.nx`, saved as PNG at the size and in the colours of the
+site: tiles on a 16 px grid, objects and backgrounds at 25% of the full art,
+128 colours. 3,948 tile images, 49,834 object images and 9,451 background
+images, 63,233 files in total.
 
 ## Layout
 
@@ -66,11 +68,12 @@ the screen. A PNG holds RGBA, so `nxread.py` swaps the red and blue bytes when
 it writes one. An older build did not, and every published image had red and
 blue traded: brown dirt came out blue. The files above are built with the fix.
 
-## Original tiles
+## Tiles
 
-`art/tile/` holds the tiles exactly as they are in `Map.nx`: one PNG per piece
-and frame, at its natural size, with no scaling and no cropping. A ground set
-has 11 pieces, and each piece draws from the corner of its 90x60 cell:
+`art/tile/` holds the site tiles: one PNG per piece and frame, on a 16 px cell,
+in the colours of `art/palette.txt`. The game cell is 90x60, so tile width is
+16/90 and tile height is 16/60 of the full art. A ground set has 11 pieces, and
+each piece draws from the corner of its cell:
 
 ```
 bsc            the ground body, one full cell
@@ -80,8 +83,9 @@ edU            the upper corner tuft   edD    the lower corner tuft
 slLU, slRU, slLD, slRD                 the four ramps
 ```
 
-These full size files are the input of the build. The site does not publish
-them; it publishes only the 16 px grid.
+The full size art is not in the repository. `scripts/extract_map_art.py` writes
+it to a work folder from `Map.nx`, and `scripts/grid_art.py`, then
+`scripts/palette_art.py`, turn that into the files here.
 
 ## Backgrounds
 
@@ -91,8 +95,8 @@ set holds 9,451 of them, because `--used` keeps only the images that a map
 places and leaves out the ones no field draws. A map names a background by its
 set and its image number, so all frames of one image sit together.
 
-The site publishes a background at the same size as an object, 25% of the full
-size art, and in the same colours of `art/palette.txt`. Nothing else differs.
+A background here is 25% of the full size art, the same size as an object, and
+in the colours of `art/palette.txt`. Nothing else differs.
 
 ## Browse it
 
@@ -141,9 +145,9 @@ publishes it at:
 https://maplelite.github.io/Gameowner/art/browse.html
 ```
 
-**The published images sit on a 16x16 tile grid.** MapleStory ground tiles are
-90x60 pixels, so the build scales tile width by 16/90 (17.7778%) and tile
-height by 16/60 (26.6667%). A `bsc` block becomes 16x16, a 2x2 block 32x32, and
+**The art in the repository sits on a 16x16 tile grid**, and the build copies
+it as it is. MapleStory ground tiles are 90x60 pixels, so the export scales
+tile width by 16/90 (17.7778%) and tile height by 16/60 (26.6667%). A `bsc` block becomes 16x16, a 2x2 block 32x32, and
 a grass cap 16 wide and about 7 to 11 tall.
 
 Objects take one factor on both axes: 25% of their full size. An object keeps
@@ -359,7 +363,10 @@ python3 scripts/map_files.py                    # write art/maps on the site sca
 python3 scripts/map_nx_files.py                 # write art/maps/v154 from Map.nx
 python3 scripts/map_regions.py                  # group the maps into regions
 python3 scripts/sprite_regions.py               # give hidden fields their area
-downloads/venv/bin/python scripts/grid_art.py   # 16x16 grid copy in art16/
+downloads/venv/bin/python scripts/grid_art.py --src art-full --out art \
+  --tile 16 --obj-scale 0.25                    # 16 px tiles, 25% objects
+downloads/venv/bin/python scripts/palette_art.py --palette art/palette.txt \
+  --src art --out art                           # 128 colours
 ```
 
 Run `map_usage.py` after `extract_map_art.py`: it rewrites `index.json` in
