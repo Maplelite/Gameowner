@@ -126,6 +126,7 @@ const state = {
   zoom: 1, panX: 40, panY: 40,
   tiles: new Map(),                    // "x,y" -> { file, set, unit }
   objects: [],                         // { file, x, y, w, h }
+  backs: [],                           // { file, x, y, w, h, front, type, rx, ry, cx, cy }
   tool: "paint",
   tab: "tile",
   grid: true,
@@ -720,6 +721,7 @@ function snapshot() {
     map: state.map,
     tiles: [...state.tiles.entries()].map(([key, t]) => [key, t.file, t.set, t.unit]),
     objects: state.objects,
+    backgrounds: state.backs,
   });
 }
 
@@ -735,6 +737,7 @@ function apply(snap) {
   state.map = data.map || null;
   state.tiles = new Map(data.tiles.map(([key, file, set, unit]) => [key, { file, set, unit }]));
   state.objects = data.objects;
+  state.backs = data.backgrounds || [];
   state.selected = -1;
   scheduleDraw();
 }
@@ -773,6 +776,7 @@ function saveSoon() {
         version: 1, cell: CELL, map: state.map,
         tiles: [...state.tiles.entries()].map(([key, t]) => [key, t.file, t.set, t.unit]),
         objects: state.objects,
+        backgrounds: state.backs,
       }));
     } catch (err) { console.warn("cannot save the draft", err); }
   }, 400);
@@ -783,6 +787,7 @@ function restore(data) {
   state.map = data.map || null;
   state.tiles = new Map(data.tiles.map(([key, file, set, unit]) => [key, { file, set, unit }]));
   state.objects = (data.objects || []).map((o) => withSize(o));
+  state.backs = data.backgrounds || [];
 }
 
 // The map block of a file: its size in cells, its name and its spawn.
@@ -839,6 +844,7 @@ function saveFile() {
       return { x, y, file: t.file, set: t.set, unit: t.unit };
     }),
     objects: state.objects,
+    backgrounds: state.backs,
   };
   const blob = new Blob([JSON.stringify(data, null, 1)], { type: "application/json" });
   const link = document.createElement("a");
@@ -865,6 +871,7 @@ $("#file").addEventListener("change", async (ev) => {
       state.tiles = new Map(data.tiles.map((t) => [t.x + "," + t.y, { file: t.file, set: t.set, unit: t.unit }]));
     }
     state.objects = (data.objects || []).map((o) => withSize(o));
+    state.backs = Array.isArray(data.backgrounds) ? data.backgrounds : [];
     state.selected = -1;
     scheduleDraw();
     saveSoon();
@@ -937,6 +944,7 @@ $("#clearBtn").addEventListener("click", () => {
   pushUndo();
   state.tiles.clear();
   state.objects = [];
+  state.backs = [];
   state.selected = -1;
   scheduleDraw();
   saveSoon();

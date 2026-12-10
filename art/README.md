@@ -245,8 +245,10 @@ A file loads in the map painter with **Load**:
 
 `width` and `height` are in cells, and a cell is 16 px. A tile sits on that
 grid. An object keeps its top-left corner in pixels and the size it has on the
-site, 25% of the full art, so it shows the same as in the browser. `index.json`
-lists every map with its size, spawn point, portals and tile counts.
+site, 25% of the full art, so it shows the same as in the browser. A file can
+also hold `backgrounds`, the backdrops of the map at the tile scale. `index.json`
+lists every map with its size, spawn point, portals and the counts of its tiles,
+objects and backgrounds.
 
 See [map-format.md](map-format.md) for the exact rules: the grid, one tile per
 cell, the order of layers and `zM`, map bounds, and object origins.

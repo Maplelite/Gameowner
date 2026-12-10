@@ -159,14 +159,54 @@ h = max(1, round(full_height * 0.25))
   width. An object can therefore hang past the right or bottom edge by up to
   its own size (worst case 328 px in this dump) and is clipped there.
 
-## 7. Spawn and portals
+## 7. Backgrounds
+
+A map can place backdrops behind, and sometimes in front of, everything else.
+They are listed in `backgrounds`, in drawing order:
+
+```json
+{"file":"back/grassySoil_new.img/back/0/0.png","x":-58,"y":122,"w":4,"h":197,
+ "front":0,"type":1,"rx":0,"ry":0,"cx":0,"cy":0}
+```
+
+| Field | Meaning |
+| --- | --- |
+| `file` | `back/<set>.img/back/<image>/<frame>.png`, the picture in `art/` |
+| `x`, `y` | top-left corner in site pixels |
+| `w`, `h` | size on the site |
+| `front` | 0 draws behind the tiles; 1 draws in front of the objects |
+| `type` | the WZ repeat mode: 0, 1, 3 and 4 in this dump |
+| `rx`, `ry` | scroll rate against the camera, in percent |
+| `cx`, `cy` | extra offset for the scroll |
+
+How the values come from `Map.nx`: the entry gives `bS` (set), `no` (image
+number), `f` (frame), `x`, `y`, `front`, `type`, `rx`, `ry`, `cx` and `cy`. The
+picture is a full size backdrop, so it takes the tile factors on both axes:
+
+```
+x = round((x - VRLeft) * 16/90)          w = max(1, round(full_width  * 16/90))
+y = round((y - VRTop)  * 16/60)          h = max(1, round(full_height * 16/60))
+```
+
+So a background sits at the same size per game pixel as the ground, and it lines
+up with the tiles. `x` and `y` can be negative: scenery may start outside the
+map edge.
+
+The list is sorted by `front`, then by the order of the WZ entries, so the
+first record is drawn first. This dump holds 81,589 backgrounds over the 5,413
+maps, and every picture is in `art/`.
+
+`art/paint.html` does not draw backgrounds yet. It keeps the list when it loads
+a file and writes it back on **Save**.
+
+## 8. Spawn and portals
 
 * The portal named `sp` becomes `map.spawn`, in site pixels.
 * Every other named portal goes in `map.portals` with `name`, `to`, `x`, `y`.
   A map can have many, and a name can repeat (for example `tp`).
 * If a map has no `sp` portal, the spawn is `{x: 0, y: -y0 * 16/60}`.
 
-## 8. What the painter does with this
+## 9. What the painter does with this
 
 `art/paint.html` loads the file and keeps one tile per cell, keyed `"x,y"`.
 It draws tiles in array order, then objects in array order, and it uses `w` and
@@ -186,7 +226,7 @@ PNG export uses the map area when the file gives one.
 A drag paints, or erases, every cell on the line between two pointer moves. A
 fast stroke therefore leaves no empty cells between the ones under the cursor.
 
-## 9. The six hand maps
+## 10. The six hand maps
 
 `scripts/map_files.py` writes `amherst`, `snailGarden`, `henesys`, `ellinia`,
 `kerning` and `perion` from polylines in game pixels. Their rules differ from
@@ -206,7 +246,7 @@ the dump:
   centre sits on the map's x point. No two objects may come within 2 px, so an
   object that would touch another is skipped.
 
-## 10. Checks
+## 11. Checks
 
 Every file in `art/maps/v154/` passes these:
 
@@ -214,7 +254,9 @@ Every file in `art/maps/v154/` passes these:
 * every `tile` and `object` file exists in `art/index.json`;
 * every object `w` and `h` is 25% of the full size (minimum 1);
 * every tile cell is inside the map;
-* 0 cells hold two tiles, and 0 objects have a negative `x` or `y`.
+* 0 cells hold two tiles, and 0 objects have a negative `x` or `y`;
+* every background `file` exists, and its `w` and `h` are the tile scale of the
+  full art.
 
 Regenerate the files with:
 

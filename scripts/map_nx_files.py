@@ -145,6 +145,8 @@ def build_map(map_nx, node, map_id, name, street, sizes, objects):
     placements = []
     raw_tiles = []
     raw_objects = []
+    raw_backs = []
+    missing_backs = 0
     for layer_name in [str(i) for i in range(8)]:
         layer = top.get(layer_name)
         if layer is None:
@@ -186,6 +188,34 @@ def build_map(map_nx, node, map_id, name, street, sizes, objects):
                     continue
                 entry["layer"] = int(layer_name)
                 raw_objects.append(entry)
+
+    # Backgrounds: a set, an image number, a frame and where it sits. The
+    # picture is a full size backdrop, so it gets the tile factors: the same
+    # width and height per game pixel as the ground would have.
+    back_list = top.get("back")
+    if back_list is not None:
+        for order, (back, _) in enumerate(map_nx.children(back_list)):
+            values = {}
+            for child, child_name in map_nx.children(back):
+                if child_name in ("bS", "no", "f", "x", "y", "front", "type",
+                                  "rx", "ry", "cx", "cy", "ani", "a"):
+                    values[child_name] = map_nx.value(child)
+            if not values.get("bS") or "x" not in values or "y" not in values:
+                continue
+            set_name = values["bS"] if values["bS"].endswith(".img") else values["bS"] + ".img"
+            image = str(values.get("no", 0))
+            frame = str(values.get("f", 0))
+            file = None
+            for group in ("back", "ani", ""):
+                candidate = "back/%s/%s%s/%s.png" % (
+                    set_name, group + "/" if group else "", image, frame)
+                if candidate in sizes:
+                    file = candidate
+                    break
+            if file is None:
+                missing_backs += 1
+                continue
+            raw_backs.append((order, values, file))
 
     # Tiles often sit half a cell off (x % 90 = 45, y % 60 = 30). Snap the
     # whole map to its most common offset, so tiles and objects keep the same
@@ -260,13 +290,30 @@ def build_map(map_nx, node, map_id, name, street, sizes, objects):
 
     tiles_out = [entry for _, entry in sorted(tiles.values(), key=lambda kv: kv[0])]
     objects_out = [entry for _, entry in sorted(placements, key=lambda kv: kv[0])]
+
+    backs_out = []
+    for order, values, file in raw_backs:
+        full_width, full_height = sizes[file]
+        width_px = max(1, int(round(full_width * CELL / float(TILE_W))))
+        height_px = max(1, int(round(full_height * CELL / float(TILE_H))))
+        backs_out.append(((values.get("front", 0) or 0, order), {
+            "file": file,
+            "x": site_x(values["x"] - x0),
+            "y": site_y(values["y"] - y0),
+            "w": width_px, "h": height_px,
+            "front": values.get("front", 0) or 0,
+            "type": values.get("type", 0) or 0,
+            "rx": values.get("rx", 0) or 0, "ry": values.get("ry", 0) or 0,
+            "cx": values.get("cx", 0) or 0, "cy": values.get("cy", 0) or 0,
+        }))
+    backs_out = [entry for _, entry in sorted(backs_out, key=lambda kv: kv[0])]
     if not spawn:
         spawn = {"x": 0, "y": site_y(-y0)}
 
     # The `info` bounds can be smaller than what a map really draws. Grow the
     # map to hold every tile and object, and move the origin to 0, so no
     # content sits at a negative cell.
-    if tiles_out or objects_out:
+    if tiles_out or objects_out or backs_out:
         left = min([t["x"] for t in tiles_out] + [o["x"] // CELL for o in objects_out] + [0])
         top = min([t["y"] for t in tiles_out] + [o["y"] // CELL for o in objects_out] + [0])
         right = max([t["x"] + 1 for t in tiles_out] + [o["x"] // CELL + 1 for o in objects_out] + [cells])
@@ -282,6 +329,9 @@ def build_map(map_nx, node, map_id, name, street, sizes, objects):
         for portal in portals:
             portal["x"] -= left * CELL
             portal["y"] -= top * CELL
+        for back in backs_out:
+            back["x"] -= left * CELL
+            back["y"] -= top * CELL
 
     data = {
         "version": 1,
@@ -298,6 +348,7 @@ def build_map(map_nx, node, map_id, name, street, sizes, objects):
         },
         "tiles": tiles_out,
         "objects": objects_out,
+        "backgrounds": backs_out,
     }
     return data
 
@@ -347,6 +398,7 @@ def main():
             "file": map_id + ".json",
             "width": meta["width"], "height": meta["height"],
             "tiles": len(data["tiles"]), "objects": len(data["objects"]),
+            "backgrounds": len(data["backgrounds"]),
             "spawn": meta["spawn"],
         })
         if args.report or i % 200 == 0:
