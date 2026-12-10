@@ -1,0 +1,16 @@
+{
+ "source": "Map.nx v154 (Map.wz/Tile)",
+ "reference": "art/tile",
+ "rule": "the 16p file, cut to the top of the canvas, must equal the art/tile picture",
+ "sitePictures": 3948,
+ "checked": 3948,
+ "mismatches": [],
+ "onlyInArt": [],
+ "onlyInTileFull": [],
+ "counts": {
+  "sitePictures": 3948,
+  "mismatches": 0,
+  "onlyInArt": 0,
+  "onlyInTileFull": 0
+ }
+}

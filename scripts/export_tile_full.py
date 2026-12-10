@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
-"""Export every v83 Map.wz/Tile piece at full size and on the 16 px cell grid.
+"""Export every v154 Map.wz/Tile piece at full size and on the 16 px cell grid.
 
-The site tiles in `art/tile/` are cut to their cell before they shrink, so a
-slope (`slLU`, `slRU`, `slLD`, `slRD`) loses the dirt below the ramp. This
-script keeps the whole canvas instead:
+This is the source of `art/tile/`: the v154 `Map.wz` that the client streams as
+`web-client/assets/Map.nx`. The site tiles are cut to their cell before they
+shrink, so a slope (`slLU`, `slRU`, `slLD`, `slRD`) loses the dirt below the
+ramp. This script keeps the whole canvas instead:
 
-    art/tile-full/raw/<set>/<piece>.<n>.png    the v83 canvas, original size
-    art/tile-full/16/<set>/<piece>.<n>.png     the same canvas on the 16 px cell
-    art/tile-full/16p/<set>/<piece>.<n>.png    the 16 file after the palette
+    art/tile-full/raw/<set>.img/<piece>.<n>.png    the v154 canvas, original size
+    art/tile-full/16/<set>.img/<piece>.<n>.png     the same canvas on the 16 px cell
+    art/tile-full/16p/<set>.img/<piece>.<n>.png    the 16 file after the palette
 
-A v83 tile cell is 90x60 game pixels, so the 16 px cell takes both factors of
+A v154 tile cell is 90x60 game pixels, so the 16 px cell takes both factors of
 the site art, and nothing is round-tripped through 32 px:
 
     width  x 16/90 = 17.7778%
@@ -19,18 +20,29 @@ Resampling is nearest neighbour, so pixel art keeps hard edges. No canvas is
 cropped, so a 90x94 slope stays 16x25 and its `origin` stays at the corner the
 game draws it from.
 
+The variant number is the canvas name in the WZ, so `<piece>.<n>.png` is the
+same tile as `art/tile/<set>.img/<piece>/<n>.png`. A canvas that only holds a
+`source` link is followed, as `extract_map_art.py` does, so links are not
+written as empty squares.
+
 The palette step is `scripts/palette_art.py` with the settings of the site art:
 `art/palette.txt`, 128 colours, ramp tolerance 8, speckle 30, lightness 20,
-area radius 3, 3 passes. It changes colours only, so every 16p file must keep
-the exact size of its 16 file; the script checks all of them and lists any that
-differ in `size-mismatch.json`.
+area radius 3, 3 passes. A slope is palettised twice: once as the whole canvas,
+and once cut to its own cell. The cut cells are put back over the top of the
+uncropped file, so the cell of a slope holds exactly the pixels of `art/tile`,
+while the dirt below keeps its palette colours too.
+
+`mismatch.json` checks that promise on every picture: for each file in
+`art/tile` the 16p file is cut to the same spot (the top of the canvas) and
+compared, pixel for pixel. It lists every picture that differs and every
+variant that only one of the two folders holds, so both lists must be empty.
 
 `tiles.json` records every canvas: set, piece, variant, size and origin at both
 sizes, `z`, the foothold properties, and for a slope the top grass edge read
 from both images: the first non-transparent pixel of each column.
 
     downloads/venv/bin/python scripts/export_tile_full.py \
-        --map-nx /tmp/v83/Map.nx --palette art/palette.txt
+        --map-nx /tmp/v154/Map.nx --palette art/palette.txt
 
 Needs Pillow and numpy, and `liblz4.so.1` for `nxread.py`.
 """
@@ -39,7 +51,6 @@ import argparse
 import io
 import json
 import os
-import shutil
 import subprocess
 import sys
 
@@ -50,7 +61,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from nxread import Nx, TYPES          # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CELL_W, CELL_H = 90, 60               # the v83 tile cell in game pixels
+CELL_W, CELL_H = 90, 60               # the v154 tile cell in game pixels
 GRID = 16                             # the site cell
 
 # The order the site art uses, so the file reads the same way.
@@ -75,8 +86,43 @@ def children_dict(nx, index):
     return [(cidx, cname) for cidx, cname in nx.children(index)]
 
 
+def follow_source(nx, node, limit=4):
+    """The node that holds the pixels when a canvas is a link.
+
+    Same rule as `extract_map_art.py`: follow a `source` string only while the
+    target is a canvas of the same size, so a placeholder cannot pull in the
+    wrong picture.
+    """
+    for _ in range(limit):
+        found = {name: child for child, name in nx.children(node)}
+        source = found.get("source")
+        if source is None or nx.node(source)[3] != 3:
+            return node
+        path = nx.value(source)
+        target = nx.resolve(path)
+        if target is None and path.startswith("Map/"):
+            target = nx.resolve(path[4:])
+        if target is None or nx.node(target)[3] != 5:
+            return node
+        _, width, height = nx.value(node)
+        _, target_width, target_height = nx.value(target)
+        if (width, height) != (target_width, target_height):
+            return node
+        node = target
+    return node
+
+
+def cell_box(width, height):
+    """The top part of a slope canvas that art/tile keeps: its own cell."""
+    cells = max(1, round(width / CELL_W))
+    box_h = cells * CELL_H
+    if height <= box_h:
+        return None
+    return (0, 0, width, box_h)
+
+
 def foothold_of(nx, canvas):
-    """The foothold properties of a canvas, as v83 keeps them, or None."""
+    """The foothold properties of a canvas, as v154 keeps them, or None."""
     foot = None
     maps = None
     for cidx, cname in children_dict(nx, canvas):
@@ -138,10 +184,80 @@ def write_png(data, path):
         handle.write(data)
 
 
+def run_palette(python, script, palette, src, out, jobs):
+    """Run palette_art.py on one folder that holds an index.json."""
+    command = [python, script, "--palette", palette, "--src", src, "--out", out,
+               "--force", "-j", str(jobs)]
+    done = subprocess.run(command, capture_output=True, text=True)
+    sys.stdout.write(done.stdout[-2000:])
+    sys.stderr.write(done.stderr[-2000:])
+    if done.returncode != 0:
+        raise SystemExit("palette_art.py failed with %d" % done.returncode)
+    stale = os.path.join(out, "index.json")
+    if os.path.exists(stale):
+        os.remove(stale)
+    return done.stdout
+
+
+def compare_with_site(out_dir, art_dir, grid_dir, pal_dir):
+    """Every site picture against the 16p file, cut to the same spot."""
+    mismatch, only_site, only_full = [], [], []
+    site = {}
+    for root, _dirs, files in os.walk(art_dir):
+        parts = os.path.relpath(root, art_dir).split(os.sep)
+        if len(parts) != 2:
+            continue
+        tileset, piece = parts
+        for name in files:
+            if name.endswith(".png"):
+                site[(tileset, piece, name[:-4])] = os.path.join(root, name)
+
+    full = {}
+    for root, _dirs, files in os.walk(pal_dir):
+        tileset = os.path.basename(root)
+        for name in files:
+            if name.endswith(".png"):
+                piece, _, number = name[:-4].partition(".")
+                full[(tileset, piece, number)] = os.path.join(root, name)
+
+    for key in sorted(site):
+        tileset, piece, number = key
+        mine = full.get(key)
+        if mine is None:
+            only_site.append({"tileset": tileset, "piece": piece, "variant": number,
+                              "reason": "in art/tile, not in art/tile-full"})
+            continue
+        with Image.open(site[key]) as a, Image.open(mine) as b:
+            left = np.asarray(a.convert("RGBA"))
+            right = np.asarray(b.convert("RGBA"))
+        height, width = left.shape[:2]
+        crop = right[:height, :width]
+        if crop.shape != left.shape:
+            mismatch.append({"tileset": tileset, "piece": piece, "variant": number,
+                             "site": [width, height], "full": list(right.shape[1::-1]),
+                             "reason": "the 16p canvas is smaller than the site picture"})
+            continue
+        if not np.array_equal(crop, left):
+            different = int((crop != left).any(axis=2).sum())
+            mismatch.append({"tileset": tileset, "piece": piece, "variant": number,
+                             "size": [width, height], "differentPixels": different,
+                             "reason": "pixels differ"})
+
+    for key in sorted(full):
+        if key not in site:
+            tileset, piece, number = key
+            only_full.append({"tileset": tileset, "piece": piece, "variant": number,
+                              "reason": "in art/tile-full, not in art/tile"})
+
+    return mismatch, only_site, only_full, len(site)
+
+
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--map-nx", default="/tmp/v83/Map.nx")
+    parser.add_argument("--map-nx", default="/tmp/v154/Map.nx")
     parser.add_argument("--out", default=os.path.join(ROOT, "art", "tile-full"))
+    parser.add_argument("--art", default=os.path.join(ROOT, "art", "tile"),
+                        help="the site tiles that every 16p file is checked against")
     parser.add_argument("--palette", default=os.path.join(ROOT, "art", "palette.txt"))
     parser.add_argument("--grid", type=int, default=GRID)
     parser.add_argument("--no-palette", action="store_true",
@@ -167,6 +283,8 @@ def main():
     tiles = []
     missing = []
     empty = []
+    links = 0
+    slope_cells = []          # (set, piece, number, cropped 16 image, path)
     pieces_seen = {}
     sets = {}
 
@@ -185,13 +303,17 @@ def main():
             for cidx, cname in sorted(canvases, key=lambda c: variant_key(c[1])):
                 variant = int(cname) if str(cname).isdigit() else cname
                 rel_no = int(variant) if isinstance(variant, int) else variant
-                raw_path = os.path.join(raw_dir, sname, "%s.%s.png" % (pname, rel_no))
-                grid_path = os.path.join(grid_dir, sname, "%s.%s.png" % (pname, rel_no))
-                pal_path = os.path.join(pal_dir, sname, "%s.%s.png" % (pname, rel_no))
+                name = "%s.%s.png" % (pname, rel_no)
+                raw_path = os.path.join(raw_dir, sname, name)
+                grid_path = os.path.join(grid_dir, sname, name)
+                pal_path = os.path.join(pal_dir, sname, name)
                 base = {"tileset": sname, "piece": pname, "variant": variant,
-                        "path": "%s/%s.%s.png" % (sname, pname, rel_no)}
+                        "path": "%s/%s" % (sname, name)}
 
-                data = nx.bitmap_png(cidx)
+                holder = follow_source(nx, cidx)
+                if holder != cidx:
+                    links += 1
+                data = nx.bitmap_png(holder)
                 if not data:
                     missing.append(dict(base, reason="canvas does not decode"))
                     continue
@@ -221,6 +343,18 @@ def main():
                 os.makedirs(os.path.dirname(grid_path), exist_ok=True)
                 small.save(grid_path, format="PNG")
 
+                # A slope keeps the cell art/tile uses, so its cell can hold the
+                # very same pixels later.
+                if pname.startswith("sl"):
+                    box = cell_box(size[0], size[1])
+                    if box:
+                        cut = rgba.crop(box)
+                        cell = (max(1, int(round(cut.width * sx))),
+                                max(1, int(round(cut.height * sy))))
+                        slope_cells.append((sname, pname, rel_no,
+                                            cut.resize(cell, Image.Resampling.NEAREST),
+                                            pal_path))
+
                 if rgba.getchannel("A").getextrema()[1] == 0:
                     empty.append(dict(base, reason="every pixel is transparent"))
 
@@ -245,6 +379,8 @@ def main():
                     record["slope"] = {
                         "raw": top_edge(raw_path),
                         "grid16": top_edge(grid_path),
+                        "cell": {"width": record["grid16"]["width"],
+                                 "height": scaled(CELL_H, args.grid, CELL_H)},
                     }
                 tiles.append(record)
 
@@ -264,33 +400,57 @@ def main():
     # --- the palette step, with the settings of the site art ---------------
     palette_result = None
     if not args.no_palette:
-        index = {"source": "Map.nx v83", "images": [
+        script = os.path.join(ROOT, "scripts", "palette_art.py")
+        index = {"source": "Map.nx v154", "images": [
             {"file": t["path"], "width": t["grid16"]["width"],
              "height": t["grid16"]["height"]} for t in tiles]}
         index_path = os.path.join(grid_dir, "index.json")
         with open(index_path, "w", encoding="utf-8") as handle:
             json.dump(index, handle, separators=(",", ":"))
-        staging = os.path.join(out, "16p")
-        command = [sys.executable, os.path.join(ROOT, "scripts", "palette_art.py"),
-                   "--palette", args.palette, "--src", grid_dir, "--out", staging,
-                   "--force", "-j", str(args.jobs)]
-        print(" ".join(command))
-        done = subprocess.run(command, capture_output=True, text=True)
-        sys.stdout.write(done.stdout[-2000:])
-        sys.stderr.write(done.stderr[-2000:])
-        if done.returncode != 0:
-            raise SystemExit("palette_art.py failed with %d" % done.returncode)
+        run_palette(sys.executable, script, args.palette, grid_dir, pal_dir, args.jobs)
+        os.remove(index_path)
+
+        # The cell of a slope is palettised on its own, as art/tile was, then
+        # put back over the uncropped file.
+        cells = 0
+        if slope_cells:
+            stage = os.path.join(out, ".slope-cell")
+            cell_out = os.path.join(out, ".slope-cell-palette")
+            entries = []
+            for tileset, piece, number, image, _dst in slope_cells:
+                rel = "%s/%s.%s.png" % (tileset, piece, number)
+                path = os.path.join(stage, rel)
+                os.makedirs(os.path.dirname(path), exist_ok=True)
+                image.save(path, format="PNG")
+                entries.append({"file": rel, "width": image.width, "height": image.height})
+            with open(os.path.join(stage, "index.json"), "w", encoding="utf-8") as handle:
+                json.dump({"source": "Map.nx v154", "images": entries}, handle,
+                          separators=(",", ":"))
+            run_palette(sys.executable, script, args.palette, stage, cell_out, args.jobs)
+            for tileset, piece, number, image, dst in slope_cells:
+                rel = "%s/%s.%s.png" % (tileset, piece, number)
+                with Image.open(os.path.join(cell_out, rel)) as cell_img:
+                    cell_rgba = cell_img.convert("RGBA")
+                with Image.open(dst) as whole:
+                    canvas = whole.convert("RGBA")
+                if (cell_rgba.width <= canvas.width and cell_rgba.height <= canvas.height
+                        and image.size == cell_rgba.size):
+                    canvas.paste(cell_rgba, (0, 0))
+                    canvas.save(dst, format="PNG")
+                    cells += 1
+            for folder in (stage, cell_out):
+                for root_dir, _dirs, files in os.walk(folder, topdown=False):
+                    for name in files:
+                        os.remove(os.path.join(root_dir, name))
+                    os.rmdir(root_dir)
         palette_result = {
             "tool": "scripts/palette_art.py",
             "palette": os.path.relpath(args.palette, ROOT).replace(os.sep, "/"),
             "colours": 128,
             "settings": {"ramp_tolerance": 8.0, "speckle_tolerance": 30.0,
                          "lightness_tolerance": 20.0, "area_radius": 3, "passes": 3},
+            "slopeCellsPainted": cells,
         }
-        os.remove(index_path)
-        stale = os.path.join(staging, "index.json")
-        if os.path.exists(stale):
-            os.remove(stale)
 
     # --- every 16p file must have the size of its 16 file ------------------
     mismatched = []
@@ -310,6 +470,24 @@ def main():
         json.dump({"checked": len(tiles), "mismatches": mismatched}, handle, indent=1)
         handle.write("\n")
 
+    # --- every 16p file against art/tile -----------------------------------
+    mismatch, only_site, only_full, site_pictures = compare_with_site(
+        out, args.art, grid_dir, pal_dir)
+    with open(os.path.join(out, "mismatch.json"), "w", encoding="utf-8") as handle:
+        json.dump({
+            "source": "Map.nx v154 (Map.wz/Tile)",
+            "reference": "art/tile",
+            "rule": "the 16p file, cut to the top of the canvas, must equal the art/tile picture",
+            "sitePictures": site_pictures,
+            "checked": site_pictures,
+            "mismatches": mismatch,
+            "onlyInArt": only_site,
+            "onlyInTileFull": only_full,
+            "counts": {"sitePictures": site_pictures, "mismatches": len(mismatch),
+                       "onlyInArt": len(only_site), "onlyInTileFull": len(only_full)},
+        }, handle, indent=1)
+        handle.write("\n")
+
     slopes = [t for t in tiles if t["piece"].startswith("sl")]
     counts = {
         "tilesets": len(sets),
@@ -317,18 +495,22 @@ def main():
         "pieceKinds": sorted(pieces_seen),
         "canvases": len(tiles),
         "slopeCanvases": len(slopes),
+        "linkedCanvases": links,
         "missing": len(missing),
         "empty": len(empty),
         "sizeMismatch": len(mismatched),
+        "mismatch": len(mismatch),
+        "onlyInArt": len(only_site),
+        "onlyInTileFull": len(only_full),
     }
     document = {
-        "source": "Map.nx v83 (Map.wz/Tile)",
-        "version": "v83",
+        "source": "Map.nx v154 (Map.wz/Tile)",
+        "version": "v154",
         "unit": "game pixels",
         "grid": args.grid,
         "scale": {"x": round(sx, 6), "y": round(sy, 6),
                   "cell": [CELL_W, CELL_H],
-                  "note": "x 16/90 and y 16/60 of the v83 canvas, nearest neighbour, no crop"},
+                  "note": "x 16/90 and y 16/60 of the v154 canvas, nearest neighbour, no crop"},
         "palette": palette_result,
         "counts": counts,
         "tilesets": sets,
@@ -338,16 +520,20 @@ def main():
         json.dump(document, handle, separators=(",", ":"))
         handle.write("\n")
     with open(os.path.join(out, "missing.json"), "w", encoding="utf-8") as handle:
-        json.dump({"source": "Map.nx v83 (Map.wz/Tile)", "missing": missing,
+        json.dump({"source": "Map.nx v154 (Map.wz/Tile)", "missing": missing,
                    "empty": empty, "counts": {"missing": len(missing), "empty": len(empty)}},
                   handle, indent=1)
         handle.write("\n")
 
-    print("tilesets %d, pieces %d %s, canvases %d, slopes %d"
+    print("tilesets %d, pieces %d %s, canvases %d, slopes %d, linked %d"
           % (counts["tilesets"], counts["pieces"], counts["pieceKinds"],
-             counts["canvases"], counts["slopeCanvases"]))
+             counts["canvases"], counts["slopeCanvases"], links))
     print("missing %d, empty %d, size mismatches %d"
           % (len(missing), len(empty), len(mismatched)))
+    print("against art/tile: mismatches %d, only in art %d, only in tile-full %d"
+          % (len(mismatch), len(only_site), len(only_full)))
+    for row in mismatch[:5]:
+        print("  " + json.dumps(row))
     return 0
 
 
