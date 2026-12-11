@@ -1,0 +1,35 @@
+{
+ "source": "Map.nx v83 (Obj)",
+ "maps": "art/maps/v83-raw",
+ "missing": [],
+ "empty": [
+  {
+   "path": "connect.img/ladder/14/0/0.png",
+   "reason": "every pixel is transparent"
+  },
+  {
+   "path": "connect.img/ladder/6/0/0.png",
+   "reason": "every pixel is transparent"
+  },
+  {
+   "path": "connect.img/rope/40/0/0.png",
+   "reason": "every pixel is transparent"
+  },
+  {
+   "path": "connect.img/rope/41/0/0.png",
+   "reason": "every pixel is transparent"
+  },
+  {
+   "path": "connect.img/rope/42/0/0.png",
+   "reason": "every pixel is transparent"
+  },
+  {
+   "path": "connect.img/rope/4/0/0.png",
+   "reason": "every pixel is transparent"
+  }
+ ],
+ "counts": {
+  "missing": 0,
+  "empty": 6
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "source": "Map.wz v83 Obj against art/maps/v83-raw/obj-info.json",
+ "scale": 0.25,
+ "note": "width, height, originX and originY are round(v83 value x 0.25)",
+ "checked": 17910,
+ "mismatches": [],
+ "counts": {
+  "checked": 17910,
+  "mismatches": 0
+ }
+}
